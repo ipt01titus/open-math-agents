@@ -1,0 +1,831 @@
+import ChessReservedExamples
+
+/-! An explicit legal line from the official initial position to a draw retaining all friendly pieces.
+The ranks below run from the first to the eighth. Every displayed snapshot is
+checked square-for-square, including turn, castling rights and en passant. -/
+namespace ChessBlackReserveLine
+open OMA.S_wp_first_move_advantage_in_chess ChessBishopRetro
+set_option maxHeartbeats 3200000
+set_option maxRecDepth 8192
+
+private def piece : Char → Option Piece
+  | 'P' => some ⟨.white,.pawn⟩
+  | 'N' => some ⟨.white,.knight⟩
+  | 'B' => some ⟨.white,.bishop⟩
+  | 'R' => some ⟨.white,.rook⟩
+  | 'Q' => some ⟨.white,.queen⟩
+  | 'K' => some ⟨.white,.king⟩
+  | 'p' => some ⟨.black,.pawn⟩
+  | 'n' => some ⟨.black,.knight⟩
+  | 'b' => some ⟨.black,.bishop⟩
+  | 'r' => some ⟨.black,.rook⟩
+  | 'q' => some ⟨.black,.queen⟩
+  | 'k' => some ⟨.black,.king⟩
+  | _ => none
+
+private def snap (rows : Array String) (c : Color) (ws bs wl bl : Bool) (ep : Option Square) : Position where
+  board := fun s => piece ((rows[s.2.val]!).toList[s.1.val]!)
+  turn := c
+  castleShort := fun t => if t = .white then ws else bs
+  castleLong := fun t => if t = .white then wl else bl
+  enPassant := ep
+
+private theorem eqPosition {p q : Position} (board : ∀ s, p.board s = q.board s)
+    (turn : p.turn = q.turn) (ws : p.castleShort .white = q.castleShort .white)
+    (bs : p.castleShort .black = q.castleShort .black)
+    (wl : p.castleLong .white = q.castleLong .white) (bl : p.castleLong .black = q.castleLong .black)
+    (ep : p.enPassant = q.enPassant) : p = q := by
+  have b := funext board
+  have sh : p.castleShort = q.castleShort := funext (fun c => by cases c <;> assumption)
+  have lo : p.castleLong = q.castleLong := funext (fun c => by cases c <;> assumption)
+  cases p; cases q; congr
+
+def p0 := initial.pos
+
+def p1 := snap #["RNBQKBNR",".PPPPPPP","P.......","........","........","........","pppppppp","rnbqkbnr"] .black true true true true none
+def m1 : Move := ⟨(0,1),(0,2),none⟩
+private theorem legal1 : Legal p0 m1 := by decide
+private theorem board1 : play p0 m1 = p1 := by apply eqPosition <;> decide
+private theorem step1 : Next p0 p1 := ⟨m1,legal1,board1⟩
+
+def p2 := snap #["RNBQKBNR",".PPPPPPP","P.......","........","....p...","........","pppp.ppp","rnbqkbnr"] .white true true true true (some (4,5))
+def m2 : Move := ⟨(4,6),(4,4),none⟩
+private theorem legal2 : Legal p1 m2 := by decide
+private theorem board2 : play p1 m2 = p2 := by apply eqPosition <;> decide
+private theorem step2 : Next p1 p2 := ⟨m2,legal2,board2⟩
+
+def p3 := snap #["RNBQKBNR",".PPP.PPP","P.......","....P...","....p...","........","pppp.ppp","rnbqkbnr"] .black true true true true (some (4,2))
+def m3 : Move := ⟨(4,1),(4,3),none⟩
+private theorem legal3 : Legal p2 m3 := by decide
+private theorem board3 : play p2 m3 = p3 := by apply eqPosition <;> decide
+private theorem step3 : Next p2 p3 := ⟨m3,legal3,board3⟩
+
+def p4 := snap #["RNBQKBNR",".PPP.PPP","P.......","....P..q","....p...","........","pppp.ppp","rnb.kbnr"] .white true true true true none
+def m4 : Move := ⟨(3,7),(7,3),none⟩
+private theorem legal4 : Legal p3 m4 := by decide
+private theorem board4 : play p3 m4 = p4 := by apply eqPosition <;> decide
+private theorem step4 : Next p3 p4 := ⟨m4,legal4,board4⟩
+
+def p5 := snap #["RNBQKB.R",".PPP.PPP","P......N","....P..q","....p...","........","pppp.ppp","rnb.kbnr"] .black true true true true none
+def m5 : Move := ⟨(6,0),(7,2),none⟩
+private theorem legal5 : Legal p4 m5 := by decide
+private theorem board5 : play p4 m5 = p5 := by apply eqPosition <;> decide
+private theorem step5 : Next p4 p5 := ⟨m5,legal5,board5⟩
+
+def p6 := snap #["RNBQKB.R",".PPP.PPP","P......q","....P...","....p...","........","pppp.ppp","rnb.kbnr"] .white true true true true none
+def m6 : Move := ⟨(7,3),(7,2),none⟩
+private theorem legal6 : Legal p5 m6 := by decide
+private theorem board6 : play p5 m6 = p6 := by apply eqPosition <;> decide
+private theorem step6 : Next p5 p6 := ⟨m6,legal6,board6⟩
+
+def p7 := snap #["RNBQKB.R",".PP..PPP","P..P...q","....P...","....p...","........","pppp.ppp","rnb.kbnr"] .black true true true true none
+def m7 : Move := ⟨(3,1),(3,2),none⟩
+private theorem legal7 : Legal p6 m7 := by decide
+private theorem board7 : play p6 m7 = p7 := by apply eqPosition <;> decide
+private theorem step7 : Next p6 p7 := ⟨m7,legal7,board7⟩
+
+def p8 := snap #["RNBQKB.R",".PP..PPP","P..P....","....P..q","....p...","........","pppp.ppp","rnb.kbnr"] .white true true true true none
+def m8 : Move := ⟨(7,2),(7,3),none⟩
+private theorem legal8 : Legal p7 m8 := by decide
+private theorem board8 : play p7 m8 = p8 := by apply eqPosition <;> decide
+private theorem step8 : Next p7 p8 := ⟨m8,legal8,board8⟩
+
+def p9 := snap #["RNB.KB.R",".PP..PPP","P..P....","....P..q","....p..Q","........","pppp.ppp","rnb.kbnr"] .black true true true true none
+def m9 : Move := ⟨(3,0),(7,4),none⟩
+private theorem legal9 : Legal p8 m9 := by decide
+private theorem board9 : play p8 m9 = p9 := by apply eqPosition <;> decide
+private theorem step9 : Next p8 p9 := ⟨m9,legal9,board9⟩
+
+def p10 := snap #["RNB.KB.R",".PP..PPP","P..P....","....P...","....p..q","........","pppp.ppp","rnb.kbnr"] .white true true true true none
+def m10 : Move := ⟨(7,3),(7,4),none⟩
+private theorem legal10 : Legal p9 m10 := by decide
+private theorem board10 : play p9 m10 = p10 := by apply eqPosition <;> decide
+private theorem step10 : Next p9 p10 := ⟨m10,legal10,board10⟩
+
+def p11 := snap #["RNB.K..R",".PP.BPPP","P..P....","....P...","....p..q","........","pppp.ppp","rnb.kbnr"] .black true true true true none
+def m11 : Move := ⟨(5,0),(4,1),none⟩
+private theorem legal11 : Legal p10 m11 := by decide
+private theorem board11 : play p10 m11 = p11 := by apply eqPosition <;> decide
+private theorem step11 : Next p10 p11 := ⟨m11,legal11,board11⟩
+
+def p12 := snap #["RNB.K..R",".PP.BPPP","P..P....","....P...","p...p..q","........",".ppp.ppp","rnb.kbnr"] .white true true true true (some (0,5))
+def m12 : Move := ⟨(0,6),(0,4),none⟩
+private theorem legal12 : Legal p11 m12 := by decide
+private theorem board12 : play p11 m12 = p12 := by apply eqPosition <;> decide
+private theorem step12 : Next p11 p12 := ⟨m12,legal12,board12⟩
+
+def p13 := snap #["RNB..K.R",".PP.BPPP","P..P....","....P...","p...p..q","........",".ppp.ppp","rnb.kbnr"] .black false true false true none
+def m13 : Move := ⟨(4,0),(5,0),none⟩
+private theorem legal13 : Legal p12 m13 := by decide
+private theorem board13 : play p12 m13 = p13 := by apply eqPosition <;> decide
+private theorem step13 : Next p12 p13 := ⟨m13,legal13,board13⟩
+
+def p14 := snap #["RNB..K.R",".PP.BPPP","P..P....","....P.q.","p...p...","........",".ppp.ppp","rnb.kbnr"] .white false true false true none
+def m14 : Move := ⟨(7,4),(6,3),none⟩
+private theorem legal14 : Legal p13 m14 := by decide
+private theorem board14 : play p13 m14 = p14 := by apply eqPosition <;> decide
+private theorem step14 : Next p13 p14 := ⟨m14,legal14,board14⟩
+
+def p15 := snap #["RNBB.K.R",".PP..PPP","P..P....","....P.q.","p...p...","........",".ppp.ppp","rnb.kbnr"] .black false true false true none
+def m15 : Move := ⟨(4,1),(3,0),none⟩
+private theorem legal15 : Legal p14 m15 := by decide
+private theorem board15 : play p14 m15 = p15 := by apply eqPosition <;> decide
+private theorem step15 : Next p14 p15 := ⟨m15,legal15,board15⟩
+
+def p16 := snap #["RNBB.K.R",".PP..PPP","P..P....","....P.q.","p...p...","........",".pppkppp","rnb..bnr"] .white false false false false none
+def m16 : Move := ⟨(4,7),(4,6),none⟩
+private theorem legal16 : Legal p15 m16 := by decide
+private theorem board16 : play p15 m16 = p16 := by apply eqPosition <;> decide
+private theorem step16 : Next p15 p16 := ⟨m16,legal16,board16⟩
+
+def p17 := snap #["R.BB.K.R",".PP..PPP","P.NP....","....P.q.","p...p...","........",".pppkppp","rnb..bnr"] .black false false false false none
+def m17 : Move := ⟨(1,0),(2,2),none⟩
+private theorem legal17 : Legal p16 m17 := by decide
+private theorem board17 : play p16 m17 = p17 := by apply eqPosition <;> decide
+private theorem step17 : Next p16 p17 := ⟨m17,legal17,board17⟩
+
+def p18 := snap #["R.BB.K.R",".PP..PPP","P.NP....","....P.q.","p...p...","........",".ppp.ppp","rnb.kbnr"] .white false false false false none
+def m18 : Move := ⟨(4,6),(4,7),none⟩
+private theorem legal18 : Legal p17 m18 := by decide
+private theorem board18 : play p17 m18 = p18 := by apply eqPosition <;> decide
+private theorem step18 : Next p17 p18 := ⟨m18,legal18,board18⟩
+
+def p19 := snap #["R.BB.K.R",".PP.NPPP","P..P....","....P.q.","p...p...","........",".ppp.ppp","rnb.kbnr"] .black false false false false none
+def m19 : Move := ⟨(2,2),(4,1),none⟩
+private theorem legal19 : Legal p18 m19 := by decide
+private theorem board19 : play p18 m19 = p19 := by apply eqPosition <;> decide
+private theorem step19 : Next p18 p19 := ⟨m19,legal19,board19⟩
+
+def p20 := snap #["R.BB.K.R",".PP.qPPP","P..P....","....P...","p...p...","........",".ppp.ppp","rnb.kbnr"] .white false false false false none
+def m20 : Move := ⟨(6,3),(4,1),none⟩
+private theorem legal20 : Legal p19 m20 := by decide
+private theorem board20 : play p19 m20 = p20 := by apply eqPosition <;> decide
+private theorem step20 : Next p19 p20 := ⟨m20,legal20,board20⟩
+
+def p21 := snap #["R.BB..KR",".PP.qPPP","P..P....","....P...","p...p...","........",".ppp.ppp","rnb.kbnr"] .black false false false false none
+def m21 : Move := ⟨(5,0),(6,0),none⟩
+private theorem legal21 : Legal p20 m21 := by decide
+private theorem board21 : play p20 m21 = p21 := by apply eqPosition <;> decide
+private theorem step21 : Next p20 p21 := ⟨m21,legal21,board21⟩
+
+def p22 := snap #["R.BB..KR",".PP..PPP","P..P....","....P...","p...p..q","........",".ppp.ppp","rnb.kbnr"] .white false false false false none
+def m22 : Move := ⟨(4,1),(7,4),none⟩
+private theorem legal22 : Legal p21 m22 := by decide
+private theorem board22 : play p21 m22 = p22 := by apply eqPosition <;> decide
+private theorem step22 : Next p21 p22 := ⟨m22,legal22,board22⟩
+
+def p23 := snap #["R..B..KR",".PP..PPP","P..P....","....P...","p...p..q",".......B",".ppp.ppp","rnb.kbnr"] .black false false false false none
+def m23 : Move := ⟨(2,0),(7,5),none⟩
+private theorem legal23 : Legal p22 m23 := by decide
+private theorem board23 : play p22 m23 = p23 := by apply eqPosition <;> decide
+private theorem step23 : Next p22 p23 := ⟨m23,legal23,board23⟩
+
+def p24 := snap #["R..B..KR",".PP..PPP","P..P....","....P...","p...p...",".......q",".ppp.ppp","rnb.kbnr"] .white false false false false none
+def m24 : Move := ⟨(7,4),(7,5),none⟩
+private theorem legal24 : Legal p23 m24 := by decide
+private theorem board24 : play p23 m24 = p24 := by apply eqPosition <;> decide
+private theorem step24 : Next p23 p24 := ⟨m24,legal24,board24⟩
+
+def p25 := snap #["R..B.K.R",".PP..PPP","P..P....","....P...","p...p...",".......q",".ppp.ppp","rnb.kbnr"] .black false false false false none
+def m25 : Move := ⟨(6,0),(5,0),none⟩
+private theorem legal25 : Legal p24 m25 := by decide
+private theorem board25 : play p24 m25 = p25 := by apply eqPosition <;> decide
+private theorem step25 : Next p24 p25 := ⟨m25,legal25,board25⟩
+
+def p26 := snap #["R..B.K.R",".PP..PPP","P..P....","....P...","p...p...",".....q..",".ppp.ppp","rnb.kbnr"] .white false false false false none
+def m26 : Move := ⟨(7,5),(5,5),none⟩
+private theorem legal26 : Legal p25 m26 := by decide
+private theorem board26 : play p25 m26 = p26 := by apply eqPosition <;> decide
+private theorem step26 : Next p25 p26 := ⟨m26,legal26,board26⟩
+
+def p27 := snap #["R..BK..R",".PP..PPP","P..P....","....P...","p...p...",".....q..",".ppp.ppp","rnb.kbnr"] .black false false false false none
+def m27 : Move := ⟨(5,0),(4,0),none⟩
+private theorem legal27 : Legal p26 m27 := by decide
+private theorem board27 : play p26 m27 = p27 := by apply eqPosition <;> decide
+private theorem step27 : Next p26 p27 := ⟨m27,legal27,board27⟩
+
+def p28 := snap #["R..BK..R",".PP..PPP","P..P....","....P...","p...p...","........",".ppp.ppp","rnbqkbnr"] .white false false false false none
+def m28 : Move := ⟨(5,5),(3,7),none⟩
+private theorem legal28 : Legal p27 m28 := by decide
+private theorem board28 : play p27 m28 = p28 := by apply eqPosition <;> decide
+private theorem step28 : Next p27 p28 := ⟨m28,legal28,board28⟩
+
+def p29 := snap #["R..BK..R",".PP..PPP","...P....","P...P...","p...p...","........",".ppp.ppp","rnbqkbnr"] .black false false false false none
+def m29 : Move := ⟨(0,2),(0,3),none⟩
+private theorem legal29 : Legal p28 m29 := by decide
+private theorem board29 : play p28 m29 = p29 := by apply eqPosition <;> decide
+private theorem step29 : Next p28 p29 := ⟨m29,legal29,board29⟩
+
+def p30 := snap #["R..BK..R",".PP..PPP","...P....","P...P...","p...p...","...p....",".pp..ppp","rnbqkbnr"] .white false false false false none
+def m30 : Move := ⟨(3,6),(3,5),none⟩
+private theorem legal30 : Legal p29 m30 := by decide
+private theorem board30 : play p29 m30 = p30 := by apply eqPosition <;> decide
+private theorem step30 : Next p29 p30 := ⟨m30,legal30,board30⟩
+
+def p31 := snap #["R..BK..R","..P..PPP","...P....","PP..P...","p...p...","...p....",".pp..ppp","rnbqkbnr"] .black false false false false (some (1,2))
+def m31 : Move := ⟨(1,1),(1,3),none⟩
+private theorem legal31 : Legal p30 m31 := by decide
+private theorem board31 : play p30 m31 = p31 := by apply eqPosition <;> decide
+private theorem step31 : Next p30 p31 := ⟨m31,legal31,board31⟩
+
+def p32 := snap #["R..BK..R","..P..PPP","...P....","PP..P...","p...p...",".p.p....","..p..ppp","rnbqkbnr"] .white false false false false none
+def m32 : Move := ⟨(1,6),(1,5),none⟩
+private theorem legal32 : Legal p31 m32 := by decide
+private theorem board32 : play p31 m32 = p32 := by apply eqPosition <;> decide
+private theorem step32 : Next p31 p32 := ⟨m32,legal32,board32⟩
+
+def p33 := snap #["R..BK..R","..P..PPP","...P....","P...P...","pP..p...",".p.p....","..p..ppp","rnbqkbnr"] .black false false false false none
+def m33 : Move := ⟨(1,3),(1,4),none⟩
+private theorem legal33 : Legal p32 m33 := by decide
+private theorem board33 : play p32 m33 = p33 := by apply eqPosition <;> decide
+private theorem step33 : Next p32 p33 := ⟨m33,legal33,board33⟩
+
+def p34 := snap #["R..BK..R","..P..PPP","...P....","P...P...","pPp.p...",".p.p....",".....ppp","rnbqkbnr"] .white false false false false (some (2,5))
+def m34 : Move := ⟨(2,6),(2,4),none⟩
+private theorem legal34 : Legal p33 m34 := by decide
+private theorem board34 : play p33 m34 = p34 := by apply eqPosition <;> decide
+private theorem step34 : Next p33 p34 := ⟨m34,legal34,board34⟩
+
+def p35 := snap #["R..BK..R",".....PPP","...P....","P.P.P...","pPp.p...",".p.p....",".....ppp","rnbqkbnr"] .black false false false false (some (2,2))
+def m35 : Move := ⟨(2,1),(2,3),none⟩
+private theorem legal35 : Legal p34 m35 := by decide
+private theorem board35 : play p34 m35 = p35 := by apply eqPosition <;> decide
+private theorem step35 : Next p34 p35 := ⟨m35,legal35,board35⟩
+
+def p36 := snap #["R..BK..R",".....PPP","...P....","P.P.P...","pPp.p...",".p.p.p..","......pp","rnbqkbnr"] .white false false false false none
+def m36 : Move := ⟨(5,6),(5,5),none⟩
+private theorem legal36 : Legal p35 m36 := by decide
+private theorem board36 : play p35 m36 = p36 := by apply eqPosition <;> decide
+private theorem step36 : Next p35 p36 := ⟨m36,legal36,board36⟩
+
+def p37 := snap #["R..BK..R",".....PPP","........","P.PPP...","pPp.p...",".p.p.p..","......pp","rnbqkbnr"] .black false false false false none
+def m37 : Move := ⟨(3,2),(3,3),none⟩
+private theorem legal37 : Legal p36 m37 := by decide
+private theorem board37 : play p36 m37 = p37 := by apply eqPosition <;> decide
+private theorem step37 : Next p36 p37 := ⟨m37,legal37,board37⟩
+
+def p38 := snap #["R..BK..R",".....PPP","........","P.PPP...","pPp.p.p.",".p.p.p..",".......p","rnbqkbnr"] .white false false false false (some (6,5))
+def m38 : Move := ⟨(6,6),(6,4),none⟩
+private theorem legal38 : Legal p37 m38 := by decide
+private theorem board38 : play p37 m38 = p38 := by apply eqPosition <;> decide
+private theorem step38 : Next p37 p38 := ⟨m38,legal38,board38⟩
+
+def p39 := snap #["R..BK..R",".....PPP","........","P.P.P...","pPpPp.p.",".p.p.p..",".......p","rnbqkbnr"] .black false false false false none
+def m39 : Move := ⟨(3,3),(3,4),none⟩
+private theorem legal39 : Legal p38 m39 := by decide
+private theorem board39 : play p38 m39 = p39 := by apply eqPosition <;> decide
+private theorem step39 : Next p38 p39 := ⟨m39,legal39,board39⟩
+
+def p40 := snap #["R..BK..R",".....PPP","........","P.P.P...","pPpPp.p.",".p.p.p.p","........","rnbqkbnr"] .white false false false false none
+def m40 : Move := ⟨(7,6),(7,5),none⟩
+private theorem legal40 : Legal p39 m40 := by decide
+private theorem board40 : play p39 m40 = p40 := by apply eqPosition <;> decide
+private theorem step40 : Next p39 p40 := ⟨m40,legal40,board40⟩
+
+def p41 := snap #["R..BK..R","......PP","........","P.P.PP..","pPpPp.p.",".p.p.p.p","........","rnbqkbnr"] .black false false false false (some (5,2))
+def m41 : Move := ⟨(5,1),(5,3),none⟩
+private theorem legal41 : Legal p40 m41 := by decide
+private theorem board41 : play p40 m41 = p41 := by apply eqPosition <;> decide
+private theorem step41 : Next p40 p41 := ⟨m41,legal41,board41⟩
+
+def p42 := snap #["R..BK..R","......PP","........","P.P.PP..","pPpPp.p.",".p.p.p.p","r.......",".nbqkbnr"] .white false false false false none
+def m42 : Move := ⟨(0,7),(0,6),none⟩
+private theorem legal42 : Legal p41 m42 := by decide
+private theorem board42 : play p41 m42 = p42 := by apply eqPosition <;> decide
+private theorem step42 : Next p41 p42 := ⟨m42,legal42,board42⟩
+
+def p43 := snap #["R..BK..R","......PP","........","P.P.P...","pPpPpPp.",".p.p.p.p","r.......",".nbqkbnr"] .black false false false false none
+def m43 : Move := ⟨(5,3),(5,4),none⟩
+private theorem legal43 : Legal p42 m43 := by decide
+private theorem board43 : play p42 m43 = p43 := by apply eqPosition <;> decide
+private theorem step43 : Next p42 p43 := ⟨m43,legal43,board43⟩
+
+def p44 := snap #["R..BK..R","......PP","........","P.P.P...","pPpPpPp.",".p.p.p.p","........","rnbqkbnr"] .white false false false false none
+def m44 : Move := ⟨(0,6),(0,7),none⟩
+private theorem legal44 : Legal p43 m44 := by decide
+private theorem board44 : play p43 m44 = p44 := by apply eqPosition <;> decide
+private theorem step44 : Next p43 p44 := ⟨m44,legal44,board44⟩
+
+def p45 := snap #["R..BK..R",".......P","........","P.P.P.P.","pPpPpPp.",".p.p.p.p","........","rnbqkbnr"] .black false false false false (some (6,2))
+def m45 : Move := ⟨(6,1),(6,3),none⟩
+private theorem legal45 : Legal p44 m45 := by decide
+private theorem board45 : play p44 m45 = p45 := by apply eqPosition <;> decide
+private theorem step45 : Next p44 p45 := ⟨m45,legal45,board45⟩
+
+def p46 := snap #["R..BK..R",".......P","........","P.P.P.P.","pPpPpPp.",".p.p.p.p",".......r","rnbqkbn."] .white false false false false none
+def m46 : Move := ⟨(7,7),(7,6),none⟩
+private theorem legal46 : Legal p45 m46 := by decide
+private theorem board46 : play p45 m46 = p46 := by apply eqPosition <;> decide
+private theorem step46 : Next p45 p46 := ⟨m46,legal46,board46⟩
+
+def p47 := snap #["R..BK..R","........","........","P.P.P.PP","pPpPpPp.",".p.p.p.p",".......r","rnbqkbn."] .black false false false false (some (7,2))
+def m47 : Move := ⟨(7,1),(7,3),none⟩
+private theorem legal47 : Legal p46 m47 := by decide
+private theorem board47 : play p46 m47 = p47 := by apply eqPosition <;> decide
+private theorem step47 : Next p46 p47 := ⟨m47,legal47,board47⟩
+
+def p48 := snap #["R..BK..R","........","........","P.P.P.PP","pPpPpPp.",".p.p.p.p","........","rnbqkbnr"] .white false false false false none
+def m48 : Move := ⟨(7,6),(7,7),none⟩
+private theorem legal48 : Legal p47 m48 := by decide
+private theorem board48 : play p47 m48 = p48 := by apply eqPosition <;> decide
+private theorem step48 : Next p47 p48 := ⟨m48,legal48,board48⟩
+
+def p49 := snap #["R..BK..R","........","........","P.P.P.P.","pPpPpPpP",".p.p.p.p","........","rnbqkbnr"] .black false false false false none
+def m49 : Move := ⟨(7,3),(7,4),none⟩
+private theorem legal49 : Legal p48 m49 := by decide
+private theorem board49 : play p48 m49 = p49 := by apply eqPosition <;> decide
+private theorem step49 : Next p48 p49 := ⟨m49,legal49,board49⟩
+
+def p50 := snap #["R..BK..R","........","........","P.P.P.P.","pPpPpPpP",".p.pbp.p","........","rn.qkbnr"] .white false false false false none
+def m50 : Move := ⟨(2,7),(4,5),none⟩
+private theorem legal50 : Legal p49 m50 := by decide
+private theorem board50 : play p49 m50 = p50 := by apply eqPosition <;> decide
+private theorem step50 : Next p49 p50 := ⟨m50,legal50,board50⟩
+
+def p51 := snap #["R...K..R","....B...","........","P.P.P.P.","pPpPpPpP",".p.pbp.p","........","rn.qkbnr"] .black false false false false none
+def m51 : Move := ⟨(3,0),(4,1),none⟩
+private theorem legal51 : Legal p50 m51 := by decide
+private theorem board51 : play p50 m51 = p51 := by apply eqPosition <;> decide
+private theorem step51 : Next p50 p51 := ⟨m51,legal51,board51⟩
+
+def p52 := snap #["R...K..R","....B...","........","P.P.P.P.","pPpbpPpP",".p.p.p.p","........","rn.qkbnr"] .white false false false false none
+def m52 : Move := ⟨(4,5),(3,4),none⟩
+private theorem legal52 : Legal p51 m52 := by decide
+private theorem board52 : play p51 m52 = p52 := by apply eqPosition <;> decide
+private theorem step52 : Next p51 p52 := ⟨m52,legal52,board52⟩
+
+def p53 := snap #["R..K...R","....B...","........","P.P.P.P.","pPpbpPpP",".p.p.p.p","........","rn.qkbnr"] .black false false false false none
+def m53 : Move := ⟨(4,0),(3,0),none⟩
+private theorem legal53 : Legal p52 m53 := by decide
+private theorem board53 : play p52 m53 = p53 := by apply eqPosition <;> decide
+private theorem step53 : Next p52 p53 := ⟨m53,legal53,board53⟩
+
+def p54 := snap #["R..K...R","....B...","........","P.P.b.P.","pPp.pPpP",".p.p.p.p","........","rn.qkbnr"] .white false false false false none
+def m54 : Move := ⟨(3,4),(4,3),none⟩
+private theorem legal54 : Legal p53 m54 := by decide
+private theorem board54 : play p53 m54 = p54 := by apply eqPosition <;> decide
+private theorem step54 : Next p53 p54 := ⟨m54,legal54,board54⟩
+
+def p55 := snap #["R.K....R","....B...","........","P.P.b.P.","pPp.pPpP",".p.p.p.p","........","rn.qkbnr"] .black false false false false none
+def m55 : Move := ⟨(3,0),(2,0),none⟩
+private theorem legal55 : Legal p54 m55 := by decide
+private theorem board55 : play p54 m55 = p55 := by apply eqPosition <;> decide
+private theorem step55 : Next p54 p55 := ⟨m55,legal55,board55⟩
+
+def p56 := snap #["R.K....R","....B...","........","P.P.b.P.","pPp.pPpP",".p.p.p.p","...q....","rn..kbnr"] .white false false false false none
+def m56 : Move := ⟨(3,7),(3,6),none⟩
+private theorem legal56 : Legal p55 m56 := by decide
+private theorem board56 : play p55 m56 = p56 := by apply eqPosition <;> decide
+private theorem step56 : Next p55 p56 := ⟨m56,legal56,board56⟩
+
+def p57 := snap #[".RK....R","....B...","........","P.P.b.P.","pPp.pPpP",".p.p.p.p","...q....","rn..kbnr"] .black false false false false none
+def m57 : Move := ⟨(0,0),(1,0),none⟩
+private theorem legal57 : Legal p56 m57 := by decide
+private theorem board57 : play p56 m57 = p57 := by apply eqPosition <;> decide
+private theorem step57 : Next p56 p57 := ⟨m57,legal57,board57⟩
+
+def p58 := snap #[".RK....R","....B...","........","P.P.b.P.","pqp.pPpP",".p.p.p.p","........","rn..kbnr"] .white false false false false none
+def m58 : Move := ⟨(3,6),(1,4),none⟩
+private theorem legal58 : Legal p57 m58 := by decide
+private theorem board58 : play p57 m58 = p58 := by apply eqPosition <;> decide
+private theorem step58 : Next p57 p58 := ⟨m58,legal58,board58⟩
+
+def p59 := snap #[".RKR....","....B...","........","P.P.b.P.","pqp.pPpP",".p.p.p.p","........","rn..kbnr"] .black false false false false none
+def m59 : Move := ⟨(7,0),(3,0),none⟩
+private theorem legal59 : Legal p58 m59 := by decide
+private theorem board59 : play p58 m59 = p59 := by apply eqPosition <;> decide
+private theorem step59 : Next p58 p59 := ⟨m59,legal59,board59⟩
+
+def p60 := snap #[".RKR....","....B...","........","q.P.b.P.","p.p.pPpP",".p.p.p.p","........","rn..kbnr"] .white false false false false none
+def m60 : Move := ⟨(1,4),(0,3),none⟩
+private theorem legal60 : Legal p59 m60 := by decide
+private theorem board60 : play p59 m60 = p60 := by apply eqPosition <;> decide
+private theorem step60 : Next p59 p60 := ⟨m60,legal60,board60⟩
+
+def p61 := snap #[".RKR.B..","........","........","q.P.b.P.","p.p.pPpP",".p.p.p.p","........","rn..kbnr"] .black false false false false none
+def m61 : Move := ⟨(4,1),(5,0),none⟩
+private theorem legal61 : Legal p60 m61 := by decide
+private theorem board61 : play p60 m61 = p61 := by apply eqPosition <;> decide
+private theorem step61 : Next p60 p61 := ⟨m61,legal61,board61⟩
+
+def p62 := snap #[".RKR.B..","q.......","........","..P.b.P.","p.p.pPpP",".p.p.p.p","........","rn..kbnr"] .white false false false false none
+def m62 : Move := ⟨(0,3),(0,1),none⟩
+private theorem legal62 : Legal p61 m62 := by decide
+private theorem board62 : play p61 m62 = p62 := by apply eqPosition <;> decide
+private theorem step62 : Next p61 p62 := ⟨m62,legal62,board62⟩
+
+def p63 := snap #[".RKR....","q...B...","........","..P.b.P.","p.p.pPpP",".p.p.p.p","........","rn..kbnr"] .black false false false false none
+def m63 : Move := ⟨(5,0),(4,1),none⟩
+private theorem legal63 : Legal p62 m63 := by decide
+private theorem board63 : play p62 m63 = p63 := by apply eqPosition <;> decide
+private theorem step63 : Next p62 p63 := ⟨m63,legal63,board63⟩
+
+def p64 := snap #[".RKR....","..q.B...","........","..P.b.P.","p.p.pPpP",".p.p.p.p","........","rn..kbnr"] .white false false false false none
+def m64 : Move := ⟨(0,1),(2,1),none⟩
+private theorem legal64 : Legal p63 m64 := by decide
+private theorem board64 : play p63 m64 = p64 := by apply eqPosition <;> decide
+private theorem step64 : Next p63 p64 := ⟨m64,legal64,board64⟩
+
+theorem terminal_mate : Checkmate p64 := by
+  let := ChessExecutable.mateDec p64
+  decide
+private theorem alive63 : ¬ Dead p63 := fun d => d ⟨p64,.single step64,terminal_mate⟩
+private theorem alive62 : ¬ Dead p62 := fun d => alive63 (board63 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal63)
+private theorem alive61 : ¬ Dead p61 := fun d => alive62 (board62 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal62)
+private theorem alive60 : ¬ Dead p60 := fun d => alive61 (board61 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal61)
+private theorem alive59 : ¬ Dead p59 := fun d => alive60 (board60 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal60)
+private theorem alive58 : ¬ Dead p58 := fun d => alive59 (board59 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal59)
+private theorem alive57 : ¬ Dead p57 := fun d => alive58 (board58 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal58)
+private theorem alive56 : ¬ Dead p56 := fun d => alive57 (board57 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal57)
+private theorem alive55 : ¬ Dead p55 := fun d => alive56 (board56 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal56)
+private theorem alive54 : ¬ Dead p54 := fun d => alive55 (board55 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal55)
+private theorem alive53 : ¬ Dead p53 := fun d => alive54 (board54 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal54)
+private theorem alive52 : ¬ Dead p52 := fun d => alive53 (board53 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal53)
+private theorem alive51 : ¬ Dead p51 := fun d => alive52 (board52 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal52)
+private theorem alive50 : ¬ Dead p50 := fun d => alive51 (board51 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal51)
+private theorem alive49 : ¬ Dead p49 := fun d => alive50 (board50 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal50)
+private theorem alive48 : ¬ Dead p48 := fun d => alive49 (board49 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal49)
+private theorem alive47 : ¬ Dead p47 := fun d => alive48 (board48 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal48)
+private theorem alive46 : ¬ Dead p46 := fun d => alive47 (board47 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal47)
+private theorem alive45 : ¬ Dead p45 := fun d => alive46 (board46 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal46)
+private theorem alive44 : ¬ Dead p44 := fun d => alive45 (board45 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal45)
+private theorem alive43 : ¬ Dead p43 := fun d => alive44 (board44 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal44)
+private theorem alive42 : ¬ Dead p42 := fun d => alive43 (board43 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal43)
+private theorem alive41 : ¬ Dead p41 := fun d => alive42 (board42 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal42)
+private theorem alive40 : ¬ Dead p40 := fun d => alive41 (board41 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal41)
+private theorem alive39 : ¬ Dead p39 := fun d => alive40 (board40 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal40)
+private theorem alive38 : ¬ Dead p38 := fun d => alive39 (board39 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal39)
+private theorem alive37 : ¬ Dead p37 := fun d => alive38 (board38 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal38)
+private theorem alive36 : ¬ Dead p36 := fun d => alive37 (board37 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal37)
+private theorem alive35 : ¬ Dead p35 := fun d => alive36 (board36 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal36)
+private theorem alive34 : ¬ Dead p34 := fun d => alive35 (board35 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal35)
+private theorem alive33 : ¬ Dead p33 := fun d => alive34 (board34 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal34)
+private theorem alive32 : ¬ Dead p32 := fun d => alive33 (board33 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal33)
+private theorem alive31 : ¬ Dead p31 := fun d => alive32 (board32 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal32)
+private theorem alive30 : ¬ Dead p30 := fun d => alive31 (board31 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal31)
+private theorem alive29 : ¬ Dead p29 := fun d => alive30 (board30 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal30)
+private theorem alive28 : ¬ Dead p28 := fun d => alive29 (board29 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal29)
+private theorem alive27 : ¬ Dead p27 := fun d => alive28 (board28 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal28)
+private theorem alive26 : ¬ Dead p26 := fun d => alive27 (board27 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal27)
+private theorem alive25 : ¬ Dead p25 := fun d => alive26 (board26 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal26)
+private theorem alive24 : ¬ Dead p24 := fun d => alive25 (board25 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal25)
+private theorem alive23 : ¬ Dead p23 := fun d => alive24 (board24 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal24)
+private theorem alive22 : ¬ Dead p22 := fun d => alive23 (board23 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal23)
+private theorem alive21 : ¬ Dead p21 := fun d => alive22 (board22 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal22)
+private theorem alive20 : ¬ Dead p20 := fun d => alive21 (board21 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal21)
+private theorem alive19 : ¬ Dead p19 := fun d => alive20 (board20 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal20)
+private theorem alive18 : ¬ Dead p18 := fun d => alive19 (board19 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal19)
+private theorem alive17 : ¬ Dead p17 := fun d => alive18 (board18 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal18)
+private theorem alive16 : ¬ Dead p16 := fun d => alive17 (board17 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal17)
+private theorem alive15 : ¬ Dead p15 := fun d => alive16 (board16 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal16)
+private theorem alive14 : ¬ Dead p14 := fun d => alive15 (board15 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal15)
+private theorem alive13 : ¬ Dead p13 := fun d => alive14 (board14 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal14)
+private theorem alive12 : ¬ Dead p12 := fun d => alive13 (board13 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal13)
+private theorem alive11 : ¬ Dead p11 := fun d => alive12 (board12 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal12)
+private theorem alive10 : ¬ Dead p10 := fun d => alive11 (board11 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal11)
+private theorem alive9 : ¬ Dead p9 := fun d => alive10 (board10 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal10)
+private theorem alive8 : ¬ Dead p8 := fun d => alive9 (board9 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal9)
+private theorem alive7 : ¬ Dead p7 := fun d => alive8 (board8 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal8)
+private theorem alive6 : ¬ Dead p6 := fun d => alive7 (board7 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal7)
+private theorem alive5 : ¬ Dead p5 := fun d => alive6 (board6 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal6)
+private theorem alive4 : ¬ Dead p4 := fun d => alive5 (board5 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal5)
+private theorem alive3 : ¬ Dead p3 := fun d => alive4 (board4 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal4)
+private theorem alive2 : ¬ Dead p2 := fun d => alive3 (board3 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal3)
+private theorem alive1 : ¬ Dead p1 := fun d => alive2 (board2 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal2)
+private theorem alive0 : ¬ Dead p0 := fun d => alive1 (board1 ▸ ((ChessBishopRetro.dead_iff _).mp d).2 _ legal1)
+private def keyAgrees (p : Position) (a b : Square) (q : Position) : Bool :=
+  decide (p.turn = q.turn ∧ p.board a = q.board a ∧ p.board b = q.board b)
+
+private theorem few_visits (g : Game) (a b : Square)
+    (low : ((g.pos :: g.earlier).filter (keyAgrees g.pos a b)).length < 5) : ¬ Repeated 5 g := by
+  rintro ⟨l,sub,ln,same⟩
+  have yes : l.filter (keyAgrees g.pos a b) = l := by
+    apply List.filter_eq_self.mpr
+    intro q hq
+    have eq := same q hq
+    simp [keyAgrees, eq.1, eq.2.1]
+  have count := (sub.filter (keyAgrees g.pos a b)).length_le
+  rw [yes,ln] at count
+  omega
+
+private theorem live_of {g : Game} {m : Move} (hm : Legal g.pos m) (nd : ¬ Dead g.pos)
+    (rep : ¬ Repeated 5 g) (clock : g.clock < 150) : ∀ o, ¬ Ended g o := by
+  rintro o (⟨mate,_⟩ | ⟨_,_,st|d|r|limit⟩)
+  · exact mate.2 ⟨_,hm⟩
+  · exact st.2 ⟨_,hm⟩
+  · exact nd d
+  · exact rep r
+  · omega
+
+/-- A play with exactly n legal moves; every move is made before any forced ending. -/
+inductive Played : Game → Nat → Game → Prop where
+  | stop (g : Game) : Played g 0 g
+  | move {g h : Game} {n : Nat} (m : Move) : (∀ o, ¬ Ended g o) → Legal g.pos m →
+      Played (g.next m) n h → Played g (n+1) h
+
+private theorem eqGame {g h : Game} (pos : g.pos = h.pos) (clock : g.clock = h.clock)
+    (past : g.earlier = h.earlier) : g = h := by cases g; cases h; congr
+
+
+def g0 := initial
+def g1 : Game := ⟨p1,0,p0 :: g0.earlier⟩
+private theorem advance1 : g0.next m1 = g1 := eqGame board1 (by decide) rfl
+private theorem live0 : ∀ o, ¬ Ended g0 o := live_of legal1 alive0 (few_visits _ (0,0) (1,0) (by decide)) (by decide)
+def g2 : Game := ⟨p2,0,p1 :: g1.earlier⟩
+private theorem advance2 : g1.next m2 = g2 := eqGame board2 (by decide) rfl
+private theorem live1 : ∀ o, ¬ Ended g1 o := live_of legal2 alive1 (few_visits _ (0,0) (1,0) (by decide)) (by decide)
+def g3 : Game := ⟨p3,0,p2 :: g2.earlier⟩
+private theorem advance3 : g2.next m3 = g3 := eqGame board3 (by decide) rfl
+private theorem live2 : ∀ o, ¬ Ended g2 o := live_of legal3 alive2 (few_visits _ (0,0) (0,1) (by decide)) (by decide)
+def g4 : Game := ⟨p4,1,p3 :: g3.earlier⟩
+private theorem advance4 : g3.next m4 = g4 := eqGame board4 (by decide) rfl
+private theorem live3 : ∀ o, ¬ Ended g3 o := live_of legal4 alive3 (few_visits _ (0,0) (4,1) (by decide)) (by decide)
+def g5 : Game := ⟨p5,2,p4 :: g4.earlier⟩
+private theorem advance5 : g4.next m5 = g5 := eqGame board5 (by decide) rfl
+private theorem live4 : ∀ o, ¬ Ended g4 o := live_of legal5 alive4 (few_visits _ (0,0) (4,1) (by decide)) (by decide)
+def g6 : Game := ⟨p6,0,p5 :: g5.earlier⟩
+private theorem advance6 : g5.next m6 = g6 := eqGame board6 (by decide) rfl
+private theorem live5 : ∀ o, ¬ Ended g5 o := live_of legal6 alive5 (few_visits _ (0,0) (6,0) (by decide)) (by decide)
+def g7 : Game := ⟨p7,0,p6 :: g6.earlier⟩
+private theorem advance7 : g6.next m7 = g7 := eqGame board7 (by decide) rfl
+private theorem live6 : ∀ o, ¬ Ended g6 o := live_of legal7 alive6 (few_visits _ (0,0) (6,0) (by decide)) (by decide)
+def g8 : Game := ⟨p8,1,p7 :: g7.earlier⟩
+private theorem advance8 : g7.next m8 = g8 := eqGame board8 (by decide) rfl
+private theorem live7 : ∀ o, ¬ Ended g7 o := live_of legal8 alive7 (few_visits _ (0,0) (3,1) (by decide)) (by decide)
+def g9 : Game := ⟨p9,2,p8 :: g8.earlier⟩
+private theorem advance9 : g8.next m9 = g9 := eqGame board9 (by decide) rfl
+private theorem live8 : ∀ o, ¬ Ended g8 o := live_of legal9 alive8 (few_visits _ (0,0) (3,1) (by decide)) (by decide)
+def g10 : Game := ⟨p10,0,p9 :: g9.earlier⟩
+private theorem advance10 : g9.next m10 = g10 := eqGame board10 (by decide) rfl
+private theorem live9 : ∀ o, ¬ Ended g9 o := live_of legal10 alive9 (few_visits _ (0,0) (3,0) (by decide)) (by decide)
+def g11 : Game := ⟨p11,1,p10 :: g10.earlier⟩
+private theorem advance11 : g10.next m11 = g11 := eqGame board11 (by decide) rfl
+private theorem live10 : ∀ o, ¬ Ended g10 o := live_of legal11 alive10 (few_visits _ (0,0) (3,0) (by decide)) (by decide)
+def g12 : Game := ⟨p12,0,p11 :: g11.earlier⟩
+private theorem advance12 : g11.next m12 = g12 := eqGame board12 (by decide) rfl
+private theorem live11 : ∀ o, ¬ Ended g11 o := live_of legal12 alive11 (few_visits _ (0,0) (5,0) (by decide)) (by decide)
+def g13 : Game := ⟨p13,1,p12 :: g12.earlier⟩
+private theorem advance13 : g12.next m13 = g13 := eqGame board13 (by decide) rfl
+private theorem live12 : ∀ o, ¬ Ended g12 o := live_of legal13 alive12 (few_visits _ (0,0) (5,0) (by decide)) (by decide)
+def g14 : Game := ⟨p14,2,p13 :: g13.earlier⟩
+private theorem advance14 : g13.next m14 = g14 := eqGame board14 (by decide) rfl
+private theorem live13 : ∀ o, ¬ Ended g13 o := live_of legal14 alive13 (few_visits _ (0,0) (4,0) (by decide)) (by decide)
+def g15 : Game := ⟨p15,3,p14 :: g14.earlier⟩
+private theorem advance15 : g14.next m15 = g15 := eqGame board15 (by decide) rfl
+private theorem live14 : ∀ o, ¬ Ended g14 o := live_of legal15 alive14 (few_visits _ (0,0) (4,0) (by decide)) (by decide)
+def g16 : Game := ⟨p16,4,p15 :: g15.earlier⟩
+private theorem advance16 : g15.next m16 = g16 := eqGame board16 (by decide) rfl
+private theorem live15 : ∀ o, ¬ Ended g15 o := live_of legal16 alive15 (few_visits _ (0,0) (3,0) (by decide)) (by decide)
+def g17 : Game := ⟨p17,5,p16 :: g16.earlier⟩
+private theorem advance17 : g16.next m17 = g17 := eqGame board17 (by decide) rfl
+private theorem live16 : ∀ o, ¬ Ended g16 o := live_of legal17 alive16 (few_visits _ (0,0) (3,0) (by decide)) (by decide)
+def g18 : Game := ⟨p18,6,p17 :: g17.earlier⟩
+private theorem advance18 : g17.next m18 = g18 := eqGame board18 (by decide) rfl
+private theorem live17 : ∀ o, ¬ Ended g17 o := live_of legal18 alive17 (few_visits _ (0,0) (1,0) (by decide)) (by decide)
+def g19 : Game := ⟨p19,7,p18 :: g18.earlier⟩
+private theorem advance19 : g18.next m19 = g19 := eqGame board19 (by decide) rfl
+private theorem live18 : ∀ o, ¬ Ended g18 o := live_of legal19 alive18 (few_visits _ (0,0) (1,0) (by decide)) (by decide)
+def g20 : Game := ⟨p20,0,p19 :: g19.earlier⟩
+private theorem advance20 : g19.next m20 = g20 := eqGame board20 (by decide) rfl
+private theorem live19 : ∀ o, ¬ Ended g19 o := live_of legal20 alive19 (few_visits _ (0,0) (4,1) (by decide)) (by decide)
+def g21 : Game := ⟨p21,1,p20 :: g20.earlier⟩
+private theorem advance21 : g20.next m21 = g21 := eqGame board21 (by decide) rfl
+private theorem live20 : ∀ o, ¬ Ended g20 o := live_of legal21 alive20 (few_visits _ (0,0) (4,1) (by decide)) (by decide)
+def g22 : Game := ⟨p22,2,p21 :: g21.earlier⟩
+private theorem advance22 : g21.next m22 = g22 := eqGame board22 (by decide) rfl
+private theorem live21 : ∀ o, ¬ Ended g21 o := live_of legal22 alive21 (few_visits _ (0,0) (6,0) (by decide)) (by decide)
+def g23 : Game := ⟨p23,3,p22 :: g22.earlier⟩
+private theorem advance23 : g22.next m23 = g23 := eqGame board23 (by decide) rfl
+private theorem live22 : ∀ o, ¬ Ended g22 o := live_of legal23 alive22 (few_visits _ (0,0) (6,0) (by decide)) (by decide)
+def g24 : Game := ⟨p24,0,p23 :: g23.earlier⟩
+private theorem advance24 : g23.next m24 = g24 := eqGame board24 (by decide) rfl
+private theorem live23 : ∀ o, ¬ Ended g23 o := live_of legal24 alive23 (few_visits _ (0,0) (2,0) (by decide)) (by decide)
+def g25 : Game := ⟨p25,1,p24 :: g24.earlier⟩
+private theorem advance25 : g24.next m25 = g25 := eqGame board25 (by decide) rfl
+private theorem live24 : ∀ o, ¬ Ended g24 o := live_of legal25 alive24 (few_visits _ (0,0) (2,0) (by decide)) (by decide)
+def g26 : Game := ⟨p26,2,p25 :: g25.earlier⟩
+private theorem advance26 : g25.next m26 = g26 := eqGame board26 (by decide) rfl
+private theorem live25 : ∀ o, ¬ Ended g25 o := live_of legal26 alive25 (few_visits _ (0,0) (7,5) (by decide)) (by decide)
+def g27 : Game := ⟨p27,3,p26 :: g26.earlier⟩
+private theorem advance27 : g26.next m27 = g27 := eqGame board27 (by decide) rfl
+private theorem live26 : ∀ o, ¬ Ended g26 o := live_of legal27 alive26 (few_visits _ (0,0) (5,5) (by decide)) (by decide)
+def g28 : Game := ⟨p28,4,p27 :: g27.earlier⟩
+private theorem advance28 : g27.next m28 = g28 := eqGame board28 (by decide) rfl
+private theorem live27 : ∀ o, ¬ Ended g27 o := live_of legal28 alive27 (few_visits _ (0,0) (5,5) (by decide)) (by decide)
+def g29 : Game := ⟨p29,0,p28 :: g28.earlier⟩
+private theorem advance29 : g28.next m29 = g29 := eqGame board29 (by decide) rfl
+private theorem live28 : ∀ o, ¬ Ended g28 o := live_of legal29 alive28 (few_visits _ (1,0) (4,0) (by decide)) (by decide)
+def g30 : Game := ⟨p30,0,p29 :: g29.earlier⟩
+private theorem advance30 : g29.next m30 = g30 := eqGame board30 (by decide) rfl
+private theorem live29 : ∀ o, ¬ Ended g29 o := live_of legal30 alive29 (few_visits _ (0,0) (0,2) (by decide)) (by decide)
+def g31 : Game := ⟨p31,0,p30 :: g30.earlier⟩
+private theorem advance31 : g30.next m31 = g31 := eqGame board31 (by decide) rfl
+private theorem live30 : ∀ o, ¬ Ended g30 o := live_of legal31 alive30 (few_visits _ (0,0) (0,3) (by decide)) (by decide)
+def g32 : Game := ⟨p32,0,p31 :: g31.earlier⟩
+private theorem advance32 : g31.next m32 = g32 := eqGame board32 (by decide) rfl
+private theorem live31 : ∀ o, ¬ Ended g31 o := live_of legal32 alive31 (few_visits _ (0,0) (1,1) (by decide)) (by decide)
+def g33 : Game := ⟨p33,0,p32 :: g32.earlier⟩
+private theorem advance33 : g32.next m33 = g33 := eqGame board33 (by decide) rfl
+private theorem live32 : ∀ o, ¬ Ended g32 o := live_of legal33 alive32 (few_visits _ (0,0) (1,1) (by decide)) (by decide)
+def g34 : Game := ⟨p34,0,p33 :: g33.earlier⟩
+private theorem advance34 : g33.next m34 = g34 := eqGame board34 (by decide) rfl
+private theorem live33 : ∀ o, ¬ Ended g33 o := live_of legal34 alive33 (few_visits _ (0,0) (1,4) (by decide)) (by decide)
+def g35 : Game := ⟨p35,0,p34 :: g34.earlier⟩
+private theorem advance35 : g34.next m35 = g35 := eqGame board35 (by decide) rfl
+private theorem live34 : ∀ o, ¬ Ended g34 o := live_of legal35 alive34 (few_visits _ (0,0) (1,4) (by decide)) (by decide)
+def g36 : Game := ⟨p36,0,p35 :: g35.earlier⟩
+private theorem advance36 : g35.next m36 = g36 := eqGame board36 (by decide) rfl
+private theorem live35 : ∀ o, ¬ Ended g35 o := live_of legal36 alive35 (few_visits _ (0,0) (2,1) (by decide)) (by decide)
+def g37 : Game := ⟨p37,0,p36 :: g36.earlier⟩
+private theorem advance37 : g36.next m37 = g37 := eqGame board37 (by decide) rfl
+private theorem live36 : ∀ o, ¬ Ended g36 o := live_of legal37 alive36 (few_visits _ (0,0) (2,1) (by decide)) (by decide)
+def g38 : Game := ⟨p38,0,p37 :: g37.earlier⟩
+private theorem advance38 : g37.next m38 = g38 := eqGame board38 (by decide) rfl
+private theorem live37 : ∀ o, ¬ Ended g37 o := live_of legal38 alive37 (few_visits _ (0,0) (3,3) (by decide)) (by decide)
+def g39 : Game := ⟨p39,0,p38 :: g38.earlier⟩
+private theorem advance39 : g38.next m39 = g39 := eqGame board39 (by decide) rfl
+private theorem live38 : ∀ o, ¬ Ended g38 o := live_of legal39 alive38 (few_visits _ (0,0) (3,3) (by decide)) (by decide)
+def g40 : Game := ⟨p40,0,p39 :: g39.earlier⟩
+private theorem advance40 : g39.next m40 = g40 := eqGame board40 (by decide) rfl
+private theorem live39 : ∀ o, ¬ Ended g39 o := live_of legal40 alive39 (few_visits _ (0,0) (3,4) (by decide)) (by decide)
+def g41 : Game := ⟨p41,0,p40 :: g40.earlier⟩
+private theorem advance41 : g40.next m41 = g41 := eqGame board41 (by decide) rfl
+private theorem live40 : ∀ o, ¬ Ended g40 o := live_of legal41 alive40 (few_visits _ (0,0) (3,4) (by decide)) (by decide)
+def g42 : Game := ⟨p42,1,p41 :: g41.earlier⟩
+private theorem advance42 : g41.next m42 = g42 := eqGame board42 (by decide) rfl
+private theorem live41 : ∀ o, ¬ Ended g41 o := live_of legal42 alive41 (few_visits _ (0,0) (5,1) (by decide)) (by decide)
+def g43 : Game := ⟨p43,0,p42 :: g42.earlier⟩
+private theorem advance43 : g42.next m43 = g43 := eqGame board43 (by decide) rfl
+private theorem live42 : ∀ o, ¬ Ended g42 o := live_of legal43 alive42 (few_visits _ (0,0) (5,1) (by decide)) (by decide)
+def g44 : Game := ⟨p44,1,p43 :: g43.earlier⟩
+private theorem advance44 : g43.next m44 = g44 := eqGame board44 (by decide) rfl
+private theorem live43 : ∀ o, ¬ Ended g43 o := live_of legal44 alive43 (few_visits _ (0,0) (5,4) (by decide)) (by decide)
+def g45 : Game := ⟨p45,0,p44 :: g44.earlier⟩
+private theorem advance45 : g44.next m45 = g45 := eqGame board45 (by decide) rfl
+private theorem live44 : ∀ o, ¬ Ended g44 o := live_of legal45 alive44 (few_visits _ (0,0) (5,4) (by decide)) (by decide)
+def g46 : Game := ⟨p46,1,p45 :: g45.earlier⟩
+private theorem advance46 : g45.next m46 = g46 := eqGame board46 (by decide) rfl
+private theorem live45 : ∀ o, ¬ Ended g45 o := live_of legal46 alive45 (few_visits _ (0,0) (6,1) (by decide)) (by decide)
+def g47 : Game := ⟨p47,0,p46 :: g46.earlier⟩
+private theorem advance47 : g46.next m47 = g47 := eqGame board47 (by decide) rfl
+private theorem live46 : ∀ o, ¬ Ended g46 o := live_of legal47 alive46 (few_visits _ (0,0) (6,1) (by decide)) (by decide)
+def g48 : Game := ⟨p48,1,p47 :: g47.earlier⟩
+private theorem advance48 : g47.next m48 = g48 := eqGame board48 (by decide) rfl
+private theorem live47 : ∀ o, ¬ Ended g47 o := live_of legal48 alive47 (few_visits _ (0,0) (7,1) (by decide)) (by decide)
+def g49 : Game := ⟨p49,0,p48 :: g48.earlier⟩
+private theorem advance49 : g48.next m49 = g49 := eqGame board49 (by decide) rfl
+private theorem live48 : ∀ o, ¬ Ended g48 o := live_of legal49 alive48 (few_visits _ (0,0) (7,1) (by decide)) (by decide)
+def g50 : Game := ⟨p50,1,p49 :: g49.earlier⟩
+private theorem advance50 : g49.next m50 = g50 := eqGame board50 (by decide) rfl
+private theorem live49 : ∀ o, ¬ Ended g49 o := live_of legal50 alive49 (few_visits _ (0,0) (7,4) (by decide)) (by decide)
+def g51 : Game := ⟨p51,2,p50 :: g50.earlier⟩
+private theorem advance51 : g50.next m51 = g51 := eqGame board51 (by decide) rfl
+private theorem live50 : ∀ o, ¬ Ended g50 o := live_of legal51 alive50 (few_visits _ (0,0) (7,4) (by decide)) (by decide)
+def g52 : Game := ⟨p52,0,p51 :: g51.earlier⟩
+private theorem advance52 : g51.next m52 = g52 := eqGame board52 (by decide) rfl
+private theorem live51 : ∀ o, ¬ Ended g51 o := live_of legal52 alive51 (few_visits _ (0,0) (4,5) (by decide)) (by decide)
+def g53 : Game := ⟨p53,1,p52 :: g52.earlier⟩
+private theorem advance53 : g52.next m53 = g53 := eqGame board53 (by decide) rfl
+private theorem live52 : ∀ o, ¬ Ended g52 o := live_of legal53 alive52 (few_visits _ (0,0) (3,4) (by decide)) (by decide)
+def g54 : Game := ⟨p54,0,p53 :: g53.earlier⟩
+private theorem advance54 : g53.next m54 = g54 := eqGame board54 (by decide) rfl
+private theorem live53 : ∀ o, ¬ Ended g53 o := live_of legal54 alive53 (few_visits _ (0,0) (3,0) (by decide)) (by decide)
+def g55 : Game := ⟨p55,1,p54 :: g54.earlier⟩
+private theorem advance55 : g54.next m55 = g55 := eqGame board55 (by decide) rfl
+private theorem live54 : ∀ o, ¬ Ended g54 o := live_of legal55 alive54 (few_visits _ (0,0) (3,0) (by decide)) (by decide)
+def g56 : Game := ⟨p56,2,p55 :: g55.earlier⟩
+private theorem advance56 : g55.next m56 = g56 := eqGame board56 (by decide) rfl
+private theorem live55 : ∀ o, ¬ Ended g55 o := live_of legal56 alive55 (few_visits _ (0,0) (2,0) (by decide)) (by decide)
+def g57 : Game := ⟨p57,3,p56 :: g56.earlier⟩
+private theorem advance57 : g56.next m57 = g57 := eqGame board57 (by decide) rfl
+private theorem live56 : ∀ o, ¬ Ended g56 o := live_of legal57 alive56 (few_visits _ (0,0) (2,0) (by decide)) (by decide)
+def g58 : Game := ⟨p58,0,p57 :: g57.earlier⟩
+private theorem advance58 : g57.next m58 = g58 := eqGame board58 (by decide) rfl
+private theorem live57 : ∀ o, ¬ Ended g57 o := live_of legal58 alive57 (few_visits _ (0,0) (1,0) (by decide)) (by decide)
+def g59 : Game := ⟨p59,1,p58 :: g58.earlier⟩
+private theorem advance59 : g58.next m59 = g59 := eqGame board59 (by decide) rfl
+private theorem live58 : ∀ o, ¬ Ended g58 o := live_of legal59 alive58 (few_visits _ (0,0) (1,0) (by decide)) (by decide)
+def g60 : Game := ⟨p60,0,p59 :: g59.earlier⟩
+private theorem advance60 : g59.next m60 = g60 := eqGame board60 (by decide) rfl
+private theorem live59 : ∀ o, ¬ Ended g59 o := live_of legal60 alive59 (few_visits _ (0,0) (3,0) (by decide)) (by decide)
+def g61 : Game := ⟨p61,1,p60 :: g60.earlier⟩
+private theorem advance61 : g60.next m61 = g61 := eqGame board61 (by decide) rfl
+private theorem live60 : ∀ o, ¬ Ended g60 o := live_of legal61 alive60 (few_visits _ (0,0) (3,0) (by decide)) (by decide)
+def g62 : Game := ⟨p62,2,p61 :: g61.earlier⟩
+private theorem advance62 : g61.next m62 = g62 := eqGame board62 (by decide) rfl
+private theorem live61 : ∀ o, ¬ Ended g61 o := live_of legal62 alive61 (few_visits _ (0,0) (5,0) (by decide)) (by decide)
+def g63 : Game := ⟨p63,3,p62 :: g62.earlier⟩
+private theorem advance63 : g62.next m63 = g63 := eqGame board63 (by decide) rfl
+private theorem live62 : ∀ o, ¬ Ended g62 o := live_of legal63 alive62 (few_visits _ (0,0) (5,0) (by decide)) (by decide)
+def g64 : Game := ⟨p64,4,p63 :: g63.earlier⟩
+private theorem advance64 : g63.next m64 = g64 := eqGame board64 (by decide) rfl
+private theorem live63 : ∀ o, ¬ Ended g63 o := live_of legal64 alive63 (few_visits _ (0,0) (0,1) (by decide)) (by decide)
+theorem actual_play : Played initial 49 g49 := by
+  apply Played.move m1 live0 legal1
+  rw [advance1]
+  apply Played.move m2 live1 legal2
+  rw [advance2]
+  apply Played.move m3 live2 legal3
+  rw [advance3]
+  apply Played.move m4 live3 legal4
+  rw [advance4]
+  apply Played.move m5 live4 legal5
+  rw [advance5]
+  apply Played.move m6 live5 legal6
+  rw [advance6]
+  apply Played.move m7 live6 legal7
+  rw [advance7]
+  apply Played.move m8 live7 legal8
+  rw [advance8]
+  apply Played.move m9 live8 legal9
+  rw [advance9]
+  apply Played.move m10 live9 legal10
+  rw [advance10]
+  apply Played.move m11 live10 legal11
+  rw [advance11]
+  apply Played.move m12 live11 legal12
+  rw [advance12]
+  apply Played.move m13 live12 legal13
+  rw [advance13]
+  apply Played.move m14 live13 legal14
+  rw [advance14]
+  apply Played.move m15 live14 legal15
+  rw [advance15]
+  apply Played.move m16 live15 legal16
+  rw [advance16]
+  apply Played.move m17 live16 legal17
+  rw [advance17]
+  apply Played.move m18 live17 legal18
+  rw [advance18]
+  apply Played.move m19 live18 legal19
+  rw [advance19]
+  apply Played.move m20 live19 legal20
+  rw [advance20]
+  apply Played.move m21 live20 legal21
+  rw [advance21]
+  apply Played.move m22 live21 legal22
+  rw [advance22]
+  apply Played.move m23 live22 legal23
+  rw [advance23]
+  apply Played.move m24 live23 legal24
+  rw [advance24]
+  apply Played.move m25 live24 legal25
+  rw [advance25]
+  apply Played.move m26 live25 legal26
+  rw [advance26]
+  apply Played.move m27 live26 legal27
+  rw [advance27]
+  apply Played.move m28 live27 legal28
+  rw [advance28]
+  apply Played.move m29 live28 legal29
+  rw [advance29]
+  apply Played.move m30 live29 legal30
+  rw [advance30]
+  apply Played.move m31 live30 legal31
+  rw [advance31]
+  apply Played.move m32 live31 legal32
+  rw [advance32]
+  apply Played.move m33 live32 legal33
+  rw [advance33]
+  apply Played.move m34 live33 legal34
+  rw [advance34]
+  apply Played.move m35 live34 legal35
+  rw [advance35]
+  apply Played.move m36 live35 legal36
+  rw [advance36]
+  apply Played.move m37 live36 legal37
+  rw [advance37]
+  apply Played.move m38 live37 legal38
+  rw [advance38]
+  apply Played.move m39 live38 legal39
+  rw [advance39]
+  apply Played.move m40 live39 legal40
+  rw [advance40]
+  apply Played.move m41 live40 legal41
+  rw [advance41]
+  apply Played.move m42 live41 legal42
+  rw [advance42]
+  apply Played.move m43 live42 legal43
+  rw [advance43]
+  apply Played.move m44 live43 legal44
+  rw [advance44]
+  apply Played.move m45 live44 legal45
+  rw [advance45]
+  apply Played.move m46 live45 legal46
+  rw [advance46]
+  apply Played.move m47 live46 legal47
+  rw [advance47]
+  apply Played.move m48 live47 legal48
+  rw [advance48]
+  apply Played.move m49 live48 legal49
+  rw [advance49]
+  exact .stop _
+theorem nondead : ¬ Dead p49 := alive49
+def prefixPositions : List Position := [p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,p18,p19,p20,p21,p22,p23,p24,p25,p26,p27,p28,p29,p30,p31,p32,p33,p34,p35,p36,p37,p38,p39,p40,p41,p42,p43,p44,p45,p46,p47,p48,p49]
+theorem no_friendly_losses : prefixPositions.all (fun p => decide (ChessReservedExamples.friendlyCount .black p.board = 16)) = true := by decide
+
+#print axioms actual_play
+#print axioms nondead
+#print axioms terminal_mate
+#print axioms no_friendly_losses
+end ChessBlackReserveLine

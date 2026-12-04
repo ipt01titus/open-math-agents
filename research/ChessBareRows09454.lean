@@ -1,0 +1,368 @@
+import ChessBareBoard
+
+namespace ChessBareStrategy
+open OMA.S_wp_first_move_advantage_in_chess ChessSafetyGraph
+set_option maxHeartbeats 3200000
+set_option maxRecDepth 8192
+
+theorem step9454  : Safe .white (position 0xc67600506000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(2,3),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9455  : Safe .white (position 0xc70600506000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(2,3),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9456 (h9448 : Safe .white (position 0xc60600506000006000070100000000000 .white)) (h9449 : Safe .white (position 0xc60600506000006000700100000000000 .white)) (h9450 : Safe .white (position 0xc60600506000006007000100000000000 .white)) (h9451 : Safe .white (position 0xc60600506007006000000100000000000 .white)) (h9452 : Safe .white (position 0xc60600506700006000000100000000000 .white)) (h9453 : Safe .white (position 0xc60700506000006000000100000000000 .white)) (h9454 : Safe .white (position 0xc67600506000006000000100000000000 .white)) (h9455 : Safe .white (position 0xc70600506000006000000100000000000 .white)) : Safe .white (position 0xc60600506070006000000100000000000 .black) :=
+  node_sound (es := [⟨⟨(6,2),(5,1),none⟩,some (position 0xc60600506000006000070100000000000 .white)⟩, ⟨⟨(6,2),(6,1),none⟩,some (position 0xc60600506000006000700100000000000 .white)⟩, ⟨⟨(6,2),(7,1),none⟩,some (position 0xc60600506000006007000100000000000 .white)⟩, ⟨⟨(6,2),(5,2),none⟩,some (position 0xc60600506007006000000100000000000 .white)⟩, ⟨⟨(6,2),(7,2),none⟩,some (position 0xc60600506700006000000100000000000 .white)⟩, ⟨⟨(6,2),(5,3),none⟩,some (position 0xc60700506000006000000100000000000 .white)⟩, ⟨⟨(6,2),(6,3),none⟩,some (position 0xc67600506000006000000100000000000 .white)⟩, ⟨⟨(6,2),(7,3),none⟩,some (position 0xc70600506000006000000100000000000 .white)⟩]) (by decide) (.cons h9448 (.cons h9449 (.cons h9450 (.cons h9451 (.cons h9452 (.cons h9453 (.cons h9454 (.cons h9455 .nil))))))))
+
+theorem step9457 (h9456 : Safe .white (position 0xc60600506070006000000100000000000 .black)) : Safe .white (position 0x5000c60600c06070006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(4,4),(2,3),none⟩,some (position 0xc60600506070006000000100000000000 .black)⟩]) (by decide) (.cons h9456 .nil)
+
+theorem step9458  : Safe .white (position 0xc60600506070006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(2,3),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9459 (h9449 : Safe .white (position 0xc60600506000006000700100000000000 .white)) (h9450 : Safe .white (position 0xc60600506000006007000100000000000 .white)) (h9458 : Safe .white (position 0xc60600506070006000000100000000000 .white)) (h9454 : Safe .white (position 0xc67600506000006000000100000000000 .white)) (h9455 : Safe .white (position 0xc70600506000006000000100000000000 .white)) : Safe .white (position 0xc60600506700006000000100000000000 .black) :=
+  node_sound (es := [⟨⟨(7,2),(6,1),none⟩,some (position 0xc60600506000006000700100000000000 .white)⟩, ⟨⟨(7,2),(7,1),none⟩,some (position 0xc60600506000006007000100000000000 .white)⟩, ⟨⟨(7,2),(6,2),none⟩,some (position 0xc60600506070006000000100000000000 .white)⟩, ⟨⟨(7,2),(6,3),none⟩,some (position 0xc67600506000006000000100000000000 .white)⟩, ⟨⟨(7,2),(7,3),none⟩,some (position 0xc70600506000006000000100000000000 .white)⟩]) (by decide) (.cons h9449 (.cons h9450 (.cons h9458 (.cons h9454 (.cons h9455 .nil)))))
+
+theorem step9460 (h9459 : Safe .white (position 0xc60600506700006000000100000000000 .black)) : Safe .white (position 0x5000c60600c06700006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(4,4),(2,3),none⟩,some (position 0xc60600506700006000000100000000000 .black)⟩]) (by decide) (.cons h9459 .nil)
+
+theorem step9461  : Safe .white (position 0xc60000506007006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(2,3),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9462  : Safe .white (position 0xc60000506070006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(2,3),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9463  : Safe .white (position 0xc60070506000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(2,3),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9464  : Safe .white (position 0xc67000506000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(2,3),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9465  : Safe .white (position 0x70000c60000506000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(2,3),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9466 (h9461 : Safe .white (position 0xc60000506007006000000100000000000 .white)) (h9462 : Safe .white (position 0xc60000506070006000000100000000000 .white)) (h9463 : Safe .white (position 0xc60070506000006000000100000000000 .white)) (h9464 : Safe .white (position 0xc67000506000006000000100000000000 .white)) (h9465 : Safe .white (position 0x70000c60000506000006000000100000000000 .white)) : Safe .white (position 0xc60700506000006000000100000000000 .black) :=
+  node_sound (es := [⟨⟨(5,3),(5,2),none⟩,some (position 0xc60000506007006000000100000000000 .white)⟩, ⟨⟨(5,3),(6,2),none⟩,some (position 0xc60000506070006000000100000000000 .white)⟩, ⟨⟨(5,3),(4,3),none⟩,some (position 0xc60070506000006000000100000000000 .white)⟩, ⟨⟨(5,3),(6,3),none⟩,some (position 0xc67000506000006000000100000000000 .white)⟩, ⟨⟨(5,3),(5,4),none⟩,some (position 0x70000c60000506000006000000100000000000 .white)⟩]) (by decide) (.cons h9461 (.cons h9462 (.cons h9463 (.cons h9464 (.cons h9465 .nil)))))
+
+theorem step9467 (h9466 : Safe .white (position 0xc60700506000006000000100000000000 .black)) : Safe .white (position 0x5000c60700c06000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(4,4),(2,3),none⟩,some (position 0xc60700506000006000000100000000000 .black)⟩]) (by decide) (.cons h9466 .nil)
+
+theorem step9468  : Safe .white (position 0xc00600506070006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(2,3),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9469  : Safe .white (position 0xc00600506700006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(2,3),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9470  : Safe .white (position 0xc07600506000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(2,3),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9471  : Safe .white (position 0x7000000c00600506000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(2,3),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9472 (h9468 : Safe .white (position 0xc00600506070006000000100000000000 .white)) (h9469 : Safe .white (position 0xc00600506700006000000100000000000 .white)) (h9470 : Safe .white (position 0xc07600506000006000000100000000000 .white)) (h9471 : Safe .white (position 0x7000000c00600506000006000000100000000000 .white)) : Safe .white (position 0xc70600506000006000000100000000000 .black) :=
+  node_sound (es := [⟨⟨(7,3),(6,2),none⟩,some (position 0xc00600506070006000000100000000000 .white)⟩, ⟨⟨(7,3),(7,2),none⟩,some (position 0xc00600506700006000000100000000000 .white)⟩, ⟨⟨(7,3),(6,3),none⟩,some (position 0xc07600506000006000000100000000000 .white)⟩, ⟨⟨(7,3),(7,4),none⟩,some (position 0x7000000c00600506000006000000100000000000 .white)⟩]) (by decide) (.cons h9468 (.cons h9469 (.cons h9470 (.cons h9471 .nil))))
+
+theorem step9473 (h9472 : Safe .white (position 0xc70600506000006000000100000000000 .black)) : Safe .white (position 0x5000c70600c06000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(4,4),(2,3),none⟩,some (position 0xc70600506000006000000100000000000 .black)⟩]) (by decide) (.cons h9472 .nil)
+
+theorem step9474  : Safe .white (position 0xc60670506000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(2,3),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9475  : Safe .white (position 0x700000000000c60600506000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(2,3),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9476  : Safe .white (position 0x7000000000000c60600506000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(2,3),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9477  : Safe .white (position 0x70000000000000c60600506000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(2,3),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9478 (h9474 : Safe .white (position 0xc60670506000006000000100000000000 .white)) (h9453 : Safe .white (position 0xc60700506000006000000100000000000 .white)) (h9454 : Safe .white (position 0xc67600506000006000000100000000000 .white)) (h9475 : Safe .white (position 0x700000000000c60600506000006000000100000000000 .white)) (h9476 : Safe .white (position 0x7000000000000c60600506000006000000100000000000 .white)) (h9477 : Safe .white (position 0x70000000000000c60600506000006000000100000000000 .white)) : Safe .white (position 0x70000c60600506000006000000100000000000 .black) :=
+  node_sound (es := [⟨⟨(5,4),(4,3),none⟩,some (position 0xc60670506000006000000100000000000 .white)⟩, ⟨⟨(5,4),(5,3),none⟩,some (position 0xc60700506000006000000100000000000 .white)⟩, ⟨⟨(5,4),(6,3),none⟩,some (position 0xc67600506000006000000100000000000 .white)⟩, ⟨⟨(5,4),(4,5),none⟩,some (position 0x700000000000c60600506000006000000100000000000 .white)⟩, ⟨⟨(5,4),(5,5),none⟩,some (position 0x7000000000000c60600506000006000000100000000000 .white)⟩, ⟨⟨(5,4),(6,5),none⟩,some (position 0x70000000000000c60600506000006000000100000000000 .white)⟩]) (by decide) (.cons h9474 (.cons h9453 (.cons h9454 (.cons h9475 (.cons h9476 (.cons h9477 .nil))))))
+
+theorem step9479 (h9478 : Safe .white (position 0x70000c60600506000006000000100000000000 .black)) : Safe .white (position 0x75000c60600c06000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(4,4),(2,3),none⟩,some (position 0x70000c60600506000006000000100000000000 .black)⟩]) (by decide) (.cons h9478 .nil)
+
+theorem step9480  : Safe .white (position 0x700000000000000c60600506000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(2,3),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9481 (h9454 : Safe .white (position 0xc67600506000006000000100000000000 .white)) (h9455 : Safe .white (position 0xc70600506000006000000100000000000 .white)) (h9477 : Safe .white (position 0x70000000000000c60600506000006000000100000000000 .white)) (h9480 : Safe .white (position 0x700000000000000c60600506000006000000100000000000 .white)) : Safe .white (position 0x7000000c60600506000006000000100000000000 .black) :=
+  node_sound (es := [⟨⟨(7,4),(6,3),none⟩,some (position 0xc67600506000006000000100000000000 .white)⟩, ⟨⟨(7,4),(7,3),none⟩,some (position 0xc70600506000006000000100000000000 .white)⟩, ⟨⟨(7,4),(6,5),none⟩,some (position 0x70000000000000c60600506000006000000100000000000 .white)⟩, ⟨⟨(7,4),(7,5),none⟩,some (position 0x700000000000000c60600506000006000000100000000000 .white)⟩]) (by decide) (.cons h9454 (.cons h9455 (.cons h9477 (.cons h9480 .nil))))
+
+theorem step9482 (h9481 : Safe .white (position 0x7000000c60600506000006000000100000000000 .black)) : Safe .white (position 0x7005000c60600c06000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(4,4),(2,3),none⟩,some (position 0x7000000c60600506000006000000100000000000 .black)⟩]) (by decide) (.cons h9481 .nil)
+
+theorem step9483 (h9457 : Safe .white (position 0x5000c60600c06070006000000100000000000 .white)) (h9460 : Safe .white (position 0x5000c60600c06700006000000100000000000 .white)) (h9467 : Safe .white (position 0x5000c60700c06000006000000100000000000 .white)) (h9473 : Safe .white (position 0x5000c70600c06000006000000100000000000 .white)) (h9479 : Safe .white (position 0x75000c60600c06000006000000100000000000 .white)) (h9482 : Safe .white (position 0x7005000c60600c06000006000000100000000000 .white)) : Safe .white (position 0x5000c67600c06000006000000100000000000 .black) :=
+  node_sound (es := [⟨⟨(6,3),(6,2),none⟩,some (position 0x5000c60600c06070006000000100000000000 .white)⟩, ⟨⟨(6,3),(7,2),none⟩,some (position 0x5000c60600c06700006000000100000000000 .white)⟩, ⟨⟨(6,3),(5,3),none⟩,some (position 0x5000c60700c06000006000000100000000000 .white)⟩, ⟨⟨(6,3),(7,3),none⟩,some (position 0x5000c70600c06000006000000100000000000 .white)⟩, ⟨⟨(6,3),(5,4),none⟩,some (position 0x75000c60600c06000006000000100000000000 .white)⟩, ⟨⟨(6,3),(7,4),none⟩,some (position 0x7005000c60600c06000006000000100000000000 .white)⟩]) (by decide) (.cons h9457 (.cons h9460 (.cons h9467 (.cons h9473 (.cons h9479 (.cons h9482 .nil))))))
+
+theorem step9484 (h9483 : Safe .white (position 0x5000c67600c06000006000000100000000000 .black)) : Safe .white (position 0xc67600c06005006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(5,2),(4,4),none⟩,some (position 0x5000c67600c06000006000000100000000000 .black)⟩]) (by decide) (.cons h9483 .nil)
+
+theorem step9485  : Safe .white (position 0x70000c60600506000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(2,3),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9486  : Safe .white (position 0x70000000000000000000c60600506000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(2,3),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9487  : Safe .white (position 0x700000000000000000000c60600506000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(2,3),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9488  : Safe .white (position 0x7000000000000000000000c60600506000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(2,3),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9489 (h9485 : Safe .white (position 0x70000c60600506000006000000100000000000 .white)) (h9475 : Safe .white (position 0x700000000000c60600506000006000000100000000000 .white)) (h9477 : Safe .white (position 0x70000000000000c60600506000006000000100000000000 .white)) (h9486 : Safe .white (position 0x70000000000000000000c60600506000006000000100000000000 .white)) (h9487 : Safe .white (position 0x700000000000000000000c60600506000006000000100000000000 .white)) (h9488 : Safe .white (position 0x7000000000000000000000c60600506000006000000100000000000 .white)) : Safe .white (position 0x7000000000000c60600506000006000000100000000000 .black) :=
+  node_sound (es := [⟨⟨(5,5),(5,4),none⟩,some (position 0x70000c60600506000006000000100000000000 .white)⟩, ⟨⟨(5,5),(4,5),none⟩,some (position 0x700000000000c60600506000006000000100000000000 .white)⟩, ⟨⟨(5,5),(6,5),none⟩,some (position 0x70000000000000c60600506000006000000100000000000 .white)⟩, ⟨⟨(5,5),(4,6),none⟩,some (position 0x70000000000000000000c60600506000006000000100000000000 .white)⟩, ⟨⟨(5,5),(5,6),none⟩,some (position 0x700000000000000000000c60600506000006000000100000000000 .white)⟩, ⟨⟨(5,5),(6,6),none⟩,some (position 0x7000000000000000000000c60600506000006000000100000000000 .white)⟩]) (by decide) (.cons h9485 (.cons h9475 (.cons h9477 (.cons h9486 (.cons h9487 (.cons h9488 .nil))))))
+
+theorem step9490 (h9489 : Safe .white (position 0x7000000000000c60600506000006000000100000000000 .black)) : Safe .white (position 0x7000000005000c60600c06000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(4,4),(2,3),none⟩,some (position 0x7000000000000c60600506000006000000100000000000 .black)⟩]) (by decide) (.cons h9489 .nil)
+
+theorem step9491  : Safe .white (position 0x7000000c60600506000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(2,3),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9492  : Safe .white (position 0x70000000000000000000000c60600506000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(2,3),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9493 (h9491 : Safe .white (position 0x7000000c60600506000006000000100000000000 .white)) (h9477 : Safe .white (position 0x70000000000000c60600506000006000000100000000000 .white)) (h9488 : Safe .white (position 0x7000000000000000000000c60600506000006000000100000000000 .white)) (h9492 : Safe .white (position 0x70000000000000000000000c60600506000006000000100000000000 .white)) : Safe .white (position 0x700000000000000c60600506000006000000100000000000 .black) :=
+  node_sound (es := [⟨⟨(7,5),(7,4),none⟩,some (position 0x7000000c60600506000006000000100000000000 .white)⟩, ⟨⟨(7,5),(6,5),none⟩,some (position 0x70000000000000c60600506000006000000100000000000 .white)⟩, ⟨⟨(7,5),(6,6),none⟩,some (position 0x7000000000000000000000c60600506000006000000100000000000 .white)⟩, ⟨⟨(7,5),(7,6),none⟩,some (position 0x70000000000000000000000c60600506000006000000100000000000 .white)⟩]) (by decide) (.cons h9491 (.cons h9477 (.cons h9488 (.cons h9492 .nil))))
+
+theorem step9494 (h9493 : Safe .white (position 0x700000000000000c60600506000006000000100000000000 .black)) : Safe .white (position 0x700000000005000c60600c06000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(4,4),(2,3),none⟩,some (position 0x700000000000000c60600506000006000000100000000000 .black)⟩]) (by decide) (.cons h9493 .nil)
+
+theorem step9495  : Safe .white (position 0x70000000000000000000000000000c60600506000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(2,3),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9496  : Safe .white (position 0x700000000000000000000000000000c60600506000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(2,3),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9497  : Safe .white (position 0x7000000000000000000000000000000c60600506000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(2,3),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9498 (h9476 : Safe .white (position 0x7000000000000c60600506000006000000100000000000 .white)) (h9477 : Safe .white (position 0x70000000000000c60600506000006000000100000000000 .white)) (h9480 : Safe .white (position 0x700000000000000c60600506000006000000100000000000 .white)) (h9487 : Safe .white (position 0x700000000000000000000c60600506000006000000100000000000 .white)) (h9492 : Safe .white (position 0x70000000000000000000000c60600506000006000000100000000000 .white)) (h9495 : Safe .white (position 0x70000000000000000000000000000c60600506000006000000100000000000 .white)) (h9496 : Safe .white (position 0x700000000000000000000000000000c60600506000006000000100000000000 .white)) (h9497 : Safe .white (position 0x7000000000000000000000000000000c60600506000006000000100000000000 .white)) : Safe .white (position 0x7000000000000000000000c60600506000006000000100000000000 .black) :=
+  node_sound (es := [⟨⟨(6,6),(5,5),none⟩,some (position 0x7000000000000c60600506000006000000100000000000 .white)⟩, ⟨⟨(6,6),(6,5),none⟩,some (position 0x70000000000000c60600506000006000000100000000000 .white)⟩, ⟨⟨(6,6),(7,5),none⟩,some (position 0x700000000000000c60600506000006000000100000000000 .white)⟩, ⟨⟨(6,6),(5,6),none⟩,some (position 0x700000000000000000000c60600506000006000000100000000000 .white)⟩, ⟨⟨(6,6),(7,6),none⟩,some (position 0x70000000000000000000000c60600506000006000000100000000000 .white)⟩, ⟨⟨(6,6),(5,7),none⟩,some (position 0x70000000000000000000000000000c60600506000006000000100000000000 .white)⟩, ⟨⟨(6,6),(6,7),none⟩,some (position 0x700000000000000000000000000000c60600506000006000000100000000000 .white)⟩, ⟨⟨(6,6),(7,7),none⟩,some (position 0x7000000000000000000000000000000c60600506000006000000100000000000 .white)⟩]) (by decide) (.cons h9476 (.cons h9477 (.cons h9480 (.cons h9487 (.cons h9492 (.cons h9495 (.cons h9496 (.cons h9497 .nil))))))))
+
+theorem step9499 (h9498 : Safe .white (position 0x7000000000000000000000c60600506000006000000100000000000 .black)) : Safe .white (position 0x7000000000000000005000c60600c06000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(4,4),(2,3),none⟩,some (position 0x7000000000000000000000c60600506000006000000100000000000 .black)⟩]) (by decide) (.cons h9498 .nil)
+
+theorem step9500 (h9477 : Safe .white (position 0x70000000000000c60600506000006000000100000000000 .white)) (h9480 : Safe .white (position 0x700000000000000c60600506000006000000100000000000 .white)) (h9488 : Safe .white (position 0x7000000000000000000000c60600506000006000000100000000000 .white)) (h9496 : Safe .white (position 0x700000000000000000000000000000c60600506000006000000100000000000 .white)) (h9497 : Safe .white (position 0x7000000000000000000000000000000c60600506000006000000100000000000 .white)) : Safe .white (position 0x70000000000000000000000c60600506000006000000100000000000 .black) :=
+  node_sound (es := [⟨⟨(7,6),(6,5),none⟩,some (position 0x70000000000000c60600506000006000000100000000000 .white)⟩, ⟨⟨(7,6),(7,5),none⟩,some (position 0x700000000000000c60600506000006000000100000000000 .white)⟩, ⟨⟨(7,6),(6,6),none⟩,some (position 0x7000000000000000000000c60600506000006000000100000000000 .white)⟩, ⟨⟨(7,6),(6,7),none⟩,some (position 0x700000000000000000000000000000c60600506000006000000100000000000 .white)⟩, ⟨⟨(7,6),(7,7),none⟩,some (position 0x7000000000000000000000000000000c60600506000006000000100000000000 .white)⟩]) (by decide) (.cons h9477 (.cons h9480 (.cons h9488 (.cons h9496 (.cons h9497 .nil)))))
+
+theorem step9501 (h9500 : Safe .white (position 0x70000000000000000000000c60600506000006000000100000000000 .black)) : Safe .white (position 0x70000000000000000005000c60600c06000006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(4,4),(2,3),none⟩,some (position 0x70000000000000000000000c60600506000006000000100000000000 .black)⟩]) (by decide) (.cons h9500 .nil)
+
+theorem step9502 (h9479 : Safe .white (position 0x75000c60600c06000006000000100000000000 .white)) (h9482 : Safe .white (position 0x7005000c60600c06000006000000100000000000 .white)) (h9490 : Safe .white (position 0x7000000005000c60600c06000006000000100000000000 .white)) (h9494 : Safe .white (position 0x700000000005000c60600c06000006000000100000000000 .white)) (h9499 : Safe .white (position 0x7000000000000000005000c60600c06000006000000100000000000 .white)) (h9501 : Safe .white (position 0x70000000000000000005000c60600c06000006000000100000000000 .white)) : Safe .white (position 0x70000000005000c60600c06000006000000100000000000 .black) :=
+  node_sound (es := [⟨⟨(6,5),(5,4),none⟩,some (position 0x75000c60600c06000006000000100000000000 .white)⟩, ⟨⟨(6,5),(7,4),none⟩,some (position 0x7005000c60600c06000006000000100000000000 .white)⟩, ⟨⟨(6,5),(5,5),none⟩,some (position 0x7000000005000c60600c06000006000000100000000000 .white)⟩, ⟨⟨(6,5),(7,5),none⟩,some (position 0x700000000005000c60600c06000006000000100000000000 .white)⟩, ⟨⟨(6,5),(6,6),none⟩,some (position 0x7000000000000000005000c60600c06000006000000100000000000 .white)⟩, ⟨⟨(6,5),(7,6),none⟩,some (position 0x70000000000000000005000c60600c06000006000000100000000000 .white)⟩]) (by decide) (.cons h9479 (.cons h9482 (.cons h9490 (.cons h9494 (.cons h9499 (.cons h9501 .nil))))))
+
+theorem step9503 (h9502 : Safe .white (position 0x70000000005000c60600c06000006000000100000000000 .black)) : Safe .white (position 0x70000000000000c60600c06005006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(5,2),(4,4),none⟩,some (position 0x70000000005000c60600c06000006000000100000000000 .black)⟩]) (by decide) (.cons h9502 .nil)
+
+theorem step9504 (h9482 : Safe .white (position 0x7005000c60600c06000006000000100000000000 .white)) (h9499 : Safe .white (position 0x7000000000000000005000c60600c06000006000000100000000000 .white)) (h9501 : Safe .white (position 0x70000000000000000005000c60600c06000006000000100000000000 .white)) : Safe .white (position 0x700000000005000c60600c06000006000000100000000000 .black) :=
+  node_sound (es := [⟨⟨(7,5),(7,4),none⟩,some (position 0x7005000c60600c06000006000000100000000000 .white)⟩, ⟨⟨(7,5),(6,6),none⟩,some (position 0x7000000000000000005000c60600c06000006000000100000000000 .white)⟩, ⟨⟨(7,5),(7,6),none⟩,some (position 0x70000000000000000005000c60600c06000006000000100000000000 .white)⟩]) (by decide) (.cons h9482 (.cons h9499 (.cons h9501 .nil)))
+
+theorem step9505 (h9504 : Safe .white (position 0x700000000005000c60600c06000006000000100000000000 .black)) : Safe .white (position 0x700000000000000c60600c06005006000000100000000000 .white) :=
+  node_sound (es := [⟨⟨(5,2),(4,4),none⟩,some (position 0x700000000005000c60600c06000006000000100000000000 .black)⟩]) (by decide) (.cons h9504 .nil)
+
+theorem step9506 (h9484 : Safe .white (position 0xc67600c06005006000000100000000000 .white)) (h9503 : Safe .white (position 0x70000000000000c60600c06005006000000100000000000 .white)) (h9505 : Safe .white (position 0x700000000000000c60600c06005006000000100000000000 .white)) : Safe .white (position 0x7000000c60600c06005006000000100000000000 .black) :=
+  node_sound (es := [⟨⟨(7,4),(6,3),none⟩,some (position 0xc67600c06005006000000100000000000 .white)⟩, ⟨⟨(7,4),(6,5),none⟩,some (position 0x70000000000000c60600c06005006000000100000000000 .white)⟩, ⟨⟨(7,4),(7,5),none⟩,some (position 0x700000000000000c60600c06005006000000100000000000 .white)⟩]) (by decide) (.cons h9484 (.cons h9503 (.cons h9505 .nil)))
+
+theorem step9507 (h9506 : Safe .white (position 0x7000000c60600c06005006000000100000000000 .black)) : Safe .white (position 0x7000000c60600c06000006000000100005000000 .white) :=
+  node_sound (es := [⟨⟨(6,0),(5,2),none⟩,some (position 0x7000000c60600c06005006000000100000000000 .black)⟩]) (by decide) (.cons h9506 .nil)
+
+theorem step9508 (h9324 : Safe .white (position 0xc0c67600006000006000000100005000000 .white)) (h9387 : Safe .white (position 0xc0c70600006000006000000100005000000 .white)) (h9440 : Safe .white (position 0x700000000000c0c60600006000006000000100005000000 .white)) (h9447 : Safe .white (position 0x7000000000000c0c60600006000006000000100005000000 .white)) (h9507 : Safe .white (position 0x7000000c60600c06000006000000100005000000 .white)) : Safe .white (position 0x70000c0c60600006000006000000100005000000 .black) :=
+  node_sound (es := [⟨⟨(7,4),(6,3),none⟩,some (position 0xc0c67600006000006000000100005000000 .white)⟩, ⟨⟨(7,4),(7,3),none⟩,some (position 0xc0c70600006000006000000100005000000 .white)⟩, ⟨⟨(7,4),(6,5),none⟩,some (position 0x700000000000c0c60600006000006000000100005000000 .white)⟩, ⟨⟨(7,4),(7,5),none⟩,some (position 0x7000000000000c0c60600006000006000000100005000000 .white)⟩, ⟨⟨(2,4),(2,3),none⟩,some (position 0x7000000c60600c06000006000000100005000000 .white)⟩]) (by decide) (.cons h9324 (.cons h9387 (.cons h9440 (.cons h9447 (.cons h9507 .nil)))))
+
+theorem step9509 (h9508 : Safe .white (position 0x70000c0c60600006000006000000100005000000 .black)) : Safe .white (position 0x70000c0c60600006000006000000000005010000 .white) :=
+  node_sound (es := [⟨⟨(4,0),(3,1),none⟩,some (position 0x70000c0c60600006000006000000100005000000 .black)⟩]) (by decide) (.cons h9508 .nil)
+
+theorem step9510 (h8580 : Safe .white (position 0x4000050c60700006000006000000000000010000 .white)) : Safe .white (position 0x4000050c60600006000706000000000000010000 .black) :=
+  node_sound (es := [⟨⟨(4,2),(5,3),none⟩,some (position 0x4000050c60700006000006000000000000010000 .white)⟩]) (by decide) (.cons h8580 .nil)
+
+theorem step9511 (h9510 : Safe .white (position 0x4000050c60600006000706000000000000010000 .black)) : Safe .white (position 0x40000c0c60600006000706500000000000010000 .white) :=
+  node_sound (es := [⟨⟨(1,2),(2,4),none⟩,some (position 0x4000050c60600006000706000000000000010000 .black)⟩]) (by decide) (.cons h9510 .nil)
+
+theorem step9512 (h8604 : Safe .white (position 0x4000000560600c06000076000000000000010000 .white)) (h9037 : Safe .white (position 0x4000000560600c06000706000000000000010000 .white)) (h8606 : Safe .white (position 0x4000000560700c06000006000000000000010000 .white)) (h8880 : Safe .white (position 0x4000700560600c06000006000000000000010000 .white)) (h8921 : Safe .white (position 0x4070000560600c06000006000000000000010000 .white)) : Safe .white (position 0x4000000560670c06000006000000000000010000 .black) :=
+  node_sound (es := [⟨⟨(4,3),(3,2),none⟩,some (position 0x4000000560600c06000076000000000000010000 .white)⟩, ⟨⟨(4,3),(4,2),none⟩,some (position 0x4000000560600c06000706000000000000010000 .white)⟩, ⟨⟨(4,3),(5,3),none⟩,some (position 0x4000000560700c06000006000000000000010000 .white)⟩, ⟨⟨(4,3),(3,4),none⟩,some (position 0x4000700560600c06000006000000000000010000 .white)⟩, ⟨⟨(4,3),(5,4),none⟩,some (position 0x4070000560600c06000006000000000000010000 .white)⟩]) (by decide) (.cons h8604 (.cons h9037 (.cons h8606 (.cons h8880 (.cons h8921 .nil)))))
+
+theorem step9513 (h9512 : Safe .white (position 0x4000000560670c06000006000000000000010000 .black)) : Safe .white (position 0x4000000c60670c06000006500000000000010000 .white) :=
+  node_sound (es := [⟨⟨(1,2),(0,4),none⟩,some (position 0x4000000560670c06000006000000000000010000 .black)⟩]) (by decide) (.cons h9512 .nil)
+
+theorem step9514 (h8573 : Safe .white (position 0x40000c0c60600006000076500000000000010000 .white)) (h9511 : Safe .white (position 0x40000c0c60600006000706500000000000010000 .white)) (h8603 : Safe .white (position 0x40000c0c60700006000006500000000000010000 .white)) (h8882 : Safe .white (position 0x40007c0c60600006000006500000000000010000 .white)) (h8909 : Safe .white (position 0x40700c0c60600006000006500000000000010000 .white)) (h9513 : Safe .white (position 0x4000000c60670c06000006500000000000010000 .white)) : Safe .white (position 0x40000c0c60670006000006500000000000010000 .black) :=
+  node_sound (es := [⟨⟨(4,3),(3,2),none⟩,some (position 0x40000c0c60600006000076500000000000010000 .white)⟩, ⟨⟨(4,3),(4,2),none⟩,some (position 0x40000c0c60600006000706500000000000010000 .white)⟩, ⟨⟨(4,3),(5,3),none⟩,some (position 0x40000c0c60700006000006500000000000010000 .white)⟩, ⟨⟨(4,3),(3,4),none⟩,some (position 0x40007c0c60600006000006500000000000010000 .white)⟩, ⟨⟨(4,3),(5,4),none⟩,some (position 0x40700c0c60600006000006500000000000010000 .white)⟩, ⟨⟨(2,4),(2,3),none⟩,some (position 0x4000000c60670c06000006500000000000010000 .white)⟩]) (by decide) (.cons h8573 (.cons h9511 (.cons h8603 (.cons h8882 (.cons h8909 (.cons h9513 .nil))))))
+
+theorem step9515 (h9514 : Safe .white (position 0x40000c0c60670006000006500000000000010000 .black)) : Safe .white (position 0x40000c0c60670006000006000000000000010500 .white) :=
+  node_sound (es := [⟨⟨(2,0),(1,2),none⟩,some (position 0x40000c0c60670006000006500000000000010000 .black)⟩]) (by decide) (.cons h9514 .nil)
+
+theorem step9516 (h9064 : Safe .white (position 0x700004000000560600c06000006000000000000010000 .black)) : Safe .white (position 0x700004000000c60600c06000006500000000000010000 .white) :=
+  node_sound (es := [⟨⟨(1,2),(0,4),none⟩,some (position 0x700004000000560600c06000006000000000000010000 .black)⟩]) (by decide) (.cons h9064 .nil)
+
+theorem step9517 (h8882 : Safe .white (position 0x40007c0c60600006000006500000000000010000 .white)) (h8909 : Safe .white (position 0x40700c0c60600006000006500000000000010000 .white)) (h8760 : Safe .white (position 0x700040000c0c60600006000006500000000000010000 .white)) (h8787 : Safe .white (position 0x70000040000c0c60600006000006500000000000010000 .white)) (h8896 : Safe .white (position 0x70000000000040000c0c60600006000006500000000000010000 .white)) (h8900 : Safe .white (position 0x700000000000040000c0c60600006000006500000000000010000 .white)) (h9516 : Safe .white (position 0x700004000000c60600c06000006500000000000010000 .white)) : Safe .white (position 0x7000040000c0c60600006000006500000000000010000 .black) :=
+  node_sound (es := [⟨⟨(4,5),(3,4),none⟩,some (position 0x40007c0c60600006000006500000000000010000 .white)⟩, ⟨⟨(4,5),(5,4),none⟩,some (position 0x40700c0c60600006000006500000000000010000 .white)⟩, ⟨⟨(4,5),(3,5),none⟩,some (position 0x700040000c0c60600006000006500000000000010000 .white)⟩, ⟨⟨(4,5),(5,5),none⟩,some (position 0x70000040000c0c60600006000006500000000000010000 .white)⟩, ⟨⟨(4,5),(3,6),none⟩,some (position 0x70000000000040000c0c60600006000006500000000000010000 .white)⟩, ⟨⟨(4,5),(4,6),none⟩,some (position 0x700000000000040000c0c60600006000006500000000000010000 .white)⟩, ⟨⟨(2,4),(2,3),none⟩,some (position 0x700004000000c60600c06000006500000000000010000 .white)⟩]) (by decide) (.cons h8882 (.cons h8909 (.cons h8760 (.cons h8787 (.cons h8896 (.cons h8900 (.cons h9516 .nil)))))))
+
+theorem step9518 (h9517 : Safe .white (position 0x7000040000c0c60600006000006500000000000010000 .black)) : Safe .white (position 0x7000040000c0c60600006000006000000000000010500 .white) :=
+  node_sound (es := [⟨⟨(2,0),(1,2),none⟩,some (position 0x7000040000c0c60600006000006500000000000010000 .black)⟩]) (by decide) (.cons h9517 .nil)
+
+theorem step9519 (h8823 : Safe .white (position 0xc60600406000706000000000000010500 .white)) (h8800 : Safe .white (position 0xc60600406007006000000000000010500 .white)) (h8813 : Safe .white (position 0xc60700406000006000000000000010500 .white)) (h8987 : Safe .white (position 0x70000c60600406000006000000000000010500 .white)) : Safe .white (position 0xc60670406000006000000000000010500 .black) :=
+  node_sound (es := [⟨⟨(4,3),(4,2),none⟩,some (position 0xc60600406000706000000000000010500 .white)⟩, ⟨⟨(4,3),(5,2),none⟩,some (position 0xc60600406007006000000000000010500 .white)⟩, ⟨⟨(4,3),(5,3),none⟩,some (position 0xc60700406000006000000000000010500 .white)⟩, ⟨⟨(4,3),(5,4),none⟩,some (position 0x70000c60600406000006000000000000010500 .white)⟩]) (by decide) (.cons h8823 (.cons h8800 (.cons h8813 (.cons h8987 .nil))))
+
+theorem step9520 (h9519 : Safe .white (position 0xc60670406000006000000000000010500 .black)) : Safe .white (position 0xc60670c06000006000004000000010500 .white) :=
+  node_sound (es := [⟨⟨(4,1),(2,3),none⟩,some (position 0xc60670406000006000000000000010500 .black)⟩]) (by decide) (.cons h9519 .nil)
+
+theorem step9521 (h8854 : Safe .white (position 0xc60700406000006000000000000010500 .black)) : Safe .white (position 0xc60700c06000006000004000000010500 .white) :=
+  node_sound (es := [⟨⟨(4,1),(2,3),none⟩,some (position 0xc60700406000006000000000000010500 .black)⟩]) (by decide) (.cons h8854 .nil)
+
+theorem step9522 (h8987 : Safe .white (position 0x70000c60600406000006000000000000010500 .white)) (h8969 : Safe .white (position 0x70000000000c60600406000006000000000000010500 .white)) (h8860 : Safe .white (position 0x7000000000000c60600406000006000000000000010500 .white)) (h8980 : Safe .white (position 0x7000000000000000000c60600406000006000000000000010500 .white)) (h8983 : Safe .white (position 0x70000000000000000000c60600406000006000000000000010500 .white)) : Safe .white (position 0x700000000000c60600406000006000000000000010500 .black) :=
+  node_sound (es := [⟨⟨(4,5),(5,4),none⟩,some (position 0x70000c60600406000006000000000000010500 .white)⟩, ⟨⟨(4,5),(3,5),none⟩,some (position 0x70000000000c60600406000006000000000000010500 .white)⟩, ⟨⟨(4,5),(5,5),none⟩,some (position 0x7000000000000c60600406000006000000000000010500 .white)⟩, ⟨⟨(4,5),(3,6),none⟩,some (position 0x7000000000000000000c60600406000006000000000000010500 .white)⟩, ⟨⟨(4,5),(4,6),none⟩,some (position 0x70000000000000000000c60600406000006000000000000010500 .white)⟩]) (by decide) (.cons h8987 (.cons h8969 (.cons h8860 (.cons h8980 (.cons h8983 .nil)))))
+
+theorem step9523 (h9522 : Safe .white (position 0x700000000000c60600406000006000000000000010500 .black)) : Safe .white (position 0x700000000000c60600c06000006000004000000010500 .white) :=
+  node_sound (es := [⟨⟨(4,1),(2,3),none⟩,some (position 0x700000000000c60600406000006000000000000010500 .black)⟩]) (by decide) (.cons h9522 .nil)
+
+theorem step9524 (h8798 : Safe .white (position 0xc67600406000006500000000000010000 .white)) (h8824 : Safe .white (position 0xc70600406000006500000000000010000 .white)) (h8856 : Safe .white (position 0x70000000000000c60600406000006500000000000010000 .white)) (h8862 : Safe .white (position 0x700000000000000c60600406000006500000000000010000 .white)) : Safe .white (position 0x7000000c60600406000006500000000000010000 .black) :=
+  node_sound (es := [⟨⟨(7,4),(6,3),none⟩,some (position 0xc67600406000006500000000000010000 .white)⟩, ⟨⟨(7,4),(7,3),none⟩,some (position 0xc70600406000006500000000000010000 .white)⟩, ⟨⟨(7,4),(6,5),none⟩,some (position 0x70000000000000c60600406000006500000000000010000 .white)⟩, ⟨⟨(7,4),(7,5),none⟩,some (position 0x700000000000000c60600406000006500000000000010000 .white)⟩]) (by decide) (.cons h8798 (.cons h8824 (.cons h8856 (.cons h8862 .nil))))
+
+theorem step9525 (h9524 : Safe .white (position 0x7000000c60600406000006500000000000010000 .black)) : Safe .white (position 0x7000000c60600406000006000000000000010500 .white) :=
+  node_sound (es := [⟨⟨(2,0),(1,2),none⟩,some (position 0x7000000c60600406000006500000000000010000 .black)⟩]) (by decide) (.cons h9524 .nil)
+
+theorem step9526 (h8827 : Safe .white (position 0x7000000c60600406000006500000000000010000 .white)) (h8856 : Safe .white (position 0x70000000000000c60600406000006500000000000010000 .white)) (h8858 : Safe .white (position 0x7000000000000000000000c60600406000006500000000000010000 .white)) (h8863 : Safe .white (position 0x70000000000000000000000c60600406000006500000000000010000 .white)) : Safe .white (position 0x700000000000000c60600406000006500000000000010000 .black) :=
+  node_sound (es := [⟨⟨(7,5),(7,4),none⟩,some (position 0x7000000c60600406000006500000000000010000 .white)⟩, ⟨⟨(7,5),(6,5),none⟩,some (position 0x70000000000000c60600406000006500000000000010000 .white)⟩, ⟨⟨(7,5),(6,6),none⟩,some (position 0x7000000000000000000000c60600406000006500000000000010000 .white)⟩, ⟨⟨(7,5),(7,6),none⟩,some (position 0x70000000000000000000000c60600406000006500000000000010000 .white)⟩]) (by decide) (.cons h8827 (.cons h8856 (.cons h8858 (.cons h8863 .nil))))
+
+theorem step9527 (h9526 : Safe .white (position 0x700000000000000c60600406000006500000000000010000 .black)) : Safe .white (position 0x700000000000000c60600406000006000000000000010500 .white) :=
+  node_sound (es := [⟨⟨(2,0),(1,2),none⟩,some (position 0x700000000000000c60600406000006500000000000010000 .black)⟩]) (by decide) (.cons h9526 .nil)
+
+theorem step9528 (h8856 : Safe .white (position 0x70000000000000c60600406000006500000000000010000 .white)) (h8862 : Safe .white (position 0x700000000000000c60600406000006500000000000010000 .white)) (h8858 : Safe .white (position 0x7000000000000000000000c60600406000006500000000000010000 .white)) (h8988 : Safe .white (position 0x7000000000000000000000000000000c60600406000006500000000000010000 .white)) : Safe .white (position 0x70000000000000000000000c60600406000006500000000000010000 .black) :=
+  node_sound (es := [⟨⟨(7,6),(6,5),none⟩,some (position 0x70000000000000c60600406000006500000000000010000 .white)⟩, ⟨⟨(7,6),(7,5),none⟩,some (position 0x700000000000000c60600406000006500000000000010000 .white)⟩, ⟨⟨(7,6),(6,6),none⟩,some (position 0x7000000000000000000000c60600406000006500000000000010000 .white)⟩, ⟨⟨(7,6),(7,7),none⟩,some (position 0x7000000000000000000000000000000c60600406000006500000000000010000 .white)⟩]) (by decide) (.cons h8856 (.cons h8862 (.cons h8858 (.cons h8988 .nil))))
+
+theorem step9529 (h9528 : Safe .white (position 0x70000000000000000000000c60600406000006500000000000010000 .black)) : Safe .white (position 0x70000000000000000000000c60600406000006000000000000010500 .white) :=
+  node_sound (es := [⟨⟨(2,0),(1,2),none⟩,some (position 0x70000000000000000000000c60600406000006500000000000010000 .black)⟩]) (by decide) (.cons h9528 .nil)
+
+theorem step9530 (h8987 : Safe .white (position 0x70000c60600406000006000000000000010500 .white)) (h9525 : Safe .white (position 0x7000000c60600406000006000000000000010500 .white)) (h8860 : Safe .white (position 0x7000000000000c60600406000006000000000000010500 .white)) (h9527 : Safe .white (position 0x700000000000000c60600406000006000000000000010500 .white)) (h8990 : Safe .white (position 0x7000000000000000000000c60600406000006000000000000010500 .white)) (h9529 : Safe .white (position 0x70000000000000000000000c60600406000006000000000000010500 .white)) : Safe .white (position 0x70000000000000c60600406000006000000000000010500 .black) :=
+  node_sound (es := [⟨⟨(6,5),(5,4),none⟩,some (position 0x70000c60600406000006000000000000010500 .white)⟩, ⟨⟨(6,5),(7,4),none⟩,some (position 0x7000000c60600406000006000000000000010500 .white)⟩, ⟨⟨(6,5),(5,5),none⟩,some (position 0x7000000000000c60600406000006000000000000010500 .white)⟩, ⟨⟨(6,5),(7,5),none⟩,some (position 0x700000000000000c60600406000006000000000000010500 .white)⟩, ⟨⟨(6,5),(6,6),none⟩,some (position 0x7000000000000000000000c60600406000006000000000000010500 .white)⟩, ⟨⟨(6,5),(7,6),none⟩,some (position 0x70000000000000000000000c60600406000006000000000000010500 .white)⟩]) (by decide) (.cons h8987 (.cons h9525 (.cons h8860 (.cons h9527 (.cons h8990 (.cons h9529 .nil))))))
+
+theorem step9531 (h9530 : Safe .white (position 0x70000000000000c60600406000006000000000000010500 .black)) : Safe .white (position 0x70000000000000c60600c06000006000004000000010500 .white) :=
+  node_sound (es := [⟨⟨(4,1),(2,3),none⟩,some (position 0x70000000000000c60600406000006000000000000010500 .black)⟩]) (by decide) (.cons h9530 .nil)
+
+theorem step9532 (h9520 : Safe .white (position 0xc60670c06000006000004000000010500 .white)) (h9521 : Safe .white (position 0xc60700c06000006000004000000010500 .white)) (h9523 : Safe .white (position 0x700000000000c60600c06000006000004000000010500 .white)) (h8992 : Safe .white (position 0x7000000000000c60600c06000006000004000000010500 .white)) (h9531 : Safe .white (position 0x70000000000000c60600c06000006000004000000010500 .white)) : Safe .white (position 0x70000c60600c06000006000004000000010500 .black) :=
+  node_sound (es := [⟨⟨(5,4),(4,3),none⟩,some (position 0xc60670c06000006000004000000010500 .white)⟩, ⟨⟨(5,4),(5,3),none⟩,some (position 0xc60700c06000006000004000000010500 .white)⟩, ⟨⟨(5,4),(4,5),none⟩,some (position 0x700000000000c60600c06000006000004000000010500 .white)⟩, ⟨⟨(5,4),(5,5),none⟩,some (position 0x7000000000000c60600c06000006000004000000010500 .white)⟩, ⟨⟨(5,4),(6,5),none⟩,some (position 0x70000000000000c60600c06000006000004000000010500 .white)⟩]) (by decide) (.cons h9520 (.cons h9521 (.cons h9523 (.cons h8992 (.cons h9531 .nil)))))
+
+theorem step9533 (h9532 : Safe .white (position 0x70000c60600c06000006000004000000010500 .black)) : Safe .white (position 0x4070000c60600c06000006000000000000010500 .white) :=
+  node_sound (es := [⟨⟨(7,4),(4,1),none⟩,some (position 0x70000c60600c06000006000004000000010500 .black)⟩]) (by decide) (.cons h9532 .nil)
+
+theorem step9534 (h9515 : Safe .white (position 0x40000c0c60670006000006000000000000010500 .white)) (h8658 : Safe .white (position 0x40000c0c60700006000006000000000000010500 .white)) (h9518 : Safe .white (position 0x7000040000c0c60600006000006000000000000010500 .white)) (h8926 : Safe .white (position 0x70000040000c0c60600006000006000000000000010500 .white)) (h9533 : Safe .white (position 0x4070000c60600c06000006000000000000010500 .white)) : Safe .white (position 0x40700c0c60600006000006000000000000010500 .black) :=
+  node_sound (es := [⟨⟨(5,4),(4,3),none⟩,some (position 0x40000c0c60670006000006000000000000010500 .white)⟩, ⟨⟨(5,4),(5,3),none⟩,some (position 0x40000c0c60700006000006000000000000010500 .white)⟩, ⟨⟨(5,4),(4,5),none⟩,some (position 0x7000040000c0c60600006000006000000000000010500 .white)⟩, ⟨⟨(5,4),(5,5),none⟩,some (position 0x70000040000c0c60600006000006000000000000010500 .white)⟩, ⟨⟨(2,4),(2,3),none⟩,some (position 0x4070000c60600c06000006000000000000010500 .white)⟩]) (by decide) (.cons h9515 (.cons h8658 (.cons h9518 (.cons h8926 (.cons h9533 .nil)))))
+
+theorem step9535 (h9534 : Safe .white (position 0x40700c0c60600006000006000000000000010500 .black)) : Safe .white (position 0x40700c0c60600006000006000005000000010000 .white) :=
+  node_sound (es := [⟨⟨(4,1),(2,0),none⟩,some (position 0x40700c0c60600006000006000000000000010500 .black)⟩]) (by decide) (.cons h9534 .nil)
+
+theorem step9536 (h8901 : Safe .white (position 0x700000000004000000560600c06000006000000000000010000 .white)) (h8902 : Safe .white (position 0x7000000000004000000560600c06000006000000000000010000 .white)) (h8903 : Safe .white (position 0x70000000000004000000560600c06000006000000000000010000 .white)) (h8931 : Safe .white (position 0x70000000000000000004000000560600c06000006000000000000010000 .white)) : Safe .white (position 0x700000000000000000004000000560600c06000006000000000000010000 .black) :=
+  node_sound (es := [⟨⟨(3,7),(2,6),none⟩,some (position 0x700000000004000000560600c06000006000000000000010000 .white)⟩, ⟨⟨(3,7),(3,6),none⟩,some (position 0x7000000000004000000560600c06000006000000000000010000 .white)⟩, ⟨⟨(3,7),(4,6),none⟩,some (position 0x70000000000004000000560600c06000006000000000000010000 .white)⟩, ⟨⟨(3,7),(2,7),none⟩,some (position 0x70000000000000000004000000560600c06000006000000000000010000 .white)⟩]) (by decide) (.cons h8901 (.cons h8902 (.cons h8903 (.cons h8931 .nil))))
+
+theorem step9537 (h9536 : Safe .white (position 0x700000000000000000004000000560600c06000006000000000000010000 .black)) : Safe .white (position 0x700000000000000000004000000c60600c06000006500000000000010000 .white) :=
+  node_sound (es := [⟨⟨(1,2),(0,4),none⟩,some (position 0x700000000000000000004000000560600c06000006000000000000010000 .black)⟩]) (by decide) (.cons h9536 .nil)
+
+theorem step9538 (h8893 : Safe .white (position 0x7000000000040000c0c60600006000006500000000000010000 .white)) (h8896 : Safe .white (position 0x70000000000040000c0c60600006000006500000000000010000 .white)) (h8900 : Safe .white (position 0x700000000000040000c0c60600006000006500000000000010000 .white)) (h8928 : Safe .white (position 0x700000000000000000040000c0c60600006000006500000000000010000 .white)) (h9537 : Safe .white (position 0x700000000000000000004000000c60600c06000006500000000000010000 .white)) : Safe .white (position 0x7000000000000000000040000c0c60600006000006500000000000010000 .black) :=
+  node_sound (es := [⟨⟨(3,7),(2,6),none⟩,some (position 0x7000000000040000c0c60600006000006500000000000010000 .white)⟩, ⟨⟨(3,7),(3,6),none⟩,some (position 0x70000000000040000c0c60600006000006500000000000010000 .white)⟩, ⟨⟨(3,7),(4,6),none⟩,some (position 0x700000000000040000c0c60600006000006500000000000010000 .white)⟩, ⟨⟨(3,7),(2,7),none⟩,some (position 0x700000000000000000040000c0c60600006000006500000000000010000 .white)⟩, ⟨⟨(2,4),(2,3),none⟩,some (position 0x700000000000000000004000000c60600c06000006500000000000010000 .white)⟩]) (by decide) (.cons h8893 (.cons h8896 (.cons h8900 (.cons h8928 (.cons h9537 .nil)))))
+
+theorem step9539 (h9538 : Safe .white (position 0x7000000000000000000040000c0c60600006000006500000000000010000 .black)) : Safe .white (position 0x7000000000000000000040000c0c60600006000006000000000000010500 .white) :=
+  node_sound (es := [⟨⟨(2,0),(1,2),none⟩,some (position 0x7000000000000000000040000c0c60600006000006500000000000010000 .black)⟩]) (by decide) (.cons h9538 .nil)
+
+theorem step9540 (h8785 : Safe .white (position 0x7000000000000004000050c60600006000006000000000000010000 .white)) (h8914 : Safe .white (position 0x70000000000000004000050c60600006000006000000000000010000 .white)) (h8898 : Safe .white (position 0x70000000000000000000004000050c60600006000006000000000000010000 .white)) (h8918 : Safe .white (position 0x7000000000000000000000004000050c60600006000006000000000000010000 .white)) : Safe .white (position 0x700000000000000000000004000050c60600006000006000000000000010000 .black) :=
+  node_sound (es := [⟨⟨(6,7),(6,6),none⟩,some (position 0x7000000000000004000050c60600006000006000000000000010000 .white)⟩, ⟨⟨(6,7),(7,6),none⟩,some (position 0x70000000000000004000050c60600006000006000000000000010000 .white)⟩, ⟨⟨(6,7),(5,7),none⟩,some (position 0x70000000000000000000004000050c60600006000006000000000000010000 .white)⟩, ⟨⟨(6,7),(7,7),none⟩,some (position 0x7000000000000000000000004000050c60600006000006000000000000010000 .white)⟩]) (by decide) (.cons h8785 (.cons h8914 (.cons h8898 (.cons h8918 .nil))))
+
+theorem step9541 (h9540 : Safe .white (position 0x700000000000000000000004000050c60600006000006000000000000010000 .black)) : Safe .white (position 0x7000000000000000000000040000c0c60600006000006500000000000010000 .white) :=
+  node_sound (es := [⟨⟨(1,2),(2,4),none⟩,some (position 0x700000000000000000000004000050c60600006000006000000000000010000 .black)⟩]) (by decide) (.cons h9540 .nil)
+
+theorem step9542 (h8903 : Safe .white (position 0x70000000000004000000560600c06000006000000000000010000 .white)) (h8922 : Safe .white (position 0x7000000000000004000000560600c06000006000000000000010000 .white)) (h9068 : Safe .white (position 0x700000000000000000000004000000560600c06000006000000000000010000 .white)) : Safe .white (position 0x70000000000000000000004000000560600c06000006000000000000010000 .black) :=
+  node_sound (es := [⟨⟨(5,7),(4,6),none⟩,some (position 0x70000000000004000000560600c06000006000000000000010000 .white)⟩, ⟨⟨(5,7),(6,6),none⟩,some (position 0x7000000000000004000000560600c06000006000000000000010000 .white)⟩, ⟨⟨(5,7),(6,7),none⟩,some (position 0x700000000000000000000004000000560600c06000006000000000000010000 .white)⟩]) (by decide) (.cons h8903 (.cons h8922 (.cons h9068 .nil)))
+
+theorem step9543 (h9542 : Safe .white (position 0x70000000000000000000004000000560600c06000006000000000000010000 .black)) : Safe .white (position 0x70000000000000000000004000000c60600c06000006500000000000010000 .white) :=
+  node_sound (es := [⟨⟨(1,2),(0,4),none⟩,some (position 0x70000000000000000000004000000560600c06000006000000000000010000 .black)⟩]) (by decide) (.cons h9542 .nil)
+
+theorem step9544 (h8900 : Safe .white (position 0x700000000000040000c0c60600006000006500000000000010000 .white)) (h8920 : Safe .white (position 0x70000000000000040000c0c60600006000006500000000000010000 .white)) (h9541 : Safe .white (position 0x7000000000000000000000040000c0c60600006000006500000000000010000 .white)) (h9543 : Safe .white (position 0x70000000000000000000004000000c60600c06000006500000000000010000 .white)) : Safe .white (position 0x700000000000000000000040000c0c60600006000006500000000000010000 .black) :=
+  node_sound (es := [⟨⟨(5,7),(4,6),none⟩,some (position 0x700000000000040000c0c60600006000006500000000000010000 .white)⟩, ⟨⟨(5,7),(6,6),none⟩,some (position 0x70000000000000040000c0c60600006000006500000000000010000 .white)⟩, ⟨⟨(5,7),(6,7),none⟩,some (position 0x7000000000000000000000040000c0c60600006000006500000000000010000 .white)⟩, ⟨⟨(2,4),(2,3),none⟩,some (position 0x70000000000000000000004000000c60600c06000006500000000000010000 .white)⟩]) (by decide) (.cons h8900 (.cons h8920 (.cons h9541 (.cons h9543 .nil))))
+
+theorem step9545 (h9544 : Safe .white (position 0x700000000000000000000040000c0c60600006000006500000000000010000 .black)) : Safe .white (position 0x700000000000000000000040000c0c60600006000006000000000000010500 .white) :=
+  node_sound (es := [⟨⟨(2,0),(1,2),none⟩,some (position 0x700000000000000000000040000c0c60600006000006500000000000010000 .black)⟩]) (by decide) (.cons h9544 .nil)
+
+theorem step9546 (h8977 : Safe .white (position 0x700000000000000000c60600406000006000000000000010500 .white)) (h8980 : Safe .white (position 0x7000000000000000000c60600406000006000000000000010500 .white)) (h8983 : Safe .white (position 0x70000000000000000000c60600406000006000000000000010500 .white)) (h8994 : Safe .white (position 0x70000000000000000000000000c60600406000006000000000000010500 .white)) (h8998 : Safe .white (position 0x7000000000000000000000000000c60600406000006000000000000010500 .white)) : Safe .white (position 0x700000000000000000000000000c60600406000006000000000000010500 .black) :=
+  node_sound (es := [⟨⟨(3,7),(2,6),none⟩,some (position 0x700000000000000000c60600406000006000000000000010500 .white)⟩, ⟨⟨(3,7),(3,6),none⟩,some (position 0x7000000000000000000c60600406000006000000000000010500 .white)⟩, ⟨⟨(3,7),(4,6),none⟩,some (position 0x70000000000000000000c60600406000006000000000000010500 .white)⟩, ⟨⟨(3,7),(2,7),none⟩,some (position 0x70000000000000000000000000c60600406000006000000000000010500 .white)⟩, ⟨⟨(3,7),(4,7),none⟩,some (position 0x7000000000000000000000000000c60600406000006000000000000010500 .white)⟩]) (by decide) (.cons h8977 (.cons h8980 (.cons h8983 (.cons h8994 (.cons h8998 .nil)))))
+
+theorem step9547 (h9546 : Safe .white (position 0x700000000000000000000000000c60600406000006000000000000010500 .black)) : Safe .white (position 0x700000000000000000000000000c60600c06000006000004000000010500 .white) :=
+  node_sound (es := [⟨⟨(4,1),(2,3),none⟩,some (position 0x700000000000000000000000000c60600406000006000000000000010500 .black)⟩]) (by decide) (.cons h9546 .nil)
+
+theorem step9548 (h8980 : Safe .white (position 0x7000000000000000000c60600406000006000000000000010500 .white)) (h8983 : Safe .white (position 0x70000000000000000000c60600406000006000000000000010500 .white)) (h8996 : Safe .white (position 0x700000000000000000000000000c60600406000006000000000000010500 .white)) (h9002 : Safe .white (position 0x70000000000000000000000000000c60600406000006000000000000010500 .white)) : Safe .white (position 0x7000000000000000000000000000c60600406000006000000000000010500 .black) :=
+  node_sound (es := [⟨⟨(4,7),(3,6),none⟩,some (position 0x7000000000000000000c60600406000006000000000000010500 .white)⟩, ⟨⟨(4,7),(4,6),none⟩,some (position 0x70000000000000000000c60600406000006000000000000010500 .white)⟩, ⟨⟨(4,7),(3,7),none⟩,some (position 0x700000000000000000000000000c60600406000006000000000000010500 .white)⟩, ⟨⟨(4,7),(5,7),none⟩,some (position 0x70000000000000000000000000000c60600406000006000000000000010500 .white)⟩]) (by decide) (.cons h8980 (.cons h8983 (.cons h8996 (.cons h9002 .nil))))
+
+theorem step9549 (h9548 : Safe .white (position 0x7000000000000000000000000000c60600406000006000000000000010500 .black)) : Safe .white (position 0x7000000000000000000000000000c60600c06000006000004000000010500 .white) :=
+  node_sound (es := [⟨⟨(4,1),(2,3),none⟩,some (position 0x7000000000000000000000000000c60600406000006000000000000010500 .black)⟩]) (by decide) (.cons h9548 .nil)
+
+theorem step9550 (h8983 : Safe .white (position 0x70000000000000000000c60600406000006000000000000010500 .white)) (h8990 : Safe .white (position 0x7000000000000000000000c60600406000006000000000000010500 .white)) (h8998 : Safe .white (position 0x7000000000000000000000000000c60600406000006000000000000010500 .white)) : Safe .white (position 0x70000000000000000000000000000c60600406000006000000000000010500 .black) :=
+  node_sound (es := [⟨⟨(5,7),(4,6),none⟩,some (position 0x70000000000000000000c60600406000006000000000000010500 .white)⟩, ⟨⟨(5,7),(6,6),none⟩,some (position 0x7000000000000000000000c60600406000006000000000000010500 .white)⟩, ⟨⟨(5,7),(4,7),none⟩,some (position 0x7000000000000000000000000000c60600406000006000000000000010500 .white)⟩]) (by decide) (.cons h8983 (.cons h8990 (.cons h8998 .nil)))
+
+theorem step9551 (h9550 : Safe .white (position 0x70000000000000000000000000000c60600406000006000000000000010500 .black)) : Safe .white (position 0x70000000000000000000000000000c60600c06000006000004000000010500 .white) :=
+  node_sound (es := [⟨⟨(4,1),(2,3),none⟩,some (position 0x70000000000000000000000000000c60600406000006000000000000010500 .black)⟩]) (by decide) (.cons h9550 .nil)
+
+theorem step9552 (h8985 : Safe .white (position 0x70000000000c60600c06000006000004000000010500 .white)) (h9523 : Safe .white (position 0x700000000000c60600c06000006000004000000010500 .white)) (h8992 : Safe .white (position 0x7000000000000c60600c06000006000004000000010500 .white)) (h9000 : Safe .white (position 0x7000000000000000000c60600c06000006000004000000010500 .white)) (h9006 : Safe .white (position 0x700000000000000000000c60600c06000006000004000000010500 .white)) (h9547 : Safe .white (position 0x700000000000000000000000000c60600c06000006000004000000010500 .white)) (h9549 : Safe .white (position 0x7000000000000000000000000000c60600c06000006000004000000010500 .white)) (h9551 : Safe .white (position 0x70000000000000000000000000000c60600c06000006000004000000010500 .white)) : Safe .white (position 0x70000000000000000000c60600c06000006000004000000010500 .black) :=
+  node_sound (es := [⟨⟨(4,6),(3,5),none⟩,some (position 0x70000000000c60600c06000006000004000000010500 .white)⟩, ⟨⟨(4,6),(4,5),none⟩,some (position 0x700000000000c60600c06000006000004000000010500 .white)⟩, ⟨⟨(4,6),(5,5),none⟩,some (position 0x7000000000000c60600c06000006000004000000010500 .white)⟩, ⟨⟨(4,6),(3,6),none⟩,some (position 0x7000000000000000000c60600c06000006000004000000010500 .white)⟩, ⟨⟨(4,6),(5,6),none⟩,some (position 0x700000000000000000000c60600c06000006000004000000010500 .white)⟩, ⟨⟨(4,6),(3,7),none⟩,some (position 0x700000000000000000000000000c60600c06000006000004000000010500 .white)⟩, ⟨⟨(4,6),(4,7),none⟩,some (position 0x7000000000000000000000000000c60600c06000006000004000000010500 .white)⟩, ⟨⟨(4,6),(5,7),none⟩,some (position 0x70000000000000000000000000000c60600c06000006000004000000010500 .white)⟩]) (by decide) (.cons h8985 (.cons h9523 (.cons h8992 (.cons h9000 (.cons h9006 (.cons h9547 (.cons h9549 (.cons h9551 .nil))))))))
+
+theorem step9553 (h9552 : Safe .white (position 0x70000000000000000000c60600c06000006000004000000010500 .black)) : Safe .white (position 0x70000000000004000000c60600c06000006000000000000010500 .white) :=
+  node_sound (es := [⟨⟨(7,4),(4,1),none⟩,some (position 0x70000000000000000000c60600c06000006000004000000010500 .black)⟩]) (by decide) (.cons h9552 .nil)
+
+theorem step9554 (h8907 : Safe .white (position 0x700040000c0c60600006000006000000000000010500 .white)) (h9518 : Safe .white (position 0x7000040000c0c60600006000006000000000000010500 .white)) (h8926 : Safe .white (position 0x70000040000c0c60600006000006000000000000010500 .white)) (h8936 : Safe .white (position 0x70000000000040000c0c60600006000006000000000000010500 .white)) (h9539 : Safe .white (position 0x7000000000000000000040000c0c60600006000006000000000000010500 .white)) (h9545 : Safe .white (position 0x700000000000000000000040000c0c60600006000006000000000000010500 .white)) (h9553 : Safe .white (position 0x70000000000004000000c60600c06000006000000000000010500 .white)) : Safe .white (position 0x700000000000040000c0c60600006000006000000000000010500 .black) :=
+  node_sound (es := [⟨⟨(4,6),(3,5),none⟩,some (position 0x700040000c0c60600006000006000000000000010500 .white)⟩, ⟨⟨(4,6),(4,5),none⟩,some (position 0x7000040000c0c60600006000006000000000000010500 .white)⟩, ⟨⟨(4,6),(5,5),none⟩,some (position 0x70000040000c0c60600006000006000000000000010500 .white)⟩, ⟨⟨(4,6),(3,6),none⟩,some (position 0x70000000000040000c0c60600006000006000000000000010500 .white)⟩, ⟨⟨(4,6),(3,7),none⟩,some (position 0x7000000000000000000040000c0c60600006000006000000000000010500 .white)⟩, ⟨⟨(4,6),(5,7),none⟩,some (position 0x700000000000000000000040000c0c60600006000006000000000000010500 .white)⟩, ⟨⟨(2,4),(2,3),none⟩,some (position 0x70000000000004000000c60600c06000006000000000000010500 .white)⟩]) (by decide) (.cons h8907 (.cons h9518 (.cons h8926 (.cons h8936 (.cons h9539 (.cons h9545 (.cons h9553 .nil)))))))
+
+theorem step9555 (h9554 : Safe .white (position 0x700000000000040000c0c60600006000006000000000000010500 .black)) : Safe .white (position 0x700000000000040000c0c60600006000006000005000000010000 .white) :=
+  node_sound (es := [⟨⟨(4,1),(2,0),none⟩,some (position 0x700000000000040000c0c60600006000006000000000000010500 .black)⟩]) (by decide) (.cons h9554 .nil)
+
+theorem step9556  : Safe .white (position 0xc60600006007006500000000000010000 .white) :=
+  node_sound (es := [⟨⟨(1,2),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9557  : Safe .white (position 0xc60600006070006500000000000010000 .white) :=
+  node_sound (es := [⟨⟨(1,2),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9558  : Safe .white (position 0xc60600006700006500000000000010000 .white) :=
+  node_sound (es := [⟨⟨(1,2),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9559  : Safe .white (position 0xc60700006000006500000000000010000 .white) :=
+  node_sound (es := [⟨⟨(1,2),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9560  : Safe .white (position 0xc70600006000006500000000000010000 .white) :=
+  node_sound (es := [⟨⟨(1,2),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9561  : Safe .white (position 0x70000c60600006000006500000000000010000 .white) :=
+  node_sound (es := [⟨⟨(1,2),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9562 (h9556 : Safe .white (position 0xc60600006007006500000000000010000 .white)) (h9557 : Safe .white (position 0xc60600006070006500000000000010000 .white)) (h9558 : Safe .white (position 0xc60600006700006500000000000010000 .white)) (h9559 : Safe .white (position 0xc60700006000006500000000000010000 .white)) (h9560 : Safe .white (position 0xc70600006000006500000000000010000 .white)) (h9561 : Safe .white (position 0x70000c60600006000006500000000000010000 .white)) (h8910 : Safe .white (position 0x7000000c60600006000006500000000000010000 .white)) : Safe .white (position 0xc67600006000006500000000000010000 .black) :=
+  node_sound (es := [⟨⟨(6,3),(5,2),none⟩,some (position 0xc60600006007006500000000000010000 .white)⟩, ⟨⟨(6,3),(6,2),none⟩,some (position 0xc60600006070006500000000000010000 .white)⟩, ⟨⟨(6,3),(7,2),none⟩,some (position 0xc60600006700006500000000000010000 .white)⟩, ⟨⟨(6,3),(5,3),none⟩,some (position 0xc60700006000006500000000000010000 .white)⟩, ⟨⟨(6,3),(7,3),none⟩,some (position 0xc70600006000006500000000000010000 .white)⟩, ⟨⟨(6,3),(5,4),none⟩,some (position 0x70000c60600006000006500000000000010000 .white)⟩, ⟨⟨(6,3),(7,4),none⟩,some (position 0x7000000c60600006000006500000000000010000 .white)⟩]) (by decide) (.cons h9556 (.cons h9557 (.cons h9558 (.cons h9559 (.cons h9560 (.cons h9561 (.cons h8910 .nil)))))))
+
+theorem step9563 (h9562 : Safe .white (position 0xc67600006000006500000000000010000 .black)) : Safe .white (position 0x50c67600006000006000000000000010000 .white) :=
+  node_sound (es := [⟨⟨(2,4),(1,2),none⟩,some (position 0xc67600006000006500000000000010000 .black)⟩]) (by decide) (.cons h9562 .nil)
+
+theorem step9564  : Safe .white (position 0xc00600006070006500000000000010000 .white) :=
+  node_sound (es := [⟨⟨(1,2),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9565  : Safe .white (position 0xc00600006700006500000000000010000 .white) :=
+  node_sound (es := [⟨⟨(1,2),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9566  : Safe .white (position 0xc07600006000006500000000000010000 .white) :=
+  node_sound (es := [⟨⟨(1,2),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9567  : Safe .white (position 0x7000000c00600006000006500000000000010000 .white) :=
+  node_sound (es := [⟨⟨(1,2),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9568 (h9564 : Safe .white (position 0xc00600006070006500000000000010000 .white)) (h9565 : Safe .white (position 0xc00600006700006500000000000010000 .white)) (h9566 : Safe .white (position 0xc07600006000006500000000000010000 .white)) (h9567 : Safe .white (position 0x7000000c00600006000006500000000000010000 .white)) : Safe .white (position 0xc70600006000006500000000000010000 .black) :=
+  node_sound (es := [⟨⟨(7,3),(6,2),none⟩,some (position 0xc00600006070006500000000000010000 .white)⟩, ⟨⟨(7,3),(7,2),none⟩,some (position 0xc00600006700006500000000000010000 .white)⟩, ⟨⟨(7,3),(6,3),none⟩,some (position 0xc07600006000006500000000000010000 .white)⟩, ⟨⟨(7,3),(7,4),none⟩,some (position 0x7000000c00600006000006500000000000010000 .white)⟩]) (by decide) (.cons h9564 (.cons h9565 (.cons h9566 (.cons h9567 .nil))))
+
+theorem step9569 (h9568 : Safe .white (position 0xc70600006000006500000000000010000 .black)) : Safe .white (position 0x50c70600006000006000000000000010000 .white) :=
+  node_sound (es := [⟨⟨(2,4),(1,2),none⟩,some (position 0xc70600006000006500000000000010000 .black)⟩]) (by decide) (.cons h9568 .nil)
+
+theorem step9570  : Safe .white (position 0x7000000000000c60600006000006500000000000010000 .white) :=
+  node_sound (es := [⟨⟨(1,2),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9571  : Safe .white (position 0x700000000000000c60600006000006500000000000010000 .white) :=
+  node_sound (es := [⟨⟨(1,2),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9572  : Safe .white (position 0x700000000000000000000c60600006000006500000000000010000 .white) :=
+  node_sound (es := [⟨⟨(1,2),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+theorem step9573  : Safe .white (position 0x7000000000000000000000c60600006000006500000000000010000 .white) :=
+  node_sound (es := [⟨⟨(1,2),(0,4),none⟩,none⟩]) (by decide) (.cons trivial .nil)
+
+end ChessBareStrategy

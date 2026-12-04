@@ -27,8 +27,8 @@ def power_residue(target, p):
     return e, period
 
 
-def block_family(length, bits, residue, minimum=1):
-    """Return seed, B, b, p, e, P for the infinite family in the CLI formula."""
+def block_cylinder(length, bits, residue, minimum=1):
+    """Return seed, clock, endpoint and odd count for one synchronized class."""
     if length <= 0 or bits < 0:
         raise ValueError("Use a positive block length and nonnegative precision")
     seed = residue % (1 << bits)
@@ -46,6 +46,12 @@ def block_family(length, bits, residue, minimum=1):
         if partner != endpoint or partner_odds+s != odds:
             raise ArithmeticError("The affine certificate did not verify")
 
+    return seed, clock, endpoint, odds
+
+
+def block_family(length, bits, residue, minimum=1):
+    """Return seed, B, b, p, e, P for the infinite family in the CLI formula."""
+    seed, clock, endpoint, odds = block_cylinder(length, bits, residue, minimum)
     e, period = power_residue(endpoint, odds)
     required = max(3, endpoint.bit_length())
     if e < required:

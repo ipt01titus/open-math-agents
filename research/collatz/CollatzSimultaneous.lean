@@ -5,7 +5,7 @@ namespace CollatzRefinement
 open CollatzClockObstruction
 
 /-- Each cubing gains exactly one factor of 3. -/
-private theorem four_period (j : ℕ) :
+theorem four_period (j : ℕ) :
     ∃ w : ℤ, w%3=1 ∧ (4:ℤ)^(3^j)=1+3^(j+1)*w := by
   induction j with
   | zero => exact ⟨1,by decide,by decide⟩
@@ -48,7 +48,7 @@ private theorem digit_three (a b : ℤ) (ha : a%3≠0) :
     simp [hA,hB] at h1 h3 <;> simp [h3,hB] at h2 <;> omega
 
 /-- Arbitrarily high powers of 2 attain any unit residue modulo 3^(j+1). -/
-private theorem ternary_lift (j N : ℕ) (b : ℤ) (hb : b%3≠0) :
+theorem ternary_lift (j N : ℕ) (b : ℤ) (hb : b%3≠0) :
     ∃ e : ℕ, N≤e ∧ ∃ v : ℤ, (2:ℤ)^e=b+3^(j+1)*v := by
   induction j with
   | zero =>
@@ -140,14 +140,14 @@ theorem finite_affine_prefix (fs : List (ℕ × ℤ)) (h : ℕ) (a : ℤ) :
 
 /-- The clock and residue can be chosen simultaneously for any finite list
 of affine companions. The common endpoint is a genuine power of two. -/
-theorem balanced_powers (fs : List (ℕ × ℤ)) (h : ℕ) (a : ℤ) :
-    ∃ B : ℕ, ∀ K : ℤ, ∃ (x : ℤ) (e : ℕ), K≤x ∧ x%3=2 ∧
+theorem balanced_powers_with_length (fs : List (ℕ × ℤ)) (h : ℕ) (a : ℤ) :
+    ∃ B : ℕ, h≤B ∧ ∀ K : ℤ, ∃ (x : ℤ) (e : ℕ), K≤x ∧ x%3=2 ∧
       x ≡ a [ZMOD 2^h] ∧ 3≤e ∧ orbit B x=2^e ∧
       ∀ f ∈ fs, orbit B (3^f.1*x+f.2)=2^e ∧ odds B x=odds B (3^f.1*x+f.2)+f.1 := by
   obtain ⟨t,r,meet⟩ := finite_affine_prefix fs h a
   let A := a+2^h*r
   let B := h+t
-  refine ⟨B,fun K => ?_⟩
+  refine ⟨B,by dsimp [B]; omega,fun K => ?_⟩
   obtain ⟨j,hj,hunit⟩ := large_seed B A K
   let seed := A+2^B*j
   obtain ⟨v,e,hv,he3,hpower⟩ := power_endpoint B seed (by dsimp [seed]; omega)
@@ -170,6 +170,13 @@ theorem balanced_powers (fs : List (ℕ × ℤ)) (h : ℕ) (a : ℤ) :
     apply (pow_right_strictMono₀ (by decide : (1:ℤ)<3)).injective
     change (3:ℤ)^(odds B x)=3^(odds B (3^f.1*x+f.2)+f.1)
     rw [pow_add]; linear_combination shift
+
+theorem balanced_powers (fs : List (ℕ × ℤ)) (h : ℕ) (a : ℤ) :
+    ∃ B : ℕ, ∀ K : ℤ, ∃ (x : ℤ) (e : ℕ), K≤x ∧ x%3=2 ∧
+      x ≡ a [ZMOD 2^h] ∧ 3≤e ∧ orbit B x=2^e ∧
+      ∀ f ∈ fs, orbit B (3^f.1*x+f.2)=2^e ∧ odds B x=odds B (3^f.1*x+f.2)+f.1 := by
+  obtain ⟨B,_,H⟩ := balanced_powers_with_length fs h a
+  exact ⟨B,H⟩
 
 theorem finite_powers (fs : List (ℕ × ℤ)) (h : ℕ) (a : ℤ) :
     ∃ B : ℕ, ∀ K : ℤ, ∃ (x : ℤ) (e : ℕ), K≤x ∧ x%3=2 ∧

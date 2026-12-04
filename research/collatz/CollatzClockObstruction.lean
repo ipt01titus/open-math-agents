@@ -156,7 +156,7 @@ theorem direct_separation (H i j : ℕ) (hi : i ≤ H) (hj : j ≤ H) (v : ℤ) 
       ¬ a ≡ b [ZMOD 8] := by decide
   exact apart _ hfix _ hcycle (hp.trans hq.symm)
 
-private theorem orbit_add (a b : ℕ) (z : ℤ) :
+theorem orbit_add (a b : ℕ) (z : ℤ) :
     orbit (a+b) z = orbit b (orbit a z) := by
   induction a generalizing z with
   | zero => simp [orbit]
@@ -177,7 +177,7 @@ private theorem odd_run (m : ℕ) (w : ℤ) :
         omega
     rw [hstep, ih]; ring
 
-private theorem halving_run (a : ℕ) (w : ℤ) : orbit a (2^a*w) = w := by
+theorem halving_run (a : ℕ) (w : ℤ) : orbit a (2^a*w) = w := by
   induction a with
   | zero => simp [orbit]
   | succ a ih =>
@@ -245,7 +245,7 @@ private theorem odds_add (t s : ℕ) (x : ℤ) :
   | zero => simp [odds, orbit]
   | succ t ih => rw [Nat.succ_add, odds, odds, orbit, ih]; omega
 
-private theorem lift_orbit (t : ℕ) (x d : ℤ) :
+theorem lift_orbit (t : ℕ) (x d : ℤ) :
     orbit t (x+2^t*d) = orbit t x + 3^(odds t x)*d := by
   induction t generalizing x d with
   | zero => simp [orbit, odds]
@@ -408,7 +408,7 @@ An 18-step certificate suffices in two full exponent progressions.
 
 def reachesOne (x : ℤ) := ∃ t, orbit t x = 1
 
-private theorem after_reaches (t : ℕ) {x : ℤ} (h : reachesOne (orbit t x)) :
+theorem after_reaches (t : ℕ) {x : ℤ} (h : reachesOne (orbit t x)) :
     reachesOne x := by
   obtain ⟨s, hs⟩ := h
   exact ⟨t+s, by rw [orbit_add, hs]⟩
@@ -417,7 +417,7 @@ private theorem one_stays_reachable (n : ℕ) : reachesOne (orbit n 1) := by
   refine ⟨n, ?_⟩
   rw [← orbit_add, show n+n=2*n by omega, (one_cycle n).1]
 
-private theorem reaches_after (t : ℕ) {x : ℤ} (h : reachesOne x) :
+theorem reaches_after (t : ℕ) {x : ℤ} (h : reachesOne x) :
     reachesOne (orbit t x) := by
   obtain ⟨s, hs⟩ := h
   by_cases hst : t ≤ s
@@ -754,7 +754,7 @@ def data : ℕ → ℕ → ℕ × ℕ
     let (v,p) := data t (natStep x)
     (v, if x%2=0 then p else p*3)
 
-private theorem step_cast (x : ℕ) : (natStep x : ℤ) = step x := by
+theorem step_cast (x : ℕ) : (natStep x : ℤ) = step x := by
   by_cases h : x%2=0
   · have hi : (x:ℤ)%2=0 := by exact_mod_cast h
     simp [natStep, step, h, hi, Int.natCast_ediv]

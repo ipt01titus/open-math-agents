@@ -1,0 +1,106 @@
+import ChessCaptureWitness
+
+namespace ChessCleanCases
+open OMA.S_wp_first_move_advantage_in_chess ChessMoveDecisions ChessExecutable
+open ChessCleanCapture ChessE5Line
+set_option maxHeartbeats 3200000
+set_option maxRecDepth 16384
+
+open ChessCaptureWitness
+private def q_g8e7 := ChessDefenseAdvance.packed 0x90a070b9cccb0c0c00000000000c002000000000000000006060566635410403 .white true false true false none
+private def t_g8e7 := ChessDefenseAdvance.packed 0x90a070b9cccb0c2c00000000000c000000000000000000006060566635410403 .black true false true false none
+private def rows_g8e7 : List Row := [
+  ⟨⟨(7,7),(6,7),none⟩, ChessDefenseAdvance.packed 0x9a070b9cccb0c2c00000000000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x9a070b2cccb0c0c00000000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(3,7),(4,7),none⟩, ChessDefenseAdvance.packed 0x90a700b9cccb0c2c00000000000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a700b2cccb0c0c00000000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(3,7),(3,6),none⟩, ChessDefenseAdvance.packed 0x90a000b9cccb7c2c00000000000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a000b2cccb7c0c00000000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(1,7),(3,6),none⟩, ChessDefenseAdvance.packed 0x90a07009cccbbc2c00000000000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a07002cccbbc0c00000000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(1,7),(2,5),none⟩, ChessDefenseAdvance.packed 0x90a07009cccb0c2c00000b00000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a07002cccb0c0c00000b00000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(1,7),(0,5),none⟩, ChessDefenseAdvance.packed 0x90a07009cccb0c2c0000000b000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a07002cccb0c0c0000000b000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(4,6),(6,7),none⟩, ChessDefenseAdvance.packed 0x9ba070b9ccc00c2c00000000000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x9ba070b2ccc00c0c00000000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(4,6),(2,7),none⟩, ChessDefenseAdvance.packed 0x90a07bb9ccc00c2c00000000000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a07bb2ccc00c0c00000000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(4,6),(6,5),none⟩, ChessDefenseAdvance.packed 0x90a070b9ccc00c2c0b000000000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b2ccc00c0c0b000000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(4,6),(2,5),none⟩, ChessDefenseAdvance.packed 0x90a070b9ccc00c2c00000b00000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b2ccc00c0c00000b00000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(4,6),(5,4),none⟩, ChessDefenseAdvance.packed 0x90a070b9ccc00c2c0000000000bc000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b2ccc00c0c0000000000bc000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(4,6),(3,4),none⟩, ChessDefenseAdvance.packed 0x90a070b9ccc00c2c00000000000cb00000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b2ccc00c0c00000000000cb00000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(7,6),(7,5),none⟩, ChessDefenseAdvance.packed 0x90a070b90ccb0c2cc0000000000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b20ccb0c0cc0000000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(6,6),(6,5),none⟩, ChessDefenseAdvance.packed 0x90a070b9c0cb0c2c0c000000000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b2c0cb0c0c0c000000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(5,6),(5,5),none⟩, ChessDefenseAdvance.packed 0x90a070b9cc0b0c2c00c00000000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b2cc0b0c0c00c00000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(2,6),(2,5),none⟩, ChessDefenseAdvance.packed 0x90a070b9cccb002c00000c00000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b2cccb000c00000c00000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(0,6),(0,5),none⟩, ChessDefenseAdvance.packed 0x90a070b9cccb0c200000000c000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b2cccb0c000000000c000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(4,4),(4,3),none⟩, ChessDefenseAdvance.packed 0x90a070b9cccb0c2c0000000000000000000c0000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b2cccb0c0c0000000000000000000c0000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(7,6),(7,4),none⟩, ChessDefenseAdvance.packed 0x90a070b90ccb0c2c00000000c00c000000000000000000006060566635410403 .white true false true false (some (7,5)), ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b20ccb0c0c00000000c00c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(6,6),(6,4),none⟩, ChessDefenseAdvance.packed 0x90a070b9c0cb0c2c000000000c0c000000000000000000006060566635410403 .white true false true false (some (6,5)), ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b2c0cb0c0c000000000c0c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(5,6),(5,4),none⟩, ChessDefenseAdvance.packed 0x90a070b9cc0b0c2c0000000000cc000000000000000000006060566635410403 .white true false true false (some (5,5)), ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b2cc0b0c0c0000000000cc000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(2,6),(2,4),none⟩, ChessDefenseAdvance.packed 0x90a070b9cccb002c00000000000c0c0000000000000000006060566635410403 .white true false true false (some (2,5)), ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b2cccb000c00000000000c0c0000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(0,6),(0,4),none⟩, ChessDefenseAdvance.packed 0x90a070b9cccb0c2000000000000c000c00000000000000006060566635410403 .white true false true false (some (0,5)), ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b2cccb0c0000000000000c000c00000000000000006060566635410403 .black true false true false none⟩]
+theorem clean_g8e7 : InTwo (play p15 ⟨(6,7),(4,6),none⟩) := by
+  have pos : play p15 ⟨(6,7),(4,6),none⟩ = q_g8e7 := ChessSafetyGraph.posEq_sound (by decide)
+  rw [pos]
+  apply witnessed (a := ⟨(1,4),(1,6),none⟩) (q := t_g8e7) (sample := ⟨(7,7),(6,7),none⟩)
+    rows_g8e7 (by decide) (ChessSafetyGraph.posEq_sound (by decide)) (by decide) (by decide)
+  decide
+private def q_g8h6 := ChessDefenseAdvance.packed 0x90a070b9ccc00c0cb0000000000c002000000000000000006060566635410403 .white true false true false none
+private def t_g8h6 := ChessDefenseAdvance.packed 0x90a070b9ccc00c0cb0000000000c200000000000000000006060566635410403 .black true false true false none
+private def rows_g8h6 : List Row := [
+  ⟨⟨(3,7),(4,7),none⟩, ChessDefenseAdvance.packed 0x90a700b9ccc00c0cb0000000000c200000000000000000006060566635410403 .white true false true false none, ⟨(3,4),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a700b2ccc00c0cb0000000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(3,7),(2,7),none⟩, ChessDefenseAdvance.packed 0x90a007b9ccc00c0cb0000000000c200000000000000000006060566635410403 .white true false true false none, ⟨(3,4),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a007b2ccc00c0cb0000000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(3,7),(4,6),none⟩, ChessDefenseAdvance.packed 0x90a000b9ccc70c0cb0000000000c200000000000000000006060566635410403 .white true false true false none, ⟨(3,4),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a000b2ccc70c0cb0000000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(5,7),(3,5),none⟩, ChessDefenseAdvance.packed 0x900070b9ccc00c0cb000a000000c200000000000000000006060566635410403 .white true false true false none, ⟨(3,4),(0,7),none⟩, ChessDefenseAdvance.packed 0x900070b2ccc00c0cb000a000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(1,7),(3,6),none⟩, ChessDefenseAdvance.packed 0x90a07009ccc0bc0cb0000000000c200000000000000000006060566635410403 .white true false true false none, ⟨(3,4),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a07002ccc0bc0cb0000000000c000000000000000000006060566635410403 .black true false true false none⟩]
+theorem clean_g8h6 : InTwo (play p15 ⟨(6,7),(7,5),none⟩) := by
+  have pos : play p15 ⟨(6,7),(7,5),none⟩ = q_g8h6 := ChessSafetyGraph.posEq_sound (by decide)
+  rw [pos]
+  apply witnessed (a := ⟨(1,4),(3,4),none⟩) (q := t_g8h6) (sample := ⟨(3,7),(4,7),none⟩)
+    rows_g8h6 (by decide) (ChessSafetyGraph.posEq_sound (by decide)) (by decide) (by decide)
+  decide
+private def q_g8f6 := ChessDefenseAdvance.packed 0x90a070b9ccc00c0c00b00000000c002000000000000000006060566635410403 .white true false true false none
+private def t_g8f6 := ChessDefenseAdvance.packed 0x90a070b9ccc00c2c00b00000000c000000000000000000006060566635410403 .black true false true false none
+private def rows_g8f6 : List Row := [
+  ⟨⟨(7,7),(6,7),none⟩, ChessDefenseAdvance.packed 0x9a070b9ccc00c2c00b00000000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x9a070b2ccc00c0c00b00000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(5,7),(4,6),none⟩, ChessDefenseAdvance.packed 0x900070b9ccca0c2c00b00000000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x900070b2ccca0c0c00b00000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(5,7),(3,5),none⟩, ChessDefenseAdvance.packed 0x900070b9ccc00c2c00b0a000000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x900070b2ccc00c0c00b0a000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(5,7),(2,4),none⟩, ChessDefenseAdvance.packed 0x900070b9ccc00c2c00b00000000c0a0000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x900070b2ccc00c0c00b00000000c0a0000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(5,7),(1,3),none⟩, ChessDefenseAdvance.packed 0x900070b9ccc00c2c00b00000000c0000000000a0000000006060566635410403 .white true false true false none, ⟨(1,6),(1,3),none⟩, ChessDefenseAdvance.packed 0x900070b9ccc00c0c00b00000000c000000000020000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(5,7),(0,2),none⟩, ChessDefenseAdvance.packed 0x900070b9ccc00c2c00b00000000c0000000000000000000a6060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x900070b2ccc00c0c00b00000000c0000000000000000000a6060566635410403 .black true false true false none⟩,
+  ⟨⟨(3,7),(4,7),none⟩, ChessDefenseAdvance.packed 0x90a700b9ccc00c2c00b00000000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a700b2ccc00c0c00b00000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(3,7),(4,6),none⟩, ChessDefenseAdvance.packed 0x90a000b9ccc70c2c00b00000000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a000b2ccc70c0c00b00000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(3,7),(3,6),none⟩, ChessDefenseAdvance.packed 0x90a000b9ccc07c2c00b00000000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a000b2ccc07c0c00b00000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(1,7),(3,6),none⟩, ChessDefenseAdvance.packed 0x90a07009ccc0bc2c00b00000000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a07002ccc0bc0c00b00000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(1,7),(2,5),none⟩, ChessDefenseAdvance.packed 0x90a07009ccc00c2c00b00b00000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a07002ccc00c0c00b00b00000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(1,7),(0,5),none⟩, ChessDefenseAdvance.packed 0x90a07009ccc00c2c00b0000b000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a07002ccc00c0c00b0000b000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(5,5),(6,7),none⟩, ChessDefenseAdvance.packed 0x9ba070b9ccc00c2c00000000000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x9ba070b2ccc00c0c00000000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(5,5),(4,7),none⟩, ChessDefenseAdvance.packed 0x90ab70b9ccc00c2c00000000000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90ab70b2ccc00c0c00000000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(5,5),(3,6),none⟩, ChessDefenseAdvance.packed 0x90a070b9ccc0bc2c00000000000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b2ccc0bc0c00000000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(5,5),(7,4),none⟩, ChessDefenseAdvance.packed 0x90a070b9ccc00c2c00000000b00c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b2ccc00c0c00000000b00c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(5,5),(3,4),none⟩, ChessDefenseAdvance.packed 0x90a070b9ccc00c2c00000000000cb00000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b2ccc00c0c00000000000cb00000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(5,5),(6,3),none⟩, ChessDefenseAdvance.packed 0x90a070b9ccc00c2c00000000000c00000b000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b2ccc00c0c00000000000c00000b000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(5,5),(4,3),none⟩, ChessDefenseAdvance.packed 0x90a070b9ccc00c2c00000000000c0000000b0000000000006060566635410403 .white true false true false none, ⟨(1,6),(4,3),none⟩, ChessDefenseAdvance.packed 0x90a070b9ccc00c0c00000000000c000000020000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(7,6),(7,5),none⟩, ChessDefenseAdvance.packed 0x90a070b90cc00c2cc0b00000000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b20cc00c0cc0b00000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(6,6),(6,5),none⟩, ChessDefenseAdvance.packed 0x90a070b9c0c00c2c0cb00000000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b2c0c00c0c0cb00000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(2,6),(2,5),none⟩, ChessDefenseAdvance.packed 0x90a070b9ccc0002c00b00c00000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b2ccc0000c00b00c00000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(0,6),(0,5),none⟩, ChessDefenseAdvance.packed 0x90a070b9ccc00c2000b0000c000c000000000000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b2ccc00c0000b0000c000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(4,4),(4,3),none⟩, ChessDefenseAdvance.packed 0x90a070b9ccc00c2c00b0000000000000000c0000000000006060566635410403 .white true false true false none, ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b2ccc00c0c00b0000000000000000c0000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(7,6),(7,4),none⟩, ChessDefenseAdvance.packed 0x90a070b90cc00c2c00b00000c00c000000000000000000006060566635410403 .white true false true false (some (7,5)), ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b20cc00c0c00b00000c00c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(6,6),(6,4),none⟩, ChessDefenseAdvance.packed 0x90a070b9c0c00c2c00b000000c0c000000000000000000006060566635410403 .white true false true false (some (6,5)), ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b2c0c00c0c00b000000c0c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(2,6),(2,4),none⟩, ChessDefenseAdvance.packed 0x90a070b9ccc0002c00b00000000c0c0000000000000000006060566635410403 .white true false true false (some (2,5)), ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b2ccc0000c00b00000000c0c0000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(0,6),(0,4),none⟩, ChessDefenseAdvance.packed 0x90a070b9ccc00c2000b00000000c000c00000000000000006060566635410403 .white true false true false (some (0,5)), ⟨(1,6),(0,7),none⟩, ChessDefenseAdvance.packed 0x90a070b2ccc00c0000b00000000c000c00000000000000006060566635410403 .black true false true false none⟩]
+theorem clean_g8f6 : InTwo (play p15 ⟨(6,7),(5,5),none⟩) := by
+  have pos : play p15 ⟨(6,7),(5,5),none⟩ = q_g8f6 := ChessSafetyGraph.posEq_sound (by decide)
+  rw [pos]
+  apply witnessed (a := ⟨(1,4),(1,6),none⟩) (q := t_g8f6) (sample := ⟨(7,7),(6,7),none⟩)
+    rows_g8f6 (by decide) (ChessSafetyGraph.posEq_sound (by decide)) (by decide) (by decide)
+  decide
+private def q_f8e7 := ChessDefenseAdvance.packed 0x9b0070b9ccca0c0c00000000000c002000000000000000006060566635410403 .white true false true false none
+private def t_f8e7 := ChessDefenseAdvance.packed 0x9b0070b9ccca0c0c00000000000c200000000000000000006060566635410403 .black true false true false none
+private def rows_f8e7 : List Row := [
+  ⟨⟨(3,7),(4,7),none⟩, ChessDefenseAdvance.packed 0x9b0700b9ccca0c0c00000000000c200000000000000000006060566635410403 .white true false true false none, ⟨(3,4),(0,7),none⟩, ChessDefenseAdvance.packed 0x9b0700b2ccca0c0c00000000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(3,7),(2,7),none⟩, ChessDefenseAdvance.packed 0x9b0007b9ccca0c0c00000000000c200000000000000000006060566635410403 .white true false true false none, ⟨(3,4),(0,7),none⟩, ChessDefenseAdvance.packed 0x9b0007b2ccca0c0c00000000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(1,7),(3,6),none⟩, ChessDefenseAdvance.packed 0x9b007009cccabc0c00000000000c200000000000000000006060566635410403 .white true false true false none, ⟨(3,4),(0,7),none⟩, ChessDefenseAdvance.packed 0x9b007002cccabc0c00000000000c000000000000000000006060566635410403 .black true false true false none⟩,
+  ⟨⟨(4,6),(3,5),none⟩, ChessDefenseAdvance.packed 0x9b0070b9ccc00c0c0000a000000c200000000000000000006060566635410403 .white true false true false none, ⟨(3,4),(0,7),none⟩, ChessDefenseAdvance.packed 0x9b0070b2ccc00c0c0000a000000c000000000000000000006060566635410403 .black true false true false none⟩]
+theorem clean_f8e7 : InTwo (play p15 ⟨(5,7),(4,6),none⟩) := by
+  have pos : play p15 ⟨(5,7),(4,6),none⟩ = q_f8e7 := ChessSafetyGraph.posEq_sound (by decide)
+  rw [pos]
+  apply witnessed (a := ⟨(1,4),(3,4),none⟩) (q := t_f8e7) (sample := ⟨(3,7),(4,7),none⟩)
+    rows_f8e7 (by decide) (ChessSafetyGraph.posEq_sound (by decide)) (by decide) (by decide)
+  decide
+end ChessCleanCases

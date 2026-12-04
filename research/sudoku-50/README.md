@@ -4,7 +4,7 @@ A labelled Sudoku puzzle is minimal if it has exactly one completion and erasing
 
 ## Verification
 
-To generate the eleven proof files from this repository, first run `python3 verify.py --solver /path/to/cadical`. With those files present, or after extracting the separate precomputed certificate archive, run `python3 verify.py` with Python 3.10 or later. The program regenerates eleven Boolean formulas, checks every proof from `proofs/` and recomputes the case split. No solver, package installation or network connection is needed. To regenerate the proofs, use `python3 verify.py --solver /path/to/cadical` with a CaDiCaL version supporting textual LRAT. The solver must return UNSAT for every formula. The Python checker then verifies each refutation from the generated clauses, using only unit propagation, clause deletion and derivation of the empty clause.
+Download [the certificate archive](sudoku_49_clue_certificate.zip?raw=1), extract it, and run `python3 verify.py` in the extracted directory with Python 3.10 or later. The program regenerates eleven Boolean formulas, checks every proof from `proofs/` and recomputes the case split. No solver, package installation or network connection is needed. To regenerate the proofs, use `python3 verify.py --solver /path/to/cadical` with a CaDiCaL version supporting textual LRAT. The solver must return UNSAT for every formula. The Python checker then verifies each refutation from the generated clauses, using only unit propagation, clause deletion and derivation of the empty clause.
 
 ## Incoming digits
 

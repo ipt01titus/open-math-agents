@@ -1,0 +1,269 @@
+{
+  "problem": "wp-first-move-advantage-in-chess",
+  "result": "bounded_only",
+  "full_problem_solved": false,
+  "official_acceptance_claimed": false,
+  "bound": {
+    "defender": "black",
+    "held_fuel": 9,
+    "plies": 8,
+    "last_white_move": 4
+  },
+  "lean": "4.33.1",
+  "flags": {
+    "autoImplicit": false,
+    "relaxedAutoImplicit": false,
+    "warningAsError": true
+  },
+  "opening_branches": 20,
+  "local_boolean_proofs": 445,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "base_commit": "d4bfd7b684a642ae1f9cdcecd90b70ef30368e42",
+  "baseline_source_blobs": [
+    {
+      "file": "ChessBareBoard.lean",
+      "sha": "667bb5f091f7e6bd5f8a17b16cc2cb69319b50db"
+    },
+    {
+      "file": "ChessBishopDraw.lean",
+      "sha": "32ea298353b8bef0644de46b405936c397241f04"
+    },
+    {
+      "file": "ChessBishopRetro.lean",
+      "sha": "fffab245fc4bda1b9d61bed3e00674aaec3d9bea"
+    },
+    {
+      "file": "ChessBlackKnightHold.lean",
+      "sha": "fa9085308e6f86f0244af4c571314374f0a54b9c"
+    },
+    {
+      "file": "ChessBlackOpeningPolicy.lean",
+      "sha": "a5f76bb2b75439be315df45d5a0f156bcc22e674"
+    },
+    {
+      "file": "ChessBlackShield.lean",
+      "sha": "0ff6955036242fb2bf5649ca949c2c7c2523d08e"
+    },
+    {
+      "file": "ChessBlackThreats.lean",
+      "sha": "05750ea91f1c34271e513e8e26ebef9a6628a5d9"
+    },
+    {
+      "file": "ChessClockAttack.lean",
+      "sha": "5818a33eca3132a88890d4b83570add44d368fda"
+    },
+    {
+      "file": "ChessClockBounded.lean",
+      "sha": "7c6adec3776f7113e95c85d36b487bcc561265c5"
+    },
+    {
+      "file": "ChessClockSame.lean",
+      "sha": "e357451776e01b2ced75a5806c93714c08765345"
+    },
+    {
+      "file": "ChessClockSearch.lean",
+      "sha": "dfd7febd56c86411d6c01bf890fe54ad48f4cef6"
+    },
+    {
+      "file": "ChessControlledWall.lean",
+      "sha": "5141f1ca610da37b43a03bebacf0798b005c3e6f"
+    },
+    {
+      "file": "ChessControlledWallCheck.lean",
+      "sha": "4efd4e3cf50d33054bb35c05877102d917912002"
+    },
+    {
+      "file": "ChessDrawSearch.lean",
+      "sha": "a532c33e070d1276598065f62074cd7716022994"
+    },
+    {
+      "file": "ChessGuardedLine.lean",
+      "sha": "8516bd4c6afaa18f807619dd858a834462fb04d6"
+    },
+    {
+      "file": "ChessHistorySearch.lean",
+      "sha": "d376dc42aea04f73327c7f27d5b00b2b0fd69519"
+    },
+    {
+      "file": "ChessKnightEndgameSearch.lean",
+      "sha": "706ba4d58508c76c1092e8073178ae4ab14c19bf"
+    },
+    {
+      "file": "ChessKnightExchangeCheck.lean",
+      "sha": "de0496378543eeae0005e6f94d992865edcc566c"
+    },
+    {
+      "file": "ChessPawnBarrierLimits.lean",
+      "sha": "de99548b92181319f7800dcc9de88db283e6da5a"
+    },
+    {
+      "file": "ChessPawnRoomCheck.lean",
+      "sha": "b9ab2e06809862a7c457ac42cb4c6afaeb6faf75"
+    },
+    {
+      "file": "ChessPawnRoomEntry.lean",
+      "sha": "089ab484c5b73a0c2724dcb45a8f296cc61aaf8c"
+    },
+    {
+      "file": "ChessPawnRoomExamples.lean",
+      "sha": "39461789243065b875b93505e98ccf6abbc0efb8"
+    },
+    {
+      "file": "ChessPawnRoomFrontier.lean",
+      "sha": "470445c77327254bd613a05ee18acad34ce7fccd"
+    },
+    {
+      "file": "ChessPawnRoomLine.lean",
+      "sha": "4c95c37b1338806f0a56b07d62dcbeedc4865602"
+    },
+    {
+      "file": "ChessPawnRoomReachable.lean",
+      "sha": "3c5c8a549813a241753c4ee31c122b2401538568"
+    },
+    {
+      "file": "ChessPawnRooms.lean",
+      "sha": "99460b5584ea1bb173c4cd6873be51c81b82d094"
+    },
+    {
+      "file": "ChessPawnWall.lean",
+      "sha": "4abba5b89f9b45a1aeb5fa038303ae84da78b3b1"
+    },
+    {
+      "file": "ChessQueenEndgameSearch.lean",
+      "sha": "ac046792d84cd9d9d3843dc10616ef38c6745edd"
+    },
+    {
+      "file": "ChessQueenExchangeCheck.lean",
+      "sha": "75774d16472b29803e7df0a7524d2e4287d1148e"
+    },
+    {
+      "file": "ChessReservedEndgameSearch.lean",
+      "sha": "c2688c2f3eec55f8c8bdfa3ceea93286c98adc1f"
+    },
+    {
+      "file": "ChessReservedObstruction.lean",
+      "sha": "69424277512b6bcea1e3e462f5f43431502d1f14"
+    },
+    {
+      "file": "ChessReservedWall.lean",
+      "sha": "21175abe01561b07b4106e22c7260a456b7d7d08"
+    },
+    {
+      "file": "ChessReservedWallCheck.lean",
+      "sha": "11c83842cfd0e46f7b02422c02bc2c652adfba70"
+    },
+    {
+      "file": "ChessSafetyGraph.lean",
+      "sha": "474f22d0d08d5944c862a27d1801b6b1b80923ad"
+    },
+    {
+      "file": "ChessSameMoves.lean",
+      "sha": "1b1277d3958d59a76d0b94e1b22c7e84b67fefb3"
+    },
+    {
+      "file": "ChessSealedPawns.lean",
+      "sha": "ba93925119367cd3e36255ec7cd35f92e840b8bd"
+    },
+    {
+      "file": "ChessSparseCandidates.lean",
+      "sha": "74e6a6b4d8f55cc1bf2d95e475d949fdbc3ff0d4"
+    },
+    {
+      "file": "ChessSparseWalls.lean",
+      "sha": "7e1909f22965453f662d66ae5b334cb7cd8cf5f6"
+    },
+    {
+      "file": "ChessStrategicDrawSearch.lean",
+      "sha": "b56ae0ef2d229c0bdb21013a3b797595908befd5"
+    },
+    {
+      "file": "ChessTacticalDraw.lean",
+      "sha": "743c97b936d13a5eac46d3e338ebc6360c6641c3"
+    },
+    {
+      "file": "ChessWallAvoidance.lean",
+      "sha": "f10959dd0eff2dd4182233c6f368fcab64b5208b"
+    },
+    {
+      "file": "ChessWhiteOpeningPolicy.lean",
+      "sha": "ef0bc162e1c0beec6fa900711e3b3403d08b3469"
+    }
+  ],
+  "lean_source_blobs": {
+    "ChessBlackThreatsF6.lean": "2a3c664e842edae6fc19c92a56bb36458e47edb0",
+    "ChessDefenseAdvance.lean": "9fefd008cb4a9aae8045d0c336ff6661946af26c",
+    "ChessDefenseAdvanceControls.lean": "54dfec26e88f03d465fb984a859354703dc718f7",
+    "ChessDefenseAdvanceRoot.lean": "474ce2455bb59bda955ed108beec0528d85a2edf",
+    "ChessDefenseAdvance00.lean": "239abf5a7f29d8a859520197777b318252eeb1b2",
+    "ChessDefenseAdvance01.lean": "3377924020f97093fce62b5b0654bbcc36364871",
+    "ChessDefenseAdvance02.lean": "c1a55f8b83c11b9e2d59bb88bf9390fedba6edd4",
+    "ChessDefenseAdvance03.lean": "c997f7edbf8f038606f1a57b6501b6d4fcfb99b6",
+    "ChessDefenseAdvance04.lean": "862710ff2f39cbe725121e5b9f4049d478989b42",
+    "ChessDefenseAdvance05.lean": "a7009d1dd07d15ae0fe7032d02094dba65582aa9",
+    "ChessDefenseAdvance06.lean": "4c4c3be989416b447ec942f8fb0953ba082550d9",
+    "ChessDefenseAdvance07.lean": "9f421fa9513c51c6224b93a62f0f41902fcc1d23",
+    "ChessDefenseAdvance08.lean": "3c0913e28845036d08bde575f97afbf3da74f52a",
+    "ChessDefenseAdvance09.lean": "19b112f390dbea0d231551376edad54ee7b6c482",
+    "ChessDefenseAdvance10.lean": "43ff3bc82e7477ede89297c7c322bcf4127c5a96",
+    "ChessDefenseAdvance11.lean": "3b5f11580075a56e91083022b05531cc566f3c7d",
+    "ChessDefenseAdvance12.lean": "b8fc3814b122d3d58f0a52cb0a77c45e63cbc791",
+    "ChessDefenseAdvance13.lean": "b4316817af7499ebbdeca0faebf475e4a35d7f68",
+    "ChessDefenseAdvance14.lean": "c3858c53f439d387646c37df4c6c70d364956374",
+    "ChessDefenseAdvance15.lean": "076eee88c3c44664aea7eab262f9fd99dc0f6a62",
+    "ChessDefenseAdvance16.lean": "c54394253ac7b3e6cb710d01860b836a7b1c3a7a",
+    "ChessDefenseAdvance17.lean": "05780f466fb1ad8040d3e544abf7c678db0e18bf",
+    "ChessDefenseAdvance18.lean": "bd5745e25fa0b5111c2d0ac4b03128f0d86f21b9",
+    "ChessDefenseAdvance19.lean": "01631a8cbd3972a0a1914d72215524861c59878b",
+    "ChessDefenseAdvanceData00.lean": "3c1570784fbdb609ade6c83888fb06b798ee0aac",
+    "ChessDefenseAdvanceData01.lean": "6ff5f79f39a89394532cebfa309cf5f08ac06ef9",
+    "ChessDefenseAdvanceData02.lean": "f9c815f58690ea0a7581eb7c406782663465b08f",
+    "ChessDefenseAdvanceData03.lean": "1efb445fdb4f0bb96f54840aa9b2ec6721f7e2f9",
+    "ChessDefenseAdvanceData04.lean": "8fa6f32eaa0efdcc902819e4f17a871861537531",
+    "ChessDefenseAdvanceData05.lean": "fabd52ce5c1b197972e5e9b896a4f365e36711b7",
+    "ChessDefenseAdvanceData06.lean": "2205320ac0d6a7186e50da88db681fc4a73f0a3b",
+    "ChessDefenseAdvanceData07.lean": "200ce1ac8d719b533df109409121c2b906d1bd2b",
+    "ChessDefenseAdvanceData08.lean": "d5d1357ebc90b217eec643397c2f52b883ccfc57",
+    "ChessDefenseAdvanceData09.lean": "d5e00733077b04ee7874b2d72f0ad2c3e1f21254",
+    "ChessDefenseAdvanceData10.lean": "02c3a50fa972a5f1de3c2fb1f25e8681dba1c7d9",
+    "ChessDefenseAdvanceData11.lean": "e7e971c8a8ae15ac3f516ae15561dd431b546555",
+    "ChessDefenseAdvanceData12.lean": "c63964aef0f95696bd89b1507424df3e63b7a583",
+    "ChessDefenseAdvanceData13.lean": "5a6289de8fb5315829be9838e8cab0fa1b058c0e",
+    "ChessDefenseAdvanceData14.lean": "a017b2a93bb03f7cc176719e0f7c92812d9f2dfb",
+    "ChessDefenseAdvanceData15.lean": "f844011f27d301e3d5d8c15498f180a6a8513e43",
+    "ChessDefenseAdvanceData16.lean": "daf7c74849660227ae7cf0254ff9f34380874285",
+    "ChessDefenseAdvanceData17.lean": "c0c43453fa03f5462238af2e566a8044aef3f40b",
+    "ChessDefenseAdvanceData18.lean": "85837b949b04e75e1215c8991e9ac5a5969b970e",
+    "ChessDefenseAdvanceData19.lean": "dc9f23073f75e861da730ce8d6790a0e49d65185"
+  },
+  "root_axiom_reports": [
+    "'ChessDefenseAdvanceRoot.black_eight' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ChessDefenseAdvanceRoot.clock_test' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'ChessDefenseAdvanceRoot.all_first_children' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "independent_replay": {
+    "chess_version": "1.11.2",
+    "counts": {
+      "reply_d8c7": 3,
+      "reply_e7d6": 4,
+      "reply_e8d7": 4,
+      "reply_e8f7": 8,
+      "reply_f6h5": 4,
+      "reply_g7f6": 2,
+      "reply_h8g8": 11012,
+      "white_first": 20,
+      "white_fourth": 301170,
+      "white_second": 445,
+      "white_third": 11037
+    },
+    "seconds": 2.06
+  },
+  "model_label": {
+    "source": "owner supplied",
+    "value": "GPT-6.1"
+  },
+  "quota_consumption": null
+}

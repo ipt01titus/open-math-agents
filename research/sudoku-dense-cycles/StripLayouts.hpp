@@ -84,6 +84,13 @@ inline bool viable(const Nine& codes, const Layout& layout, const Three& holes) 
 
 class Layouts {
     std::unordered_map<std::uint64_t,bool> cache;
+    std::array<std::array<unsigned char,64>,6> box_permutations{};
+    static std::uint64_t sorted_key(Nine& codes) {
+        std::sort(codes.begin(),codes.end());
+        std::uint64_t key=0;
+        for (int code : codes) key=(key<<6)|code;
+        return key;
+    }
     void generate(int d, Layout& layout) {
         if (d==9) {
             all.push_back(layout);
@@ -105,20 +112,43 @@ class Layouts {
 public:
     std::vector<Layout> all;
     Layouts() {
+        Three order{0,1,2};
+        int index=0;
+        do {
+            for (int code=0; code<64; ++code)
+                for (int i=0; i<6; ++i) if (code&(1<<i))
+                    box_permutations[index][code]|=1u<<(order[i%3]+3*(i/3));
+            ++index;
+        } while (std::next_permutation(order.begin(),order.end()));
         Layout layout{};
         generate(0,layout);
         if (all.size()!=15680) throw std::logic_error("wrong number of strip layouts");
     }
     bool possible(Nine codes) {
-        std::sort(codes.begin(),codes.end());
-        std::uint64_t key=0;
-        for (int code : codes) key = (key<<6)|code;
+        auto key=sorted_key(codes);
         if (auto it=cache.find(key); it!=cache.end()) return it->second;
+        // Reordering a strip's three boxes preserves existence of a layout.
+        // Look up the original key first, so repeated queries need no remap.
+        auto canonical=key;
+        Nine best=codes;
+        for (int p=1; p<6; ++p) {
+            Nine image;
+            for (int d=0; d<9; ++d) image[d]=box_permutations[p][codes[d]];
+            auto k=sorted_key(image);
+            if (k<canonical) { canonical=k; best=image; }
+        }
+        if (auto it=cache.find(canonical); it!=cache.end()) {
+            bool exists=it->second;
+            cache.emplace(key,exists);
+            return exists;
+        }
+        codes=best;
         Three holes{};
         for (int d=0; d<9; ++d) for (int s=0; s<3; ++s) if (codes[d]&(1<<s)) holes[s]|=1<<d;
         bool exists = std::any_of(all.begin(),all.end(),[&](const Layout& layout) {
             return viable(codes,layout,holes);
         });
+        cache.emplace(canonical,exists);
         cache.emplace(key,exists);
         return exists;
     }

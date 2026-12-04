@@ -4,6 +4,8 @@ A minimal puzzle has a unique completion and loses uniqueness whenever one of it
 
 **No minimal puzzle has 48 or 49 givens.** Combined with the preceding exclusion of 50 or more, every minimal 9×9 Sudoku has **at most 47 givens**. The exact largest possible number remains open in this argument. The published example with 40 givens at the end of this note provides a positive control.
 
+The [47-clue follow-up](layer47.md) excludes two digit-count profiles and gives rigorous upper bounds for the whole 47-clue layer and for three further profiles. The [companion lower-bound proof](../sudoku-forcing/README.md) applies to every completed grid.
+
 | Number of givens | Distinct mask tuples after separate strip tests | Each of the nine intersections admits a pair | All six strips have a simultaneous assignment |
 | ---: | ---: | ---: | ---: |
 | 49 | 0 | 0 | 0 |

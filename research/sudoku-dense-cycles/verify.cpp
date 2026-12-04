@@ -1,131 +1,5 @@
 // Enumerate hole-mask tuples of the requested clue count, up to symmetry.
-#include "StripLayouts.hpp"
-#include <set>
-#include <fstream>
-#include <numeric>
-#include "BoxCycles.hpp"
-#include "SmallCapacities.hpp"
-#include <algorithm>
-#include <array>
-#include <bit>
-#include <cstdint>
-#include <iostream>
-#include <stdexcept>
-#include <string>
-#include <map>
-#include <utility>
-#include <vector>
-
-using Mask = unsigned;
-using Wide = unsigned __int128;
-
-constexpr Mask full = 511;
-using Nine = std::array<int, 9>;
-
-
-int size(Mask m) { return std::popcount(m); }
-bool contains(Mask m, int i) { return (m & (1u << i)) != 0; }
-
-Mask representative(Mask mask) {
-    std::array<int, 3> bands{0, 1, 2};
-    std::vector<Mask> images;
-    do {
-        std::array<int, 3> stacks{0, 1, 2};
-        do {
-            auto image = [&](Mask m, bool transpose) {
-                Mask result = 0;
-                for (int b = 0; b < 9; ++b) if (contains(m,b)) {
-                    int r = bands[b/3], c = stacks[b%3];
-                    result |= 1u << (transpose ? 3*c+r : 3*r+c);
-                }
-                return result;
-            };
-            for (bool transpose : {false,true})
-                images.push_back(image(mask,transpose));
-        } while (std::next_permutation(stacks.begin(), stacks.end()));
-    } while (std::next_permutation(bands.begin(), bands.end()));
-    return *std::min_element(images.begin(),images.end());
-}
-
-struct Shape {
-    Mask holes = 0, representative = 0;
-    int clues = 0, capacity = 0;
-    // Nine independent byte counters. Each coordinate sum is at most 81.
-    Wide rectangle_area = 0;
-    Mask mobile = 0;
-    Nine key{}, signature{};
-    std::array<unsigned,9> modes{};
-    std::array<signed char, 512> balance{};
-};
-
-using ShapeGroups = std::array<std::vector<Shape>, 7>;
-
-ShapeGroups make_shapes() {
-    std::map<Mask,int> small;
-    ShapeGroups groups;
-    for (Mask holes = 0; holes <= full; ++holes) {
-        std::array<int, 3> rows{}, columns{};
-        for (int j = 0; j < 3; ++j) {
-            rows[j] = size(holes & (7u << (3*j)));
-            columns[j] = size(holes & (73u << j));
-        }
-        if (std::ranges::min(rows) == 0 && std::ranges::min(columns) == 0) continue;
-        Shape s;
-        s.holes = holes;
-        s.clues = 9-size(holes);
-        const auto shape_rep=representative(holes);
-        s.representative=shape_rep;
-        Nine extra{};
-        int edges = 0;
-        for (int b = 0; b < 9; ++b) {
-            Wide unit = Wide(1) << (8*b);
-            int r = rows[b/3], c = columns[b%3];
-            bool hole = contains(holes,b);
-            int kind;
-            using namespace box_cycles;
-            if (hole) {
-                if (r==1 && c==1) kind = hole_fixed;
-                else if (r==1) kind = hole_row;
-                else if (c==1) kind = hole_column;
-                else kind = hole_any;
-                if (kind != hole_fixed) s.mobile |= 1u<<b;
-                s.rectangle_area += (r*c)*unit;
-                extra[b] = r*c-1;
-                edges += extra[b];
-            } else {
-                if (r==0) kind = clue_row;
-                else if (c==0) kind = clue_column;
-                else kind = clue_any;
-            }
-            s.key[b] = decimal_place[kind];
-            s.modes[b] = mode_bit({kind,r+!hole,c+!hole});
-        }
-        for (int u=0; u<6; ++u) s.signature[u]=strip_layouts::signature(holes,u%3,u>=3);
-        for (int t = 0; t <= edges; ++t) {
-            int n = std::min(t, size(holes));
-            int pairs = n*n-std::max(0, 2*n-size(holes));
-            s.capacity = std::max(s.capacity, std::min(edges-t, pairs));
-        }
-        if (!small.contains(shape_rep)) small[shape_rep] = small_capacity(shape_rep);
-        if (small[shape_rep]>=0) s.capacity = std::min(s.capacity,small[shape_rep]);
-        // Three LRAT-verified bounds replayable from the linked prior supplement.
-        if (shape_rep == 63) s.capacity = std::min(s.capacity,21);
-        if (shape_rep == 127) s.capacity = std::min(s.capacity,27);
-        if (shape_rep == 239) s.capacity = std::min(s.capacity,25);
-        for (Mask subset = 0; subset <= full; ++subset) {
-            int supply = 0;
-            for (int b = 0; b < 9; ++b) if (contains(subset,b)) supply += extra[b];
-            s.balance[subset] = std::min(s.capacity, supply)-size(subset & ~holes);
-        }
-        groups[s.clues].push_back(s);
-    }
-    for (auto &group : groups) {
-        std::sort(group.begin(), group.end(), [](const Shape &a, const Shape &b) {
-            return a.capacity != b.capacity ? a.capacity > b.capacity : a.holes < b.holes;
-        });
-    }
-    return groups;
-}
+#include "MaskShapes.hpp"
 
 struct Symmetries {
     std::vector<std::array<unsigned short,512>> maps;
@@ -206,6 +80,20 @@ class Enumeration {
     bool stripes_possible() const {
         // The two six-clue stripe targets in one transverse strip have
         // different original digits. Both must be mobile holes in their boxes.
+        if (profile[0]==0) {
+            // The absent digit is mobile in every box. Only a second
+            // candidate somewhere in each pair of targets is still needed.
+            Mask extra=0;
+            for (int d=1; d<9; ++d) extra|=selected[d]->mobile;
+            for (const auto* s : selected) if (s->representative==7) {
+                bool horizontal=s->holes==7 || s->holes==56 || s->holes==448;
+                for (int i=0; i<3; ++i) {
+                    Mask strip=horizontal ? (73u<<i) : (7u<<(3*i));
+                    if (!(extra&strip&~s->holes)) return false;
+                }
+            }
+            return true;
+        }
         std::array<Mask,9> mobile{};
         for (int d=0; d<9; ++d) for (int b=0; b<9; ++b)
             if (contains(selected[d]->mobile,b)) mobile[b]|=1u<<d;
@@ -233,7 +121,9 @@ class Enumeration {
             flags[b]|=s->modes[b];
         }
         for (int b=0; b<9; ++b) if (boxes.impossible[keys[b]] & (1024|flags[b])) return;
-        for (int start=0; start<512; start+=32) {
+        // An absent digit has capacity 63 and eight eligible incoming cells
+        // in every box. It alone covers every subset demand in these layers.
+        for (int start=0; profile[0]!=0 && start<512; start+=32) {
             std::array<short,32> balance{};
             for (const auto* s : selected)
                 for (int j=0; j<32; ++j) balance[j]+=s->balance[start+j];
@@ -297,8 +187,8 @@ public:
     }
 };
 int main(int argc,char** argv) {
-    if ((argc!=2 && argc!=3) || (std::string(argv[1])!="48" && std::string(argv[1])!="49"))
-        throw std::invalid_argument("usage: verify 48|49 [nine-digit-profile]");
+    if ((argc!=2 && argc!=3) || (std::string(argv[1])!="47" && std::string(argv[1])!="48" && std::string(argv[1])!="49"))
+        throw std::invalid_argument("usage: verify 47|48|49 [nine-digit-profile]");
     std::string filter=argc==3 ? argv[2] : "";
     if (argc==3 && (filter.size()!=9 || !std::is_sorted(filter.begin(),filter.end()) ||
         std::any_of(filter.begin(),filter.end(),[](char c){ return c<'0' || c>'6'; }) ||

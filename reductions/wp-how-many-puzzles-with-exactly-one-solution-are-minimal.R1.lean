@@ -35,13 +35,13 @@ violate uniqueness. See the project note for the cumulative totals. -/
 def H2 : Prop :=
   Nat.card {p : Puzzle // IsMinimal p ∧ Nat.card {x : Cell // p x ≠ none} ≤ 20} ≤ 175 * 10 ^ 33
 
-/-- Only two small intermediate layers and the dense layers through fifty-four remain. -/
+/-- Only two small intermediate layers and the dense layers through fifty remain. -/
 def H3 : Prop :=
   let Normal := {p : Puzzle // IsMinimal p ∧
     ∃ g, IsSolution p g ∧ ∀ j : Digit, g (0, j) = j}
   let rest := Nat.card {p : Normal //
     let k := Nat.card {x : Cell // p.val x ≠ none}
-    k ∈ Set.Icc 21 22 ∨ k ∈ Set.Icc 31 54}
+    k ∈ Set.Icc 21 22 ∨ k ∈ Set.Icc 31 50}
   362880 * rest ≤ 25 * 10 ^ 33
 
 lemma relabel_solution (e : Equiv.Perm Digit) {p : Puzzle} {g : Grid}
@@ -267,6 +267,249 @@ lemma minimal_clues_le_fifty_four (p : Puzzle) (hp : IsMinimal p) :
   have hb := Fintype.card_le_of_injective F inj
   have hall := Fintype.card_subtype_compl (fun x : Cell => p x = none)
   simp [Nat.card_eq_fintype_card, Fintype.card_prod, Fintype.card_fin] at hb hall ⊢
+  omega
+
+/-- A replacement arc is accompanied by a free arc entering its first
+vertex and a free arc leaving its second vertex. When only three original
+occurrences are blank this allows at most three replacement arcs. -/
+lemma replacement_arc_budget (H : Finset Digit) (W O : Finset Cell)
+    (hlo : 3 ≤ H.card) (hhi : H.card ≤ 6)
+    (hw : W ⊆ H.offDiag) (ho : O ⊆ H.offDiag) (hd : Disjoint W O)
+    (path : ∀ x ∈ W, x.1 ∈ O.image Prod.snd ∧ x.2 ∈ O.image Prod.fst) :
+    3 * W.card + 60 ≤ 23 * H.card := by
+  classical
+  let A := O.image Prod.snd
+  let B := O.image Prod.fst
+  have ha : A ⊆ H := by
+    intro i hi
+    obtain ⟨z,hz,rfl⟩ := Finset.mem_image.mp hi
+    exact (Finset.mem_offDiag.mp (ho hz)).2.1
+  have hb : B ⊆ H := by
+    intro i hi
+    obtain ⟨z,hz,rfl⟩ := Finset.mem_image.mp hi
+    exact (Finset.mem_offDiag.mp (ho hz)).1
+  have free := Finset.card_le_card (Finset.union_subset hw ho)
+  rw [Finset.card_union_of_disjoint hd, Finset.offDiag_card] at free
+  have ac : A.card ≤ O.card := Finset.card_image_le
+  have bc : B.card ≤ O.card := Finset.card_image_le
+  have sub : W ∪ (A ∩ B).diag ⊆ A ×ˢ B := by
+    intro x hx
+    rcases Finset.mem_union.mp hx with hx | hx
+    · exact Finset.mem_product.mpr (path x hx)
+    · obtain ⟨hi, he⟩ := Finset.mem_diag.mp hx
+      exact Finset.mem_product.mpr ⟨(Finset.mem_inter.mp hi).1, he ▸ (Finset.mem_inter.mp hi).2⟩
+  have dis : Disjoint W (A ∩ B).diag := Finset.disjoint_left.mpr (fun x hx hh =>
+    (Finset.mem_offDiag.mp (hw hx)).2.2 (Finset.mem_diag.mp hh).2)
+  have size := Finset.card_le_card sub
+  rw [Finset.card_union_of_disjoint dis, Finset.diag_card, Finset.card_product] at size
+  have ov := Finset.card_union_add_card_inter A B
+  have un := Finset.card_le_card (Finset.union_subset ha hb)
+  have small (t : ℕ) (ht : O.card ≤ t) : W.card ≤ t*t :=
+    (Nat.le_add_right _ _).trans (size.trans (Nat.mul_le_mul (ac.trans ht) (bc.trans ht)))
+  rcases (show H.card = 3 ∨ H.card = 4 ∨ H.card = 5 ∨ H.card = 6 by omega)
+    with hh | hh | hh | hh <;> rw [hh] at free ⊢
+  · have w : W.card ≤ 3 := by
+      by_contra! h
+      have t : O.card ≤ 2 := by omega
+      have aa : A.card ≤ 2 := ac.trans t
+      have bb : B.card ≤ 2 := bc.trans t
+      by_cases a : A.card ≤ 1
+      · have := Nat.mul_le_mul a bb
+        omega
+      by_cases b : B.card ≤ 1
+      · have := Nat.mul_le_mul aa b
+        omega
+      have ae : A.card = 2 := by omega
+      have be : B.card = 2 := by omega
+      rw [ae,be] at size
+      omega
+    omega
+  · by_cases h : O.card ≤ 2
+    · have := small 2 h; omega
+    · omega
+  · by_cases h : O.card ≤ 2
+    · have := small 2 h; omega
+    · omega
+  · by_cases h : O.card ≤ 3
+    · have := small 3 h; omega
+    · omega
+
+/-- In a valid grid the columns containing one specific digit form a
+permutation of the rows. -/
+lemma permutation_for_digit {g : Grid} (hg : IsValidGrid g) (d : Digit) :
+    ∃ e : Equiv.Perm Digit, ∀ (i j : Digit), g (i,j) = d ↔ e i = j := by
+  have ex (i : Digit) := digit_in_unit hg (fun j => (i,j))
+    (fun _ _ h => congrArg Prod.snd h) (fun _ _ => Or.inl rfl) d
+  choose col hc using ex
+  have inj : Function.Injective col := by
+    intro i j h
+    by_contra hn
+    exact hg (i,col i) (j,col j) (fun he => hn (congrArg Prod.fst he))
+      (Or.inr (Or.inl h)) ((hc i).trans (hc j).symm)
+  refine ⟨Equiv.ofBijective col ⟨inj,Finite.surjective_of_injective inj⟩, ?_⟩
+  intro i j
+  change g (i,j) = d ↔ col i = j
+  constructor
+  · intro h
+    by_contra hn
+    exact hg (i,col i) (i,j) (fun he => hn (congrArg Prod.snd he))
+      (Or.inl rfl) ((hc i).trans h.symm)
+  · rintro rfl
+    exact hc i
+
+/-- For a fixed incoming digit, normalize the columns so its original
+occurrences lie on the diagonal. Every nontrivial cycle in an alternative
+placement supplies the two free arcs needed by the counting lemma. -/
+lemma incoming_digit_budget {p : Puzzle} {g : Grid} (hg : IsSolution p g)
+    (d : Digit) (S : Finset Cell)
+    (hw : ∀ x ∈ S, p x ≠ none ∧ g x ≠ d ∧
+      ∃ h, IsSolution (eraseClue p x) h ∧ h x = d)
+    (D : Finset Cell) (hD : ∀ x, x ∈ D ↔ g x = d ∧ p x = none)
+    (hlo : 3 ≤ D.card) (hhi : D.card ≤ 6) :
+    3 * S.card + 60 ≤ 23 * D.card := by
+  classical
+  obtain ⟨e, he⟩ := permutation_for_digit hg.1 d
+  let H := Finset.univ.filter (fun i : Digit => p (i,e i) = none)
+  have hH (i : Digit) : i ∈ H ↔ p (i,e i) = none := by simp [H]
+  have diag (i : Digit) : g (i,e i) = d := (he _ _).mpr rfl
+  have eqD : H.image (fun i => (i,e i)) = D := by
+    ext x
+    constructor
+    · intro hx
+      obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp hx
+      exact (hD _).mpr ⟨diag _,(hH _).mp hi⟩
+    · intro hx
+      obtain ⟨hv,hp⟩ := (hD _).mp hx
+      have hh := (he x.1 x.2).mp hv
+      apply Finset.mem_image.mpr
+      exact ⟨x.1, (hH _).mpr (by simpa [hh] using hp), Prod.ext rfl hh⟩
+  have cardH : H.card = D.card := by
+    rw [← eqD, Finset.card_image_of_injective _ (fun _ _ h => congrArg Prod.fst h)]
+  let norm (x : Cell) : Cell := (x.1,e.symm x.2)
+  let undo (x : Cell) : Cell := (x.1,e x.2)
+  have back (x : Cell) : undo (norm x) = x := by simp [undo,norm]
+  let W := S.image norm
+  let O := H.offDiag.filter (fun z => p (undo z) = none)
+  have cardW : W.card = S.card := Finset.card_image_of_injective _ (fun x y h =>
+    (back x).symm.trans ((congrArg undo h).trans (back y)))
+  have raw (x : Cell) (hx : x ∈ S) :
+      norm x ∈ H.offDiag ∧ (norm x).1 ∈ O.image Prod.snd ∧ (norm x).2 ∈ O.image Prod.fst := by
+    obtain ⟨hc, hdiff, u, hu, ux⟩ := hw x hx
+    obtain ⟨f, hf⟩ := permutation_for_digit hu.1 d
+    let π := f.trans e.symm
+    let i := x.1
+    let j := e.symm x.2
+    have ij : π i = j := by
+      change e.symm (f x.1) = e.symm x.2
+      rw [(hf x.1 x.2).mp ux]
+    have ne : i ≠ j := by
+      intro h
+      apply hdiff ((he x.1 x.2).mpr ?_)
+      exact (e.symm_apply_eq.mp h.symm).symm
+    have diffblank (y : Cell) (hn : y ≠ x) (hd : u y ≠ g y) : p y = none := by
+      by_contra h
+      obtain ⟨v,hv⟩ := Option.ne_none_iff_exists'.mp h
+      have huv := hu.2 y v (by simpa [eraseClue, Function.update_of_ne hn] using hv)
+      exact hd (huv.trans (hg.2 y v hv).symm)
+    have moved (a : Digit) (ha : π a ≠ a) : a ∈ H := by
+      apply (hH _).mpr
+      apply diffblank
+      · intro same
+        exact hdiff (same ▸ diag a)
+      · intro same
+        have hfa := (hf a (e a)).mp (same.trans (diag a))
+        apply ha
+        change e.symm (f a) = a
+        simp [hfa]
+    have off (a : Digit) (ha : π a ≠ a) : (a,π a) ∈ H.offDiag :=
+      Finset.mem_offDiag.mpr ⟨moved a ha, moved (π a) (fun h => ha (π.injective h)), Ne.symm ha⟩
+    have edge (a : Digit) (ha : π a ≠ a) (hna : a ≠ i) : (a,π a) ∈ O := by
+      apply Finset.mem_filter.mpr
+      refine ⟨off a ha, diffblank _ (fun h => hna (congrArg Prod.fst h)) ?_⟩
+      have hh : e (π a) = f a := e.apply_symm_apply _
+      have hv : u (a,e (π a)) = d := (hf _ _).mpr hh.symm
+      intro same
+      have orig : g (a,e (π a)) = d := same.symm.trans hv
+      exact ha (e.injective ((he a _).mp orig)).symm
+    have hi : π i ≠ i := ij ▸ ne.symm
+    have hj : π j ≠ j := fun h => ne (π.injective (ij.trans h.symm))
+    have pred : π.symm i ≠ i := fun h => hi (by simpa [h] using (π.apply_symm_apply i))
+    have mp : π (π.symm i) ≠ π.symm i := by simpa using pred.symm
+    have hxoff : norm x ∈ H.offDiag := by
+      change (i,j) ∈ H.offDiag
+      simpa only [ij] using off i hi
+    refine ⟨hxoff, ?_, ?_⟩
+    · exact Finset.mem_image.mpr ⟨_,edge (π.symm i) mp pred,π.apply_symm_apply i⟩
+    · exact Finset.mem_image.mpr ⟨_,edge j hj ne.symm,rfl⟩
+  have wsub : W ⊆ H.offDiag := by
+    intro x hx
+    obtain ⟨y,hy,rfl⟩ := Finset.mem_image.mp hx
+    exact (raw y hy).1
+  have sep : Disjoint W O := Finset.disjoint_left.mpr (by
+    intro x hx ho
+    obtain ⟨y,hy,rfl⟩ := Finset.mem_image.mp hx
+    exact (hw y hy).1 (by simpa only [back] using (Finset.mem_filter.mp ho).2))
+  have paths : ∀ x ∈ W, x.1 ∈ O.image Prod.snd ∧ x.2 ∈ O.image Prod.fst := by
+    intro x hx
+    obtain ⟨y,hy,rfl⟩ := Finset.mem_image.mp hx
+    exact (raw y hy).2
+  rw [← cardH, ← cardW]
+  exact replacement_arc_budget H W O (cardH ▸ hlo) (cardH ▸ hhi) wsub (Finset.filter_subset _ _) sep paths
+
+/-- A minimal grid has at most fifty clues. For a putative grid with at
+least 51 clues there are 3 to 6 blanks of each digit. Partition the clues
+by the incoming digit in one alternative completion of each deletion. -/
+lemma minimal_clues_le_fifty (p : Puzzle) (hp : IsMinimal p) :
+    Nat.card {x : Cell // p x ≠ none} ≤ 50 := by
+  classical
+  obtain ⟨g,hg,_⟩ := hp.1
+  let clues := Finset.univ.filter (fun x : Cell => p x ≠ none)
+  let blanks := Finset.univ.filter (fun x : Cell => p x = none)
+  have size : Nat.card {x : Cell // p x ≠ none} = clues.card := by
+    rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
+  rw [size]
+  by_contra! large
+  have full : clues.card + blanks.card = 81 := by
+    simpa [clues, blanks, Fintype.card_prod] using
+      (Finset.card_filter_add_card_filter_not (s := (Finset.univ : Finset Cell))
+        (fun x => p x ≠ none))
+  let D (d : Digit) := blanks.filter (fun x => g x = d)
+  have memD (d : Digit) (x : Cell) : x ∈ D d ↔ g x = d ∧ p x = none := by
+    simp [D,blanks,and_comm]
+  have sumD : blanks.card = ∑ d, (D d).card :=
+    Finset.card_eq_sum_card_fiberwise (f := g) (fun _ _ => Finset.mem_univ _)
+  have lo (d : Digit) : 3 ≤ (D d).card := by
+    have picks : ∃ f : Fin 3 → Cell, Function.Injective f ∧ ∀ i, f i ∈ D d := by
+      rcases missing_in_strips hp hg d with h | h <;> choose f hv hn hs using h <;>
+        exact ⟨f, fun i j he => Fin.ext (by rw [← hs i, he, hs j]),
+          fun i => (memD d _).mpr ⟨hv i,hn i⟩⟩
+    obtain ⟨f,hi,hm⟩ := picks
+    have sub : Finset.univ.image f ⊆ D d := by
+      intro x hx
+      obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hx
+      exact hm i
+    simpa [Finset.card_image_of_injective _ hi] using Finset.card_le_card sub
+  have hi (d : Digit) : (D d).card ≤ 6 := by
+    have rest := Finset.sum_le_sum (s := Finset.univ.erase d) (fun i _ => lo i)
+    have add := Finset.sum_erase_add (Finset.univ : Finset Digit) (fun e => (D e).card) (Finset.mem_univ d)
+    simp at rest
+    omega
+  let alt (x : Cell) : Grid := if h : p x ≠ none then (deletion_witness hp hg x h).choose else g
+  let incoming (x : Cell) := alt x x
+  let S (d : Digit) := clues.filter (fun x => incoming x = d)
+  have sumS : clues.card = ∑ d, (S d).card :=
+    Finset.card_eq_sum_card_fiberwise (f := incoming) (fun _ _ => Finset.mem_univ _)
+  have per (d : Digit) : 3 * (S d).card + 60 ≤ 23 * (D d).card := by
+    apply incoming_digit_budget hg d (S d) _ (D d) (memD d) (lo d) (hi d)
+    intro x hx
+    obtain ⟨hc,he⟩ := Finset.mem_filter.mp hx
+    have hcl := (Finset.mem_filter.mp hc).2
+    have good : IsSolution (eraseClue p x) (alt x) ∧ alt x x ≠ g x := by
+      simpa only [alt,dif_pos hcl] using (deletion_witness hp hg x hcl).choose_spec
+    exact ⟨hcl, fun h => good.2 (he.trans h.symm), alt x, good.1, he⟩
+  have all := Finset.sum_le_sum (s := (Finset.univ : Finset Digit)) (fun d _ => per d)
+  simp only [Finset.sum_add_distrib, ← Finset.mul_sum, ← sumS, ← sumD,
+    Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at all
   omega
 
 lemma free_moves_dvd {A M : Type} [Finite A] [Finite M] (act : M → A → A)
@@ -500,8 +743,8 @@ theorem main : H1 → H2 → H3 → type_of% @OMA.S_wp_how_many_puzzles_with_exa
   let k (p : Normal) := Nat.card {x : Cell // p.val x ≠ none}
   let central (p : Normal) := k p ∈ Set.Icc 23 30
   let low (p : Normal) := k p ≤ 20
-  let rest (p : Normal) := k p ∈ Set.Icc 21 22 ∨ k p ∈ Set.Icc 31 54
-  have cap (p : Normal) : k p ≤ 54 := minimal_clues_le_fifty_four _ p.property.1
+  let rest (p : Normal) := k p ∈ Set.Icc 21 22 ∨ k p ∈ Set.Icc 31 50
+  have cap (p : Normal) : k p ≤ 50 := minimal_clues_le_fifty _ p.property.1
   let Tail := {p : Normal // ¬ central p}
   have split := Nat.card_congr (Equiv.sumCompl central)
   have tail := Nat.card_congr (Equiv.sumCompl (fun p : Tail => low p.val))

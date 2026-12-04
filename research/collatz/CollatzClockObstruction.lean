@@ -2,6 +2,7 @@ import Mathlib.Data.Int.ModEq
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Linarith
 import Mathlib.Data.Nat.Factorization.Basic
 
 /-!
@@ -13,7 +14,11 @@ have disjoint orbit segments through H. The two clocks may differ.
 A second result rules out the direct affine meeting test of note 1316060
 at every pair of clocks on any arithmetic progression through a convergent
 one-odd input. The constructions concern proposed tests for convergence.
-They use no assumed convergence theorem.
+The continuation proves two positive residue-class transfers to the previous
+one-odd starter, and a quantitative obstruction to reaching *any* earlier
+terminal within a uniform clock bound. The Replay namespace provides exact
+natural-number arithmetic for the accompanying large positive examples.
+These results use no assumed convergence theorem.
 -/
 
 namespace CollatzClockObstruction
@@ -394,4 +399,461 @@ theorem eligible_family (r : ℕ) :
   have tail := one_odd_tail (6*r+3) 0 hp hpow
   exact ⟨hz, hres, tail.1, fun i j D hD => one_odd_no_cylinder (6*r+3) i j hz hp hpow hD⟩
 
+/-! ## Transfers between successive one-odd inputs
+
+Put k=6r+5. The upper partner of starter r is 2^k-1, which takes k
+odd shortcuts to 3^k-1. Compare that terminal with 3^(k-6)-1.
+An 18-step certificate suffices in two full exponent progressions.
+-/
+
+def reachesOne (x : ℤ) := ∃ t, orbit t x = 1
+
+private theorem after_reaches (t : ℕ) {x : ℤ} (h : reachesOne (orbit t x)) :
+    reachesOne x := by
+  obtain ⟨s, hs⟩ := h
+  exact ⟨t+s, by rw [orbit_add, hs]⟩
+
+private theorem one_stays_reachable (n : ℕ) : reachesOne (orbit n 1) := by
+  refine ⟨n, ?_⟩
+  rw [← orbit_add, show n+n=2*n by omega, (one_cycle n).1]
+
+private theorem reaches_after (t : ℕ) {x : ℤ} (h : reachesOne x) :
+    reachesOne (orbit t x) := by
+  obtain ⟨s, hs⟩ := h
+  by_cases hst : t ≤ s
+  · exact ⟨s-t, by rw [← orbit_add, Nat.add_sub_of_le hst, hs]⟩
+  · have eq : t = s+(t-s) := by omega
+    rw [eq, orbit_add, hs]
+    exact one_stays_reachable _
+
+theorem upper_endpoint (r : ℕ) :
+    orbit (6*r+5) (6*starter r+1) = (3:ℤ)^(6*r+5)-1 := by
+  have h := (starter_spec r).2.2
+  have he : 6*starter r+1 = (2:ℤ)^(6*r+5)*1-1 := by
+    rw [show 6*r+5=6*r+4+1 by omega, pow_succ, ← h]; ring
+  simpa [he] using odd_run (6*r+5) 1
+
+private theorem lift_pair (x : ℤ) (r s : ℤ) (h : x ≡ r [ZMOD 262144])
+    (b : ℤ) (hb : 729*(r+1)-1 = s+262144*b)
+    (he : orbit 18 r = orbit 18 s + 3^(odds 18 s)*b)
+    (hq : odds 18 r = odds 18 s+6) :
+    orbit 18 x = orbit 18 (729*(x+1)-1) := by
+  obtain ⟨v, hv⟩ := Int.modEq_iff_add_fac.mp h.symm
+  have hy : 729*(x+1)-1 = s+2^18*(b+729*v) := by rw [hv]; linear_combination hb
+  rw [hy, hv, show (262144:ℤ) = 2^18 by decide, lift_orbit, lift_orbit, he, hq, pow_add]
+  ring
+
+/-- Exponent bits are listed least significant first, so every intermediate
+residue in the two finite modular checks is small. -/
+private def exponent : List Bool → ℕ
+  | [] => 0
+  | bit::bs => 2 * exponent bs + (if bit then 1 else 0)
+
+private def residue : List Bool → ℤ
+  | [] => 1
+  | bit::bs => (residue bs ^ 2 * (if bit then 3 else 1)) % 262144
+
+private theorem residue_correct (bs : List Bool) :
+    (3:ℤ)^exponent bs ≡ residue bs [ZMOD 262144] := by
+  induction bs with
+  | nil => decide
+  | cons bit bs ih =>
+    rw [exponent, pow_add, Nat.mul_comm, pow_mul]
+    unfold residue
+    have h := (ih.pow 2).mul_right ((3:ℤ)^(if bit then 1 else 0))
+    cases bit <;> simpa [Int.ModEq] using h
+
+/-- r is the index of the *lower* starter in the pair (r,r+1). -/
+theorem successive_terminals (r : ℕ) (h : r%32768=16382 ∨ r%32768=22964) :
+    orbit 18 ((3:ℤ)^(6*r+5)-1) = orbit 18 ((3:ℤ)^(6*(r+1)+5)-1) := by
+  let k := 6*r+5
+  have next : (3:ℤ)^(6*(r+1)+5)-1 = 729*((3^k-1)+1)-1 := by
+    rw [show 6*(r+1)+5=k+6 by dsimp [k]; omega, pow_add]; ring
+  rw [next]
+  have period : (3:ℤ)^(6*32768) ≡ 1 [ZMOD 262144] := by
+    have h := (power_period 15).pow 3
+    rw [← pow_mul, one_pow] at h
+    exact h
+  have decomp : 6*r+5 = 6*(r%32768)+5+(6*32768)*(r/32768) := by omega
+  have phase : (3:ℤ)^(6*r+5)-1 ≡ 3^(6*(r%32768)+5)-1 [ZMOD 262144] := by
+    rw [decomp, pow_add, pow_mul]
+    simpa only [one_pow, mul_one] using (((period.pow (r/32768)).mul_left (3^(6*(r%32768)+5))).sub_right 1)
+  rcases h with h | h <;> rw [h] at phase
+  · exact lift_pair _ 7970 43690 (phase.trans (by
+      let bs := [true, false, false, true, true, true, true, true, true, true, true, true, true, true, true, false, true]
+      have hn : 6*16382+5 = exponent bs := by decide
+      rw [hn]
+      exact ((residue_correct bs).sub_right 1).trans (by decide))) 22 (by decide) (by decide) (by decide)
+  · exact lift_pair _ 47378 198426 (phase.trans (by
+      let bs := [true, false, true, true, true, true, false, false, false, true, false, true, true, false, false, false, false, true]
+      have hn : 6*22964+5 = exponent bs := by decide
+      rw [hn]
+      exact ((residue_correct bs).sub_right 1).trans (by decide))) 131 (by decide) (by decide) (by decide)
+
+theorem shorter_transfer (r : ℕ) (h : r%32768=16382 ∨ r%32768=22964) :
+    reachesOne (6*starter r+1) → reachesOne (6*starter (r+1)+1) := by
+  intro prev
+  have low := reaches_after (6*r+5) prev
+  rw [upper_endpoint] at low
+  have meet := reaches_after 18 low
+  rw [successive_terminals r h] at meet
+  apply after_reaches (6*(r+1)+5)
+  rw [upper_endpoint]
+  exact after_reaches 18 meet
+
+/-! ## No bounded search can meet every earlier ternary terminal
+
+Multiplying a rational input by a fixed odd denominator D changes the odd
+numerator step to (3n+D)/2. This gives an integral proof of the obstruction
+at the limiting exponent k=-1, while the conclusion is about positive inputs.
+-/
+private def scaledStep (D x : ℤ) := if x % 2 = 0 then x/2 else (3*x+D)/2
+
+private def scaled (D : ℤ) : ℕ → ℤ → ℤ
+  | 0, x => x
+  | t+1, x => scaled D t (scaledStep D x)
+
+private theorem scaled_add (D : ℤ) (i j : ℕ) (x : ℤ) :
+    scaled D (i+j) x = scaled D j (scaled D i x) := by
+  induction i generalizing x with
+  | zero => simp [scaled]
+  | succ i ih => simpa [Nat.succ_add, scaled] using ih (scaledStep D x)
+
+private theorem scaled_mul (D : ℤ) (hD : D%2=1) (t : ℕ) (x : ℤ) :
+    scaled D t (D*x) = D*orbit t x := by
+  induction t generalizing x with
+  | zero => rfl
+  | succ t ih =>
+    have h : scaledStep D (D*x) = D*step x := by
+      unfold scaledStep step
+      have hp : (D*x)%2 = x%2 := by rw [Int.mul_emod, hD]; simp
+      rw [hp]
+      split
+      · rename_i he
+        have hx : x = 2*(x/2) := by omega
+        conv_lhs => rw [hx]
+        rw [show D*(2*(x/2))=2*(D*(x/2)) by ring]; omega
+      · rename_i he
+        have hx : 3*x+1 = 2*((3*x+1)/2) := by omega
+        rw [show 3*(D*x)+D = 2*(D*((3*x+1)/2)) by
+          calc
+            _ = D*(3*x+1) := by ring
+            _ = D*(2*((3*x+1)/2)) := congrArg (D*·) hx
+            _ = _ := by ring]
+        omega
+    simpa [scaled, orbit, h] using ih (step x)
+
+private theorem scaled_mod (D : ℤ) (t : ℕ) {x y m : ℤ}
+    (h : x ≡ y [ZMOD 2^t*m]) : scaled D t x ≡ scaled D t y [ZMOD m] := by
+  induction t generalizing x y with
+  | zero => simpa [scaled] using h
+  | succ t ih =>
+    apply ih
+    obtain ⟨v,hv⟩ := Int.modEq_iff_add_fac.mp h
+    let w := 2^t*m*v
+    have hy : y = x+2*w := by rw [hv]; dsimp [w]; ring
+    have hp : y%2 = x%2 := by omega
+    unfold scaledStep
+    rw [hp]
+    split
+    · exact Int.modEq_iff_add_fac.mpr ⟨v, by change y/2 = x/2+w; omega⟩
+    · apply Int.modEq_iff_add_fac.mpr
+      refine ⟨3*v, ?_⟩
+      rw [show 3*y+D = (3*x+D)+2*(3*w) by rw [hy]; ring,
+        show 2^t*m*(3*v)=3*w by dsimp [w]; ring]
+      omega
+
+/-- After two steps the earlier reference is nonzero and lies above -D/3.
+Once in this region a negative even input stays negative on halving, and a
+negative odd input becomes positive. Thus zero is inaccessible. -/
+private theorem avoids_zero (D : ℤ) (hd : D%2=1) (hD : 9 ≤ D) (t : ℕ) :
+    scaled D t (1-D) ≠ 0 := by
+  have inv (n : ℕ) (x : ℤ) (hx : x ≠ 0 ∧ -D < 3*x) :
+      scaled D n x ≠ 0 := by
+    induction n generalizing x with
+    | zero => exact hx.1
+    | succ n ih =>
+      apply ih
+      unfold scaledStep
+      split <;> constructor <;> omega
+  have h1 : scaledStep D (1-D) = (1-D)/2 := by simp [scaledStep, show (1-D)%2=0 by omega]
+  match t with
+  | 0 => change 1-D ≠ 0; omega
+  | 1 => change scaledStep D (1-D) ≠ 0; rw [h1]; omega
+  | n+2 =>
+    change scaled D n (scaledStep D (scaledStep D (1-D))) ≠ 0
+    rw [h1]
+    apply inv
+    unfold scaledStep
+    split <;> constructor <;> omega
+
+private theorem ref_gap (D Q : ℤ) (hd : D%2=1) (hD : 9 ≤ D)
+    (hDQ : D=3*Q) (i j : ℕ) : scaled D i (-2*Q) ≠ scaled D j (1-D) := by
+  have two : scaled D 2 (-2*Q) = 0 := by
+    have hq : Q%2=1 := by omega
+    have hfirst : scaledStep D (-2*Q) = -Q := by unfold scaledStep; split <;> omega
+    change scaledStep D (scaledStep D (-2*Q)) = 0
+    rw [hfirst]; unfold scaledStep; split <;> omega
+  have fixed (n : ℕ) : scaled D n 0 = 0 := by induction n <;> simp_all [scaled, scaledStep]
+  intro meet
+  have eq := congrArg (scaled D 2) meet
+  rw [← scaled_add, Nat.add_comm i, scaled_add, two, fixed, ← scaled_add] at eq
+  exact avoids_zero D hd hD _ eq.symm
+
+private theorem scaled_bound (D : ℤ) (hD : 0 ≤ D) (t : ℕ) {x : ℤ}
+    (hx : -D ≤ x ∧ x ≤ D) :
+    -(2^t*D) ≤ scaled D t x ∧ scaled D t x ≤ 2^t*D := by
+  induction t with
+  | zero => simpa [scaled] using hx
+  | succ t ih =>
+    have ht : D ≤ 2^t*D := by
+      simpa using mul_le_mul_of_nonneg_right (one_le_pow₀ (by decide : (1:ℤ) ≤ 2) (n:=t)) hD
+    rw [scaled_add D t 1, pow_succ]
+    change -(2^t*2*D) ≤ scaledStep D (scaled D t x) ∧ scaledStep D (scaled D t x) ≤ 2^t*2*D
+    rw [show (2:ℤ)^t*2*D=2*(2^t*D) by ring]
+    unfold scaledStep; split <;> constructor <;> omega
+
+private theorem pos_bounds (t : ℕ) {x : ℤ} (hx : 0 < x) :
+    x ≤ 2^t*orbit t x ∧ orbit t x ≤ 2^t*x := by
+  induction t generalizing x with
+  | zero => simp [orbit]
+  | succ t ih =>
+    have hs : 0 < step x ∧ x ≤ 2*step x ∧ step x ≤ 2*x := by
+      unfold step; split <;> constructor <;> omega
+    obtain ⟨h1,h2⟩ := ih hs.1
+    change x ≤ 2^(t+1)*orbit t (step x) ∧ orbit t (step x) ≤ 2^(t+1)*x
+    constructor
+    · calc
+        _ ≤ 2*step x := hs.2.1
+        _ ≤ 2*(2^t*orbit t (step x)) := by gcongr
+        _ = _ := by ring
+    · calc
+        _ ≤ 2^t*step x := h2
+        _ ≤ 2^t*(2*x) := by gcongr; exact hs.2.2
+        _ = _ := by ring
+
+private theorem scaled_through (D : ℤ) (H t : ℕ) (ht : t ≤ H) {m x y : ℤ}
+    (h : x ≡ y [ZMOD 2^H*m]) : scaled D t x ≡ scaled D t y [ZMOD m] := by
+  apply scaled_mod
+  apply Int.ModEq.of_dvd _ h
+  refine ⟨2^(H-t), ?_⟩
+  conv_lhs => rw [show H=t+(H-t) by omega]
+  rw [pow_add]; ring
+
+/-- The comparison is with *every* smaller positive exponent e, using any two
+clocks up to H. It is enough that 3^(k+1) is 1 modulo 2^(4H+3). -/
+theorem all_earlier_separated (H k e i j : ℕ) (he : 0 < e) (hek : e < k)
+    (hi : i ≤ H) (hj : j ≤ H)
+    (hpow : (3:ℤ)^(k+1) ≡ 1 [ZMOD 2^(4*H+3)]) :
+    orbit i ((3:ℤ)^k-1) ≠ orbit j ((3:ℤ)^e-1) := by
+  intro meet
+  let N : ℤ := 2^H
+  let d := k-e
+  let Q : ℤ := 3^d
+  let D := 3*Q
+  let m := 8*N^3
+  have hn : 1 ≤ N := one_le_pow₀ (by decide) (n:=H)
+  have heq : e+d=k := by dsimp [d]; omega
+  have hQ : 3 ≤ Q := by
+    change (3:ℤ)^1 ≤ 3^d
+    apply pow_le_pow_right₀ (by decide)
+    dsimp [d]; omega
+  have hD : 9 ≤ D := by dsimp [D]; omega
+  have hd : D%2=1 := by
+    have h : (3:ℤ) ≡ 1 [ZMOD 2] := by decide
+    have := (h.mul (h.pow d))
+    simpa [D,Q,Int.ModEq] using this
+  have hiN : (2:ℤ)^i ≤ N := pow_le_pow_right₀ (by decide) hi
+  have hjN : (2:ℤ)^j ≤ N := pow_le_pow_right₀ (by decide) hj
+  have hpos (n : ℕ) (hn' : 0<n) : 0 < (3:ℤ)^n-1 := by
+    have := one_lt_pow₀ (by decide : (1:ℤ)<3) (by omega : n≠0)
+    omega
+  have lo := (pos_bounds i (hpos k (by omega))).1
+  have up := (pos_bounds j (hpos e he)).2
+  rw [meet] at lo
+  have hbase := (hpos e he).le
+  have size : (3:ℤ)^k-1 ≤ N^2*(3^e-1) := calc
+    _ ≤ 2^i*orbit j ((3:ℤ)^e-1) := lo
+    _ ≤ 2^i*(2^j*(3^e-1)) := by gcongr
+    _ ≤ N*(N*(3^e-1)) := by gcongr
+    _ = _ := by ring
+  have hk : (3:ℤ)^k = 3^e*Q := by rw [← heq, pow_add]
+  have hcap : Q ≤ N^2 := by
+    rw [hk] at size
+    by_contra! h
+    have hlt := mul_lt_mul_of_pos_left h (by positivity : 0 < (3:ℤ)^e)
+    have hnsq : 1 ≤ N^2 := one_le_pow₀ hn
+    linarith
+  have hm : 2*(N*D) < m := by
+    change 2*(N*(3*Q)) < 8*N^3
+    have h1 := mul_le_mul_of_nonneg_left hcap (by omega : 0 ≤ N)
+    have h2 : 0 < N^3 := pow_pos (by omega) _
+    nlinarith
+  have hp : (3:ℤ)^(k+1) ≡ 1 [ZMOD 2^H*m] := by
+    convert hpow using 1
+    dsimp [m,N]
+    rw [show 4*H+3=H+3*H+3 by omega, pow_add, pow_add, Nat.mul_comm 3 H, pow_mul]
+    ring
+  have low : 1-D ≡ D*(3^e-1) [ZMOD 2^H*m] := by
+    have h : (3:ℤ)^(k+1) = D*3^e := by rw [pow_succ, hk]; dsimp [D]; ring
+    convert hp.symm.sub_right D using 1
+    rw [h]; ring
+  have high : -2*Q ≡ D*(3^k-1) [ZMOD 2^H*m] := by
+    convert (hp.symm.mul_left Q).sub_right D using 1
+    · dsimp [D]; ring
+    · rw [pow_succ]; dsimp [D]; ring
+  have sh := scaled_through D H i hi high
+  have sl := scaled_through D H j hj low
+  rw [scaled_mul D hd, meet] at sh
+  rw [scaled_mul D hd] at sl
+  have congr := sh.trans sl.symm
+  have bh := scaled_bound D (by omega) i (x := -2*Q) (by dsimp [D]; omega)
+  have bl := scaled_bound D (by omega) j (x := 1-D) (by omega)
+  have bhi := mul_le_mul_of_nonneg_right hiN (by omega : 0 ≤ D)
+  have blj := mul_le_mul_of_nonneg_right hjN (by omega : 0 ≤ D)
+  obtain ⟨v, hv⟩ := Int.modEq_iff_add_fac.mp congr
+  have small : -(N*D) ≤ scaled D i (-2*Q) ∧ scaled D i (-2*Q) ≤ N*D ∧
+      -(N*D) ≤ scaled D j (1-D) ∧ scaled D j (1-D) ≤ N*D := by omega
+  have hmp : 0 < m := by dsimp [m]; positivity
+  have hvzero : v=0 := by
+    by_contra hnz
+    rcases lt_or_gt_of_ne hnz with hneg | hpos'
+    · have hprod := mul_le_mul_of_nonneg_left (show v ≤ -1 by omega) hmp.le
+      rw [mul_neg_one] at hprod; omega
+    · have hprod := mul_le_mul_of_nonneg_left (show 1 ≤ v by omega) hmp.le
+      rw [mul_one] at hprod; omega
+  rw [hvzero, mul_zero, add_zero] at hv
+  exact ref_gap D Q hd hD rfl i j hv.symm
+
+/-- For every H this gives infinitely many k=5 modulo 6. -/
+theorem exceptional_exponents (H k e i j u : ℕ)
+    (hk : k+1=6*2^(4*H)*u) (he : 0<e) (hek : e<k) (hi : i≤H) (hj : j≤H) :
+    orbit i ((3:ℤ)^k-1) ≠ orbit j ((3:ℤ)^e-1) := by
+  apply all_earlier_separated H k e i j he hek hi hj
+  have hp := (power_period (4*H)).pow (3*u)
+  rw [← pow_mul, one_pow] at hp
+  rw [hk]
+
+  convert hp using 1
+  congr 1
+  ring
+
+/-! ## Exact positive-orbit replay
+
+Arithmetic is carried out in naturals for efficient proof by kernel
+reduction. Each 224-step jump follows from the same affine lifting lemma
+used for the symbolic transfers.
+-/
+namespace Replay
+
+def natStep (x : ℕ) := if x%2=0 then x/2 else (3*x+1)/2
+
+def data : ℕ → ℕ → ℕ × ℕ
+  | 0, x => (x,1)
+  | t+1, x =>
+    let (v,p) := data t (natStep x)
+    (v, if x%2=0 then p else p*3)
+
+private theorem step_cast (x : ℕ) : (natStep x : ℤ) = step x := by
+  by_cases h : x%2=0
+  · have hi : (x:ℤ)%2=0 := by exact_mod_cast h
+    simp [natStep, step, h, hi, Int.natCast_ediv]
+  · have hi : (x:ℤ)%2≠0 := by exact_mod_cast h
+    simp [natStep, step, h, hi, Int.natCast_ediv]
+
+private theorem data_valid (t x : ℕ) :
+    ((data t x).1 : ℤ) = orbit t x ∧ ((data t x).2 : ℤ) = 3^(odds t x) := by
+  induction t generalizing x with
+  | zero => simp [data, orbit, odds]
+  | succ t ih =>
+    obtain ⟨hv,hp⟩ := ih (natStep x)
+    rw [step_cast] at hv hp
+    by_cases h : x%2=0
+    · have hi : (x:ℤ)%2=0 := by exact_mod_cast h
+      simpa [data,orbit,odds,h,hi] using And.intro hv hp
+    · have hi : (x:ℤ)%2≠0 := by exact_mod_cast h
+      simp [data,orbit,odds,h,hi,pow_succ,hv,hp]
+
+def jump (x : ℕ) :=
+  let block := data 224 (x%2^224)
+  block.1+block.2*(x/2^224)
+
+theorem jump_valid (x : ℕ) : (jump x : ℤ) = orbit 224 x := by
+  let r := x%2^224
+  let q := x/2^224
+  have he : x = r+2^224*q := (Nat.mod_add_div x _).symm
+  have h := lift_orbit 224 (r:ℤ) (q:ℤ)
+  have he' : (x:ℤ) = (r:ℤ)+2^224*(q:ℤ) := by exact_mod_cast he
+  rw [← he'] at h
+  obtain ⟨hv,hp⟩ := data_valid 224 r
+  change (((data 224 r).1 + (data 224 r).2*q : ℕ) : ℤ) = _
+  push_cast
+  rw [hv,hp,h]
+
+def walk : ℕ → ℕ → ℕ
+  | 0, x => x
+  | t+1, x => walk t (jump x)
+
+theorem walk_valid (t x : ℕ) : (walk t x : ℤ) = orbit (224*t) x := by
+  induction t generalizing x with
+  | zero => rfl
+  | succ t ih =>
+    rw [walk, ih, jump_valid, ← orbit_add]
+    congr 1; omega
+
+def small : ℕ → ℕ → ℕ
+  | 0, x => x
+  | t+1, x => small t (natStep x)
+
+theorem small_valid (t x : ℕ) : (small t x : ℤ) = orbit t x := by
+  induction t generalizing x with
+  | zero => rfl
+  | succ t ih => simpa [small, orbit, step_cast] using ih (natStep x)
+
+/-- Binary powering with small recursion depth, including for large exponents. -/
+def powThree (e : ℕ) : ℕ :=
+  if e=0 then 1 else (powThree (e/2))^2 * (if e%2=1 then 3 else 1)
+termination_by e
+
+theorem powThree_valid (e : ℕ) : (powThree e : ℤ) = 3^e := by
+  induction e using Nat.strong_induction_on with
+  | h e ih =>
+    rw [powThree]
+    split
+    · rename_i h; simp [h]
+    · rename_i h
+      have hh := ih (e/2) (by omega)
+      by_cases hp : e%2=1
+      · simp only [hp, if_true, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat, hh]
+        conv_rhs => rw [show e=e/2*2+1 by omega, pow_succ, pow_mul]
+      · simp only [hp, if_false, mul_one, Nat.cast_pow, hh]
+        conv_rhs => rw [show e=e/2*2 by omega, pow_mul]
+
+theorem join_walk {x y : ℕ} {v : ℤ} (b t : ℕ) (h : walk b x=y) (next : orbit t (y:ℤ)=v) :
+    orbit (224*b+t) (x:ℤ)=v := by rw [orbit_add, ← walk_valid, h, next]
+
+theorem join_parts {x y z : ℤ} (a b : ℕ) (h : orbit a x=y) (h' : orbit b y=z) :
+    orbit (a+b) x=z := by rw [orbit_add, h, h']
+
+theorem finish {x : ℕ} (t : ℕ) (h : small t x=1) : orbit t (x:ℤ)=1 := by
+  rw [← small_valid, h]; rfl
+
+theorem terminal_start {x : ℕ} (k t : ℕ) (hx : powThree k=x+1)
+    (ht : orbit t (x:ℤ)=1) : orbit t ((3:ℤ)^k-1)=1 := by
+  have he := powThree_valid k
+  rw [hx] at he
+  push_cast at he
+  rwa [← he, add_sub_cancel_right]
+
+theorem upper_time (r t : ℕ) (h : orbit t ((3:ℤ)^(6*r+5)-1)=1) :
+    orbit (6*r+5+t) (6*starter r+1)=1 := by rw [orbit_add, upper_endpoint, h]
+
+theorem successor_time (r t : ℕ) (hr : r%32768=16382 ∨ r%32768=22964) (ht : 18≤t)
+    (h : orbit t ((3:ℤ)^(6*r+5)-1)=1) :
+    orbit t ((3:ℤ)^(6*(r+1)+5)-1)=1 := by
+  have len : t=18+(t-18) := by omega
+  conv_lhs => rw [len, orbit_add, ← successive_terminals r hr, ← orbit_add, ← len]
+  exact h
+
+end Replay
 end CollatzClockObstruction

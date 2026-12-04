@@ -80,7 +80,7 @@ theorem period (p : ℕ) : (2:ℕ)^(2*3^p) ≡ 1 [MOD 3^(p+1)] := by
   unfold Nat.ModEq
   exact_mod_cast hz
 
-private theorem reduce_exp (p j : ℕ) :
+theorem reduce_exp (p j : ℕ) :
     (2:ℕ)^j ≡ 2^(j%(2*3^p)) [MOD 3^(p+1)] := by
   let P := 2*3^p
   have he : j=j%P+P*(j/P) := (Nat.mod_add_div j P).symm
@@ -130,7 +130,7 @@ theorem before_lower (j n : ℕ) : n≤2^j*ordinary^[j] n := by
       _ ≤ 2*(2^j*ordinary^[j] (ordinary n)) := Nat.mul_le_mul_left 2 (ih _)
       _ = _ := by ring
 
-private theorem target_down (t e b : ℕ) (ht : t≤e) :
+theorem target_down (t e b : ℕ) (ht : t≤e) :
     ordinary^[t] (2^e*b)=2^(e-t)*b := by
   induction t generalizing e with
   | zero => simp

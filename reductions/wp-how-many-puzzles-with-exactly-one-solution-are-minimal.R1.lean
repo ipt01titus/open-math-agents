@@ -6,37 +6,17 @@ namespace OMA.R_wp_how_many_puzzles_with_exactly_one_solution_are_minimal_R1
 open OMA.S_wp_how_many_puzzles_with_exactly_one_solution_are_minimal
 
 /-- Count the central layers after fixing the first row of the completion.
-The factor restores all digit labels. Both inequalities are open subgoals. -/
+The factor restores all digit labels. The central upper allowance leaves
+room for the unconditional sparse bound and the remaining tail. -/
 def H1 : Prop :=
   let Normal := {p : Puzzle // IsMinimal p ∧
     ∃ g, IsSolution p g ∧ ∀ j : Digit, g (0, j) = j}
   let central := Nat.card {p : Normal //
     Nat.card {x : Cell // p.val x ≠ none} ∈ Set.Icc 23 30}
-  30 * 10 ^ 36 ≤ 362880 * central ∧ 362880 * central ≤ 318 * 10 ^ 35
-
-/-- The sparse layers, counted with all digit labels. An integer enumeration bounds
-them by 174959326352586055447470400186176000. Its formalization is this step.
-For each digit multiplicity, enumerate placements using distinct rows, columns
-and boxes. Count by the chosen boxes and the independent choices of local rows
-within bands and local columns within stacks. For j = 0,...,9 the counts are
-F = [1,81,2430,34506,247860,901044,1586304,1259712,419904,46656].
-For placements containing a prescribed cell they are
-A = [0,1,60,1278,12240,55620,117504,108864,41472,5184].
-For a prescribed nonpeer pair the maxima are
-B = [0,0,1,45,678,4266,11664,13392,6048,864]; compare pairs in the same band
-or stack with pairs in different bands and stacks. If t cells are occupied,
-write t = 9q+r, with r<9. At least P = 2(9*choose(q,2)+rq) pairs are peers.
-The first two inclusion-exclusion terms bound the number of placements hitting
-the occupied cells below by max(0,t*A[j]-(choose(t,2)-P)*B[j]). Subtract this
-from F[j], also cap by choose(81-t,j), and multiply the successive bounds in
-decreasing order of digit multiplicity. Sum over labelled multiplicity profiles
-of weight at most 20 with at most one zero. Swapping two absent digits would
-violate uniqueness. See the project note for the cumulative totals. -/
-def H2 : Prop :=
-  Nat.card {p : Puzzle // IsMinimal p ∧ Nat.card {x : Cell // p x ≠ none} ≤ 20} ≤ 175 * 10 ^ 33
+  30 * 10 ^ 36 ≤ 362880 * central ∧ 362880 * central ≤ 3128 * 10 ^ 34
 
 /-- Only two small intermediate layers and the dense layers through fifty remain. -/
-def H3 : Prop :=
+def H2 : Prop :=
   let Normal := {p : Puzzle // IsMinimal p ∧
     ∃ g, IsSolution p g ∧ ∀ j : Digit, g (0, j) = j}
   let rest := Nat.card {p : Normal //
@@ -735,9 +715,375 @@ lemma labelled_multiple_by_size (P : ℕ → Prop) :
   rw [hk]
   exact ⟨k, by ring⟩
 
-theorem main : H1 → H2 → H3 → type_of% @OMA.S_wp_how_many_puzzles_with_exactly_one_solution_are_minimal.main := by
+lemma single_digit_placement_bound (k : ℕ) :
+    Nat.card {t : Finset Cell // t.card = k ∧
+      ∀ x ∈ t, ∀ y ∈ t, SameGroup x y → x = y} ≤
+      ∑ m ∈ (Finset.univ : Finset (Fin 3 × Fin 3)).powersetCard k,
+        (∏ b : Fin 3, (3 : ℕ).descFactorial ((Finset.univ.filter fun s : Fin 3 => (b,s) ∈ m).card)) *
+        (∏ s : Fin 3, (3 : ℕ).descFactorial ((Finset.univ.filter fun b : Fin 3 => (b,s) ∈ m).card)) := by
   classical
-  intro hcentral hsparse hrest
+  let band (i : Digit) : Fin 3 := ⟨i.val / 3, by omega⟩
+  let loc (i : Digit) : Fin 3 := ⟨i.val % 3, by omega⟩
+  let join (b i : Fin 3) : Digit := ⟨3*b.val+i.val, by omega⟩
+  have split (i : Digit) : join (band i) (loc i) = i := by
+    apply Fin.ext
+    dsimp [join,band,loc]
+    omega
+  let box (x : Cell) := (band x.1,band x.2)
+  let A := {t : Finset Cell // t.card = k ∧ ∀ x ∈ t, ∀ y ∈ t, SameGroup x y → x = y}
+  let M := (Finset.univ : Finset (Fin 3 × Fin 3)).powersetCard k
+  let R (m : Finset (Fin 3 × Fin 3)) (b : Fin 3) := {s : Fin 3 // (b,s) ∈ m}
+  let C (m : Finset (Fin 3 × Fin 3)) (s : Fin 3) := {b : Fin 3 // (b,s) ∈ m}
+  let Data (m : Finset (Fin 3 × Fin 3)) :=
+    ((b : Fin 3) → (R m b ↪ Fin 3)) × ((s : Fin 3) → (C m s ↪ Fin 3))
+  let Code := Σ m : ↥M, Data m.val
+  let encodeMask (t : A) : ↥M := by
+    refine ⟨t.val.image box, Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _, ?_⟩⟩
+    rw [Finset.card_image_of_injOn, t.property.1]
+    intro x hx y hy hh
+    exact t.property.2 x hx y hy (Or.inr (Or.inr ⟨congrArg (fun q => (q.1 : Fin 3).val) hh,
+      congrArg (fun q => (q.2 : Fin 3).val) hh⟩))
+  have witness (t : A) (v : ↥(encodeMask t).val) :
+      ∃ x ∈ t.val, box x = v.val := Finset.mem_image.mp v.property
+  let pt (t : A) (v : ↥(encodeMask t).val) := (witness t v).choose
+  have mem (t : A) (v : ↥(encodeMask t).val) : pt t v ∈ t.val := (witness t v).choose_spec.1
+  have idx (t : A) (v : ↥(encodeMask t).val) : box (pt t v) = v.val := (witness t v).choose_spec.2
+  let encode (t : A) : Code := by
+    let m := (encodeMask t).val
+    let row (b : Fin 3) (v : R m b) : ↥m := ⟨(b,v.val),v.property⟩
+    let col (s : Fin 3) (v : C m s) : ↥m := ⟨(v.val,s),v.property⟩
+    refine ⟨encodeMask t, (fun b => ⟨fun v => loc (pt t (row b v)).1, ?_⟩),
+      fun s => ⟨fun v => loc (pt t (col s v)).2, ?_⟩⟩
+    · intro u v h
+      have bu : band (pt t (row b u)).1 = b := congrArg Prod.fst (idx t _)
+      have bv : band (pt t (row b v)).1 = b := congrArg Prod.fst (idx t _)
+      have same := congrArg₂ join (bu.trans bv.symm) h
+      simp only [split] at same
+      have eq := t.property.2 _ (mem t _) _ (mem t _) (Or.inl same)
+      have hh := (idx t (row b u)).symm.trans ((congrArg box eq).trans (idx t (row b v)))
+      exact Subtype.ext (congrArg Prod.snd hh)
+    · intro u v h
+      have bu : band (pt t (col s u)).2 = s := congrArg Prod.snd (idx t _)
+      have bv : band (pt t (col s v)).2 = s := congrArg Prod.snd (idx t _)
+      have same := congrArg₂ join (bu.trans bv.symm) h
+      simp only [split] at same
+      have eq := t.property.2 _ (mem t _) _ (mem t _) (Or.inr (Or.inl same))
+      have hh := (idx t (col s u)).symm.trans ((congrArg box eq).trans (idx t (col s v)))
+      exact Subtype.ext (congrArg Prod.fst hh)
+  let read (c : Code) (v : ↥c.1.val) : Cell :=
+    (join v.val.1 (c.2.1 v.val.1 ⟨v.val.2,v.property⟩),
+     join v.val.2 (c.2.2 v.val.2 ⟨v.val.1,v.property⟩))
+  have read_eq (t : A) (v : ↥(encodeMask t).val) : read (encode t) v = pt t v := by
+    have rb : band (pt t v).1 = v.val.1 := congrArg Prod.fst (idx t v)
+    have cs : band (pt t v).2 = v.val.2 := congrArg Prod.snd (idx t v)
+    change (join v.val.1 (loc (pt t v).1), join v.val.2 (loc (pt t v).2)) = pt t v
+    rw [← rb, ← cs, split, split]
+  let decode (c : Code) := Finset.univ.image (read c)
+  have inverse (t : A) : decode (encode t) = t.val := by
+    ext x
+    constructor
+    · intro h
+      obtain ⟨v,_,rfl⟩ := Finset.mem_image.mp h
+      rw [read_eq]
+      exact mem t v
+    · intro hx
+      let v : ↥(encodeMask t).val := ⟨box x, Finset.mem_image.mpr ⟨x,hx,rfl⟩⟩
+      have hh := idx t v
+      have same := t.property.2 _ (mem t v) x hx (Or.inr (Or.inr
+        ⟨congrArg (fun q => (q.1 : Fin 3).val) hh, congrArg (fun q => (q.2 : Fin 3).val) hh⟩))
+      exact Finset.mem_image.mpr ⟨v,Finset.mem_univ _,(read_eq t v).trans same⟩
+  have inj : Function.Injective encode := fun x y h => Subtype.ext
+    ((inverse x).symm.trans ((congrArg decode h).trans (inverse y)))
+  calc
+    Nat.card A ≤ Nat.card Code := Nat.card_le_card_of_injective encode inj
+    _ = _ := by
+      rw [show Nat.card Code = _ from Nat.card_sigma]
+      let value (m : Finset (Fin 3 × Fin 3)) : ℕ :=
+        (∏ b : Fin 3, (3 : ℕ).descFactorial ((Finset.univ.filter fun s : Fin 3 => (b,s) ∈ m).card)) *
+        (∏ s : Fin 3, (3 : ℕ).descFactorial ((Finset.univ.filter fun b : Fin 3 => (b,s) ∈ m).card))
+      have per (m : ↥M) : Nat.card (Data m.val) = value m.val := by
+        simp only [Data,value,Nat.card_eq_fintype_card,Fintype.card_prod,Fintype.card_pi,
+          Fintype.card_embedding_eq,Fintype.card_fin,R,C,Fintype.card_subtype]
+      simp_rw [per]
+      exact Finset.sum_coe_sort M value
+
+/- Erasing a possible cell removes at least sixty minus the number already
+blocked of the two-cell placements. Each cell has sixty nonpeer partners. -/
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1500000 in
+lemma doubleton_blocked (Q : Finset (Finset Cell)) (size : Q.card ≤ 2430)
+    (pair : ∀ x y : Cell, ¬ SameGroup x y → ({x,y} : Finset Cell) ∈ Q) (B : Finset Cell) :
+    (Q.filter (fun t => Disjoint t B)).card + 60 * B.card ≤ 2430 + B.card.choose 2 := by
+  let N (x : Cell) := Finset.univ.filter (fun y : Cell => ¬ (x.1 = y.1 ∨ x.2 = y.2 ∨
+    (x.1.val / 3 = y.1.val / 3 ∧ x.2.val / 3 = y.2.val / 3)))
+  have degree : ∀ x : Cell, (N x).card = 60 := by
+    unfold N
+    decide
+  classical
+  let allowed (b : Finset Cell) := Q.filter (fun s => Disjoint s b)
+  change (allowed B).card + _ ≤ _
+  induction B using Finset.induction_on with
+  | empty => simpa [allowed] using size
+  | @insert x b xb ih =>
+    let U := (N x) \ b
+    have cardN : 60 ≤ U.card + b.card := by
+      have sub : N x ⊆ U ∪ b := by
+        intro y hy
+        by_cases hb : y ∈ b
+        · exact Finset.mem_union_right _ hb
+        · exact Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨hy,hb⟩)
+      simpa only [degree] using ((Finset.card_le_card sub).trans (Finset.card_union_le _ _))
+    let double (y : Cell) : Finset Cell := {x,y}
+    have inject : Function.Injective double := by
+      intro y z h
+      by_cases eq : y = x
+      · subst y
+        have hmem : z ∈ double x := h ▸ (show z ∈ double z by simp [double])
+        simpa [double] using (show x = z from (by simpa [double] using hmem : z = x).symm)
+      · have hmem : y ∈ double z := h ▸ (show y ∈ double y by simp [double])
+        simpa [double,eq] using hmem
+    have newSub : allowed (insert x b) ⊆ allowed b := by
+      intro s hs
+      obtain ⟨hQ,hd⟩ := Finset.mem_filter.mp hs
+      exact Finset.mem_filter.mpr ⟨hQ,hd.mono_right (Finset.subset_insert _ _)⟩
+    have lost : U.image double ⊆ allowed b \ allowed (insert x b) := by
+      intro s hs
+      obtain ⟨y,hy,rfl⟩ := Finset.mem_image.mp hs
+      obtain ⟨hyN,hyb⟩ := Finset.mem_sdiff.mp hy
+      have hgood : ¬ SameGroup x y := (Finset.mem_filter.mp hyN).2
+      refine Finset.mem_sdiff.mpr ⟨Finset.mem_filter.mpr ⟨pair x y hgood, ?_⟩, ?_⟩
+      · simp [double,Finset.disjoint_left,xb,hyb]
+      · intro hh
+        exact Finset.disjoint_left.mp (Finset.mem_filter.mp hh).2
+          (show x ∈ double y by simp [double]) (Finset.mem_insert_self _ _)
+    have h := Finset.card_le_card lost
+    rw [Finset.card_image_of_injective _ inject, Finset.card_sdiff_of_subset newSub] at h
+    have le := Finset.card_le_card newSub
+    rw [Finset.card_insert_of_notMem xb, Nat.choose_succ_succ, Nat.choose_one_right]
+    simp only [show Nat.succ 1 = 2 from rfl]
+    omega
+
+lemma disjoint_weight_count {A : Type} [Fintype A] (cells : A → Finset Cell)
+    (U : ℕ → ℕ → ℕ) (B : ℕ → ℕ → ℕ) (L nmax : ℕ)
+    (coeff : ∀ blocked : Finset Cell, ∀ j ≤ L-blocked.card,
+      Nat.card {a : A // (cells a).card = j ∧ Disjoint (cells a) blocked} ≤ U blocked.card j)
+    (base : ∀ k ≤ L, 1 ≤ B 0 k)
+    (step : ∀ n < nmax, ∀ k ≤ L,
+      (∑ j : Fin (k+1), U (L-k) j.val * B n (k-j.val)) ≤ B (n+1) k) :
+    Nat.card {f : Fin nmax → A // (∑ i, (cells (f i)).card) ≤ L ∧
+      Pairwise (fun i j => Disjoint (cells (f i)) (cells (f j)))} ≤ B nmax L := by
+  classical
+  let X (blocked : Finset Cell) (n k : ℕ) := {f : Fin n → A //
+    (∑ i, (cells (f i)).card) ≤ k ∧ Pairwise (fun i j => Disjoint (cells (f i)) (cells (f j))) ∧
+    ∀ i, Disjoint (cells (f i)) blocked}
+  have bound : ∀ n ≤ nmax, ∀ blocked k, blocked.card + k = L → Nat.card (X blocked n k) ≤ B n k := by
+    intro n
+    induction n with
+    | zero =>
+      intro _ blocked k hk
+      have hs : Subsingleton (X blocked 0 k) := ⟨fun a b => Subtype.ext (funext fun i => Fin.elim0 i)⟩
+      have hkle : k ≤ L := (Nat.le_add_left k blocked.card).trans_eq hk
+      have hcard := Nat.card_le_card_of_injective (fun _ : X blocked 0 k => ()) (fun a b _ => hs.elim a b)
+      have hu : Nat.card Unit = 1 := by rw [Nat.card_eq_fintype_card] <;> rfl
+      exact (hcard.trans_eq hu).trans (base k hkle)
+    | succ n ih =>
+      intro hn blocked k hk
+      let Choice (j : Fin (k+1)) := {a : A // (cells a).card = j.val ∧ Disjoint (cells a) blocked}
+      let Y := Σ j : Fin (k+1), Σ a : Choice j, X (cells a.val ∪ blocked) n (k-j.val)
+      let decomp (f : X blocked (n+1) k) : Y := by
+        have h := f.property.1
+        rw [Fin.sum_univ_succ] at h
+        let j : Fin (k+1) := ⟨(cells (f.val 0)).card,by omega⟩
+        refine ⟨j,⟨f.val 0,rfl,f.property.2.2 0⟩,fun i => f.val i.succ, ?_, ?_, ?_⟩
+        · change (∑ i : Fin n, (cells (f.val i.succ)).card) ≤ k - (cells (f.val 0)).card; omega
+        · intro i i' hne
+          exact f.property.2.1 (Fin.succ_injective _ |>.ne hne)
+        · intro i
+          exact Finset.disjoint_union_right.mpr ⟨f.property.2.1 (Fin.succ_ne_zero i),f.property.2.2 _⟩
+      let back (y : Y) (i : Fin (n+1)) : A := Fin.cases y.2.1.val (fun j => y.2.2.val j) i
+      have recover (f : X blocked (n+1) k) : back (decomp f) = f.val := by
+        funext i
+        refine Fin.cases ?_ (fun j => ?_) i <;> rfl
+      have inj : Function.Injective decomp := fun f g h => Subtype.ext
+        ((recover f).symm.trans ((congrArg back h).trans (recover g)))
+      have per (j : Fin (k+1)) : Nat.card (Σ a : Choice j, X (cells a.val ∪ blocked) n (k-j.val))
+          ≤ U (L-k) j.val * B n (k-j.val) := by
+        rw [Nat.card_sigma]
+        have ind (a : Choice j) : Nat.card (X (cells a.val ∪ blocked) n (k-j.val)) ≤ B n (k-j.val) := by
+          apply ih (by omega)
+          rw [Finset.card_union_of_disjoint a.property.2,a.property.1]
+          omega
+        have le := Finset.sum_le_sum (s := (Finset.univ : Finset (Choice j))) (fun a _ => ind a)
+        have cap := coeff blocked j.val (by omega)
+        have same : L-k = blocked.card := by omega
+        rw [same]
+        calc
+          _ ≤ _ := le
+          _ = Nat.card (Choice j) * B n (k-j.val) := by simp [Nat.card_eq_fintype_card]
+          _ ≤ _ := Nat.mul_le_mul_right _ cap
+      calc
+        Nat.card (X blocked (n+1) k) ≤ Nat.card Y := Nat.card_le_card_of_injective decomp inj
+        _ ≤ _ := by
+          rw [show Nat.card Y = _ from Nat.card_sigma]
+          exact (Finset.sum_le_sum fun j _ => per j).trans (step n (by omega) k (by omega))
+  let lift (f : {f : Fin nmax → A // (∑ i, (cells (f i)).card) ≤ L ∧
+      Pairwise (fun i j => Disjoint (cells (f i)) (cells (f j)))}) : X ∅ nmax L :=
+    ⟨f.val, f.property.1, f.property.2, by simp⟩
+  have hlift : Function.Injective lift := by
+    intro a b h
+    have hv := congrArg Subtype.val h
+    exact Subtype.ext hv
+  exact (Nat.card_le_card_of_injective lift hlift).trans
+    (bound nmax le_rfl ∅ L (by simp))
+
+/- A certified upper count for all locally consistent boards through
+twenty clues. Track occupied cells between digits, taking the full exclusion
+for one- and two-clue placements. -/
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 6000000 in
+lemma sparse_twenty :
+    Nat.card {p : Puzzle // IsMinimal p ∧ Nat.card {x : Cell // p x ≠ none} ≤ 20} ≤
+      687955377210373707901580316315459466 := by
+  let F (k : ℕ) : ℕ := (#[1, 81, 2430, 34506, 247860, 901044, 1586304, 1259712, 419904, 46656] : Array ℕ)[k]?.getD 0
+  let U (t j : ℕ) := if j = 1 then 81-t else if j = 2 then 2430+t.choose 2-60*t else F j
+  let B (n k : ℕ) : ℕ := ((#[
+    #[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    #[1, 63, 1567, 36117, 284022, 1185112, 2771463, 4031223, 4451176, 4497882, 4497933, 4497985, 4498038, 4498092, 4498147, 4498203, 4498260, 4498318, 4498377, 4498437, 4498498],
+    #[1, 125, 7039, 268309, 7544895, 149568985, 2252616847, 22505919807, 151604417719, 712256354623, 2399247241389, 5911945199533, 10910241158017, 15687103864929, 18690714263179, 19897127747395, 20191478435283, 20231154592651, 20233834453441, 20234346535377, 20234867621149],
+    #[1, 187, 16417, 946561, 40738100, 1360988548, 36073881035, 767528283521, 12989347568140, 174431656445150, 1819228299442193, 14636628967432141, 91385735649133046, 447362777694023912, 1734186926031610957, 5369030076067363637, 13382914119205851128, 27116833486387581778, 45297294591156067577, 63741837993755645837, 77949240474906611362],
+    #[1, 249, 29701, 2320857, 135068077, 6211066249, 232642092869, 7227754230813, 187954799601037, 4104754177479317, 75276638574586653, 1154741236525458865, 14747304152441774549, 155913345678119787801, 1360548826640490332833, 9808307817347668843301, 58621960743899871992793, 291816867215657667285229, 1215483846301206424342565, 4254095703097286519129625, 12559380389131433030775397],
+    #[1, 311, 46891, 4641181, 341988226, 20007641416, 963504096751, 39043203862411, 1349777847193696, 40144685942224266, 1032006630157186849, 22977099762365945665, 443055176440776518586, 7388510001715191601396, 106311668094370579748815, 1316527984594686435258903, 14001973963061567336988736, 127770526811607043584817486, 1000780403427033010678395249, 6739301401178654812636285045, 39108852083968612170727520350],
+    #[1, 373, 67987, 8157517, 729200907, 51863201617, 3050951085363, 152128441111803, 6534347749790851, 244404316621427987, 8017727842238869921, 231753255707682238285, 5918214446540667331229, 133681131089465230454329, 2671223803956353600410675, 47186073857457230600253671, 735990227528946131188852891, 10122746378199589328695044775, 122621311090066732631019787397, 1307164353933900787887121662361, 12260654483620445014747193605369],
+    #[1, 435, 92989, 13119849, 1380657440, 115767314020, 8050244533507, 476458308200757, 24427489286005444, 1098244063644757998, 43675787143880887037, 1545765367015622422909, 48890266362028179089122, 1385690555237651844465728, 35251715047717972982690857, 805553293670548896908742529, 16536864194363852052692294612, 304858067950964523309743500498, 5043619876128224856692732682817, 74825899243030297736440910681357, 994753774780143889944506893828678],
+    #[1, 497, 121897, 19778161, 2396558105, 231659056753, 18603695033065, 1274898184986041, 75949193152458265, 3985445512951089865, 185995180219180789001, 7774069020961302764353, 292514678728109642650873, 9945083451279777399332305, 306307291645120534202359921, 8561329287408458364487842121, 217373293207170218159508391393, 5016057802367456911872578074297, 105206101036356740710627182678649, 2005138297206984875908013176182481, 34713432635275686868588145502577945],
+    #[1, 559, 154711, 28382437, 3893352142, 426499450264, 38866594029079, 3027964770473503, 205562983584938392, 12330127268081353882, 660181859060427357541, 31795522434494839906273, 1385445276923462055842446, 54856565545784961884952252, 1980147600748411975851501019, 65317562469541176264770873523, 1972219074239390585604439700508, 54570413957171305716769100398126, 1384597748075931735644942743237113, 32224521334553697205052790424525797, 687955377210373707901580316315459466]
+    ] : Array (Array ℕ))[n]?.getD #[])[k]?.getD 0
+  have numeric : ∀ k : Fin 21,
+      (∑ m ∈ (Finset.univ : Finset (Fin 3 × Fin 3)).powersetCard k.val,
+        (∏ b : Fin 3, (3 : ℕ).descFactorial ((Finset.univ.filter fun s : Fin 3 => (b,s) ∈ m).card)) *
+        (∏ s : Fin 3, (3 : ℕ).descFactorial ((Finset.univ.filter fun b : Fin 3 => (b,s) ∈ m).card)))
+        = F k.val := by decide +revert
+  have initial : ∀ k : Fin 21, 1 ≤ B 0 k.val := by decide +revert
+  have recurrence : ∀ n : Fin 9, ∀ k : Fin 21,
+      (∑ j : Fin (k.val+1), U (20-k.val) j.val * B n.val (k.val-j.val)) ≤ B (n.val+1) k.val := by
+    decide +revert
+  classical
+  let P := {p : Puzzle // IsMinimal p ∧ Nat.card {x : Cell // p x ≠ none} ≤ 20}
+  let A := {t : Finset Cell // ∀ x ∈ t, ∀ y ∈ t, SameGroup x y → x = y}
+  let w (a : A) := a.val.card
+  have coeff (j : ℕ) (hj : j ≤ 20) : Nat.card {a : A // w a = j} ≤ F j := by
+    let unpack (a : {a : A // w a = j}) :
+        {t : Finset Cell // t.card = j ∧ ∀ x ∈ t, ∀ y ∈ t, SameGroup x y → x = y} :=
+      ⟨a.val.val, a.property, a.val.property⟩
+    have hi : Function.Injective unpack := by
+      intro a b h
+      have hv := congrArg Subtype.val h
+      exact Subtype.ext (Subtype.ext hv)
+    exact (Nat.card_le_card_of_injective unpack hi).trans ((single_digit_placement_bound j).trans
+      (le_of_eq (numeric ⟨j,by omega⟩)))
+  let piece (p : P) (d : Digit) : A := by
+    let t := Finset.univ.filter (fun x : Cell => p.val x = some d)
+    refine ⟨t, ?_⟩
+    intro x hx y hy hs
+    obtain ⟨g,hg,_⟩ := p.property.1.1
+    by_contra hn
+    exact hg.1 x y hn hs ((hg.2 x d (Finset.mem_filter.mp hx).2).trans
+      (hg.2 y d (Finset.mem_filter.mp hy).2).symm)
+  let encode (p : P) : {f : Fin 9 → A // (∑ i, w (f i)) ≤ 20 ∧ Pairwise (fun i j => Disjoint (f i).val (f j).val)} := by
+    let filled := Finset.univ.filter (fun x : Cell => p.val x ≠ none)
+    have hcard : filled.card = Nat.card {x : Cell // p.val x ≠ none} := by
+      rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
+    have eq (d : Digit) : filled.filter (fun x => (p.val x).getD 0 = d) = (piece p d).val := by
+      ext x
+      cases h : p.val x <;> simp [filled,piece,h]
+    have split := Finset.card_eq_sum_card_fiberwise (s := filled) (t := (Finset.univ : Finset Digit))
+      (f := fun x => (p.val x).getD 0) (fun _ _ => Finset.mem_univ _)
+    simp_rw [eq] at split
+    refine ⟨piece p, ?_, ?_⟩
+    · change (∑ d, (piece p d).val.card) ≤ 20
+      rw [← split,hcard]; exact p.property.2
+    · intro i j hne
+      apply Finset.disjoint_left.mpr
+      intro x hx hy
+      exact hne (Option.some.inj (((Finset.mem_filter.mp hx).2).symm.trans (Finset.mem_filter.mp hy).2))
+  have hi : Function.Injective encode := by
+    intro p q hh
+    apply Subtype.ext
+    funext x
+    have all (d : Digit) : (piece p d).val = (piece q d).val :=
+      congrArg (fun z : {f : Fin 9 → A // (∑ i, w (f i)) ≤ 20 ∧ Pairwise (fun i j => Disjoint (f i).val (f j).val)} => (z.val d).val) hh
+    have iff (d : Digit) : p.val x = some d ↔ q.val x = some d := by
+      have h := congrArg (fun t : Finset Cell => x ∈ t) (all d)
+      simpa [piece] using (Iff.of_eq h)
+    cases h : p.val x with
+    | some d => exact ((iff d).mp h).symm
+    | none =>
+      cases hq : q.val x with
+      | none => rfl
+      | some d => simpa [h] using (iff d).mpr hq
+  let Q := ((Finset.univ : Finset Cell).powersetCard 2).filter
+    (fun t => ∀ x ∈ t, ∀ y ∈ t, SameGroup x y → x = y)
+  have memQ (t : Finset Cell) : t ∈ Q ↔ t.card = 2 ∧ ∀ x ∈ t, ∀ y ∈ t, SameGroup x y → x = y := by
+    simp [Q, Finset.mem_powersetCard]
+  have Qcap : Q.card ≤ 2430 := by
+    let cv (t : ↥Q) : {a : A // w a = 2} := ⟨⟨t.val,((memQ _).mp t.property).2⟩,((memQ _).mp t.property).1⟩
+    have le := Nat.card_le_card_of_injective cv (fun _ _ h => Subtype.ext (congrArg (fun z => z.val.val) h))
+    exact (by simpa [Nat.card_eq_fintype_card] using le : Q.card ≤ _).trans (coeff 2 (by decide))
+  have sym (x y : Cell) (h : SameGroup x y) : SameGroup y x := by
+    rcases h with hr | hc | ⟨hb,hs⟩
+    · exact Or.inl hr.symm
+    · exact Or.inr (Or.inl hc.symm)
+    · exact Or.inr (Or.inr ⟨hb.symm,hs.symm⟩)
+  have pair (x y : Cell) (hn : ¬ SameGroup x y) : ({x,y} : Finset Cell) ∈ Q := by
+    apply (memQ _).mpr
+    have ne : x ≠ y := fun h => hn (Or.inl (congrArg Prod.fst h))
+    refine ⟨by simp [ne], ?_⟩
+    intro a ha b hb hit
+    simp only [Finset.mem_insert, Finset.mem_singleton] at ha hb
+    rcases ha with rfl | rfl <;> rcases hb with rfl | rfl
+    · rfl
+    · exact (hn hit).elim
+    · exact (hn (sym _ _ hit)).elim
+    · rfl
+  have restricted (bl : Finset Cell) (j : ℕ) (hj : j ≤ 20-bl.card) :
+      Nat.card {a : A // a.val.card = j ∧ Disjoint a.val bl} ≤ U bl.card j := by
+    let T := {a : A // a.val.card = j ∧ Disjoint a.val bl}
+    by_cases h1 : j = 1
+    · subst j
+      let code (t : T) : ↥((blᶜ : Finset Cell).powersetCard 1) :=
+        ⟨t.val.val,Finset.mem_powersetCard.mpr ⟨by
+          intro x hx; exact Finset.mem_compl.mpr (fun hb => Finset.disjoint_left.mp t.property.2 hx hb),
+          t.property.1⟩⟩
+      have le := Nat.card_le_card_of_injective code (by
+        intro a b h; have hv := congrArg Subtype.val h; exact Subtype.ext (Subtype.ext hv))
+      change Nat.card T ≤ 81 - bl.card
+      calc
+        Nat.card T ≤ ((blᶜ : Finset Cell).powersetCard 1).card := by
+          simpa only [Nat.card_eq_fintype_card,Fintype.card_coe] using le
+        _ = 81 - bl.card := by rw [Finset.card_powersetCard,Nat.choose_one_right,Finset.card_compl] <;> rfl
+    by_cases h2 : j = 2
+    · subst j
+      let v (t : T) : ↥(Q.filter (fun s => Disjoint s bl)) :=
+        ⟨t.val.val, Finset.mem_filter.mpr ⟨(memQ _).mpr ⟨t.property.1,t.val.property⟩,t.property.2⟩⟩
+      have ile := Nat.card_le_card_of_injective v (by
+        intro a b h; have hv := congrArg Subtype.val h; exact Subtype.ext (Subtype.ext hv))
+      have le : Nat.card T ≤ (Q.filter (fun s => Disjoint s bl)).card := by
+        simpa only [Nat.card_eq_fintype_card,Fintype.card_coe] using ile
+      have b := doubleton_blocked Q Qcap pair bl
+      change Nat.card T ≤ 2430 + bl.card.choose 2 - 60 * bl.card
+      omega
+    · let v (t : T) : {a : A // w a = j} := ⟨t.val,t.property.1⟩
+      have le := Nat.card_le_card_of_injective v (by
+        intro a b h; have hv := congrArg Subtype.val h; exact Subtype.ext hv)
+      simpa [U,h1,h2] using le.trans (coeff j (by omega))
+  have count := disjoint_weight_count (fun a : A => a.val) U B 20 9 restricted
+    (fun k hk => initial ⟨k,by omega⟩) (fun n hn k hk => recurrence ⟨n,hn⟩ ⟨k,by omega⟩)
+  exact (Nat.card_le_card_of_injective encode hi).trans count
+
+theorem main : H1 → H2 → type_of% @OMA.S_wp_how_many_puzzles_with_exactly_one_solution_are_minimal.main := by
+  classical
+  intro hcentral hrest
+  have hsparse := sparse_twenty
   let Normal := {p : Puzzle // IsMinimal p ∧
     ∃ g, IsSolution p g ∧ ∀ j : Digit, g (0, j) = j}
   let k (p : Normal) := Nat.card {x : Cell // p.val x ≠ none}
@@ -765,11 +1111,10 @@ theorem main : H1 → H2 → H3 → type_of% @OMA.S_wp_how_many_puzzles_with_exa
     omega
   rw [heLow, heRest] at tail
   change 30 * 10 ^ 36 ≤ 362880 * Nat.card {p : Normal // central p} ∧
-    362880 * Nat.card {p : Normal // central p} ≤ 318 * 10 ^ 35 at hcentral
+    362880 * Nat.card {p : Normal // central p} ≤ 3128 * 10 ^ 34 at hcentral
   change 362880 * Nat.card {p : Normal // rest p} ≤ 25 * 10 ^ 33 at hrest
-  unfold H2 at hsparse
   rw [count_normalized_by_size (fun n => n ≤ 20)] at hsparse
-  change 362880 * Nat.card {p : Normal // low p} ≤ 175 * 10 ^ 33 at hsparse
+  change 362880 * Nat.card {p : Normal // low p} ≤ 687955377210373707901580316315459466 at hsparse
   rw [count_normalized]
   change 30 * 10 ^ 36 ≤ 362880 * Nat.card Normal ∧ 362880 * Nat.card Normal ≤ 32 * 10 ^ 36
   change Nat.card {p : Normal // central p} + Nat.card Tail = Nat.card Normal at split

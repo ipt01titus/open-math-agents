@@ -2,7 +2,30 @@
 
 A minimal puzzle has a unique completion and loses uniqueness whenever one of its givens is erased. We count givens in an ordinary labelled 9×9 Sudoku with 3×3 boxes. The two layers considered here have 49 and 48 givens. The question posed by Left to Solve is whether the **total** number of minimal puzzles lies between 3.0 × 10³⁷ and 3.2 × 10³⁷.
 
-The complete 49-clue enumeration leaves **zero mask tuples** after requiring compatible layouts within each band and each stack separately. Together with the published exclusion of 50 or more, this gives a maximum of **48 givens**. The code also tests the 48-clue layer, including the global compatibility check described below.
+**No minimal puzzle has 48 or 49 givens.** Combined with the preceding exclusion of 50 or more, every minimal 9×9 Sudoku has **at most 47 givens**. The exact largest possible number remains open in this argument. The published example with 40 givens at the end of this note provides a positive control.
+
+| Number of givens | Distinct mask tuples after separate strip tests | Each of the nine intersections admits a pair | All six strips have a simultaneous assignment |
+| ---: | ---: | ---: | ---: |
+| 49 | 0 | 0 | 0 |
+| 48 | 49,838 | 1,690 | 0 |
+
+For 48 givens the checker distinguishes the following digit-count profiles. Each string lists the nine clue counts in increasing order.
+
+| Profile | Distinct mask tuples after separate strip tests |
+| --- | ---: |
+| `066666666` | 5,847 |
+| `156666666` | 22,881 |
+| `246666666` | 1,104 |
+| `255666666` | 1,866 |
+| `336666666` | 2,481 |
+| `345666666` | 12,421 |
+| `355566666` | 3,051 |
+| `444666666` | 163 |
+| `445566666` | 24 |
+| `455556666` | 0 |
+| `555555666` | 0 |
+
+The SHA-256 digest of `masks48.txt` as emitted by the complete run is `1beed2cc20685b58ece353c8c66cad9ff969eb1aad01b9773360c69ddacbee40`. A second enumeration using different symmetry restrictions produced the same file after canonicalization. Twelve sample tuples passing all nine pairwise checks were also independently refuted by the earlier grid SAT encoding, with the LRAT derivations replayed. The complete exclusion uses the exhaustive six-strip check.
 
 ## Reproduce the finite checks
 

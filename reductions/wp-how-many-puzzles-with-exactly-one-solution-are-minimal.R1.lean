@@ -35,13 +35,13 @@ violate uniqueness. See the project note for the cumulative totals. -/
 def H2 : Prop :=
   Nat.card {p : Puzzle // IsMinimal p ∧ Nat.card {x : Cell // p x ≠ none} ≤ 20} ≤ 175 * 10 ^ 33
 
-/-- Only two small intermediate layers and the dense layers through sixty remain. -/
+/-- Only two small intermediate layers and the dense layers through fifty-four remain. -/
 def H3 : Prop :=
   let Normal := {p : Puzzle // IsMinimal p ∧
     ∃ g, IsSolution p g ∧ ∀ j : Digit, g (0, j) = j}
   let rest := Nat.card {p : Normal //
     let k := Nat.card {x : Cell // p.val x ≠ none}
-    k ∈ Set.Icc 21 22 ∨ k ∈ Set.Icc 31 60}
+    k ∈ Set.Icc 21 22 ∨ k ∈ Set.Icc 31 54}
   362880 * rest ≤ 25 * 10 ^ 33
 
 lemma relabel_solution (e : Equiv.Perm Digit) {p : Puzzle} {g : Grid}
@@ -179,97 +179,318 @@ lemma deletion_witness {p : Puzzle} {g : Grid} (hp : IsMinimal p) (hg : IsSoluti
     exact (h k hk).trans (hg.2 x d hy)
   · exact hk.2 y d (by simpa [eraseClue, Function.update_of_ne hxy] using hy)
 
-lemma unit_digit_sum {g : Grid} (hg : IsValidGrid g) (u : Digit → Cell)
-    (hu : Function.Injective u) (hs : ∀ i j, SameGroup (u i) (u j)) :
-    ∑ i, ((g (u i)).val : ℚ) = ∑ d : Digit, (d.val : ℚ) := by
-  have hi : Function.Injective (fun i => g (u i)) := by
+lemma digit_in_unit {g : Grid} (hg : IsValidGrid g) (u : Digit → Cell)
+    (hu : Function.Injective u) (hs : ∀ i j, SameGroup (u i) (u j)) (d : Digit) :
+    ∃ i, g (u i) = d := by
+  apply Finite.surjective_of_injective (f := fun i => g (u i)) _ d
+  intro i j h
+  by_contra hn
+  exact hg _ _ (hu.ne hn) (hs i j) h
+
+lemma digit_in_box {g : Grid} (hg : IsValidGrid g) (b s : Fin 3) (d : Digit) :
+    ∃ x : Cell, g x = d ∧ x.1.val / 3 = b.val ∧ x.2.val / 3 = s.val := by
+  let u (t : Digit) : Cell :=
+    (⟨3*b.val + t.val/3, by omega⟩, ⟨3*s.val + t.val%3, by omega⟩)
+  have band (i : Digit) : (u i).1.val / 3 = b.val := by dsimp [u]; omega
+  have stack (i : Digit) : (u i).2.val / 3 = s.val := by dsimp [u]; omega
+  have hi : Function.Injective u := by
     intro i j h
+    have hr := congrArg (fun x : Cell => x.1.val) h
+    have hc := congrArg (fun x : Cell => x.2.val) h
+    dsimp [u] at hr hc
+    apply Fin.ext
+    omega
+  obtain ⟨i,h⟩ := digit_in_unit hg u hi
+    (fun i j => Or.inr (Or.inr ⟨(band i).trans (band j).symm, (stack i).trans (stack j).symm⟩)) d
+  exact ⟨_,h,band i,stack i⟩
+
+/-- For each digit a minimal puzzle leaves an occurrence blank in all three
+bands or in all three stacks. A full band and a full stack for that digit
+would force the clue in their intersection even after it was removed. -/
+lemma missing_in_strips {p : Puzzle} {g : Grid} (hp : IsMinimal p) (hg : IsSolution p g) (d : Digit) :
+    (∀ b : Fin 3, ∃ x : Cell, g x = d ∧ p x = none ∧ x.1.val / 3 = b.val) ∨
+    (∀ s : Fin 3, ∃ x : Cell, g x = d ∧ p x = none ∧ x.2.val / 3 = s.val) := by
+  by_contra! bad
+  obtain ⟨⟨b, hb⟩, ⟨s, hs⟩⟩ := bad
+  obtain ⟨x, hx, xb, xs⟩ := digit_in_box hg.1 b s d
+  have clue : p x ≠ none := fun h => hb x hx h xb
+  obtain ⟨h,hh,hd⟩ := deletion_witness hp hg x clue
+  obtain ⟨z, hz, zb, zs⟩ := digit_in_box hh.1 b s d
+  have agree (y : Cell) (hy : g y = d) (hne : y ≠ x) (hcl : p y ≠ none) : h y = d := by
+    obtain ⟨v,hv⟩ := Option.ne_none_iff_exists'.mp hcl
+    have orig := hg.2 y v hv
+    have after := hh.2 y v (by simpa [eraseClue, Function.update_of_ne hne] using hv)
+    exact after.trans (orig.symm.trans hy)
+  have same (y : Cell) (hy : g y = d) (hne : y ≠ x) (hcl : p y ≠ none)
+      (peer : SameGroup z y) : False := by
+    have hzy : z = y := by
+      by_contra hn
+      exact hh.1 _ _ hn peer (hz.trans (agree y hy hne hcl).symm)
+    subst y
+    exact hg.1 _ _ hne (Or.inr (Or.inr ⟨zb.trans xb.symm,zs.trans xs.symm⟩)) (hy.trans hx.symm)
+  have row : z.1 = x.1 := by
     by_contra hne
-    exact hg _ _ (hu.ne hne) (hs i j) h
-  exact (Equiv.ofBijective _ ⟨hi, Finite.surjective_of_injective hi⟩).sum_comp
-    (fun d : Digit => (d.val : ℚ))
+    obtain ⟨j,hj⟩ := digit_in_unit hg.1 (fun j => (z.1,j))
+      (fun _ _ h => congrArg Prod.snd h) (fun _ _ => Or.inl rfl) d
+    exact same (z.1,j) hj (fun he => by
+      have hr := congrArg (fun t : Cell => t.1) he
+      exact hne hr)
+      (fun hn => hb _ hj hn zb) (Or.inl rfl)
+  have col : z.2 = x.2 := by
+    by_contra hne
+    obtain ⟨i,hi⟩ := digit_in_unit hg.1 (fun i => (i,z.2))
+      (fun _ _ h => congrArg Prod.fst h) (fun _ _ => Or.inr (Or.inl rfl)) d
+    exact same (i,z.2) hi (fun he => by
+      have hc := congrArg (fun t : Cell => t.2) he
+      exact hne hc)
+      (fun hn => hs _ hi hn zs) (Or.inr (Or.inl rfl))
+  have zx : z = x := Prod.ext row col
+  rw [zx] at hz
+  exact hd (hz.trans hx.symm)
 
-/- Witness differences have zero sums on Sudoku units. The last row, the
-last column, and four corners of boxes can be reconstructed from sixty cells. -/
-set_option maxRecDepth 8192 in
-set_option maxHeartbeats 1500000 in
-lemma sixty_coordinates :
-    ∃ E : Finset Cell, E.card = 60 ∧ ∀ z : Cell → ℚ,
-      (∀ u : Digit → Cell, Function.Injective u →
-        (∀ i j, SameGroup (u i) (u j)) → ∑ i, z (u i) = 0) →
-      (∀ x ∈ E, z x = 0) → ∀ x, z x = 0 := by
-  let level (x : Cell) : ℕ :=
-    if x.1 = 8 then 3 else if x.2 = 8 then 2 else
-      if (x.1 = 2 ∨ x.1 = 5) ∧ (x.2 = 2 ∨ x.2 = 5) then 1 else 0
-  let unitAt (x : Cell) (t : Digit) : Cell :=
-    if x.1 = 8 then (t, x.2) else if x.2 = 8 then (x.1, t) else
-      (Fin.ofNat 9 (3 * (x.1.val / 3) + t.val / 3),
-       Fin.ofNat 9 (3 * (x.2.val / 3) + t.val % 3))
-  let E := Finset.univ.filter (fun x => level x = 0)
-  have size : E.card = 60 := by decide +revert
-  have cert : ∀ x : Cell, level x ≠ 0 →
-      unitAt x 8 = x ∧ Function.Injective (unitAt x) ∧
-      (∀ i j, SameGroup (unitAt x i) (unitAt x j)) ∧
-      ∀ j : Digit, j ≠ 8 → level (unitAt x j) < level x := by
-    unfold SameGroup
-    decide +revert
-  refine ⟨E, size, ?_⟩
-  intro z hu hz
-  have go : ∀ n : ℕ, ∀ x : Cell, level x = n → z x = 0 := by
-    intro n
-    induction n using Nat.strong_induction_on with
-    | h n ih =>
-      intro x hx
-      by_cases h0 : level x = 0
-      · exact hz x (Finset.mem_filter.mpr ⟨Finset.mem_univ _, h0⟩)
-      obtain ⟨hpos, hi, hs, hlt⟩ := cert x h0
-      have one : ∑ j, z (unitAt x j) = z (unitAt x 8) :=
-        Finset.sum_eq_single_of_mem 8 (Finset.mem_univ _) (fun j _ hj =>
-          ih _ (hx ▸ hlt j hj) _ rfl)
-      rw [← hpos, ← one]
-      exact hu _ hi hs
-  exact fun x => go _ x rfl
-
-lemma minimal_clues_le_sixty (p : Puzzle) (hp : IsMinimal p) :
-    Nat.card {x : Cell // p x ≠ none} ≤ 60 := by
+lemma minimal_clues_le_fifty_four (p : Puzzle) (hp : IsMinimal p) :
+    Nat.card {x : Cell // p x ≠ none} ≤ 54 := by
   classical
   obtain ⟨g, hg, _⟩ := hp.1
-  let Clue := {x : Cell // p x ≠ none}
-  have hw (i : Clue) := deletion_witness hp hg i.val i.property
-  choose alt ha hd using hw
-  let w (i : Clue) (x : Cell) : ℚ := ((alt i x).val : ℚ) - ((g x).val : ℚ)
-  have diag (i : Clue) : w i i.val ≠ 0 := by
-    simpa [w, sub_ne_zero, Fin.val_inj] using hd i
-  have off (i j : Clue) (hne : i ≠ j) : w i j.val = 0 := by
-    have hij : j.val ≠ i.val := fun h => hne (Subtype.ext h.symm)
-    obtain ⟨d, h⟩ := Option.ne_none_iff_exists'.mp j.property
-    have h' : eraseClue p i.val j.val = some d := by
-      simpa only [eraseClue, Function.update_of_ne hij] using h
-    simp only [w, (ha i).2 _ _ h', hg.2 _ _ h, sub_self]
-  obtain ⟨E, hsize, determine⟩ := sixty_coordinates
-  let v (i : Clue) (x : E) : ℚ := w i x.val
-  have ind : LinearIndependent ℚ v := by
-    apply Fintype.linearIndependent_iff.mpr
-    intro a h i
-    let z (x : Cell) := ∑ j : Clue, a j * w j x
-    have van : ∀ x, z x = 0 := by
-      apply determine _
-      · intro u hi hs
-        simp only [z, w]
-        rw [Finset.sum_comm]
-        apply Finset.sum_eq_zero
-        intro j _
-        rw [← Finset.mul_sum, Finset.sum_sub_distrib,
-          unit_digit_sum (ha j).1 u hi hs, unit_digit_sum hg.1 u hi hs, sub_self, mul_zero]
-      · intro x hx
-        have h' := congrFun h (⟨x, hx⟩ : E)
-        simpa [z, v, Finset.sum_apply] using h'
-    have one : z i.val = a i * w i i.val :=
-      Finset.sum_eq_single_of_mem i (Finset.mem_univ _) (fun j _ hji => by rw [off j i hji, mul_zero])
-    exact (mul_eq_zero.mp (one.symm.trans (van i.val))).resolve_right (diag i)
-  have bound := ind.fintype_card_le_finrank
-  simpa [Clue, Nat.card_eq_fintype_card, Module.finrank_pi, hsize] using bound
+  have picks (d : Digit) : ∃ f : Fin 3 → Cell, Function.Injective f ∧
+      ∀ i, g (f i) = d ∧ p (f i) = none := by
+    rcases missing_in_strips hp hg d with h | h <;> choose f hv hn hs using h <;>
+      exact ⟨f, fun i j he => Fin.ext (by rw [← hs i, he, hs j]), fun i => ⟨hv i,hn i⟩⟩
+  choose f hi hv using picks
+  let F (z : Digit × Fin 3) : {x : Cell // p x = none} := ⟨f z.1 z.2, (hv _ _).2⟩
+  have inj : Function.Injective F := by
+    rintro ⟨d,i⟩ ⟨e,j⟩ h
+    have heq : f d i = f e j := congrArg Subtype.val h
+    have deq : d = e := (hv d i).1.symm.trans ((congrArg g heq).trans (hv e j).1)
+    subst e
+    exact Prod.ext rfl (hi d heq)
+  have hb := Fintype.card_le_of_injective F inj
+  have hall := Fintype.card_subtype_compl (fun x : Cell => p x = none)
+  simp [Nat.card_eq_fintype_card, Fintype.card_prod, Fintype.card_fin] at hb hall ⊢
+  omega
 
+lemma free_moves_dvd {A M : Type} [Finite A] [Finite M] (act : M → A → A)
+    (hid : ∃ i, ∀ a, act i a = a)
+    (hmul : ∀ i j, ∃ k, ∀ a, act i (act j a) = act k a)
+    (hinv : ∀ i, ∃ j, ∀ a, act j (act i a) = a)
+    (hfree : ∀ a, Function.Injective (fun i => act i a)) : Nat.card M ∣ Nat.card A := by
+  classical
+  let s : Setoid A := {
+    r := fun a b => ∃ i, act i a = b
+    iseqv := {
+      refl := fun a => ⟨hid.choose, hid.choose_spec a⟩
+      symm := by
+        rintro a b ⟨i, rfl⟩
+        exact ⟨(hinv i).choose, (hinv i).choose_spec a⟩
+      trans := by
+        rintro a b c ⟨j, rfl⟩ ⟨i, rfl⟩
+        exact ⟨(hmul i j).choose, ((hmul i j).choose_spec a).symm⟩ } }
+  let q := Quotient.mk s
+  let : Fintype (Quotient s) := Fintype.ofFinite _
+  rw [← Nat.card_congr (Equiv.sigmaFiberEquiv q), Nat.card_sigma]
+  apply Finset.dvd_sum
+  intro b _
+  obtain ⟨a, rfl⟩ := Quotient.exists_rep b
+  let f (i : M) : {x // q x = q a} := ⟨act i a,
+    (Quotient.sound (s := s) (show s.r a (act i a) from ⟨i, rfl⟩)).symm⟩
+  have hi : Function.Injective f := fun _ _ h => hfree a (congrArg Subtype.val h)
+  have ho : Function.Surjective f := by
+    intro x
+    obtain ⟨i, h⟩ := (show s.r a x.val from Quotient.exact x.property.symm)
+    exact ⟨i, Subtype.ext h⟩
+  exact (Nat.card_congr (Equiv.ofBijective f ⟨hi, ho⟩)).symm ▸ dvd_refl _
+
+/-- Row motions are encoded by permutations of the two remaining rows of the
+top band, the two lower bands and the three rows in each lower band. -/
+lemma legal_row_moves :
+    ∃ (M : Type) (_ : Finite M) (row : M → Equiv.Perm Digit),
+      Nat.card M = 144 ∧ Function.Injective row ∧
+      (∀ a, row a 0 = 0) ∧
+      (∀ a (i j : Digit), (row a i).val / 3 = (row a j).val / 3 ↔ i.val / 3 = j.val / 3) ∧
+      (∃ i, row i = Equiv.refl Digit) ∧
+      (∀ i j, ∃ k, (row i).trans (row j) = row k) ∧
+      (∀ i, ∃ j, (row i).symm = row j) := by
+  let R := Option (Fin 2) ⊕ (Fin 2 × Fin 3)
+  let coord : R → Digit
+    | .inl none => 0
+    | .inl (some i) => ⟨1 + i.val, by omega⟩
+    | .inr (i,j) => ⟨3 + 3*i.val + j.val, by omega⟩
+  have bij : Function.Bijective coord := by decide +revert
+  let e := Equiv.ofBijective coord bij
+  let M := Equiv.Perm (Fin 2) × Equiv.Perm (Fin 2) × (Fin 2 → Equiv.Perm (Fin 3))
+  let raw (a : M) : R ≃ R := Equiv.sumCongr a.1.optionCongr
+    ((Equiv.prodCongrRight (fun i => a.2.2 i)).trans (Equiv.prodCongr a.2.1 (Equiv.refl _)))
+  let row (a : M) : Equiv.Perm Digit := (e.symm.trans (raw a)).trans e
+  have move (a : M) (x : R) : row a (e x) = e (raw a x) := by simp [row]
+  have atZero (a : M) : row a 0 = 0 := move a (.inl none)
+  have band (a : M) (i j : Digit) :
+      (row a i).val / 3 = (row a j).val / 3 ↔ i.val / 3 = j.val / 3 := by
+    obtain ⟨x, rfl⟩ := e.surjective i
+    obtain ⟨y, rfl⟩ := e.surjective j
+    rw [move, move]
+    have top (v : Option (Fin 2)) : (e (.inl v)).val / 3 = 0 := by
+      cases v with
+      | none => change 0 / 3 = 0; decide
+      | some z => change (1 + z.val) / 3 = 0; omega
+    have lower (i : Fin 2) (j : Fin 3) : (e (.inr (i,j))).val / 3 = 1+i.val := by
+      change (3 + 3*i.val + j.val) / 3 = 1+i.val
+      omega
+    rcases x with x | ⟨i,k⟩ <;> rcases y with y | ⟨j,l⟩
+    · change (e (.inl _)).val / 3 = (e (.inl _)).val / 3 ↔ _
+      simp only [top]
+    · change (e (.inl _)).val / 3 = (e (.inr (_, _))).val / 3 ↔ _
+      simp only [top, lower]
+      omega
+    · change (e (.inr (_, _))).val / 3 = (e (.inl _)).val / 3 ↔ _
+      simp only [top, lower]
+      omega
+    · change (e (.inr (_, _))).val / 3 = (e (.inr (_, _))).val / 3 ↔ _
+      simp [lower, Fin.val_inj]
+  have hinj : Function.Injective row := by
+    intro a b hab
+    have point (x : R) : raw a x = raw b x := by
+      apply e.injective
+      simp only [← move, hab]
+    apply Prod.ext
+    · apply Equiv.ext
+      intro i
+      exact Option.some.inj (Sum.inl.inj (point (.inl (some i))))
+    · apply Prod.ext
+      · apply Equiv.ext
+        intro i
+        exact congrArg Prod.fst (Sum.inr.inj (point (.inr (i,0))))
+      · funext i
+        apply Equiv.ext
+        intro j
+        exact congrArg Prod.snd (Sum.inr.inj (point (.inr (i,j))))
+  have extRow (a b : Equiv.Perm Digit) (h : ∀ x : R, a (e x) = b (e x)) : a = b :=
+    Equiv.ext (fun j => (e.surjective j).elim (fun x hx => hx ▸ h x))
+  have card : Nat.card M = 144 := by
+    simp [M, Nat.card_eq_fintype_card, Fintype.card_perm, Fintype.card_fin]
+    decide
+  refine ⟨M, inferInstance, row, card, hinj, atZero, band, ?_, ?_, ?_⟩
+  · refine ⟨(Equiv.refl _, Equiv.refl _, fun _ => Equiv.refl _), extRow _ _ ?_⟩
+    intro x
+    rw [move]
+    rcases x with (_ | i) | ⟨i,j⟩ <;> rfl
+  · intro a b
+    refine ⟨(a.1.trans b.1, a.2.1.trans b.2.1, fun i => (a.2.2 i).trans (b.2.2 (a.2.1 i))),
+      extRow _ _ ?_⟩
+    intro x
+    simp only [Equiv.trans_apply, move]
+    rcases x with (_ | i) | ⟨i,j⟩ <;> rfl
+  · intro a
+    refine ⟨(a.1.symm, a.2.1.symm, fun i => (a.2.2 (a.2.1.symm i)).symm),
+      extRow _ _ ?_⟩
+    intro x
+    apply (row a).injective
+    simp only [Equiv.apply_symm_apply, move]
+    apply congrArg e
+    rcases x with (_ | i) | ⟨i,j⟩
+    · rfl
+    · change Sum.inl (some i) = (Sum.inl (some (a.1 (a.1.symm i))) : R)
+      rw [Equiv.apply_symm_apply]
+    · change Sum.inr (i,j) = (Sum.inr (a.2.1 (a.2.1.symm i),
+        a.2.2 (a.2.1.symm i) ((a.2.2 (a.2.1.symm i)).symm j)) : R)
+      simp
+
+lemma reindex_solution {p : Puzzle} {g : Grid} (e : Equiv.Perm Cell)
+    (he : ∀ x y, SameGroup (e x) (e y) ↔ SameGroup x y) (hg : IsSolution p g) :
+    IsSolution (fun x => p (e x)) (fun x => g (e x)) :=
+  ⟨fun x y h hs => hg.1 _ _ (e.injective.ne h) ((he x y).mpr hs),
+    fun x => hg.2 (e x)⟩
+
+lemma reindex_minimal (p : Puzzle) (e : Equiv.Perm Cell)
+    (he : ∀ x y, SameGroup (e x) (e y) ↔ SameGroup x y) (hp : IsMinimal p) :
+    IsMinimal (fun x => p (e x)) := by
+  have inv (x y : Cell) : SameGroup (e.symm x) (e.symm y) ↔ SameGroup x y := by
+    simpa only [Equiv.apply_symm_apply] using (he (e.symm x) (e.symm y)).symm
+  have proper (q : Puzzle) : IsProper (fun y => q (e y)) ↔ IsProper q := by
+    constructor
+    · rintro ⟨g, hg, hu⟩
+      refine ⟨fun x => g (e.symm x), ?_, ?_⟩
+      · simpa only [Equiv.apply_symm_apply] using reindex_solution e.symm inv hg
+      · intro k hk
+        have h := hu _ (reindex_solution e he hk)
+        funext x
+        simpa only [Equiv.apply_symm_apply] using congrFun h (e.symm x)
+    · rintro ⟨g, hg, hu⟩
+      refine ⟨fun x => g (e x), reindex_solution e he hg, ?_⟩
+      intro k hk
+      have hk' : IsSolution q (fun x => k (e.symm x)) := by
+        simpa only [Equiv.apply_symm_apply] using reindex_solution e.symm inv hk
+      funext x
+      simpa only [Equiv.symm_apply_apply] using congrFun (hu _ hk') (e x)
+  refine ⟨(proper p).mpr hp.1, ?_⟩
+  intro x hx hproper
+  apply hp.2 (e x) hx
+  apply (proper _).mp
+  have erase : (fun y => eraseClue p (e x) (e y)) = eraseClue (fun y => p (e y)) x := by
+    funext y
+    by_cases h : y = x
+    · subst y
+      simp [eraseClue]
+    · simp [eraseClue, Function.update_of_ne h, Function.update_of_ne (e.injective.ne h)]
+  rwa [erase]
+
+lemma row_factor_by_size (P : ℕ → Prop) :
+    144 ∣ Nat.card {p : {q : Puzzle // IsMinimal q ∧
+      ∃ g, IsSolution q g ∧ ∀ j : Digit, g (0, j) = j} //
+      P (Nat.card {x : Cell // p.val x ≠ none})} := by
+  classical
+  obtain ⟨M, hM, row, card, hinj, top, band, identity, comp, inverse⟩ := legal_row_moves
+  let : Finite M := hM
+  let Normal := {q : Puzzle // IsMinimal q ∧ ∃ g, IsSolution q g ∧ ∀ j : Digit, g (0,j) = j}
+  let A := {p : Normal // P (Nat.card {x : Cell // p.val x ≠ none})}
+  let cells (a : M) := Equiv.prodCongr (row a) (Equiv.refl Digit)
+  have valid (a : M) (x y : Cell) : SameGroup (cells a x) (cells a y) ↔ SameGroup x y := by
+    simp [SameGroup, cells, band]
+  let act (a : M) (p : A) : A := by
+    let q : Puzzle := fun x => p.val.val (cells a x)
+    have hmin : IsMinimal q := reindex_minimal _ _ (valid a) p.val.property.1
+    have norm : ∃ k, IsSolution q k ∧ ∀ j : Digit, k (0, j) = j := by
+      obtain ⟨g, hg, hr⟩ := p.val.property.2
+      exact ⟨_, reindex_solution _ (valid a) hg, fun j => by simpa [cells, top] using hr j⟩
+    have eq : Nat.card {x : Cell // q x ≠ none} = Nat.card {x : Cell // p.val.val x ≠ none} :=
+      Nat.card_congr ((cells a).subtypeEquiv (fun _ => Iff.rfl))
+    exact ⟨⟨q,hmin,norm⟩, by rw [eq]; exact p.property⟩
+  have atCell (a : M) (p : A) (x : Cell) :
+      (act a p).val.val x = p.val.val (row a x.1, x.2) := rfl
+  rw [← card]
+  apply free_moves_dvd act
+  · obtain ⟨i, hi⟩ := identity
+    refine ⟨i, fun p => Subtype.ext (Subtype.ext (funext fun x => ?_))⟩
+    simp [atCell, hi]
+  · intro a b
+    obtain ⟨k, hk⟩ := comp a b
+    refine ⟨k, fun p => Subtype.ext (Subtype.ext (funext fun x => ?_))⟩
+    simp only [atCell, ← hk, Equiv.trans_apply]
+  · intro a
+    obtain ⟨b, hb⟩ := inverse a
+    refine ⟨b, fun p => Subtype.ext (Subtype.ext (funext fun x => ?_))⟩
+    simp [atCell, ← hb]
+  · intro p a b h
+    obtain ⟨g, hg, _⟩ := p.val.property.2
+    have ha := reindex_solution (cells a) (valid a) hg
+    have hb := reindex_solution (cells b) (valid b) hg
+    have heq : (fun x => p.val.val (cells a x)) = (fun x => p.val.val (cells b x)) :=
+      congrArg (fun t : A => t.val.val) h
+    rw [heq] at ha
+    have hgrid := ((act b p).val.property.1.1).unique ha hb
+    apply hinj
+    apply Equiv.ext
+    intro i
+    have hval : g (row a i, 0) = g (row b i, 0) := congrFun hgrid (i,0)
+    by_contra hn
+    exact hg.1 (row a i, 0) (row b i, 0) (fun h => hn (congrArg Prod.fst h)) (Or.inr (Or.inl rfl)) hval
+
+/-- Each layer of labelled minimal puzzles is a multiple of 9! times 144. -/
+lemma labelled_multiple_by_size (P : ℕ → Prop) :
+    52254720 ∣ Nat.card {p : Puzzle // IsMinimal p ∧ P (Nat.card {x : Cell // p x ≠ none})} := by
+  rw [count_normalized_by_size]
+  obtain ⟨k, hk⟩ := row_factor_by_size P
+  rw [hk]
+  exact ⟨k, by ring⟩
 
 theorem main : H1 → H2 → H3 → type_of% @OMA.S_wp_how_many_puzzles_with_exactly_one_solution_are_minimal.main := by
   classical
@@ -279,8 +500,8 @@ theorem main : H1 → H2 → H3 → type_of% @OMA.S_wp_how_many_puzzles_with_exa
   let k (p : Normal) := Nat.card {x : Cell // p.val x ≠ none}
   let central (p : Normal) := k p ∈ Set.Icc 23 30
   let low (p : Normal) := k p ≤ 20
-  let rest (p : Normal) := k p ∈ Set.Icc 21 22 ∨ k p ∈ Set.Icc 31 60
-  have cap (p : Normal) : k p ≤ 60 := minimal_clues_le_sixty _ p.property.1
+  let rest (p : Normal) := k p ∈ Set.Icc 21 22 ∨ k p ∈ Set.Icc 31 54
+  have cap (p : Normal) : k p ≤ 54 := minimal_clues_le_fifty_four _ p.property.1
   let Tail := {p : Normal // ¬ central p}
   have split := Nat.card_congr (Equiv.sumCompl central)
   have tail := Nat.card_congr (Equiv.sumCompl (fun p : Tail => low p.val))

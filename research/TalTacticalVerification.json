@@ -1,0 +1,26 @@
+{
+  "first_moves": 32,
+  "white_responses": 445,
+  "small_mates": {
+    "1": 10,
+    "3": 7,
+    "5": 25,
+    "7": 23
+  },
+  "f8_residual": {
+    "nodes": 28949,
+    "edges": 31752,
+    "repetition_classes": 28594,
+    "max_halfmoves": 17
+  },
+  "c8_full": {
+    "nodes": 32901,
+    "edges": 35296,
+    "repetition_classes": 32529,
+    "max_halfmoves": 17
+  },
+  "remaining_first_moves": 30,
+  "remaining_white_responses": 364,
+  "returns": 4,
+  "remaining_after_returns": 360
+}

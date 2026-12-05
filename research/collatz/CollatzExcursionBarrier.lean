@@ -322,7 +322,7 @@ private theorem dyadic_unit (d : Nat) (b : Int) (unit : b%3≠0) :
     rw [eq]; omega
 
 /-- 2^e b can be chosen arbitrarily far out in the residue -1 modulo 3^(r+1). -/
-private theorem align (r D : Nat) (b : Int) (unit : b%3≠0) :
+theorem align (r D : Nat) (b : Int) (unit : b%3≠0) :
     ∃ e : Nat, D≤e ∧ e<D+2*3^r ∧ ∃ q : Int, (2:Int)^e*b+1=(3:Int)^(r+1)*q := by
   induction r with
   | zero =>
@@ -367,7 +367,7 @@ private theorem align (r D : Nat) (b : Int) (unit : b%3≠0) :
     obtain ⟨q2,c2,m2⟩ := raise (e+p) q1 c1
     exact finish _ (by omega) (by dsimp [p] at *; omega) _ c2 (by omega)
 
-private theorem halve_power (j : Nat) (b : Int) : F j ((2:Int)^j*b)=b := by
+theorem halve_power (j : Nat) (b : Int) : F j ((2:Int)^j*b)=b := by
   induction j with
   | zero => simp [F]
   | succ j ih =>

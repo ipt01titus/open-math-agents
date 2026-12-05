@@ -1,0 +1,92 @@
+# Unconditional time–space bounds for joint acceptance by two three-state scans
+
+Research checkpoint for ComplexityTheory.P_ne_NP, 5 December 2026. A scan reads each position of an unknown binary word exactly once, in an order listed in the input. Its row gives the position and two maps on three states. The decision question asks whether some word takes both scans from their initial states into their accepting sets. Write N for the length in **bits** of the two explicit row tables and header. The hard instances below have initial state 1 and sole accepting state 1 for both scans.
+
+## Bounds and the remaining separation
+
+On the deterministic random-access Turing machine with read-only input used by Williams, an algorithm for all valid scan pairs cannot simultaneously have worst-case time $O(N^c)$ and working space $N^{o(1)}$ for any fixed $c < 2 \cos(\pi/7)$. This excludes $c = 1.8$ even with arbitrary computation on polylogarithmic working storage. The statement concerns one algorithm obeying both bounds. Across inputs its execution can revisit any description bit, change processing order or ignore the scanner simulation entirely.
+
+Two further consequences follow from the same translation. For fixed nonnegative a and b with $a+b < (1+\sqrt{5})/2$, simultaneous time $O(N^a)$ and space $O(N^b)$ are impossible. In Williams’s hybrid model with one unbounded two-way sequential work tape and $N^{o(1)}$ additional random-access bits, time $O(N^c)$ is impossible for every fixed $c < 1.268$. The input in all these models supports random access. These statements use the three published SAT lower bounds cited below and ordinary deterministic reductions. They do not use ETH.
+
+Even a quadratic-time decider using polylogarithmic space would be consistent with these bounds. To prove the problem outside P one must exclude all polynomial time bounds with the working space allowed to a polynomial-time algorithm. By the reductions in both directions below this is equivalent to $\mathrm{P}\ne\mathrm{NP}$. The current Lean work proves component lemmas. The complete complexity-theoretic transfer is furnished here as a mathematical argument.
+
+## Exact bit-probe bound with unrestricted workspace
+
+Take $m=2^k$ for $k\ge1$. Index word positions by $k$-bit strings. Color an index by the parity of its number of ones. The first scan requires the word at index $i$ to be its color. The second requires the symbol read on row $i$ to be that same color, but reads position $p(i)$ for an arbitrary input permutation $p$. Each scan needs only a live and a dead state, and a third unused state embeds the pair in the width-three format. Both accept iff $p$ preserves the coloring. Only the binary address fields of the second order need vary.
+
+On the identity order the answer is yes. For each cube edge $(i,i\oplus 2^j)$, exchange these two entries of the second order. This remains a permutation and flips the answer to no, since the endpoints have opposite colors. In the complete input, **only the j-th address bit in each of these two rows changes**. Distinct cube edges have disjoint pairs of changed bit cells. On the identity, a correct deterministic algorithm must probe at least one cell from each pair. Otherwise its entire adaptive transcript is identical on that swapped input. There are exactly $k2^{k-1}$ pairs. Repeated probes, unbounded workspace and arbitrary computation between probes do not affect this count. Giving every fixed bit to the algorithm for free only makes it stronger. A total deterministic algorithm on fixed-length valid inputs induces a decision tree by unrolling its input queries up to the maximum halting time on those finitely many inputs.
+
+The matching algorithm on this template examines all $k$ significant address bits of the $2^{k-1}$ even rows. If any maps to an odd row it rejects. Otherwise bijectivity maps the finite even set onto itself and hence maps the odd set onto itself, so it accepts. Toggling any fixed bit bijects the even and odd sets. Thus the exact deterministic worst-case complexity of this fixed template is $k2^{k-1}$ address-bit probes. For $m=8$ this is 12 out of 24 significant second-order address bits.
+
+In the explicit serialization, $w=k+1$ and $N=2w+1+2m(w+12)$. For $k\ge13$ the lower bound is at least $N/10$. Every general bit-probe algorithm for the scan problem therefore has a linear worst-case lower bound, even with unlimited workspace. Reading all $N$ bits is also a probe upper bound when internal computation is free, so this kind of input-reading argument cannot establish a superpolynomial time lower bound. If a hardware operation reads several bits at once, the stated bound counts the individual bits accessed.
+
+## A locally computable forward reduction
+
+Use a fixed-record 3-CNF with c clauses, v-bit variable keys and one sign bit per literal. We take $v = O(\log n)$ for input length n. Let L be the least power of two ≥ max(1,3c). An initial layer has one lane per literal occurrence, with a fixed key and a free Boolean payload. For each original clause check that one of its three adjacent payloads satisfies its sign. Dummy lanes have key zero and a free payload, so a satisfying assignment can give them the value of key zero.
+
+After the initial layer, use the $k(k+1)/2$ stages of Batcher’s bitonic sorting network for $L=2^k$. For each pair, the two lanes use one shared guessed switch bit. Each field bit in both output lanes must equal the corresponding field bit of the selected input lane. For control s, selected input u and output y, the two implications for u=0,1 under that value of s are clauses of width three. Using the same control for the entire record prevents keys and values from separating. Every switch setting permutes the input records. Batcher’s sorting theorem supplies a setting sorting their keys.
+
+At the output require for each adjacent pair either a strict increase in key or equality of the whole record. Start a Boolean flag with equality of the payloads. For each key bit from least to most significant, keep the flag on equal bits and otherwise replace it by the comparison of the current pair of bits. Insist that the final flag is true. This uses bounded fan-in gates and at most four literals per local clause. Adjacent checks force each key to carry only one value. Conversely the records of any satisfying assignment can be sorted and meet every output check. No local comparator is required to compare keys during the run, since the existentially chosen switches can realize a sorted outcome.
+
+### Realizing the local clauses with two scans
+
+A block b is a stage and lane. Allocate $H=2v+3$ fields and $C=13v+10$ clause slots per block. Every clause has four literal slots, repeating its last literal where necessary. Unused clauses are tautologies. The six ports are the same block, its previous stage with or without a partner XOR, its partner in the same stage, and its right neighbors at distances one and two. Extend the maps cyclically on unused boundaries. Each port p has a bijection P_p on the blocks, with an explicit inverse. The XOR mask is obtained by decoding the stage number in the triangular bitonic schedule.
+
+For every block, clause slot, literal slot, port and field allocate a binary coordinate (b,c,l,p,h). Exactly one (p,h) is active for each (b,c,l). The first scan visits these copies in clause order. It remembers whether a true literal has occurred, ignores inactive slots, and enters a permanent failure state if a delimiter ends an unsatisfied clause. A successful delimiter starts the next clause unsatisfied. The second scan visits the same coordinates in order (P_p(b),h,p,c,l). For each owner and field it remembers the first copy and compares all others to it, resetting after the last. A disagreement enters permanent failure. Clause delimiters are separate binary coordinates ignored by this scan. Each scan uses exactly three states; every listed row is an explicit constant-size transition table plus a coordinate. Equality groups enforce that every clause reads a single common assignment to the block fields.
+
+There are $O(L(1+k^2))$ blocks and $O((1+v)^2)$ coordinates per block. Each coordinate needs $O(\log N)$ bits in the description. Since v and k are $O(\log n)$, $N=O(n\,\mathrm{polylog}\, n)$. The header gives the coordinate width in unary and the row count in that width. Quotients and remainders locate the requested table entry, including separators. Inverse port arithmetic decodes the position in the second order without searching earlier rows. Recovering a local clause visits at most a polynomial in v and k many symbols and reads at most a constant number of input records. Thus each indexed output bit, including both orders, can be computed in polylogarithmic time and space. The executable implementation is [scan_local_sat.py](scan_local_sat.py).
+
+### Handling ordinary encoded SAT
+
+A mere polynomial reduction from the source language would lose the exponents. To avoid a parsing assumption about variable-length CNF, first turn a fixed nondeterministic multitape machine for SAT into the fixed-record format just used. SAT is in nondeterministic quasilinear time on multitape machines (Williams, *Inductive Time-Space Lower Bounds*, Theorem 2.1). Fix such a machine and an integer clock T ≥ n bounding its time, of the form n polylog n rounded up to a power of two with a fixed multiplicative constant. Permit accepting computations to stutter to the clock.
+
+1. Make a chronological table with a fixed number of event lanes per time step, one per tape. Give each event a fixed unique time-slot number. Store tape identity, head address, old symbol and new symbol. Carry the finite state and nondeterministic transition choice at each step. A fixed input prefix initializes the input tape from blank cells by writing x[i] at address i, including any required endmarkers. Use private filler keys for unused slots. Initial state, final acceptance, per-step transition checks, head movements and the alignment of the next row use a fixed number of neighbors and O(polylog T) bounded-fan-in gates per row. Center or offset tape addresses in a sufficiently wide interval and check boundaries so that wraparound is impossible in T steps. A read-only tape has new symbol equal to old during simulation.
+2. Route entire event records through the same kind of fixed switch network, now sorting by (tape,address,time-slot). Allocate enough power-of-two lanes to hold all events and the initial writes. Pin the source time-slot field to its lane. At the output check lexicographic sortedness, the strict increase of slot numbers inside each key, and the memory rule. At the first event for each key the read symbol must be blank. At every further event for that key the read symbol must equal the preceding write. Sorting preserves every event; unique slot numbers recover the original time order within each address. Consequently these checks are sufficient and necessary for a genuine sequence of memory accesses. The chronological constraints now describe an accepting computation exactly.
+3. Give every gate and record field a variable name by its fixed rectangular index. Introduce Tseitin variables for fan-in-two Boolean gates, use their truth-table clauses and pad to exactly three literals by repetition. Allocate a common fixed polylogarithmic budget per tile and put tautologies in unused slots. Conjunctions, conditional constraints, comparisons and add-one use regular finite or ripple circuits with at most polylogarithmically many fields. To answer a literal query divide its index into stage, lane, local gate and clause; regenerate that one tile’s polylogarithmic gate list, using XORs, constant shifts and field offsets for external inputs. Initial writes inspect at most one original input bit per pinned bit. Padding, integer clock arithmetic and the number of comparator stages depend only on n. The output has O(T polylog T) fixed-width records of O(log T) bits each, and a requested record costs polylogarithmic time and workspace. Composing with the explicit scanner reduction preserves these bounds.
+
+This construction gives a direct encoding justification for using ordinary SAT. The Python compiler starts at fixed-record 3-CNF. The generic clocked-machine compiler in these three steps is a mathematical construction. The sorted-memory equivalence used in step 2 is independently formalized.
+
+## Transferring the time and space bounds
+
+Let x be a SAT input of n bits. Simulate a purported scan algorithm on the virtual explicit instance, answering each input query as above. $T_{\rm scan}(N)$ steps cost $O((1+T_{\rm scan}(N))\,\mathrm{polylog}\,n)$ time. Workspace is $O(S_{\rm scan}(N)+\mathrm{polylog}\,n)$, including virtual input addresses for polynomial time bounds. The hybrid simulation keeps its unbounded tape for the scan algorithm and uses its small random-access storage to generate requested bits. For any fixed c < d the logarithmic overhead on time $O(N^c)$ is eventually absorbed by $n^d$. Subpolynomial space remains subpolynomial. Pick d strictly between c and the relevant published threshold. For the product bound choose small positive slack in both exponents with their sum still below the golden ratio. Each supposed scan decider would then contradict the corresponding SAT theorem. This use of strict slack avoids any endpoint claim.
+
+## Reverse reduction and checks
+
+For m word positions, introduce m word bits and three one-hot state bits at each of m+1 boundaries of each scan. At a boundary, one positive and three pairwise-negative clauses force one-hotness. For each row and each old-state/input-bit pair add the implication to the prescribed next-state bit. Add one initial unit and up to three final exclusions, filling unused exclusions with tautologies. Repeat literals to make all clauses length three. This gives exactly $7m+6$ variables and $20m+16$ clauses. Each indexed clause reads at most one input row. An accepting word has exactly one satisfying trace extension. The method handles arbitrary orders, transitions and start/final sets on valid inputs, including the empty word. Well-formedness of tables is decidable in polynomial time. See [scan_rows_to_3sat.py](scan_rows_to_3sat.py).
+
+| Lean 4.33.1 module | Checked component |
+| --- | --- |
+| PNPScanBitProbes | Indistinguishability of an adaptive transcript, at least one probe per swapped edge, sufficiency and size of the even rows, and a linear bound in the full serialization. |
+| PNPScanThreeStates | A clause block and an equality group implement their specified predicates, including the absorbing failure state. |
+| PNPScanLocalPorts | The owner-based ordering is a bijection and the two families of copy constraints project to exactly the required field assignments. |
+| PNPScanSortedValues | Adjacent sorted-record checks entail global value consistency and an assignment. |
+| PNPScanSwitches | Shared switches give permutations, the bit comparison recurrence is correct, and existence of a consistent sorted permutation is equivalent to an assignment. |
+| PNPScanMemoryTrace | A chronological memory trace is equivalent to local adjacency checks on a permutation sorted by key and time. |
+| PNPScanReverseTrace | One-hot clauses, forced trajectory and existence of its extension. |
+| PNPScanLocalCost | Absorption of polylogarithmic factors by a strict exponent gap. |
+
+The Lean modules cover these lemmas. Network sorting completeness uses Batcher’s theorem. The published lower bounds, executable indexing code and the whole complexity-class translation are outside the Lean statement. For reproduction, set RESEARCH to the absolute directory containing these sources, and run the following in a shell launched with `lake env bash` from the pinned formal-conjectures checkout (Lean 4.33.1).
+
+```bash
+set -eu
+build=$(mktemp -d)
+export LEAN_PATH="$build:${LEAN_PATH:-}"
+modules="PNPScanBitProbes PNPScanThreeStates PNPScanLocalPorts PNPScanSortedValues PNPScanSwitches PNPScanMemoryTrace PNPScanReverseTrace PNPScanLocalCost"
+for mod in $modules
+do
+  lean -t0 --root="$RESEARCH" -o "$build/$mod.olean" "$RESEARCH/$mod.lean"
+done
+leanchecker -v $modules
+python3 "$RESEARCH/check_scan_local_sat.py"
+```
+
+
+The reproducible test checked 19 pairs (15 satisfiable, four unsatisfiable), 12,794,686 explicit rows, 73 source assignments, 16,384 four-lane switch settings with data, and 4,681 small memory histories. For each forward pair the test executed the actual transition tables on a canonical candidate. Flipping one copy then drove the equality scan to its failure state. CaDiCaL ran with free switches in 16 forward cases. For the three larger unsatisfiable cases it fixed the independent key-sorting switches and left every truth value free. An unrestricted solver run on the larger suite reached its 60-second timeout. The reverse suite covered 20 random scan pairs and all 124 words for those pairs. For each of 20 accepting words, an extra clause excluded the first trace and the solver confirmed unsatisfiability. The parity template was also checked for every one of the 40,346 permutations at sizes 2, 4 and 8, and for all 769 neighboring swaps across sizes 2 to 128 (powers of two). A virtual input with 2³² clauses also served 604 indexed row queries without allocating the row arrays.
+
+## References
+
+- R. Ryan Williams, *Time-Space Tradeoffs for Counting NP Solutions Modulo Integers*, Theorem 1.2 (CNF-SAT clause), and §2.1 (machine model). [Paper](https://www.cs.cmu.edu/~ryanw/mod-lbs-journal-final.pdf)
+- Ryan Williams, *Alternation-Trading Proofs, Linear Programming, and Lower Bounds*, Theorem 4.11 (time–space product) and discussion of local reductions to 3-SAT. [Paper](https://people.csail.mit.edu/rrw/automated-lbs.pdf)
+- Ryan Williams, *Inductive Time-Space Lower Bounds for SAT and Related Problems*, Corollary 1.5, §2.1 and Theorem 2.1. [Paper](https://people.csail.mit.edu/rrw/sat-journal-final.pdf)
+- K. E. Batcher, *Sorting Networks and Their Applications* (1968), for the bitonic compare-exchange schedule. [DOI](https://doi.org/10.1145/1468075.1468121)
+- S. Buss and R. Williams, *Limits on Alternation-Trading Proofs for Time-Space Lower Bounds*, Theorem 1.1. The specific inference rules R0–R2 can yield the relevant contradiction only below 2 cos(π/7). [Paper](https://mathweb.ucsd.edu/~sbuss/ResearchWeb/npProofLimits/paper-journal.pdf)

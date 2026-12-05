@@ -1,0 +1,5652 @@
+{
+  "followup_queries": [
+    {
+      "play": [
+        "e2e4",
+        "g8f6",
+        "b1c3",
+        "d7d5",
+        "e4d5",
+        "f6d5"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Cg8f6%2Cb1c3%2Cd7d5%2Ce4d5%2Cf6d5&since=1952&until=2024&moves=50&topGames=10",
+      "white": 290,
+      "draws": 409,
+      "black": 317,
+      "moves": [
+        {
+          "uci": "f1c4",
+          "san": "Bc4",
+          "white": 220,
+          "draws": 301,
+          "black": 217
+        },
+        {
+          "uci": "g1f3",
+          "san": "Nf3",
+          "white": 28,
+          "draws": 28,
+          "black": 21
+        },
+        {
+          "uci": "c3d5",
+          "san": "Nxd5",
+          "white": 4,
+          "draws": 22,
+          "black": 42
+        },
+        {
+          "uci": "d2d4",
+          "san": "d4",
+          "white": 11,
+          "draws": 23,
+          "black": 15
+        },
+        {
+          "uci": "g2g3",
+          "san": "g3",
+          "white": 13,
+          "draws": 23,
+          "black": 8
+        },
+        {
+          "uci": "d1f3",
+          "san": "Qf3",
+          "white": 10,
+          "draws": 9,
+          "black": 11
+        },
+        {
+          "uci": "g1e2",
+          "san": "Nge2",
+          "white": 1,
+          "draws": 2,
+          "black": 3
+        },
+        {
+          "uci": "c3e4",
+          "san": "Ne4",
+          "white": 2,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "uci": "f1e2",
+          "san": "Be2",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ]
+    },
+    {
+      "play": [
+        "e2e4",
+        "g8f6",
+        "b1c3",
+        "d7d5",
+        "e4d5",
+        "f6d5",
+        "f1c4"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Cg8f6%2Cb1c3%2Cd7d5%2Ce4d5%2Cf6d5%2Cf1c4&since=1952&until=2024&moves=50&topGames=10",
+      "white": 221,
+      "draws": 302,
+      "black": 219,
+      "moves": [
+        {
+          "uci": "d5b6",
+          "san": "Nb6",
+          "white": 101,
+          "draws": 137,
+          "black": 102
+        },
+        {
+          "uci": "c7c6",
+          "san": "c6",
+          "white": 51,
+          "draws": 72,
+          "black": 48
+        },
+        {
+          "uci": "e7e6",
+          "san": "e6",
+          "white": 41,
+          "draws": 62,
+          "black": 45
+        },
+        {
+          "uci": "d5c3",
+          "san": "Nxc3",
+          "white": 18,
+          "draws": 21,
+          "black": 17
+        },
+        {
+          "uci": "c8e6",
+          "san": "Be6",
+          "white": 9,
+          "draws": 8,
+          "black": 6
+        },
+        {
+          "uci": "d5f6",
+          "san": "Nf6",
+          "white": 1,
+          "draws": 2,
+          "black": 1
+        }
+      ]
+    }
+  ],
+  "material_branches": [
+    {
+      "black_move": "e8d7",
+      "san": "Kd7",
+      "guaranteed_material_points": 3,
+      "white_response": "c4d5",
+      "legal_black_replies": 20
+    },
+    {
+      "black_move": "c8d7",
+      "san": "Bd7",
+      "guaranteed_material_points": 3,
+      "white_response": "c4d5",
+      "legal_black_replies": 26
+    },
+    {
+      "black_move": "b8d7",
+      "san": "Nd7",
+      "guaranteed_material_points": 3,
+      "white_response": "c4d5",
+      "legal_black_replies": 21
+    },
+    {
+      "black_move": "d5e3",
+      "san": "Ne3",
+      "guaranteed_material_points": 2,
+      "white_response": "f2e3",
+      "legal_black_replies": 30
+    }
+  ],
+  "queries": [
+    {
+      "play": [
+        "e2e4",
+        "a7a5",
+        "b1c3",
+        "d7d5",
+        "e4d5"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Ca7a5%2Cb1c3%2Cd7d5%2Ce4d5&since=1952&until=2024&moves=50&topGames=10",
+      "white": 0,
+      "draws": 0,
+      "black": 0,
+      "moves": []
+    },
+    {
+      "play": [
+        "e2e4",
+        "a7a5",
+        "b1c3"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Ca7a5%2Cb1c3&since=1952&until=2024&moves=50&topGames=10",
+      "white": 0,
+      "draws": 0,
+      "black": 0,
+      "moves": []
+    },
+    {
+      "play": [
+        "e2e4",
+        "a7a6",
+        "b1c3",
+        "d7d5",
+        "e4d5"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Ca7a6%2Cb1c3%2Cd7d5%2Ce4d5&since=1952&until=2024&moves=50&topGames=10",
+      "white": 0,
+      "draws": 0,
+      "black": 0,
+      "moves": []
+    },
+    {
+      "play": [
+        "e2e4",
+        "a7a6",
+        "b1c3"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Ca7a6%2Cb1c3&since=1952&until=2024&moves=50&topGames=10",
+      "white": 0,
+      "draws": 1,
+      "black": 1,
+      "moves": [
+        {
+          "uci": "b7b5",
+          "san": "b5",
+          "white": 0,
+          "draws": 1,
+          "black": 1
+        }
+      ]
+    },
+    {
+      "play": [
+        "e2e4",
+        "b7b5",
+        "b1c3",
+        "d7d5",
+        "e4d5"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Cb7b5%2Cb1c3%2Cd7d5%2Ce4d5&since=1952&until=2024&moves=50&topGames=10",
+      "white": 0,
+      "draws": 0,
+      "black": 0,
+      "moves": []
+    },
+    {
+      "play": [
+        "e2e4",
+        "b7b5",
+        "b1c3"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Cb7b5%2Cb1c3&since=1952&until=2024&moves=50&topGames=10",
+      "white": 0,
+      "draws": 0,
+      "black": 0,
+      "moves": []
+    },
+    {
+      "play": [
+        "e2e4",
+        "b7b6",
+        "b1c3",
+        "d7d5",
+        "e4d5"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Cb7b6%2Cb1c3%2Cd7d5%2Ce4d5&since=1952&until=2024&moves=50&topGames=10",
+      "white": 0,
+      "draws": 0,
+      "black": 0,
+      "moves": []
+    },
+    {
+      "play": [
+        "e2e4",
+        "b7b6",
+        "b1c3"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Cb7b6%2Cb1c3&since=1952&until=2024&moves=50&topGames=10",
+      "white": 21,
+      "draws": 19,
+      "black": 32,
+      "moves": [
+        {
+          "uci": "c8b7",
+          "san": "Bb7",
+          "white": 15,
+          "draws": 18,
+          "black": 29
+        },
+        {
+          "uci": "e7e6",
+          "san": "e6",
+          "white": 6,
+          "draws": 1,
+          "black": 1
+        },
+        {
+          "uci": "c7c5",
+          "san": "c5",
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "uci": "g7g6",
+          "san": "g6",
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        }
+      ]
+    },
+    {
+      "play": [
+        "e2e4",
+        "b8a6",
+        "b1c3",
+        "d7d5",
+        "e4d5"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Cb8a6%2Cb1c3%2Cd7d5%2Ce4d5&since=1952&until=2024&moves=50&topGames=10",
+      "white": 0,
+      "draws": 0,
+      "black": 0,
+      "moves": []
+    },
+    {
+      "play": [
+        "e2e4",
+        "b8a6",
+        "b1c3"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Cb8a6%2Cb1c3&since=1952&until=2024&moves=50&topGames=10",
+      "white": 0,
+      "draws": 0,
+      "black": 0,
+      "moves": []
+    },
+    {
+      "play": [
+        "e2e4",
+        "b8c6",
+        "b1c3",
+        "d7d5",
+        "e4d5"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Cb8c6%2Cb1c3%2Cd7d5%2Ce4d5&since=1952&until=2024&moves=50&topGames=10",
+      "white": 0,
+      "draws": 1,
+      "black": 0,
+      "moves": [
+        {
+          "uci": "c6b4",
+          "san": "Nb4",
+          "white": 0,
+          "draws": 1,
+          "black": 0
+        }
+      ]
+    },
+    {
+      "play": [
+        "e2e4",
+        "b8c6",
+        "b1c3"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Cb8c6%2Cb1c3&since=1952&until=2024&moves=50&topGames=10",
+      "white": 253,
+      "draws": 208,
+      "black": 182,
+      "moves": [
+        {
+          "uci": "g8f6",
+          "san": "Nf6",
+          "white": 87,
+          "draws": 69,
+          "black": 57
+        },
+        {
+          "uci": "e7e5",
+          "san": "e5",
+          "white": 54,
+          "draws": 71,
+          "black": 47
+        },
+        {
+          "uci": "e7e6",
+          "san": "e6",
+          "white": 59,
+          "draws": 32,
+          "black": 42
+        },
+        {
+          "uci": "d7d6",
+          "san": "d6",
+          "white": 38,
+          "draws": 22,
+          "black": 27
+        },
+        {
+          "uci": "g7g6",
+          "san": "g6",
+          "white": 9,
+          "draws": 10,
+          "black": 7
+        },
+        {
+          "uci": "c6d4",
+          "san": "Nd4",
+          "white": 4,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "uci": "a7a6",
+          "san": "a6",
+          "white": 2,
+          "draws": 1,
+          "black": 1
+        },
+        {
+          "uci": "d7d5",
+          "san": "d5",
+          "white": 0,
+          "draws": 2,
+          "black": 0
+        },
+        {
+          "uci": "f7f5",
+          "san": "f5",
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        }
+      ]
+    },
+    {
+      "play": [
+        "e2e4",
+        "c7c5",
+        "b1c3",
+        "d7d5",
+        "e4d5"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Cc7c5%2Cb1c3%2Cd7d5%2Ce4d5&since=1952&until=2024&moves=50&topGames=10",
+      "white": 0,
+      "draws": 0,
+      "black": 0,
+      "moves": []
+    },
+    {
+      "play": [
+        "e2e4",
+        "c7c5",
+        "b1c3"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Cc7c5%2Cb1c3&since=1952&until=2024&moves=50&topGames=10",
+      "white": 14269,
+      "draws": 18121,
+      "black": 13158,
+      "moves": [
+        {
+          "uci": "b8c6",
+          "san": "Nc6",
+          "white": 8101,
+          "draws": 10741,
+          "black": 7392
+        },
+        {
+          "uci": "d7d6",
+          "san": "d6",
+          "white": 2513,
+          "draws": 3381,
+          "black": 2178
+        },
+        {
+          "uci": "e7e6",
+          "san": "e6",
+          "white": 2164,
+          "draws": 2432,
+          "black": 2130
+        },
+        {
+          "uci": "a7a6",
+          "san": "a6",
+          "white": 958,
+          "draws": 1065,
+          "black": 1060
+        },
+        {
+          "uci": "g7g6",
+          "san": "g6",
+          "white": 493,
+          "draws": 478,
+          "black": 383
+        },
+        {
+          "uci": "b7b6",
+          "san": "b6",
+          "white": 13,
+          "draws": 7,
+          "black": 9
+        },
+        {
+          "uci": "g8f6",
+          "san": "Nf6",
+          "white": 10,
+          "draws": 10,
+          "black": 5
+        },
+        {
+          "uci": "e7e5",
+          "san": "e5",
+          "white": 16,
+          "draws": 7,
+          "black": 1
+        },
+        {
+          "uci": "b8a6",
+          "san": "Na6",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ]
+    },
+    {
+      "play": [
+        "e2e4",
+        "c7c6",
+        "b1c3",
+        "d7d5",
+        "e4d5"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Cc7c6%2Cb1c3%2Cd7d5%2Ce4d5&since=1952&until=2024&moves=50&topGames=10",
+      "white": 1,
+      "draws": 5,
+      "black": 2,
+      "moves": [
+        {
+          "uci": "c6d5",
+          "san": "cxd5",
+          "white": 1,
+          "draws": 5,
+          "black": 2
+        }
+      ]
+    },
+    {
+      "play": [
+        "e2e4",
+        "c7c6",
+        "b1c3"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Cc7c6%2Cb1c3&since=1952&until=2024&moves=50&topGames=10",
+      "white": 2478,
+      "draws": 3244,
+      "black": 2110,
+      "moves": [
+        {
+          "uci": "d7d5",
+          "san": "d5",
+          "white": 2400,
+          "draws": 3184,
+          "black": 2058
+        },
+        {
+          "uci": "g7g6",
+          "san": "g6",
+          "white": 52,
+          "draws": 50,
+          "black": 38
+        },
+        {
+          "uci": "d7d6",
+          "san": "d6",
+          "white": 15,
+          "draws": 4,
+          "black": 7
+        },
+        {
+          "uci": "e7e5",
+          "san": "e5",
+          "white": 7,
+          "draws": 5,
+          "black": 2
+        },
+        {
+          "uci": "b8a6",
+          "san": "Na6",
+          "white": 4,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "uci": "b7b5",
+          "san": "b5",
+          "white": 0,
+          "draws": 0,
+          "black": 3
+        },
+        {
+          "uci": "e7e6",
+          "san": "e6",
+          "white": 0,
+          "draws": 1,
+          "black": 1
+        }
+      ]
+    },
+    {
+      "play": [
+        "e2e4",
+        "e7e5",
+        "b1c3",
+        "d7d5",
+        "e4d5"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Ce7e5%2Cb1c3%2Cd7d5%2Ce4d5&since=1952&until=2024&moves=50&topGames=10",
+      "white": 0,
+      "draws": 0,
+      "black": 0,
+      "moves": []
+    },
+    {
+      "play": [
+        "e2e4",
+        "e7e5",
+        "b1c3"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Ce7e5%2Cb1c3&since=1952&until=2024&moves=50&topGames=10",
+      "white": 2429,
+      "draws": 3457,
+      "black": 2112,
+      "moves": [
+        {
+          "uci": "g8f6",
+          "san": "Nf6",
+          "white": 1685,
+          "draws": 2596,
+          "black": 1462
+        },
+        {
+          "uci": "b8c6",
+          "san": "Nc6",
+          "white": 574,
+          "draws": 688,
+          "black": 500
+        },
+        {
+          "uci": "f8c5",
+          "san": "Bc5",
+          "white": 98,
+          "draws": 120,
+          "black": 91
+        },
+        {
+          "uci": "d7d6",
+          "san": "d6",
+          "white": 40,
+          "draws": 40,
+          "black": 45
+        },
+        {
+          "uci": "f8b4",
+          "san": "Bb4",
+          "white": 16,
+          "draws": 7,
+          "black": 9
+        },
+        {
+          "uci": "c7c6",
+          "san": "c6",
+          "white": 6,
+          "draws": 1,
+          "black": 1
+        },
+        {
+          "uci": "g7g6",
+          "san": "g6",
+          "white": 2,
+          "draws": 3,
+          "black": 2
+        },
+        {
+          "uci": "f8e7",
+          "san": "Be7",
+          "white": 4,
+          "draws": 0,
+          "black": 2
+        },
+        {
+          "uci": "g8e7",
+          "san": "Ne7",
+          "white": 1,
+          "draws": 2,
+          "black": 0
+        },
+        {
+          "uci": "c7c5",
+          "san": "c5",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "uci": "d7d5",
+          "san": "d5",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "uci": "a7a6",
+          "san": "a6",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ]
+    },
+    {
+      "play": [
+        "e2e4",
+        "e7e6",
+        "b1c3",
+        "d7d5",
+        "e4d5"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Ce7e6%2Cb1c3%2Cd7d5%2Ce4d5&since=1952&until=2024&moves=50&topGames=10",
+      "white": 2,
+      "draws": 7,
+      "black": 11,
+      "moves": [
+        {
+          "uci": "e6d5",
+          "san": "exd5",
+          "white": 2,
+          "draws": 7,
+          "black": 11
+        }
+      ]
+    },
+    {
+      "play": [
+        "e2e4",
+        "e7e6",
+        "b1c3"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Ce7e6%2Cb1c3&since=1952&until=2024&moves=50&topGames=10",
+      "white": 357,
+      "draws": 418,
+      "black": 318,
+      "moves": [
+        {
+          "uci": "d7d5",
+          "san": "d5",
+          "white": 336,
+          "draws": 391,
+          "black": 297
+        },
+        {
+          "uci": "c7c5",
+          "san": "c5",
+          "white": 16,
+          "draws": 22,
+          "black": 13
+        },
+        {
+          "uci": "b7b6",
+          "san": "b6",
+          "white": 2,
+          "draws": 3,
+          "black": 6
+        },
+        {
+          "uci": "g8f6",
+          "san": "Nf6",
+          "white": 1,
+          "draws": 2,
+          "black": 0
+        },
+        {
+          "uci": "a7a6",
+          "san": "a6",
+          "white": 1,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "uci": "f8b4",
+          "san": "Bb4",
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "uci": "g8e7",
+          "san": "Ne7",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ]
+    },
+    {
+      "play": [
+        "e2e4",
+        "f7f5",
+        "b1c3",
+        "d7d5",
+        "e4d5"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Cf7f5%2Cb1c3%2Cd7d5%2Ce4d5&since=1952&until=2024&moves=50&topGames=10",
+      "white": 0,
+      "draws": 0,
+      "black": 0,
+      "moves": []
+    },
+    {
+      "play": [
+        "e2e4",
+        "f7f5",
+        "b1c3"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Cf7f5%2Cb1c3&since=1952&until=2024&moves=50&topGames=10",
+      "white": 2,
+      "draws": 3,
+      "black": 5,
+      "moves": [
+        {
+          "uci": "f5e4",
+          "san": "fxe4",
+          "white": 1,
+          "draws": 3,
+          "black": 4
+        },
+        {
+          "uci": "d7d6",
+          "san": "d6",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "uci": "e7e6",
+          "san": "e6",
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        }
+      ]
+    },
+    {
+      "play": [
+        "e2e4",
+        "f7f6",
+        "b1c3",
+        "d7d5",
+        "e4d5"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Cf7f6%2Cb1c3%2Cd7d5%2Ce4d5&since=1952&until=2024&moves=50&topGames=10",
+      "white": 0,
+      "draws": 0,
+      "black": 0,
+      "moves": []
+    },
+    {
+      "play": [
+        "e2e4",
+        "f7f6",
+        "b1c3"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Cf7f6%2Cb1c3&since=1952&until=2024&moves=50&topGames=10",
+      "white": 0,
+      "draws": 0,
+      "black": 0,
+      "moves": []
+    },
+    {
+      "play": [
+        "e2e4",
+        "g7g5",
+        "b1c3",
+        "d7d5",
+        "e4d5"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Cg7g5%2Cb1c3%2Cd7d5%2Ce4d5&since=1952&until=2024&moves=50&topGames=10",
+      "white": 0,
+      "draws": 0,
+      "black": 0,
+      "moves": []
+    },
+    {
+      "play": [
+        "e2e4",
+        "g7g5",
+        "b1c3"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Cg7g5%2Cb1c3&since=1952&until=2024&moves=50&topGames=10",
+      "white": 1,
+      "draws": 0,
+      "black": 0,
+      "moves": [
+        {
+          "uci": "d7d6",
+          "san": "d6",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ]
+    },
+    {
+      "play": [
+        "e2e4",
+        "g7g6",
+        "b1c3",
+        "d7d5",
+        "e4d5"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Cg7g6%2Cb1c3%2Cd7d5%2Ce4d5&since=1952&until=2024&moves=50&topGames=10",
+      "white": 0,
+      "draws": 0,
+      "black": 0,
+      "moves": []
+    },
+    {
+      "play": [
+        "e2e4",
+        "g7g6",
+        "b1c3"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Cg7g6%2Cb1c3&since=1952&until=2024&moves=50&topGames=10",
+      "white": 310,
+      "draws": 287,
+      "black": 352,
+      "moves": [
+        {
+          "uci": "f8g7",
+          "san": "Bg7",
+          "white": 267,
+          "draws": 243,
+          "black": 305
+        },
+        {
+          "uci": "c7c6",
+          "san": "c6",
+          "white": 24,
+          "draws": 28,
+          "black": 24
+        },
+        {
+          "uci": "d7d6",
+          "san": "d6",
+          "white": 13,
+          "draws": 6,
+          "black": 10
+        },
+        {
+          "uci": "c7c5",
+          "san": "c5",
+          "white": 5,
+          "draws": 8,
+          "black": 10
+        },
+        {
+          "uci": "a7a6",
+          "san": "a6",
+          "white": 1,
+          "draws": 1,
+          "black": 2
+        },
+        {
+          "uci": "g8f6",
+          "san": "Nf6",
+          "white": 0,
+          "draws": 1,
+          "black": 1
+        }
+      ]
+    },
+    {
+      "play": [
+        "e2e4",
+        "g8f6",
+        "b1c3",
+        "d7d5",
+        "e4d5"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Cg8f6%2Cb1c3%2Cd7d5%2Ce4d5&since=1952&until=2024&moves=50&topGames=10",
+      "white": 295,
+      "draws": 409,
+      "black": 318,
+      "moves": [
+        {
+          "uci": "f6d5",
+          "san": "Nxd5",
+          "white": 290,
+          "draws": 409,
+          "black": 317
+        },
+        {
+          "uci": "g7g6",
+          "san": "g6",
+          "white": 3,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "uci": "b8d7",
+          "san": "Nbd7",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "uci": "c8g4",
+          "san": "Bg4",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        }
+      ]
+    },
+    {
+      "play": [
+        "e2e4",
+        "g8f6",
+        "b1c3"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Cg8f6%2Cb1c3&since=1952&until=2024&moves=50&topGames=10",
+      "white": 920,
+      "draws": 1145,
+      "black": 892,
+      "moves": [
+        {
+          "uci": "d7d5",
+          "san": "d5",
+          "white": 631,
+          "draws": 764,
+          "black": 575
+        },
+        {
+          "uci": "e7e5",
+          "san": "e5",
+          "white": 189,
+          "draws": 283,
+          "black": 203
+        },
+        {
+          "uci": "d7d6",
+          "san": "d6",
+          "white": 77,
+          "draws": 74,
+          "black": 82
+        },
+        {
+          "uci": "b8c6",
+          "san": "Nc6",
+          "white": 11,
+          "draws": 10,
+          "black": 14
+        },
+        {
+          "uci": "e7e6",
+          "san": "e6",
+          "white": 5,
+          "draws": 13,
+          "black": 16
+        },
+        {
+          "uci": "c7c6",
+          "san": "c6",
+          "white": 3,
+          "draws": 0,
+          "black": 1
+        },
+        {
+          "uci": "c7c5",
+          "san": "c5",
+          "white": 3,
+          "draws": 1,
+          "black": 0
+        },
+        {
+          "uci": "g7g6",
+          "san": "g6",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "uci": "f6g8",
+          "san": "Ng8",
+          "white": 0,
+          "draws": 0,
+          "black": 1
+        }
+      ]
+    },
+    {
+      "play": [
+        "e2e4",
+        "g8h6",
+        "b1c3",
+        "d7d5",
+        "e4d5"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Cg8h6%2Cb1c3%2Cd7d5%2Ce4d5&since=1952&until=2024&moves=50&topGames=10",
+      "white": 0,
+      "draws": 0,
+      "black": 0,
+      "moves": []
+    },
+    {
+      "play": [
+        "e2e4",
+        "g8h6",
+        "b1c3"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Cg8h6%2Cb1c3&since=1952&until=2024&moves=50&topGames=10",
+      "white": 0,
+      "draws": 0,
+      "black": 0,
+      "moves": []
+    },
+    {
+      "play": [
+        "e2e4",
+        "h7h5",
+        "b1c3",
+        "d7d5",
+        "e4d5"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Ch7h5%2Cb1c3%2Cd7d5%2Ce4d5&since=1952&until=2024&moves=50&topGames=10",
+      "white": 0,
+      "draws": 0,
+      "black": 0,
+      "moves": []
+    },
+    {
+      "play": [
+        "e2e4",
+        "h7h5",
+        "b1c3"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Ch7h5%2Cb1c3&since=1952&until=2024&moves=50&topGames=10",
+      "white": 2,
+      "draws": 1,
+      "black": 0,
+      "moves": [
+        {
+          "uci": "c7c6",
+          "san": "c6",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "uci": "d7d6",
+          "san": "d6",
+          "white": 1,
+          "draws": 0,
+          "black": 0
+        },
+        {
+          "uci": "e7e5",
+          "san": "e5",
+          "white": 0,
+          "draws": 1,
+          "black": 0
+        }
+      ]
+    },
+    {
+      "play": [
+        "e2e4",
+        "h7h6",
+        "b1c3",
+        "d7d5",
+        "e4d5"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Ch7h6%2Cb1c3%2Cd7d5%2Ce4d5&since=1952&until=2024&moves=50&topGames=10",
+      "white": 0,
+      "draws": 0,
+      "black": 0,
+      "moves": []
+    },
+    {
+      "play": [
+        "e2e4",
+        "h7h6",
+        "b1c3"
+      ],
+      "url": "https://explorer.lichess.ovh/masters?play=e2e4%2Ch7h6%2Cb1c3&since=1952&until=2024&moves=50&topGames=10",
+      "white": 0,
+      "draws": 0,
+      "black": 0,
+      "moves": []
+    }
+  ],
+  "sampled_master_games": [
+    {
+      "id": "5Uqg9zb0",
+      "url": "https://explorer.lichess.ovh/masters/pgn/5Uqg9zb0",
+      "Event": "EU-Cup 28th",
+      "White": "Galego, Luis",
+      "Black": "Giri, Anish",
+      "Result": "0-1",
+      "Date": "2012.10.14"
+    },
+    {
+      "id": "6Dl5xfAX",
+      "url": "https://explorer.lichess.ovh/masters/pgn/6Dl5xfAX",
+      "Event": "Budapest FS08 GM",
+      "White": "Drazic, Sinisa",
+      "Black": "Lukacs, Peter",
+      "Result": "1/2-1/2",
+      "Date": "2001.08.04"
+    },
+    {
+      "id": "6dW1nQJK",
+      "url": "https://explorer.lichess.ovh/masters/pgn/6dW1nQJK",
+      "Event": "Young Masters 6th",
+      "White": "Vassallo Barroche, Mauricio",
+      "Black": "Reis, Luis Sousa",
+      "Result": "1-0",
+      "Date": "1998.12.04"
+    },
+    {
+      "id": "79pu68ib",
+      "url": "https://explorer.lichess.ovh/masters/pgn/79pu68ib",
+      "Event": "USA-ARM",
+      "White": "Akopian, Vladimir",
+      "Black": "Yermolinsky, Alex",
+      "Result": "1/2-1/2",
+      "Date": "1994.??.??"
+    },
+    {
+      "id": "BGQVsEzI",
+      "url": "https://explorer.lichess.ovh/masters/pgn/BGQVsEzI",
+      "Event": "European Rapid 2015",
+      "White": "Pletnev, E.",
+      "Black": "Podolchenko, E.",
+      "Result": "0-1",
+      "Date": "2015.12.20"
+    },
+    {
+      "id": "CdF87Ut4",
+      "url": "https://explorer.lichess.ovh/masters/pgn/CdF87Ut4",
+      "Event": "SportAccord Blitz 2014",
+      "White": "Radjabov, T.",
+      "Black": "Ivanchuk, V.",
+      "Result": "1-0",
+      "Date": "2014.12.13"
+    },
+    {
+      "id": "ChtsigJE",
+      "url": "https://explorer.lichess.ovh/masters/pgn/ChtsigJE",
+      "Event": "RUS-Cup",
+      "White": "Fedorov, Alexei",
+      "Black": "Minasian, Artashes",
+      "Result": "1/2-1/2",
+      "Date": "1998.??.??"
+    },
+    {
+      "id": "EvZVbDPg",
+      "url": "https://explorer.lichess.ovh/masters/pgn/EvZVbDPg",
+      "Event": "Gornozavodsk op",
+      "White": "Gavrjushin, Oleg",
+      "Black": "Uglinskih, Alexandr",
+      "Result": "0-1",
+      "Date": "2007.11.??"
+    },
+    {
+      "id": "LI8ynm9F",
+      "url": "https://explorer.lichess.ovh/masters/pgn/LI8ynm9F",
+      "Event": "SportAccord Blitz 2014",
+      "White": "Harikrishna, P.",
+      "Black": "Ivanchuk, V.",
+      "Result": "0-1",
+      "Date": "2014.12.13"
+    },
+    {
+      "id": "Oocfyrdk",
+      "url": "https://explorer.lichess.ovh/masters/pgn/Oocfyrdk",
+      "Event": "Sao Paulo Communic 4th",
+      "White": "Cruz, Alfredo",
+      "Black": "Giaccio, Alfredo Gustavo",
+      "Result": "0-1",
+      "Date": "2004.??.??"
+    },
+    {
+      "id": "OsxX8kfD",
+      "url": "https://explorer.lichess.ovh/masters/pgn/OsxX8kfD",
+      "Event": "Las Palmas op",
+      "White": "Gonzalez, Juan",
+      "Black": "Gonzalez Garcia, Guillermo",
+      "Result": "1/2-1/2",
+      "Date": "1995.??.??"
+    },
+    {
+      "id": "SPbSF1LG",
+      "url": "https://explorer.lichess.ovh/masters/pgn/SPbSF1LG",
+      "Event": "HUN-chT2 9495",
+      "White": "Varga, Sandor",
+      "Black": "Donka, Peter",
+      "Result": "1-0",
+      "Date": "1995.??.??"
+    },
+    {
+      "id": "UW7VbA0O",
+      "url": "https://explorer.lichess.ovh/masters/pgn/UW7VbA0O",
+      "Event": "Third Sat 116 GM 2019",
+      "White": "Popchev, M.",
+      "Black": "Lundin, J.",
+      "Result": "1/2-1/2",
+      "Date": "2019.07.05"
+    },
+    {
+      "id": "V72n5cts",
+      "url": "https://explorer.lichess.ovh/masters/pgn/V72n5cts",
+      "Event": "Casa Argentina 3rd",
+      "White": "Cruz, Alfredo",
+      "Black": "Pecorelli Garcia, Humberto",
+      "Result": "0-1",
+      "Date": "2002.06.21"
+    },
+    {
+      "id": "WcB9PmDd",
+      "url": "https://explorer.lichess.ovh/masters/pgn/WcB9PmDd",
+      "Event": "SWE-chT2 1112",
+      "White": "Fries Nielsen, Jens Ove",
+      "Black": "Livner, Anders",
+      "Result": "1-0",
+      "Date": "2012.02.04"
+    },
+    {
+      "id": "YiZfjIzt",
+      "url": "https://explorer.lichess.ovh/masters/pgn/YiZfjIzt",
+      "Event": "Cheliabinsk-B",
+      "White": "Garkov, Mitko",
+      "Black": "Bashkov, Viacheslav",
+      "Result": "0-1",
+      "Date": "1990.??.??"
+    },
+    {
+      "id": "aIkkBVbc",
+      "url": "https://explorer.lichess.ovh/masters/pgn/aIkkBVbc",
+      "Event": "BIH-chT",
+      "White": "Puric, Nenad",
+      "Black": "Miljanic, Boro",
+      "Result": "0-1",
+      "Date": "2003.06.23"
+    },
+    {
+      "id": "cfVnDbag",
+      "url": "https://explorer.lichess.ovh/masters/pgn/cfVnDbag",
+      "Event": "Hotel Opatija GM 02",
+      "White": "Lovric, Branko",
+      "Black": "Fercec, Nenad",
+      "Result": "0-1",
+      "Date": "2003.02.11"
+    },
+    {
+      "id": "gRAbmb2s",
+      "url": "https://explorer.lichess.ovh/masters/pgn/gRAbmb2s",
+      "Event": "1st League Central-SRB 2016",
+      "White": "Zlatanovic, B.",
+      "Black": "Maksimovic, Br",
+      "Result": "1-0",
+      "Date": "2016.09.15"
+    },
+    {
+      "id": "jNFoufLP",
+      "url": "https://explorer.lichess.ovh/masters/pgn/jNFoufLP",
+      "Event": "PRO League Group Stage",
+      "White": "Safarli, E.",
+      "Black": "Ashwin, J.",
+      "Result": "1-0",
+      "Date": "2019.01.30"
+    },
+    {
+      "id": "mTdG63qE",
+      "url": "https://explorer.lichess.ovh/masters/pgn/mTdG63qE",
+      "Event": "SRB-chT Premier",
+      "White": "Cecaric, Milan",
+      "Black": "Zegarac, Vuk",
+      "Result": "0-1",
+      "Date": "2020.10.01"
+    },
+    {
+      "id": "njgaFxuE",
+      "url": "https://explorer.lichess.ovh/masters/pgn/njgaFxuE",
+      "Event": "WS/MN/165",
+      "White": "Hausdorf, Heinz",
+      "Black": "Leite, Denis Moreira",
+      "Result": "1/2-1/2",
+      "Date": "2017.12.07"
+    },
+    {
+      "id": "pTW4jaiJ",
+      "url": "https://explorer.lichess.ovh/masters/pgn/pTW4jaiJ",
+      "Event": "ch-FRA Rapid 2023",
+      "White": "Samoun, F.",
+      "Black": "Boyer, Mahel",
+      "Result": "1/2-1/2",
+      "Date": "2023.06.25"
+    },
+    {
+      "id": "qOvKKVAN",
+      "url": "https://explorer.lichess.ovh/masters/pgn/qOvKKVAN",
+      "Event": "TCh-SWE Elitserien 2013-14",
+      "White": "Fries Nielsen, JO.",
+      "Black": "Agrest, E.",
+      "Result": "1/2-1/2",
+      "Date": "2014.01.18"
+    },
+    {
+      "id": "ru6eyJPB",
+      "url": "https://explorer.lichess.ovh/masters/pgn/ru6eyJPB",
+      "Event": "Nizhnij Novgorod Dubinin Memorial 17th",
+      "White": "Smirnov, Alexey N",
+      "Black": "Kim, Nikita",
+      "Result": "1/2-1/2",
+      "Date": "2010.??.??"
+    },
+    {
+      "id": "sOctBC93",
+      "url": "https://explorer.lichess.ovh/masters/pgn/sOctBC93",
+      "Event": "Galatzi GP op",
+      "White": "Samu, Sorin Mihai",
+      "Black": "Nevednichy, Vladislav",
+      "Result": "0-1",
+      "Date": "2007.05.12"
+    },
+    {
+      "id": "smm9ou6u",
+      "url": "https://explorer.lichess.ovh/masters/pgn/smm9ou6u",
+      "Event": "ch-RUS Blitz 2017",
+      "White": "Fedoseev, Vl3",
+      "Black": "Yuffa, D.",
+      "Result": "1-0",
+      "Date": "2017.10.02"
+    },
+    {
+      "id": "vqhwPS0T",
+      "url": "https://explorer.lichess.ovh/masters/pgn/vqhwPS0T",
+      "Event": "Moscow ol (Men)",
+      "White": "Rozentalis, Eduardas",
+      "Black": "Yermolinsky, Alex",
+      "Result": "1-0",
+      "Date": "1994.??.??"
+    },
+    {
+      "id": "xmsvmDxa",
+      "url": "https://explorer.lichess.ovh/masters/pgn/xmsvmDxa",
+      "Event": "Vienna op 14th",
+      "White": "Todor, Razvan",
+      "Black": "Niklasch, Oliver",
+      "Result": "1/2-1/2",
+      "Date": "2003.08.20"
+    },
+    {
+      "id": "ywPNuxA0",
+      "url": "https://explorer.lichess.ovh/masters/pgn/ywPNuxA0",
+      "Event": "Moscow Aeroflot op-A 10th",
+      "White": "Mamedov, Rauf",
+      "Black": "Kovalenko, Igor",
+      "Result": "1-0",
+      "Date": "2011.02.10"
+    },
+    {
+      "id": "zPLeVQrn",
+      "url": "https://explorer.lichess.ovh/masters/pgn/zPLeVQrn",
+      "Event": "ROM-chT",
+      "White": "Fedorov, Alexei",
+      "Black": "Varga, Zoltan",
+      "Result": "1-0",
+      "Date": "1998.??.??"
+    }
+  ],
+  "census": {
+    "python_chess": "1.11.2",
+    "distinct_positions": 72078,
+    "distinct_positions_with_clock": 94564,
+    "raw_ep_with_clock": 116408,
+    "four_ply_paths": 197281,
+    "five_ply_paths": 4865609,
+    "marked_paths": 61730,
+    "usable_marked_paths": 258,
+    "four_ply_returns": 16,
+    "fifth_after_return": 320,
+    "quiet_fifth_after_return": 64
+  },
+  "cpp_independent": [
+    197281,
+    72078,
+    94564,
+    4865609,
+    16,
+    320,
+    64
+  ],
+  "opening_families": [
+    {
+      "row": 0,
+      "master_reply": "a5",
+      "lines": [
+        [
+          "b1c3",
+          "a7a5",
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "b1c3",
+          "d7d5",
+          "e2e4",
+          "a7a5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "a7a5",
+          "b1c3",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "b1c3",
+          "a7a5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "a7a5",
+          "b1c3",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "a7a5",
+          "c3d5"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 1,
+      "master_reply": "a6",
+      "lines": [
+        [
+          "b1c3",
+          "a7a6",
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "b1c3",
+          "d7d5",
+          "e2e4",
+          "a7a6",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "a7a6",
+          "b1c3",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "b1c3",
+          "a7a6",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "a7a6",
+          "b1c3",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "a7a6",
+          "c3d5"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 2,
+      "master_reply": "b5",
+      "lines": [
+        [
+          "b1c3",
+          "b7b5",
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "b1c3",
+          "d7d5",
+          "e2e4",
+          "b7b5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "b7b5",
+          "b1c3",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "b1c3",
+          "b7b5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "b7b5",
+          "b1c3",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "b7b5",
+          "c3d5"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 3,
+      "master_reply": "b6",
+      "lines": [
+        [
+          "b1c3",
+          "b7b6",
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "b1c3",
+          "d7d5",
+          "e2e4",
+          "b7b6",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "b7b6",
+          "b1c3",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "b1c3",
+          "b7b6",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "b7b6",
+          "b1c3",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "b7b6",
+          "c3d5"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 4,
+      "master_reply": "Na6",
+      "lines": [
+        [
+          "b1c3",
+          "b8a6",
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "b1c3",
+          "d7d5",
+          "e2e4",
+          "b8a6",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "b8a6",
+          "b1c3",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "b1c3",
+          "b8a6",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "b8a6",
+          "b1c3",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "b8a6",
+          "c3d5"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 5,
+      "master_reply": "Nc6",
+      "lines": [
+        [
+          "b1c3",
+          "b8c6",
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "b1c3",
+          "d7d5",
+          "e2e4",
+          "b8c6",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "b8c6",
+          "b1c3",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "b1c3",
+          "b8c6",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "b8c6",
+          "b1c3",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "b8c6",
+          "c3d5"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 6,
+      "master_reply": "Nd7",
+      "lines": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "b8d7",
+          "c3d5"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 7,
+      "master_reply": "c5",
+      "lines": [
+        [
+          "b1c3",
+          "c7c5",
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "b1c3",
+          "d7d5",
+          "e2e4",
+          "c7c5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "c7c5",
+          "b1c3",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "b1c3",
+          "c7c5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "c7c5",
+          "b1c3",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "c7c5",
+          "c3d5"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 8,
+      "master_reply": "c6",
+      "lines": [
+        [
+          "b1c3",
+          "c7c6",
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "b1c3",
+          "d7d5",
+          "e2e4",
+          "c7c6",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "c7c6",
+          "b1c3",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "b1c3",
+          "c7c6",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "c7c6",
+          "b1c3",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "c7c6",
+          "c3d5"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 9,
+      "master_reply": "Bd7",
+      "lines": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "c8d7",
+          "c3d5"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 10,
+      "master_reply": "Be6",
+      "lines": [
+        [
+          "b1c3",
+          "d7d5",
+          "e2e4",
+          "c8e6",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "b1c3",
+          "c8e6",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "c8e6",
+          "b1c3",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "c8e6",
+          "c3d5"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 11,
+      "master_reply": "Bf5",
+      "lines": [
+        [
+          "b1c3",
+          "d7d5",
+          "e2e4",
+          "c8f5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "b1c3",
+          "c8f5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "c8f5",
+          "b1c3",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "c8f5",
+          "c3d5"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 12,
+      "master_reply": "Bg4",
+      "lines": [
+        [
+          "b1c3",
+          "d7d5",
+          "e2e4",
+          "c8g4",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "b1c3",
+          "c8g4",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "c8g4",
+          "b1c3",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "c8g4",
+          "c3d5"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 13,
+      "master_reply": "Bh3",
+      "lines": [
+        [
+          "b1c3",
+          "d7d5",
+          "e2e4",
+          "c8h3",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "b1c3",
+          "c8h3",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "c8h3",
+          "b1c3",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "c8h3",
+          "c3d5"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 14,
+      "master_reply": "Qxa2",
+      "lines": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "d5a2",
+          "c3a2"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 15,
+      "master_reply": "Qa5",
+      "lines": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "d5a5",
+          "d2d4"
+        ]
+      ],
+      "recorded": 1
+    },
+    {
+      "row": 16,
+      "master_reply": "Qb3",
+      "lines": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "d5b3",
+          "c2b3"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 17,
+      "master_reply": "Qb5",
+      "lines": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "d5b5",
+          "c3b5"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 18,
+      "master_reply": "Qc4",
+      "lines": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "d5c4",
+          "f1c4"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 19,
+      "master_reply": "Qc5",
+      "lines": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "d5c5",
+          "d2d4"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 20,
+      "master_reply": "Qc6",
+      "lines": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "d5c6",
+          "d2d4"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 21,
+      "master_reply": "Qxd2+",
+      "lines": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "d5d2",
+          "e1d2"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 22,
+      "master_reply": "Qd3",
+      "lines": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "d5d3",
+          "f1d3"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 23,
+      "master_reply": "Qd4",
+      "lines": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "d5d4",
+          "g1f3"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 24,
+      "master_reply": "Qd6",
+      "lines": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "d5d6",
+          "d2d4"
+        ]
+      ],
+      "recorded": 1
+    },
+    {
+      "row": 25,
+      "master_reply": "Qd7",
+      "lines": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "d5d7",
+          "d2d4"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 26,
+      "master_reply": "Qd8",
+      "lines": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "d5d8",
+          "d2d4"
+        ]
+      ],
+      "recorded": 1
+    },
+    {
+      "row": 27,
+      "master_reply": "Qe4+",
+      "lines": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "d5e4",
+          "c3e4"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 28,
+      "master_reply": "Qe5+",
+      "lines": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "d5e5",
+          "f1e2"
+        ]
+      ],
+      "recorded": 1
+    },
+    {
+      "row": 29,
+      "master_reply": "Qe6+",
+      "lines": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "d5e6",
+          "f1e2"
+        ]
+      ],
+      "recorded": 1
+    },
+    {
+      "row": 30,
+      "master_reply": "Qf3",
+      "lines": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "d5f3",
+          "g1f3"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 31,
+      "master_reply": "Qf5",
+      "lines": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "d5f5",
+          "d2d4"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 32,
+      "master_reply": "Qxg2",
+      "lines": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "d5g2",
+          "f1g2"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 33,
+      "master_reply": "Qg5",
+      "lines": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "d5g5",
+          "f1c4"
+        ]
+      ],
+      "recorded": 1
+    },
+    {
+      "row": 34,
+      "master_reply": "Qh5",
+      "lines": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "d5h5",
+          "d1h5"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 35,
+      "master_reply": "e5",
+      "lines": [
+        [
+          "b1c3",
+          "d7d5",
+          "e2e4",
+          "e7e5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "b1c3",
+          "e7e5",
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "b1c3",
+          "e7e5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "e7e5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "e7e5",
+          "b1c3",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "b1c3",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 36,
+      "master_reply": "e6",
+      "lines": [
+        [
+          "b1c3",
+          "d7d5",
+          "e2e4",
+          "e7e6",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "b1c3",
+          "e7e6",
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "b1c3",
+          "e7e6",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "e7e6",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "e7e6",
+          "b1c3",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "e7e6",
+          "b1c3",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 37,
+      "master_reply": "Kd7",
+      "lines": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "e8d7",
+          "c3d5"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 38,
+      "master_reply": "Kd8",
+      "lines": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "e8d8",
+          "c3d5"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 39,
+      "master_reply": "f5",
+      "lines": [
+        [
+          "b1c3",
+          "d7d5",
+          "e2e4",
+          "f7f5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "b1c3",
+          "f7f5",
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "b1c3",
+          "f7f5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "f7f5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "f7f5",
+          "b1c3",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "f7f5",
+          "b1c3",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 40,
+      "master_reply": "f6",
+      "lines": [
+        [
+          "b1c3",
+          "d7d5",
+          "e2e4",
+          "f7f6",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "b1c3",
+          "f7f6",
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "b1c3",
+          "f7f6",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "f7f6",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "f7f6",
+          "b1c3",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "f7f6",
+          "b1c3",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 41,
+      "master_reply": "g5",
+      "lines": [
+        [
+          "b1c3",
+          "d7d5",
+          "e2e4",
+          "g7g5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "b1c3",
+          "g7g5",
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "b1c3",
+          "g7g5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "g7g5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "g7g5",
+          "b1c3",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "g7g5",
+          "b1c3",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 42,
+      "master_reply": "g6",
+      "lines": [
+        [
+          "b1c3",
+          "d7d5",
+          "e2e4",
+          "g7g6",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "b1c3",
+          "g7g6",
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "b1c3",
+          "g7g6",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "g7g6",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "g7g6",
+          "b1c3",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "g7g6",
+          "b1c3",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 43,
+      "master_reply": "Nf6",
+      "lines": [
+        [
+          "b1c3",
+          "d7d5",
+          "e2e4",
+          "g8f6",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "b1c3",
+          "g8f6",
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "b1c3",
+          "g8f6",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "g8f6",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "g8f6",
+          "b1c3",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "g8f6",
+          "b1c3",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 44,
+      "master_reply": "Nh6",
+      "lines": [
+        [
+          "b1c3",
+          "d7d5",
+          "e2e4",
+          "g8h6",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "b1c3",
+          "g8h6",
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "b1c3",
+          "g8h6",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "g8h6",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "g8h6",
+          "b1c3",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "g8h6",
+          "b1c3",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 45,
+      "master_reply": "h5",
+      "lines": [
+        [
+          "b1c3",
+          "d7d5",
+          "e2e4",
+          "h7h5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "b1c3",
+          "h7h5",
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "b1c3",
+          "h7h5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "h7h5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "h7h5",
+          "b1c3",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "h7h5",
+          "b1c3",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ]
+      ],
+      "recorded": 0
+    },
+    {
+      "row": 46,
+      "master_reply": "h6",
+      "lines": [
+        [
+          "b1c3",
+          "d7d5",
+          "e2e4",
+          "h7h6",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "b1c3",
+          "h7h6",
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "b1c3",
+          "h7h6",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "h7h6",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "h7h6",
+          "b1c3",
+          "d8d5",
+          "c3d5"
+        ],
+        [
+          "e2e4",
+          "h7h6",
+          "b1c3",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c3d5"
+        ]
+      ],
+      "recorded": 0
+    }
+  ],
+  "reply_counts": [
+    {
+      "id": "a7a5",
+      "all": 29,
+      "reset": 14,
+      "else2": 20,
+      "late_clock": 1
+    },
+    {
+      "id": "a7a6",
+      "all": 27,
+      "reset": 14,
+      "else2": 18,
+      "late_clock": 1
+    },
+    {
+      "id": "b7b5",
+      "all": 29,
+      "reset": 14,
+      "else2": 20,
+      "late_clock": 1
+    },
+    {
+      "id": "b7b6",
+      "all": 29,
+      "reset": 14,
+      "else2": 20,
+      "late_clock": 1
+    },
+    {
+      "id": "b8a6",
+      "all": 27,
+      "reset": 13,
+      "else2": 19,
+      "late_clock": 2
+    },
+    {
+      "id": "b8c6",
+      "all": 29,
+      "reset": 13,
+      "else2": 21,
+      "late_clock": 2
+    },
+    {
+      "id": "c7c5",
+      "all": 30,
+      "reset": 14,
+      "else2": 21,
+      "late_clock": 1
+    },
+    {
+      "id": "c7c6",
+      "all": 30,
+      "reset": 15,
+      "else2": 20,
+      "late_clock": 1
+    },
+    {
+      "id": "e7e5",
+      "all": 38,
+      "reset": 14,
+      "else2": 28,
+      "late_clock": 1
+    },
+    {
+      "id": "e7e6",
+      "all": 35,
+      "reset": 15,
+      "else2": 29,
+      "late_clock": 1
+    },
+    {
+      "id": "f7f5",
+      "all": 25,
+      "reset": 14,
+      "else2": 20,
+      "late_clock": 1
+    },
+    {
+      "id": "f7f6",
+      "all": 27,
+      "reset": 14,
+      "else2": 18,
+      "late_clock": 1
+    },
+    {
+      "id": "g7g5",
+      "all": 29,
+      "reset": 14,
+      "else2": 20,
+      "late_clock": 1
+    },
+    {
+      "id": "g7g6",
+      "all": 29,
+      "reset": 14,
+      "else2": 20,
+      "late_clock": 1
+    },
+    {
+      "id": "g8f6",
+      "all": 31,
+      "reset": 14,
+      "else2": 21,
+      "late_clock": 2
+    },
+    {
+      "id": "g8h6",
+      "all": 28,
+      "reset": 13,
+      "else2": 19,
+      "late_clock": 2
+    },
+    {
+      "id": "h7h5",
+      "all": 29,
+      "reset": 14,
+      "else2": 20,
+      "late_clock": 1
+    },
+    {
+      "id": "h7h6",
+      "all": 27,
+      "reset": 14,
+      "else2": 18,
+      "late_clock": 1
+    }
+  ],
+  "compression": {
+    "representatives": [
+      [
+        "a7a5",
+        "a5a4"
+      ],
+      [
+        "a7a5",
+        "a8a6"
+      ],
+      [
+        "a7a5",
+        "a8a7"
+      ],
+      [
+        "a7a5",
+        "b7b5"
+      ],
+      [
+        "a7a5",
+        "b7b6"
+      ],
+      [
+        "a7a5",
+        "b8a6"
+      ],
+      [
+        "a7a5",
+        "c7c5"
+      ],
+      [
+        "a7a5",
+        "c7c6"
+      ],
+      [
+        "a7a5",
+        "d7d6"
+      ],
+      [
+        "a7a5",
+        "e7e5"
+      ],
+      [
+        "a7a5",
+        "e7e6"
+      ],
+      [
+        "a7a5",
+        "f7f5"
+      ],
+      [
+        "a7a5",
+        "f7f6"
+      ],
+      [
+        "a7a5",
+        "g7g5"
+      ],
+      [
+        "a7a5",
+        "g7g6"
+      ],
+      [
+        "a7a5",
+        "h7h5"
+      ],
+      [
+        "a7a5",
+        "h7h6"
+      ],
+      [
+        "a7a6",
+        "a6a5"
+      ],
+      [
+        "a7a6",
+        "a8a7"
+      ],
+      [
+        "a7a6",
+        "b7b5"
+      ],
+      [
+        "a7a6",
+        "b7b6"
+      ],
+      [
+        "a7a6",
+        "c7c5"
+      ],
+      [
+        "a7a6",
+        "c7c6"
+      ],
+      [
+        "a7a6",
+        "d7d6"
+      ],
+      [
+        "a7a6",
+        "e7e5"
+      ],
+      [
+        "a7a6",
+        "e7e6"
+      ],
+      [
+        "a7a6",
+        "f7f5"
+      ],
+      [
+        "a7a6",
+        "f7f6"
+      ],
+      [
+        "a7a6",
+        "g7g5"
+      ],
+      [
+        "a7a6",
+        "g7g6"
+      ],
+      [
+        "a7a6",
+        "h7h5"
+      ],
+      [
+        "a7a6",
+        "h7h6"
+      ],
+      [
+        "b7b5",
+        "b5b4"
+      ],
+      [
+        "b7b5",
+        "c7c5"
+      ],
+      [
+        "b7b5",
+        "c7c6"
+      ],
+      [
+        "b7b5",
+        "c8a6"
+      ],
+      [
+        "b7b5",
+        "c8b7"
+      ],
+      [
+        "b7b5",
+        "d7d6"
+      ],
+      [
+        "b7b5",
+        "e7e5"
+      ],
+      [
+        "b7b5",
+        "e7e6"
+      ],
+      [
+        "b7b5",
+        "f7f5"
+      ],
+      [
+        "b7b5",
+        "f7f6"
+      ],
+      [
+        "b7b5",
+        "g7g5"
+      ],
+      [
+        "b7b5",
+        "g7g6"
+      ],
+      [
+        "b7b5",
+        "h7h5"
+      ],
+      [
+        "b7b5",
+        "h7h6"
+      ],
+      [
+        "b7b6",
+        "b6b5"
+      ],
+      [
+        "b7b6",
+        "c7c5"
+      ],
+      [
+        "b7b6",
+        "c7c6"
+      ],
+      [
+        "b7b6",
+        "c8a6"
+      ],
+      [
+        "b7b6",
+        "c8b7"
+      ],
+      [
+        "b7b6",
+        "d7d6"
+      ],
+      [
+        "b7b6",
+        "e7e5"
+      ],
+      [
+        "b7b6",
+        "e7e6"
+      ],
+      [
+        "b7b6",
+        "f7f5"
+      ],
+      [
+        "b7b6",
+        "f7f6"
+      ],
+      [
+        "b7b6",
+        "g7g5"
+      ],
+      [
+        "b7b6",
+        "g7g6"
+      ],
+      [
+        "b7b6",
+        "h7h5"
+      ],
+      [
+        "b7b6",
+        "h7h6"
+      ],
+      [
+        "b8a6",
+        "a6b4"
+      ],
+      [
+        "b8a6",
+        "a6b8"
+      ],
+      [
+        "b8a6",
+        "a6c5"
+      ],
+      [
+        "b8a6",
+        "a8b8"
+      ],
+      [
+        "b8a6",
+        "b7b5"
+      ],
+      [
+        "b8a6",
+        "b7b6"
+      ],
+      [
+        "b8a6",
+        "c7c5"
+      ],
+      [
+        "b8a6",
+        "c7c6"
+      ],
+      [
+        "b8a6",
+        "d7d6"
+      ],
+      [
+        "b8a6",
+        "e7e5"
+      ],
+      [
+        "b8a6",
+        "e7e6"
+      ],
+      [
+        "b8a6",
+        "f7f5"
+      ],
+      [
+        "b8a6",
+        "f7f6"
+      ],
+      [
+        "b8a6",
+        "g7g5"
+      ],
+      [
+        "b8a6",
+        "g7g6"
+      ],
+      [
+        "b8a6",
+        "g8f6"
+      ],
+      [
+        "b8a6",
+        "g8h6"
+      ],
+      [
+        "b8a6",
+        "h7h5"
+      ],
+      [
+        "b8a6",
+        "h7h6"
+      ],
+      [
+        "b8c6",
+        "a7a5"
+      ],
+      [
+        "b8c6",
+        "a7a6"
+      ],
+      [
+        "b8c6",
+        "a8b8"
+      ],
+      [
+        "b8c6",
+        "b7b5"
+      ],
+      [
+        "b8c6",
+        "b7b6"
+      ],
+      [
+        "b8c6",
+        "c6a5"
+      ],
+      [
+        "b8c6",
+        "c6d4"
+      ],
+      [
+        "b8c6",
+        "c6e5"
+      ],
+      [
+        "b8c6",
+        "d7d6"
+      ],
+      [
+        "b8c6",
+        "e7e5"
+      ],
+      [
+        "b8c6",
+        "e7e6"
+      ],
+      [
+        "b8c6",
+        "f7f5"
+      ],
+      [
+        "b8c6",
+        "f7f6"
+      ],
+      [
+        "b8c6",
+        "g7g5"
+      ],
+      [
+        "b8c6",
+        "g7g6"
+      ],
+      [
+        "b8c6",
+        "g8f6"
+      ],
+      [
+        "b8c6",
+        "g8h6"
+      ],
+      [
+        "b8c6",
+        "h7h5"
+      ],
+      [
+        "b8c6",
+        "h7h6"
+      ],
+      [
+        "c7c5",
+        "b8c6"
+      ],
+      [
+        "c7c5",
+        "c5c4"
+      ],
+      [
+        "c7c5",
+        "d7d6"
+      ],
+      [
+        "c7c5",
+        "d8a5"
+      ],
+      [
+        "c7c5",
+        "d8b6"
+      ],
+      [
+        "c7c5",
+        "d8c7"
+      ],
+      [
+        "c7c5",
+        "e7e5"
+      ],
+      [
+        "c7c5",
+        "e7e6"
+      ],
+      [
+        "c7c5",
+        "f7f5"
+      ],
+      [
+        "c7c5",
+        "f7f6"
+      ],
+      [
+        "c7c5",
+        "g7g5"
+      ],
+      [
+        "c7c5",
+        "g7g6"
+      ],
+      [
+        "c7c5",
+        "h7h5"
+      ],
+      [
+        "c7c5",
+        "h7h6"
+      ],
+      [
+        "c7c6",
+        "c6c5"
+      ],
+      [
+        "c7c6",
+        "d7d6"
+      ],
+      [
+        "c7c6",
+        "d8a5"
+      ],
+      [
+        "c7c6",
+        "d8b6"
+      ],
+      [
+        "c7c6",
+        "d8c7"
+      ],
+      [
+        "c7c6",
+        "e7e5"
+      ],
+      [
+        "c7c6",
+        "e7e6"
+      ],
+      [
+        "c7c6",
+        "f7f5"
+      ],
+      [
+        "c7c6",
+        "f7f6"
+      ],
+      [
+        "c7c6",
+        "g7g5"
+      ],
+      [
+        "c7c6",
+        "g7g6"
+      ],
+      [
+        "c7c6",
+        "h7h5"
+      ],
+      [
+        "c7c6",
+        "h7h6"
+      ],
+      [
+        "e7e5",
+        "d7d6"
+      ],
+      [
+        "e7e5",
+        "d8e7"
+      ],
+      [
+        "e7e5",
+        "d8f6"
+      ],
+      [
+        "e7e5",
+        "d8g5"
+      ],
+      [
+        "e7e5",
+        "d8h4"
+      ],
+      [
+        "e7e5",
+        "e8e7"
+      ],
+      [
+        "e7e5",
+        "f7f5"
+      ],
+      [
+        "e7e5",
+        "f7f6"
+      ],
+      [
+        "e7e5",
+        "f8a3"
+      ],
+      [
+        "e7e5",
+        "f8b4"
+      ],
+      [
+        "e7e5",
+        "f8c5"
+      ],
+      [
+        "e7e5",
+        "f8d6"
+      ],
+      [
+        "e7e5",
+        "f8e7"
+      ],
+      [
+        "e7e5",
+        "g7g5"
+      ],
+      [
+        "e7e5",
+        "g7g6"
+      ],
+      [
+        "e7e5",
+        "g8e7"
+      ],
+      [
+        "e7e5",
+        "h7h5"
+      ],
+      [
+        "e7e5",
+        "h7h6"
+      ],
+      [
+        "e7e6",
+        "d7d6"
+      ],
+      [
+        "e7e6",
+        "d8e7"
+      ],
+      [
+        "e7e6",
+        "d8f6"
+      ],
+      [
+        "e7e6",
+        "d8g5"
+      ],
+      [
+        "e7e6",
+        "d8h4"
+      ],
+      [
+        "e7e6",
+        "e6e5"
+      ],
+      [
+        "e7e6",
+        "e8e7"
+      ],
+      [
+        "e7e6",
+        "f7f5"
+      ],
+      [
+        "e7e6",
+        "f7f6"
+      ],
+      [
+        "e7e6",
+        "f8a3"
+      ],
+      [
+        "e7e6",
+        "f8b4"
+      ],
+      [
+        "e7e6",
+        "f8c5"
+      ],
+      [
+        "e7e6",
+        "f8d6"
+      ],
+      [
+        "e7e6",
+        "f8e7"
+      ],
+      [
+        "e7e6",
+        "g7g5"
+      ],
+      [
+        "e7e6",
+        "g7g6"
+      ],
+      [
+        "e7e6",
+        "g8e7"
+      ],
+      [
+        "e7e6",
+        "h7h5"
+      ],
+      [
+        "e7e6",
+        "h7h6"
+      ],
+      [
+        "f7f5",
+        "d7d6"
+      ],
+      [
+        "f7f5",
+        "e8f7"
+      ],
+      [
+        "f7f5",
+        "f5e4"
+      ],
+      [
+        "f7f5",
+        "f5f4"
+      ],
+      [
+        "f7f5",
+        "g7g5"
+      ],
+      [
+        "f7f5",
+        "g7g6"
+      ],
+      [
+        "f7f5",
+        "g8f6"
+      ],
+      [
+        "f7f5",
+        "h7h5"
+      ],
+      [
+        "f7f5",
+        "h7h6"
+      ],
+      [
+        "f7f6",
+        "d7d6"
+      ],
+      [
+        "f7f6",
+        "e8f7"
+      ],
+      [
+        "f7f6",
+        "f6f5"
+      ],
+      [
+        "f7f6",
+        "g7g5"
+      ],
+      [
+        "f7f6",
+        "g7g6"
+      ],
+      [
+        "f7f6",
+        "h7h5"
+      ],
+      [
+        "f7f6",
+        "h7h6"
+      ],
+      [
+        "g7g5",
+        "d7d6"
+      ],
+      [
+        "g7g5",
+        "f8g7"
+      ],
+      [
+        "g7g5",
+        "f8h6"
+      ],
+      [
+        "g7g5",
+        "g5g4"
+      ],
+      [
+        "g7g5",
+        "h7h5"
+      ],
+      [
+        "g7g5",
+        "h7h6"
+      ],
+      [
+        "g7g6",
+        "d7d6"
+      ],
+      [
+        "g7g6",
+        "f8g7"
+      ],
+      [
+        "g7g6",
+        "f8h6"
+      ],
+      [
+        "g7g6",
+        "g6g5"
+      ],
+      [
+        "g7g6",
+        "h7h5"
+      ],
+      [
+        "g7g6",
+        "h7h6"
+      ],
+      [
+        "g8f6",
+        "a7a5"
+      ],
+      [
+        "g8f6",
+        "a7a6"
+      ],
+      [
+        "g8f6",
+        "b7b5"
+      ],
+      [
+        "g8f6",
+        "b7b6"
+      ],
+      [
+        "g8f6",
+        "c7c5"
+      ],
+      [
+        "g8f6",
+        "c7c6"
+      ],
+      [
+        "g8f6",
+        "d7d6"
+      ],
+      [
+        "g8f6",
+        "e7e5"
+      ],
+      [
+        "g8f6",
+        "e7e6"
+      ],
+      [
+        "g8f6",
+        "f6d5"
+      ],
+      [
+        "g8f6",
+        "f6e4"
+      ],
+      [
+        "g8f6",
+        "f6g4"
+      ],
+      [
+        "g8f6",
+        "f6h5"
+      ],
+      [
+        "g8f6",
+        "g7g5"
+      ],
+      [
+        "g8f6",
+        "g7g6"
+      ],
+      [
+        "g8f6",
+        "h7h5"
+      ],
+      [
+        "g8f6",
+        "h7h6"
+      ],
+      [
+        "g8f6",
+        "h8g8"
+      ],
+      [
+        "g8h6",
+        "a7a5"
+      ],
+      [
+        "g8h6",
+        "a7a6"
+      ],
+      [
+        "g8h6",
+        "b7b5"
+      ],
+      [
+        "g8h6",
+        "b7b6"
+      ],
+      [
+        "g8h6",
+        "c7c5"
+      ],
+      [
+        "g8h6",
+        "c7c6"
+      ],
+      [
+        "g8h6",
+        "d7d6"
+      ],
+      [
+        "g8h6",
+        "e7e5"
+      ],
+      [
+        "g8h6",
+        "e7e6"
+      ],
+      [
+        "g8h6",
+        "f7f5"
+      ],
+      [
+        "g8h6",
+        "f7f6"
+      ],
+      [
+        "g8h6",
+        "g7g5"
+      ],
+      [
+        "g8h6",
+        "g7g6"
+      ],
+      [
+        "g8h6",
+        "h6f5"
+      ],
+      [
+        "g8h6",
+        "h8g8"
+      ],
+      [
+        "h7h5",
+        "d7d6"
+      ],
+      [
+        "h7h5",
+        "g8h6"
+      ],
+      [
+        "h7h5",
+        "h5h4"
+      ],
+      [
+        "h7h5",
+        "h8h6"
+      ],
+      [
+        "h7h5",
+        "h8h7"
+      ],
+      [
+        "h7h6",
+        "d7d6"
+      ],
+      [
+        "h7h6",
+        "h6h5"
+      ],
+      [
+        "h7h6",
+        "h8h7"
+      ]
+    ],
+    "exchanges": [
+      [
+        [
+          "a7a5",
+          "b8c6"
+        ],
+        [
+          "b8c6",
+          "a7a5"
+        ]
+      ],
+      [
+        [
+          "a7a5",
+          "g8f6"
+        ],
+        [
+          "g8f6",
+          "a7a5"
+        ]
+      ],
+      [
+        [
+          "a7a5",
+          "g8h6"
+        ],
+        [
+          "g8h6",
+          "a7a5"
+        ]
+      ],
+      [
+        [
+          "a7a6",
+          "b8c6"
+        ],
+        [
+          "b8c6",
+          "a7a6"
+        ]
+      ],
+      [
+        [
+          "a7a6",
+          "g8f6"
+        ],
+        [
+          "g8f6",
+          "a7a6"
+        ]
+      ],
+      [
+        [
+          "a7a6",
+          "g8h6"
+        ],
+        [
+          "g8h6",
+          "a7a6"
+        ]
+      ],
+      [
+        [
+          "b7b5",
+          "a7a5"
+        ],
+        [
+          "a7a5",
+          "b7b5"
+        ]
+      ],
+      [
+        [
+          "b7b5",
+          "a7a6"
+        ],
+        [
+          "a7a6",
+          "b7b5"
+        ]
+      ],
+      [
+        [
+          "b7b5",
+          "b8a6"
+        ],
+        [
+          "b8a6",
+          "b7b5"
+        ]
+      ],
+      [
+        [
+          "b7b5",
+          "b8c6"
+        ],
+        [
+          "b8c6",
+          "b7b5"
+        ]
+      ],
+      [
+        [
+          "b7b5",
+          "g8f6"
+        ],
+        [
+          "g8f6",
+          "b7b5"
+        ]
+      ],
+      [
+        [
+          "b7b5",
+          "g8h6"
+        ],
+        [
+          "g8h6",
+          "b7b5"
+        ]
+      ],
+      [
+        [
+          "b7b6",
+          "a7a5"
+        ],
+        [
+          "a7a5",
+          "b7b6"
+        ]
+      ],
+      [
+        [
+          "b7b6",
+          "a7a6"
+        ],
+        [
+          "a7a6",
+          "b7b6"
+        ]
+      ],
+      [
+        [
+          "b7b6",
+          "b8a6"
+        ],
+        [
+          "b8a6",
+          "b7b6"
+        ]
+      ],
+      [
+        [
+          "b7b6",
+          "b8c6"
+        ],
+        [
+          "b8c6",
+          "b7b6"
+        ]
+      ],
+      [
+        [
+          "b7b6",
+          "g8f6"
+        ],
+        [
+          "g8f6",
+          "b7b6"
+        ]
+      ],
+      [
+        [
+          "b7b6",
+          "g8h6"
+        ],
+        [
+          "g8h6",
+          "b7b6"
+        ]
+      ],
+      [
+        [
+          "b8c6",
+          "c6b4"
+        ],
+        [
+          "b8a6",
+          "a6b4"
+        ]
+      ],
+      [
+        [
+          "b8c6",
+          "c6b8"
+        ],
+        [
+          "b8a6",
+          "a6b8"
+        ]
+      ],
+      [
+        [
+          "c7c5",
+          "a7a5"
+        ],
+        [
+          "a7a5",
+          "c7c5"
+        ]
+      ],
+      [
+        [
+          "c7c5",
+          "a7a6"
+        ],
+        [
+          "a7a6",
+          "c7c5"
+        ]
+      ],
+      [
+        [
+          "c7c5",
+          "b7b5"
+        ],
+        [
+          "b7b5",
+          "c7c5"
+        ]
+      ],
+      [
+        [
+          "c7c5",
+          "b7b6"
+        ],
+        [
+          "b7b6",
+          "c7c5"
+        ]
+      ],
+      [
+        [
+          "c7c5",
+          "b8a6"
+        ],
+        [
+          "b8a6",
+          "c7c5"
+        ]
+      ],
+      [
+        [
+          "c7c5",
+          "g8f6"
+        ],
+        [
+          "g8f6",
+          "c7c5"
+        ]
+      ],
+      [
+        [
+          "c7c5",
+          "g8h6"
+        ],
+        [
+          "g8h6",
+          "c7c5"
+        ]
+      ],
+      [
+        [
+          "c7c6",
+          "a7a5"
+        ],
+        [
+          "a7a5",
+          "c7c6"
+        ]
+      ],
+      [
+        [
+          "c7c6",
+          "a7a6"
+        ],
+        [
+          "a7a6",
+          "c7c6"
+        ]
+      ],
+      [
+        [
+          "c7c6",
+          "b7b5"
+        ],
+        [
+          "b7b5",
+          "c7c6"
+        ]
+      ],
+      [
+        [
+          "c7c6",
+          "b7b6"
+        ],
+        [
+          "b7b6",
+          "c7c6"
+        ]
+      ],
+      [
+        [
+          "c7c6",
+          "b8a6"
+        ],
+        [
+          "b8a6",
+          "c7c6"
+        ]
+      ],
+      [
+        [
+          "c7c6",
+          "g8f6"
+        ],
+        [
+          "g8f6",
+          "c7c6"
+        ]
+      ],
+      [
+        [
+          "c7c6",
+          "g8h6"
+        ],
+        [
+          "g8h6",
+          "c7c6"
+        ]
+      ],
+      [
+        [
+          "e7e5",
+          "a7a5"
+        ],
+        [
+          "a7a5",
+          "e7e5"
+        ]
+      ],
+      [
+        [
+          "e7e5",
+          "a7a6"
+        ],
+        [
+          "a7a6",
+          "e7e5"
+        ]
+      ],
+      [
+        [
+          "e7e5",
+          "b7b5"
+        ],
+        [
+          "b7b5",
+          "e7e5"
+        ]
+      ],
+      [
+        [
+          "e7e5",
+          "b7b6"
+        ],
+        [
+          "b7b6",
+          "e7e5"
+        ]
+      ],
+      [
+        [
+          "e7e5",
+          "b8a6"
+        ],
+        [
+          "b8a6",
+          "e7e5"
+        ]
+      ],
+      [
+        [
+          "e7e5",
+          "b8c6"
+        ],
+        [
+          "b8c6",
+          "e7e5"
+        ]
+      ],
+      [
+        [
+          "e7e5",
+          "c7c5"
+        ],
+        [
+          "c7c5",
+          "e7e5"
+        ]
+      ],
+      [
+        [
+          "e7e5",
+          "c7c6"
+        ],
+        [
+          "c7c6",
+          "e7e5"
+        ]
+      ],
+      [
+        [
+          "e7e5",
+          "g8f6"
+        ],
+        [
+          "g8f6",
+          "e7e5"
+        ]
+      ],
+      [
+        [
+          "e7e5",
+          "g8h6"
+        ],
+        [
+          "g8h6",
+          "e7e5"
+        ]
+      ],
+      [
+        [
+          "e7e6",
+          "a7a5"
+        ],
+        [
+          "a7a5",
+          "e7e6"
+        ]
+      ],
+      [
+        [
+          "e7e6",
+          "a7a6"
+        ],
+        [
+          "a7a6",
+          "e7e6"
+        ]
+      ],
+      [
+        [
+          "e7e6",
+          "b7b5"
+        ],
+        [
+          "b7b5",
+          "e7e6"
+        ]
+      ],
+      [
+        [
+          "e7e6",
+          "b7b6"
+        ],
+        [
+          "b7b6",
+          "e7e6"
+        ]
+      ],
+      [
+        [
+          "e7e6",
+          "b8a6"
+        ],
+        [
+          "b8a6",
+          "e7e6"
+        ]
+      ],
+      [
+        [
+          "e7e6",
+          "b8c6"
+        ],
+        [
+          "b8c6",
+          "e7e6"
+        ]
+      ],
+      [
+        [
+          "e7e6",
+          "c7c5"
+        ],
+        [
+          "c7c5",
+          "e7e6"
+        ]
+      ],
+      [
+        [
+          "e7e6",
+          "c7c6"
+        ],
+        [
+          "c7c6",
+          "e7e6"
+        ]
+      ],
+      [
+        [
+          "e7e6",
+          "g8f6"
+        ],
+        [
+          "g8f6",
+          "e7e6"
+        ]
+      ],
+      [
+        [
+          "e7e6",
+          "g8h6"
+        ],
+        [
+          "g8h6",
+          "e7e6"
+        ]
+      ],
+      [
+        [
+          "f7f5",
+          "a7a5"
+        ],
+        [
+          "a7a5",
+          "f7f5"
+        ]
+      ],
+      [
+        [
+          "f7f5",
+          "a7a6"
+        ],
+        [
+          "a7a6",
+          "f7f5"
+        ]
+      ],
+      [
+        [
+          "f7f5",
+          "b7b5"
+        ],
+        [
+          "b7b5",
+          "f7f5"
+        ]
+      ],
+      [
+        [
+          "f7f5",
+          "b7b6"
+        ],
+        [
+          "b7b6",
+          "f7f5"
+        ]
+      ],
+      [
+        [
+          "f7f5",
+          "b8a6"
+        ],
+        [
+          "b8a6",
+          "f7f5"
+        ]
+      ],
+      [
+        [
+          "f7f5",
+          "b8c6"
+        ],
+        [
+          "b8c6",
+          "f7f5"
+        ]
+      ],
+      [
+        [
+          "f7f5",
+          "c7c5"
+        ],
+        [
+          "c7c5",
+          "f7f5"
+        ]
+      ],
+      [
+        [
+          "f7f5",
+          "c7c6"
+        ],
+        [
+          "c7c6",
+          "f7f5"
+        ]
+      ],
+      [
+        [
+          "f7f5",
+          "e7e5"
+        ],
+        [
+          "e7e5",
+          "f7f5"
+        ]
+      ],
+      [
+        [
+          "f7f5",
+          "e7e6"
+        ],
+        [
+          "e7e6",
+          "f7f5"
+        ]
+      ],
+      [
+        [
+          "f7f5",
+          "g8h6"
+        ],
+        [
+          "g8h6",
+          "f7f5"
+        ]
+      ],
+      [
+        [
+          "f7f6",
+          "a7a5"
+        ],
+        [
+          "a7a5",
+          "f7f6"
+        ]
+      ],
+      [
+        [
+          "f7f6",
+          "a7a6"
+        ],
+        [
+          "a7a6",
+          "f7f6"
+        ]
+      ],
+      [
+        [
+          "f7f6",
+          "b7b5"
+        ],
+        [
+          "b7b5",
+          "f7f6"
+        ]
+      ],
+      [
+        [
+          "f7f6",
+          "b7b6"
+        ],
+        [
+          "b7b6",
+          "f7f6"
+        ]
+      ],
+      [
+        [
+          "f7f6",
+          "b8a6"
+        ],
+        [
+          "b8a6",
+          "f7f6"
+        ]
+      ],
+      [
+        [
+          "f7f6",
+          "b8c6"
+        ],
+        [
+          "b8c6",
+          "f7f6"
+        ]
+      ],
+      [
+        [
+          "f7f6",
+          "c7c5"
+        ],
+        [
+          "c7c5",
+          "f7f6"
+        ]
+      ],
+      [
+        [
+          "f7f6",
+          "c7c6"
+        ],
+        [
+          "c7c6",
+          "f7f6"
+        ]
+      ],
+      [
+        [
+          "f7f6",
+          "e7e5"
+        ],
+        [
+          "e7e5",
+          "f7f6"
+        ]
+      ],
+      [
+        [
+          "f7f6",
+          "e7e6"
+        ],
+        [
+          "e7e6",
+          "f7f6"
+        ]
+      ],
+      [
+        [
+          "f7f6",
+          "g8h6"
+        ],
+        [
+          "g8h6",
+          "f7f6"
+        ]
+      ],
+      [
+        [
+          "g7g5",
+          "a7a5"
+        ],
+        [
+          "a7a5",
+          "g7g5"
+        ]
+      ],
+      [
+        [
+          "g7g5",
+          "a7a6"
+        ],
+        [
+          "a7a6",
+          "g7g5"
+        ]
+      ],
+      [
+        [
+          "g7g5",
+          "b7b5"
+        ],
+        [
+          "b7b5",
+          "g7g5"
+        ]
+      ],
+      [
+        [
+          "g7g5",
+          "b7b6"
+        ],
+        [
+          "b7b6",
+          "g7g5"
+        ]
+      ],
+      [
+        [
+          "g7g5",
+          "b8a6"
+        ],
+        [
+          "b8a6",
+          "g7g5"
+        ]
+      ],
+      [
+        [
+          "g7g5",
+          "b8c6"
+        ],
+        [
+          "b8c6",
+          "g7g5"
+        ]
+      ],
+      [
+        [
+          "g7g5",
+          "c7c5"
+        ],
+        [
+          "c7c5",
+          "g7g5"
+        ]
+      ],
+      [
+        [
+          "g7g5",
+          "c7c6"
+        ],
+        [
+          "c7c6",
+          "g7g5"
+        ]
+      ],
+      [
+        [
+          "g7g5",
+          "e7e5"
+        ],
+        [
+          "e7e5",
+          "g7g5"
+        ]
+      ],
+      [
+        [
+          "g7g5",
+          "e7e6"
+        ],
+        [
+          "e7e6",
+          "g7g5"
+        ]
+      ],
+      [
+        [
+          "g7g5",
+          "f7f5"
+        ],
+        [
+          "f7f5",
+          "g7g5"
+        ]
+      ],
+      [
+        [
+          "g7g5",
+          "f7f6"
+        ],
+        [
+          "f7f6",
+          "g7g5"
+        ]
+      ],
+      [
+        [
+          "g7g5",
+          "g8f6"
+        ],
+        [
+          "g8f6",
+          "g7g5"
+        ]
+      ],
+      [
+        [
+          "g7g5",
+          "g8h6"
+        ],
+        [
+          "g8h6",
+          "g7g5"
+        ]
+      ],
+      [
+        [
+          "g7g6",
+          "a7a5"
+        ],
+        [
+          "a7a5",
+          "g7g6"
+        ]
+      ],
+      [
+        [
+          "g7g6",
+          "a7a6"
+        ],
+        [
+          "a7a6",
+          "g7g6"
+        ]
+      ],
+      [
+        [
+          "g7g6",
+          "b7b5"
+        ],
+        [
+          "b7b5",
+          "g7g6"
+        ]
+      ],
+      [
+        [
+          "g7g6",
+          "b7b6"
+        ],
+        [
+          "b7b6",
+          "g7g6"
+        ]
+      ],
+      [
+        [
+          "g7g6",
+          "b8a6"
+        ],
+        [
+          "b8a6",
+          "g7g6"
+        ]
+      ],
+      [
+        [
+          "g7g6",
+          "b8c6"
+        ],
+        [
+          "b8c6",
+          "g7g6"
+        ]
+      ],
+      [
+        [
+          "g7g6",
+          "c7c5"
+        ],
+        [
+          "c7c5",
+          "g7g6"
+        ]
+      ],
+      [
+        [
+          "g7g6",
+          "c7c6"
+        ],
+        [
+          "c7c6",
+          "g7g6"
+        ]
+      ],
+      [
+        [
+          "g7g6",
+          "e7e5"
+        ],
+        [
+          "e7e5",
+          "g7g6"
+        ]
+      ],
+      [
+        [
+          "g7g6",
+          "e7e6"
+        ],
+        [
+          "e7e6",
+          "g7g6"
+        ]
+      ],
+      [
+        [
+          "g7g6",
+          "f7f5"
+        ],
+        [
+          "f7f5",
+          "g7g6"
+        ]
+      ],
+      [
+        [
+          "g7g6",
+          "f7f6"
+        ],
+        [
+          "f7f6",
+          "g7g6"
+        ]
+      ],
+      [
+        [
+          "g7g6",
+          "g8f6"
+        ],
+        [
+          "g8f6",
+          "g7g6"
+        ]
+      ],
+      [
+        [
+          "g7g6",
+          "g8h6"
+        ],
+        [
+          "g8h6",
+          "g7g6"
+        ]
+      ],
+      [
+        [
+          "g8f6",
+          "b8a6"
+        ],
+        [
+          "b8a6",
+          "g8f6"
+        ]
+      ],
+      [
+        [
+          "g8f6",
+          "b8c6"
+        ],
+        [
+          "b8c6",
+          "g8f6"
+        ]
+      ],
+      [
+        [
+          "g8f6",
+          "f6g8"
+        ],
+        [
+          "b8a6",
+          "a6b8"
+        ]
+      ],
+      [
+        [
+          "g8h6",
+          "b8a6"
+        ],
+        [
+          "b8a6",
+          "g8h6"
+        ]
+      ],
+      [
+        [
+          "g8h6",
+          "b8c6"
+        ],
+        [
+          "b8c6",
+          "g8h6"
+        ]
+      ],
+      [
+        [
+          "g8h6",
+          "h6g4"
+        ],
+        [
+          "g8f6",
+          "f6g4"
+        ]
+      ],
+      [
+        [
+          "g8h6",
+          "h6g8"
+        ],
+        [
+          "b8a6",
+          "a6b8"
+        ]
+      ],
+      [
+        [
+          "h7h5",
+          "a7a5"
+        ],
+        [
+          "a7a5",
+          "h7h5"
+        ]
+      ],
+      [
+        [
+          "h7h5",
+          "a7a6"
+        ],
+        [
+          "a7a6",
+          "h7h5"
+        ]
+      ],
+      [
+        [
+          "h7h5",
+          "b7b5"
+        ],
+        [
+          "b7b5",
+          "h7h5"
+        ]
+      ],
+      [
+        [
+          "h7h5",
+          "b7b6"
+        ],
+        [
+          "b7b6",
+          "h7h5"
+        ]
+      ],
+      [
+        [
+          "h7h5",
+          "b8a6"
+        ],
+        [
+          "b8a6",
+          "h7h5"
+        ]
+      ],
+      [
+        [
+          "h7h5",
+          "b8c6"
+        ],
+        [
+          "b8c6",
+          "h7h5"
+        ]
+      ],
+      [
+        [
+          "h7h5",
+          "c7c5"
+        ],
+        [
+          "c7c5",
+          "h7h5"
+        ]
+      ],
+      [
+        [
+          "h7h5",
+          "c7c6"
+        ],
+        [
+          "c7c6",
+          "h7h5"
+        ]
+      ],
+      [
+        [
+          "h7h5",
+          "e7e5"
+        ],
+        [
+          "e7e5",
+          "h7h5"
+        ]
+      ],
+      [
+        [
+          "h7h5",
+          "e7e6"
+        ],
+        [
+          "e7e6",
+          "h7h5"
+        ]
+      ],
+      [
+        [
+          "h7h5",
+          "f7f5"
+        ],
+        [
+          "f7f5",
+          "h7h5"
+        ]
+      ],
+      [
+        [
+          "h7h5",
+          "f7f6"
+        ],
+        [
+          "f7f6",
+          "h7h5"
+        ]
+      ],
+      [
+        [
+          "h7h5",
+          "g7g5"
+        ],
+        [
+          "g7g5",
+          "h7h5"
+        ]
+      ],
+      [
+        [
+          "h7h5",
+          "g7g6"
+        ],
+        [
+          "g7g6",
+          "h7h5"
+        ]
+      ],
+      [
+        [
+          "h7h5",
+          "g8f6"
+        ],
+        [
+          "g8f6",
+          "h7h5"
+        ]
+      ],
+      [
+        [
+          "h7h6",
+          "a7a5"
+        ],
+        [
+          "a7a5",
+          "h7h6"
+        ]
+      ],
+      [
+        [
+          "h7h6",
+          "a7a6"
+        ],
+        [
+          "a7a6",
+          "h7h6"
+        ]
+      ],
+      [
+        [
+          "h7h6",
+          "b7b5"
+        ],
+        [
+          "b7b5",
+          "h7h6"
+        ]
+      ],
+      [
+        [
+          "h7h6",
+          "b7b6"
+        ],
+        [
+          "b7b6",
+          "h7h6"
+        ]
+      ],
+      [
+        [
+          "h7h6",
+          "b8a6"
+        ],
+        [
+          "b8a6",
+          "h7h6"
+        ]
+      ],
+      [
+        [
+          "h7h6",
+          "b8c6"
+        ],
+        [
+          "b8c6",
+          "h7h6"
+        ]
+      ],
+      [
+        [
+          "h7h6",
+          "c7c5"
+        ],
+        [
+          "c7c5",
+          "h7h6"
+        ]
+      ],
+      [
+        [
+          "h7h6",
+          "c7c6"
+        ],
+        [
+          "c7c6",
+          "h7h6"
+        ]
+      ],
+      [
+        [
+          "h7h6",
+          "e7e5"
+        ],
+        [
+          "e7e5",
+          "h7h6"
+        ]
+      ],
+      [
+        [
+          "h7h6",
+          "e7e6"
+        ],
+        [
+          "e7e6",
+          "h7h6"
+        ]
+      ],
+      [
+        [
+          "h7h6",
+          "f7f5"
+        ],
+        [
+          "f7f5",
+          "h7h6"
+        ]
+      ],
+      [
+        [
+          "h7h6",
+          "f7f6"
+        ],
+        [
+          "f7f6",
+          "h7h6"
+        ]
+      ],
+      [
+        [
+          "h7h6",
+          "g7g5"
+        ],
+        [
+          "g7g5",
+          "h7h6"
+        ]
+      ],
+      [
+        [
+          "h7h6",
+          "g7g6"
+        ],
+        [
+          "g7g6",
+          "h7h6"
+        ]
+      ],
+      [
+        [
+          "h7h6",
+          "g8f6"
+        ],
+        [
+          "g8f6",
+          "h7h6"
+        ]
+      ]
+    ]
+  },
+  "tabatabaei_certificate": {
+    "positions": 1667,
+    "edges": 3648,
+    "game": "https://explorer.lichess.ovh/masters/pgn/946VLWNg"
+  }
+}

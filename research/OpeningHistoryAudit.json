@@ -1,0 +1,209 @@
+{
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "original_target": "type_of% @OMA.S_wp_first_move_advantage_in_chess.main",
+  "source_modules_compiled": 35,
+  "verified_parent_dependencies": 125,
+  "dependency_order": "OpeningHistoryBuildOrder.txt",
+  "flags": [
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-DwarningAsError=true"
+  ],
+  "audited_declarations": {
+    "ChessMasterMoveOrders.certified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessMasterMoveOrders.counts": [
+      "propext"
+    ],
+    "ChessCornerReserve.nonloss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessCornerSpareCache.historicalBlack": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessCornerSpareCache.drawBeforeCapture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessCyclicRows.sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTabCyclic.both": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTabEarlierHistory.reached140": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTabEarlierHistory.drawBeforeMove71": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTabEarlierHistory.wholeInterval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessReserveIndex.sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessReserveIndex.tests": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessMasterBishopBranch.counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessMasterBishopBranch.complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessMasterBishopBranch.both_orders": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessBishopMaterial.fourReplies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessSingleVisits.clockTest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessSingleVisits.outcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessSingleVisits.forget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessSingleVisits.at_same_clock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessFourPlyMemory.five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessFourPlyMemory.two_ply_changes_board": [
+      "propext"
+    ],
+    "ChessFourPlyMemory.four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessOpeningCompression.equivalent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessOpeningCompression.root306": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessSharedScandinavian.transfers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessSharedScandinavian.identical_after_reset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessSharedScandinavian.root": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessSharedScandinavian.replyTotals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessCompressedRoot.tail_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessCompressedRoot.root_sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessCompressedRoot.clear47": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessMasterVargaResult.wins": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessMasterFriesResult.wins": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "initial_position": {
+    "official_local_check": {
+      "file": "proofs/wp-first-move-advantage-in-chess.lean",
+      "type": "proof",
+      "problem": "wp-first-move-advantage-in-chess",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAStatements.S_wp_first_move_advantage_in_chess",
+      "errors": [],
+      "target": "type_of% @OMA.S_wp_first_move_advantage_in_chess.main",
+      "decl": "OMA.S_wp_first_move_advantage_in_chess.main",
+      "prerequisite": "statements/wp-first-move-advantage-in-chess.lean",
+      "verdict": "rejected",
+      "reason": "does not compile",
+      "log": "OMASubmission_70310.lean:9142:4: error: (kernel) deterministic timeout\nOMASubmission_70310.lean:9139:80: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (85000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nOMA_AUDIT_e6133699e65de5ec8ce39a257f392e0d\n'OMA.solution' depends on axioms: [propext, sorryAx]"
+    },
+    "standalone_attempt": "OpeningHistoryFullAttempt.lean.txt",
+    "standalone_sha256": "b92ddff281ffbb2c44aa6facdc6d855402bcc310b7d48c848e575aaf489bffc8",
+    "final_theorem_line": 9139,
+    "per_colour_modular_search": {
+      "white": "kernel deterministic timeout",
+      "black": "kernel deterministic timeout"
+    },
+    "root_reached_heartbeat_limit": 85000,
+    "official_proof_submitted": false
+  }
+}

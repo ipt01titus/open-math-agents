@@ -1,0 +1,13 @@
+{
+  "previous": "15430179411181288302683324282266060942982108",
+  "population": "1416848527092451749587087459324867206918963200",
+  "chains_per_grid": "212392290424395860814420",
+  "trials": 1000000,
+  "hits": 0,
+  "confidence_error": "1e-9",
+  "probability_numerator": 20723052,
+  "probability_denominator": 1000000000000,
+  "upper_confidence": "29361425703060286414184191948137108022076",
+  "threshold": "154301794111812883026833242822660609429821",
+  "miss_probability_power_at_threshold": 47
+}

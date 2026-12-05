@@ -1,0 +1,6 @@
+import ChessTalRankedOpening
+set_option maxHeartbeats 85000 in
+set_option maxRecDepth 8192 in
+theorem OMA.solution : type_of% @OMA.S_wp_first_move_advantage_in_chess.main := by
+  apply ChessTalRankedOpening.root.mpr
+  decide +kernel

@@ -34,3 +34,18 @@ lake env lean --run RunTalRankedRows.lean rows/C8-rows.txt 0 32901
 Both complete runs succeeded. In each, `rowOK` is the Lean predicate whose soundness is proved by `ChessRankedTactics.sound`. These executable checks are distinct from a kernel theorem evaluating every entry of a closed table. `ChessRankedTactics.freshWin` proves that a bounded forcing tree of depth below 100 yields a win with fresh history and zero clock.
 
 The standalone attempt `TacticalOpeningAttempt.lean.txt` checks the original target using the exact full-horizon evaluator with a verified tactical shortcut. The official local checker reached the final kernel computation and reported a deterministic timeout with the bound set at 85,000 heartbeats. No proof PR is justified by these local wins.
+
+
+## Combined acceptance audit
+
+The independent OlimpBase file for the 12th Reykjavik Open (round 1, board 3) reproduces the same 59 half-moves and the draw recorded in the supplied PGN. The last move actually played was 30.Qe6+. Tournament archive: https://www.olimpbase.org/ind-nordic/reykjavik-1986.html
+
+The strict Lean theorem `ChessTalGraphEvidence.localResult` proves that acceptance of the two ranked graphs, their concrete roots and the 65 short historical trees implies both Tal losses and the exact reduction to 30 White first moves. The complete acceptance predicate evaluated to true using the exported tables and the original game history. The calculation checked entry 6096 of the c8 graph against the board after 30...Rxc8. The Python verifier independently checked all the legal replies, terminal boards and draw conditions.
+
+The kernel also checked separate unconditional victory theorems for **45 of the 65** short trees. It directly reduced **11,392 of the 28,949** f8 graph rows before the research checkpoint. The full executable table runs covered all rows of both graphs. A closed kernel proof evaluating the entire pair of tables remains outstanding.
+
+`ChessTalAuditedResult.remainingReplies` connects the four returns and the winning branches to the 360 remaining defensive obligations. `ChessRankedCache.certified` proves that a lookup hit from a valid ranked table supplies nonloss at any matching board, including histories other than the recorded game. A second initial-position attempt used the complete f8 table behind a validity check. Its final full-horizon computation also timed out at 85,000 heartbeats.
+
+For the combined Lean replay, export the two text tables, make the research modules available on `LEAN_PATH`, copy `ReplayTalFullEvidence.lean.txt` to a temporary file ending in `.lean`, and run Lean on that file with `TAL_F8_FILE` and `TAL_C8_FILE` set to the absolute paths of the exported tables. The direct checker for the 65 short trees can also be run with `lake env lean --run RunTalShortTrees.lean`. `GenerateTalKernelRows.py F8 output` and `GenerateTalKernelRows.py C8 output` generate the individual kernel blocks for independent replay.
+
+Two further White moves, 30.Qe5 and 30.Qf4, received an engine mate-in-eleven score. Their strategy graphs exceeded the exploratory budget. They remain among the 30 open first moves.

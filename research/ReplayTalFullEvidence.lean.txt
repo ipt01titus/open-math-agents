@@ -1,0 +1,17 @@
+import ChessTalGraphEvidence
+import ChessTalPackedRows
+open ChessRankedTactics ChessTalPackedRows ChessTalGraphEvidence
+private def replayFull : IO Unit := do
+  let some f ← IO.getEnv "TAL_F8_FILE" | throw (IO.userError "TAL_F8_FILE is required")
+  let some c ← IO.getEnv "TAL_C8_FILE" | throw (IO.userError "TAL_C8_FILE is required")
+  let fs ← load f
+  let cs ← load c
+  let some f0 := fs[0]? | throw (IO.userError "empty f8 table")
+  let some c0 := cs[0]? | throw (IO.userError "empty c8 table")
+  let [(_,ic)] := c0.edges | throw (IO.userError "expected one prescribed first Black move")
+  let ft := fun (i : Nat) => fs[i]?.getD f0
+  let ct := fun (i : Nat) => cs[i]?.getD c0
+  if !accepts ft ct fs.size cs.size ic then throw (IO.userError "complete certificate rejected")
+  IO.println s!"ChessTalGraphEvidence.accepts = true; F8={fs.size}; C8={cs.size}; capture successor={ic}; short trees=65"
+
+#eval replayFull

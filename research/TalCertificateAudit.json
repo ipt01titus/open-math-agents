@@ -1,0 +1,572 @@
+{
+  "graphs": {
+    "first_moves": 32,
+    "white_responses": 445,
+    "small_mates": {
+      "1": 10,
+      "3": 7,
+      "5": 25,
+      "7": 23
+    },
+    "f8_residual": {
+      "nodes": 28949,
+      "edges": 31752,
+      "repetition_classes": 28594,
+      "max_halfmoves": 17
+    },
+    "c8_full": {
+      "nodes": 32901,
+      "edges": 35296,
+      "repetition_classes": 32529,
+      "max_halfmoves": 17
+    },
+    "remaining_first_moves": 30,
+    "remaining_white_responses": 364,
+    "returns": 4,
+    "remaining_after_returns": 360
+  },
+  "lean_aggregate": "ChessTalGraphEvidence.accepts = true; F8=28949; C8=32901; capture successor=6096; short trees=65",
+  "short_trees_executed": 65,
+  "direct_kernel_win_theorems": 45,
+  "direct_kernel_batch_starts": [
+    0,
+    10,
+    15,
+    25,
+    30,
+    45,
+    50,
+    55,
+    60
+  ],
+  "f8_kernel_intervals": [
+    [
+      0,
+      128
+    ],
+    [
+      128,
+      256
+    ],
+    [
+      256,
+      384
+    ],
+    [
+      384,
+      512
+    ],
+    [
+      512,
+      640
+    ],
+    [
+      640,
+      768
+    ],
+    [
+      768,
+      896
+    ],
+    [
+      896,
+      1024
+    ],
+    [
+      1024,
+      1152
+    ],
+    [
+      1152,
+      1280
+    ],
+    [
+      1280,
+      1408
+    ],
+    [
+      1408,
+      1536
+    ],
+    [
+      1536,
+      1664
+    ],
+    [
+      1664,
+      1792
+    ],
+    [
+      1792,
+      1920
+    ],
+    [
+      1920,
+      2048
+    ],
+    [
+      2048,
+      2176
+    ],
+    [
+      2176,
+      2304
+    ],
+    [
+      2304,
+      2432
+    ],
+    [
+      2432,
+      2560
+    ],
+    [
+      2560,
+      2688
+    ],
+    [
+      2688,
+      2816
+    ],
+    [
+      2816,
+      2944
+    ],
+    [
+      2944,
+      3072
+    ],
+    [
+      3072,
+      3200
+    ],
+    [
+      3200,
+      3328
+    ],
+    [
+      3328,
+      3456
+    ],
+    [
+      3456,
+      3584
+    ],
+    [
+      3584,
+      3712
+    ],
+    [
+      3712,
+      3840
+    ],
+    [
+      3840,
+      3968
+    ],
+    [
+      3968,
+      4096
+    ],
+    [
+      4096,
+      4224
+    ],
+    [
+      4224,
+      4352
+    ],
+    [
+      4352,
+      4480
+    ],
+    [
+      4480,
+      4608
+    ],
+    [
+      4608,
+      4736
+    ],
+    [
+      4736,
+      4864
+    ],
+    [
+      4864,
+      4992
+    ],
+    [
+      4992,
+      5120
+    ],
+    [
+      5120,
+      5248
+    ],
+    [
+      5248,
+      5376
+    ],
+    [
+      5376,
+      5504
+    ],
+    [
+      5504,
+      5632
+    ],
+    [
+      5632,
+      5760
+    ],
+    [
+      5760,
+      5888
+    ],
+    [
+      5888,
+      6016
+    ],
+    [
+      6016,
+      6144
+    ],
+    [
+      6144,
+      6272
+    ],
+    [
+      6272,
+      6400
+    ],
+    [
+      6400,
+      6528
+    ],
+    [
+      6528,
+      6656
+    ],
+    [
+      6656,
+      6784
+    ],
+    [
+      6784,
+      6912
+    ],
+    [
+      6912,
+      7040
+    ],
+    [
+      7040,
+      7168
+    ],
+    [
+      7168,
+      7296
+    ],
+    [
+      7296,
+      7424
+    ],
+    [
+      7424,
+      7552
+    ],
+    [
+      7552,
+      7680
+    ],
+    [
+      7680,
+      7808
+    ],
+    [
+      7808,
+      7936
+    ],
+    [
+      7936,
+      8064
+    ],
+    [
+      8064,
+      8192
+    ],
+    [
+      8192,
+      8320
+    ],
+    [
+      8320,
+      8448
+    ],
+    [
+      8448,
+      8576
+    ],
+    [
+      8576,
+      8704
+    ],
+    [
+      8704,
+      8832
+    ],
+    [
+      8832,
+      8960
+    ],
+    [
+      8960,
+      9088
+    ],
+    [
+      9088,
+      9216
+    ],
+    [
+      9216,
+      9344
+    ],
+    [
+      9344,
+      9472
+    ],
+    [
+      9472,
+      9600
+    ],
+    [
+      9600,
+      9728
+    ],
+    [
+      9728,
+      9856
+    ],
+    [
+      9856,
+      9984
+    ],
+    [
+      9984,
+      10112
+    ],
+    [
+      10112,
+      10240
+    ],
+    [
+      10240,
+      10368
+    ],
+    [
+      10368,
+      10496
+    ],
+    [
+      10496,
+      10624
+    ],
+    [
+      10624,
+      10752
+    ],
+    [
+      10752,
+      10880
+    ],
+    [
+      10880,
+      11008
+    ],
+    [
+      11008,
+      11136
+    ],
+    [
+      11136,
+      11264
+    ],
+    [
+      11264,
+      11392
+    ]
+  ],
+  "f8_kernel_rows": 11392,
+  "c8_kernel_rows": 0,
+  "graph_soundness": "ChessTalGraphEvidence.localResult",
+  "compiled_theorem_axioms": {
+    "ChessTalPolicyLogic.sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalReturnPolicy.sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalTwoCaptures.winF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalTwoCaptures.winC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalTwoCaptures.reduced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessRankedCache.auditedCertified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessRankedCache.certified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessRankedCache.original": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalRankedOpening.root": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalShortAudit.sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalAuditedResult.shortWins": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalAuditedResult.thirty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalAuditedResult.remainingReplies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalGraphEvidence.localResult": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalTactics0.forced0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalWins0.wins0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalTactics10.forced10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalWins10.wins10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalTactics15.forced15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalWins15.wins15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalTactics25.forced25": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalWins25.wins25": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalTactics30.forced30": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalWins30.wins30": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalTactics45.forced45": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalWins45.wins45": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalTactics50.forced50": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalWins50.wins50": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalTactics55.forced55": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalWins55.wins55": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalTactics60.forced60": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalWins60.wins60": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "target": "original initial-position conjunction",
+  "standalone_official": "rejected",
+  "ranked_full_horizon": "deterministic timeout at final kernel computation, 85000 heartbeats",
+  "additional_engine_candidates": {
+    "30.Qe5": "Black mate in 11 reported; incomplete graph at exploratory budget",
+    "30.Qf4": "Black mate in 11 reported; incomplete graph at exploratory budget"
+  }
+}

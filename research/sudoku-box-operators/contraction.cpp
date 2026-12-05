@@ -153,6 +153,7 @@ std::uint64_t ceil_root(Wide v) {
     while(x&&Wide(x-1)*(x-1)>=v) --x;
     return x;
 }
+#ifndef SUDOKU_BOX_OPERATORS_NO_MAIN
 int main(int argc,char **argv) {
     if(argc!=7) return 2;
     std::ifstream bands(argv[1]),masks(argv[2]),tri(argv[3]),norms(argv[4]);
@@ -264,3 +265,4 @@ int main(int argc,char **argv) {
     for(int i=0;i<28;++i) for(int j=i;j<28;++j) for(int n=0;n<28;++n)
         edges_out<<i<<' '<<j<<' '<<n<<' '<<decimal(edge_bounds[i][j][n])<<'\n';
 }
+#endif

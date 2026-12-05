@@ -1,0 +1,2 @@
+'ChessC5Root.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessC5Root.of_computation' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,19 @@
+{
+  "attacker": "black",
+  "attacker_moves": 8,
+  "global_fen_ids": [
+    35,
+    70
+  ],
+  "budget_seconds": 900,
+  "completion": "The running optional jobs were interrupted at the time limit. Rows are local indices followed by mate distance, 0 for no mate within the bound. Unlisted rows have no result.",
+  "rows": {
+    "Probe": [],
+    "ProbeIndependent": [
+      [
+        0,
+        0
+      ]
+    ]
+  }
+}

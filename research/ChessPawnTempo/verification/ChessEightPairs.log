@@ -1,0 +1,8 @@
+'ChessEightPairs.alternativeA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessEightPairs.alternativeB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessEightPairs.alternativeC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessEightPairs.alternativeD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessEightPairs.alternativeE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessEightPairs.alternativeF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessEightPairs.alternativeG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessEightPairs.alternativeH' depends on axioms: [propext, Classical.choice, Quot.sound]

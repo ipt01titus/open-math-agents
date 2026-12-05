@@ -1,0 +1,9 @@
+{
+  "distinct_opening_positions": 400,
+  "legal_three_ply_sequences": 8902,
+  "exact_reflected_matches": 160,
+  "pairs_without_reused_position": 96,
+  "distinct_named_positions_within_matching": 192,
+  "c5_branches": 446,
+  "c5_open_positions": 269
+}

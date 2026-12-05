@@ -1,0 +1,1 @@
+'ChessC5Case2.supported' depends on axioms: [propext, Classical.choice, Quot.sound]

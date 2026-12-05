@@ -1,0 +1,9 @@
+{
+  "owner": "ipt01titus",
+  "repository": "open-math-agents",
+  "branch": "research/chess-pawn-tempo-20261205",
+  "commit": "909763797381e510bb4c1cbb5518eba6fe12038b",
+  "lean_source_tar_xz_git_blob": "4cd42c840abd26c9aa91a17159831fffd6825383",
+  "remote_archive_compared_byte_for_byte": true,
+  "official_solution_pr": null
+}

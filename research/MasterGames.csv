@@ -1,0 +1,76 @@
+id,date,white,black,result,plies,black_third,white_fourth,white_turns_with_claim,black_turns_with_claim,first_fortress_ply,fortress_plies
+06wNUWaA,2021.08.28,"Firouzja, Alireza","Carlsen, M.",1-0,69,Qa5,d4,0,0,,0
+0CSERfQh,2019.07.06,"Caruana, F.","Mamedyarov, S.",1/2-1/2,104,Qa5,d4,1,1,,0
+0hgC6cEo,2005.06.10,"Nakamura, Hikaru","Wirig, Anthony",1-0,39,Qe5+,Be2,0,0,,0
+0nFy8m5C,2023.06.28,Yu Yangyi,"Mamedyarov, S.",0-1,52,Qa5,d4,0,0,,0
+1vneDHUv,2011.07.17,"Georgiev, Vladimir","Rusev, Krasimir",1/2-1/2,21,Qe5+,Be2,0,0,,0
+2MvlPZdu,2021.02.09,"Carlsen, M..","Dubov, Daniil",1-0,83,Qd6,d4,0,0,,0
+2nHXIhj3,2024.09.06,"Firouzja, Alireza","Nakamura, Hi",1-0,77,Qa5,d4,0,0,,0
+35NnJaDI,2024.10.04,"Praggnanandhaa, R.",Wei Yi,0-1,238,Qa5,d4,4,2,,0
+3IMB0kze,2019.12.29,"Chigaev, M.","Grischuk, A.",0-1,66,Qa5,Bc4,0,0,,0
+3idlB08m,2015.04.19,"Zelcic, R.","Vujakovic, B.",0-1,110,Qe6+,Be2,0,0,,0
+3jbGLjFN,2020.04.12,"Dominguez Perez, Leinier","Artemiev, Vladislav",1/2-1/2,102,Qa5,d4,0,0,,0
+5a4JFfHV,2019.08.01,"Giri, A.","Duda, J.",0-1,144,Qd8,d4,0,0,,0
+5u82qa1P,2019.05.12,"Amin, B.","Nakamura, Hi",1/2-1/2,80,Qd8,d4,0,0,,0
+5u9eYmmB,2021.09.25,"Ali Marandi, C.","Quesada Perez, Yu",1-0,159,Qe5+,Be2,0,0,,0
+61b2MKgK,2024.09.06,"Firouzja, Alireza","Nakamura, Hi",1/2-1/2,129,Qa5,d4,3,1,,0
+8M62AoFZ,2019.07.31,"Giri, A.","Nakamura, Hi",1/2-1/2,93,Qd6,d4,1,1,,0
+8lPad5xv,2024.09.06,"Firouzja, Alireza","Nakamura, Hi",1/2-1/2,114,Qd8,d4,1,1,,0
+946VLWNg,2022.08.13,"Tabatabaei, M.","Shimanov, A.",1/2-1/2,223,Qe5+,Be2,5,1,145,79
+D1mEnZiH,2005.11.06,"Hagarova, Zuzana","Vltavsky, Vladimir",1-0,95,Qe6+,Be2,0,0,,0
+ETGEhkZU,2022.08.13,"Sadhwani, Raunak","Shimanov, A.",1-0,59,Qe5+,Be2,0,0,,0
+Ehvx4Qco,2014.08.08,"Caruana, F.","Carlsen, M.",0-1,100,Qd8,d4,0,0,,0
+H4QFUbID,1999.01.18,"Kasparov, Garry","Van Wely, Loek",1/2-1/2,90,Qa5,d4,1,1,,0
+H7EmANZJ,2024.09.29,"Aronian, L.","Fedoseev, Vl3",1-0,119,Qa5,Bc4,0,0,,0
+HXDVnfLs,2022.08.06,"Yoo, Christopher Woojin","Shimanov, A.",1/2-1/2,144,Qe5+,Nge2,1,1,,0
+HdJ61r7Z,2019.05.15,"Dominguez Perez, L.","Andreikin, D.",1-0,47,Qd6,d4,0,0,,0
+IIIspjo8,2019.11.25,"Nepomniachtchi, I.","Carlsen, M.",0-1,60,Qd6,d4,0,0,,0
+IgBx9jX4,2021.07.31,"Van Foreest, Jorden","Artemiev, V.",1/2-1/2,118,Qd6,d4,0,0,,0
+J3wfABVq,2019.07.31,"Caruana, F.","Duda, J.",1-0,123,Qd8,d4,0,0,,0
+JgvdNha4,2008.06.09,"Sychev, Sergey A","Ulanov, Sergei",1-0,51,Qe6+,Be2,0,0,,0
+K3TNuDAQ,2021.08.29,"Dominguez Perez, L.","Carlsen, M.",1/2-1/2,107,Qa5,d4,0,0,,0
+KztGTT7x,2018.11.14,"Vidit, S.","Nakamura, Hi",0-1,114,Qd8,d4,0,0,,0
+Lrv7iJ5O,2022.08.13,"Caruana, F.","Shimanov, A.",0-1,116,Qe5+,Be2,0,0,,0
+Nvi1AdIH,2019.07.31,"Nepomniachtchi, I.","Duda, J.",1/2-1/2,88,Qd8,d4,0,0,,0
+PhflZifb,2016.06.23,"Carlsen, M.","Petrosian, TL.",1-0,75,Qd6,d4,0,0,,0
+PzCPAGiE,2019.12.29,"Jakovenko, D.","Duda, J.",0-1,86,Qd8,d4,0,0,,0
+QCxCYLEr,2022.08.06,"Niemann, Hans Moke","Shimanov, A.",1/2-1/2,103,Qe5+,Be2,3,1,,0
+QfIInlyy,2007.07.09,"Pogromsky, Mikhail","Kuligin, Evgeni",1/2-1/2,39,Qe6+,Qe2,0,0,,0
+QwtGTiOo,2007.08.01,"Kovacevic, Aleksandar","Popchev, Milko",1-0,41,Qe6+,Be2,0,0,,0
+RExF27hm,2004.09.28,"Lupulescu, Constantin","Andonov, Bogomil",1/2-1/2,43,Qe6+,Be2,0,0,,0
+TKi9sTj2,2022.06.04,"Harsha, B.","Shimanov, A.",1-0,155,Qe5+,Nge2,0,0,,0
+UJjwrBeS,2019.12.05,"So, W.","Artemiev, V.",0-1,158,Qd8,d4,0,1,,0
+UeTaQCti,2014.10.09,"Andreikin, D.","Caruana, F.",1-0,127,Qd6,d4,0,0,,0
+XO4CDS2P,2006.07.01,"Cernousek, Lukas","Popchev, Milko",0-1,78,Qe6+,Be2,0,0,,0
+Xq0NoC3z,2022.07.30,"Demchenko, A.","Shimanov, A.",0-1,96,Qe5+,Nge2,0,0,,0
+Xri1slrK,2023.09.22,"Kramnik, V.","Mamedyarov, S.",1-0,91,Qa5,d4,0,0,,0
+Y5OLk4fC,2004.06.05,"Macieja, Bartlomiej","Gustafsson, Jan",1-0,49,Qe5+,Be2,0,0,,0
+YKhyOPmF,2005.01.01,"Pessoa, Francisco","Laurent, Claude",1/2-1/2,93,Qe6+,Be2,0,0,,0
+ZUuOYn9v,2020.05.26,"Karjakin, Sergey","Dubov, Daniil",0-1,56,Qd6,d4,0,0,,0
+ZmbCzHuF,2018.12.28,Yu Yangyi,"Nakamura, Hi",0-1,240,Qd8,d4,0,0,,0
+aZafWS6a,2022.07.30,"Azarov, S.","Shimanov, A.",0-1,76,Qe5+,Be2,0,0,,0
+b7D1Xesz,2016.09.11,"Caruana, F.","Carlsen, M.",1/2-1/2,56,Qd6,d4,1,0,,0
+cCYyoZpN,2019.08.01,"Grischuk, A.","Duda, J.",0-1,126,Qd8,d4,0,0,,0
+d7h8VewM,2009.11.16,"Carlsen, Magnus","Kramnik, Vladimir",1-0,46,Qd6,d4,0,0,,0
+emNYIC2n,2020.02.09,"Zill, Christoph","Kaunzinger, Albert",1-0,81,Qe6+,Be2,0,0,,0
+grfCbymH,2022.06.04,"Shyam, SM.","Shimanov, A.",0-1,128,Qe5+,Be2,0,0,,0
+j89DDAAT,2019.07.31,"Caruana, F.","Nakamura, Hi",1-0,81,Qd6,d4,0,0,,0
+jGXsi3H4,2018.12.30,"Giri, A.","Nakamura, Hi",1/2-1/2,46,Qd8,d4,0,0,,0
+nU54GU85,2020.04.22,"Nakamura, Hikaru","Firouzja, Alireza",1-0,37,Qa5,b4,0,0,,0
+oXmpOcB4,2023.10.03,"Cheparinov, I.","Tomic, Aleksandar",1-0,81,Qe5+,Be2,0,0,,0
+osU4h7ZT,2019.12.30,"Vachier Lagrave, M.","Carlsen, M.",1/2-1/2,100,Qd6,d4,0,0,,0
+p5Whe8md,2020.05.10,"Caruana, Fabiano","Wei, Yi",1-0,85,Qd8,d4,0,0,,0
+pqgv8cy5,2020.03.10,"Harikrishna, Pentala","Xiong, Jeffery",1-0,91,Qd8,d4,0,0,,0
+qG39myyc,2015.02.13,"Caruana, F.","Nakamura, Hi",1/2-1/2,152,Qa5,Nf3,0,0,,0
+qGeCrW3o,2015.06.15,"Caruana, F.","Carlsen, M.",1/2-1/2,126,Qa5,Nf3,0,0,,0
+qRhZ3BXO,2018.02.24,"Mamedov, Rau","Carlsen, M.",0-1,75,Qd6,d4,0,0,,0
+qc3I8Mf3,2007.03.20,"Shomoev, Anton","Fellenger, Alexander",1-0,57,Qe6+,Be2,0,0,,0
+rEkmV6SE,2022.06.04,"Moussard, J.","Shimanov, A.",1/2-1/2,147,Qe5+,Be2,2,1,,0
+s6HInByX,2019.07.31,"Vachier Lagrave, M.","Duda, J.",0-1,76,Qd8,d4,0,0,,0
+sDZoNga1,2019.03.12,"Caruana, F.","Moranda, W.",1/2-1/2,110,Qd6,Nf3,0,0,,0
+tEkP0AKL,2000.09.24,"Varley, Peter","Barry, Colm",1-0,53,Qe6+,Be2,0,0,,0
+uHWDE5IY,2019.12.26,"Mamedov, Rau","Carlsen, M.",1/2-1/2,89,Qd6,d4,0,1,,0
+v0UJxx0m,2019.11.25,"Anand, V.","Carlsen, M.",0-1,114,Qd6,Nf3,0,0,,0
+x8FQMDWk,2021.06.28,"Giri, A..","Artemiev, V..",1/2-1/2,84,Qd6,d4,1,1,,0
+zGqRPs8C,2021.08.30,"Le, Quang Liem","Artemiev, V.",1/2-1/2,124,Qd6,d4,0,0,,0
+zXMYQIos,1995.??.??,"Van Mil, Johan","Ryan, Joseph",1-0,107,Qg5,Bc4,0,0,,0

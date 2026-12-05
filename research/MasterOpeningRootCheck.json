@@ -1,0 +1,17 @@
+{
+  "file": "proofs/wp-first-move-advantage-in-chess.lean",
+  "type": "proof",
+  "problem": "wp-first-move-advantage-in-chess",
+  "ok": true,
+  "kind": "open",
+  "polarity": "proof",
+  "theorem": "OMA.solution",
+  "imports": "OMAStatements.S_wp_first_move_advantage_in_chess",
+  "errors": [],
+  "target": "type_of% @OMA.S_wp_first_move_advantage_in_chess.main",
+  "decl": "OMA.S_wp_first_move_advantage_in_chess.main",
+  "prerequisite": "statements/wp-first-move-advantage-in-chess.lean",
+  "verdict": "rejected",
+  "reason": "does not compile",
+  "log": "OMASubmission_44243.lean:7280:2: error: (kernel) deterministic timeout\nOMA_AUDIT_b472c77434bc7bd5bb1884a09e6981bd\n'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+}

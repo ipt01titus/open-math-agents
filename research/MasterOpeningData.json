@@ -1,0 +1,538 @@
+{
+  "database": "Lichess Masters",
+  "since": 1952,
+  "until": 2024,
+  "opening": "1.e4 d5 2.exd5 Qxd5 3.Nc3",
+  "outcomes": {
+    "white": 5681,
+    "draws": 5794,
+    "black": 3581
+  },
+  "moves": [
+    {
+      "san": "Qa5",
+      "uci": "d5a5",
+      "white": 2986,
+      "draws": 2931,
+      "black": 1839
+    },
+    {
+      "san": "Qd6",
+      "uci": "d5d6",
+      "white": 2066,
+      "draws": 2266,
+      "black": 1384
+    },
+    {
+      "san": "Qd8",
+      "uci": "d5d8",
+      "white": 571,
+      "draws": 558,
+      "black": 330
+    },
+    {
+      "san": "Qe5+",
+      "uci": "d5e5",
+      "white": 51,
+      "draws": 36,
+      "black": 26
+    },
+    {
+      "san": "Qe6+",
+      "uci": "d5e6",
+      "white": 6,
+      "draws": 3,
+      "black": 2
+    },
+    {
+      "san": "Qg5",
+      "uci": "d5g5",
+      "white": 1,
+      "draws": 0,
+      "black": 0
+    }
+  ],
+  "root_queries": [
+    {
+      "seq": [
+        "g1h3"
+      ],
+      "reply": "d7d5",
+      "n": 28
+    },
+    {
+      "seq": [
+        "g1f3"
+      ],
+      "reply": "g8f6",
+      "n": 289044
+    },
+    {
+      "seq": [
+        "b1c3"
+      ],
+      "reply": "d7d5",
+      "n": 3904
+    },
+    {
+      "seq": [
+        "b1a3"
+      ],
+      "reply": "e7e5",
+      "n": 15
+    },
+    {
+      "seq": [
+        "h2h3"
+      ],
+      "reply": "e7e5",
+      "n": 124
+    },
+    {
+      "seq": [
+        "g2g3"
+      ],
+      "reply": "d7d5",
+      "n": 20267
+    },
+    {
+      "seq": [
+        "f2f3"
+      ],
+      "reply": "e7e5",
+      "n": 12
+    },
+    {
+      "seq": [
+        "e2e3"
+      ],
+      "reply": "g8f6",
+      "n": 866
+    },
+    {
+      "seq": [
+        "d2d3"
+      ],
+      "reply": "d7d5",
+      "n": 797
+    },
+    {
+      "seq": [
+        "c2c3"
+      ],
+      "reply": "g8f6",
+      "n": 340
+    },
+    {
+      "seq": [
+        "b2b3"
+      ],
+      "reply": "e7e5",
+      "n": 11207
+    },
+    {
+      "seq": [
+        "a2a3"
+      ],
+      "reply": "d7d5",
+      "n": 800
+    },
+    {
+      "seq": [
+        "h2h4"
+      ],
+      "reply": "d7d5",
+      "n": 54
+    },
+    {
+      "seq": [
+        "g2g4"
+      ],
+      "reply": "d7d5",
+      "n": 187
+    },
+    {
+      "seq": [
+        "f2f4"
+      ],
+      "reply": "d7d5",
+      "n": 6654
+    },
+    {
+      "seq": [
+        "e2e4"
+      ],
+      "reply": "c7c5",
+      "n": 1305296
+    },
+    {
+      "seq": [
+        "d2d4"
+      ],
+      "reply": "g8f6",
+      "n": 1028837
+    },
+    {
+      "seq": [
+        "c2c4"
+      ],
+      "reply": "g8f6",
+      "n": 197170
+    },
+    {
+      "seq": [
+        "b2b4"
+      ],
+      "reply": "e7e5",
+      "n": 2203
+    },
+    {
+      "seq": [
+        "a2a4"
+      ],
+      "reply": "g8f6",
+      "n": 24
+    },
+    {
+      "seq": [
+        "e2e4",
+        "g8h6"
+      ],
+      "reply": "d2d4",
+      "n": 8
+    },
+    {
+      "seq": [
+        "e2e4",
+        "g8f6"
+      ],
+      "reply": "e4e5",
+      "n": 21542
+    },
+    {
+      "seq": [
+        "e2e4",
+        "b8c6"
+      ],
+      "reply": "g1f3",
+      "n": 6299
+    },
+    {
+      "seq": [
+        "e2e4",
+        "b8a6"
+      ],
+      "reply": "d2d4",
+      "n": 16
+    },
+    {
+      "seq": [
+        "e2e4",
+        "h7h6"
+      ],
+      "reply": "d2d4",
+      "n": 21
+    },
+    {
+      "seq": [
+        "e2e4",
+        "g7g6"
+      ],
+      "reply": "d2d4",
+      "n": 35023
+    },
+    {
+      "seq": [
+        "e2e4",
+        "f7f6"
+      ],
+      "reply": "d2d4",
+      "n": 5
+    },
+    {
+      "seq": [
+        "e2e4",
+        "e7e6"
+      ],
+      "reply": "d2d4",
+      "n": 152350
+    },
+    {
+      "seq": [
+        "e2e4",
+        "d7d6"
+      ],
+      "reply": "d2d4",
+      "n": 44902
+    },
+    {
+      "seq": [
+        "e2e4",
+        "c7c6"
+      ],
+      "reply": "d2d4",
+      "n": 105500
+    },
+    {
+      "seq": [
+        "e2e4",
+        "b7b6"
+      ],
+      "reply": "d2d4",
+      "n": 1973
+    },
+    {
+      "seq": [
+        "e2e4",
+        "a7a6"
+      ],
+      "reply": "d2d4",
+      "n": 449
+    },
+    {
+      "seq": [
+        "e2e4",
+        "h7h5"
+      ],
+      "reply": "d2d4",
+      "n": 8
+    },
+    {
+      "seq": [
+        "e2e4",
+        "g7g5"
+      ],
+      "reply": "d2d4",
+      "n": 41
+    },
+    {
+      "seq": [
+        "e2e4",
+        "f7f5"
+      ],
+      "reply": "e4f5",
+      "n": 2
+    },
+    {
+      "seq": [
+        "e2e4",
+        "e7e5"
+      ],
+      "reply": "g1f3",
+      "n": 312371
+    },
+    {
+      "seq": [
+        "e2e4",
+        "d7d5"
+      ],
+      "reply": "e4d5",
+      "n": 24415
+    },
+    {
+      "seq": [
+        "e2e4",
+        "c7c5"
+      ],
+      "reply": "g1f3",
+      "n": 600370
+    },
+    {
+      "seq": [
+        "e2e4",
+        "b7b5"
+      ],
+      "reply": null,
+      "n": 0
+    },
+    {
+      "seq": [
+        "e2e4",
+        "a7a5"
+      ],
+      "reply": "d2d4",
+      "n": 2
+    }
+  ],
+  "syzygy_turn_216": {
+    "fen": "1b6/1P3pk1/5r2/8/6K1/3Q4/8/8 w - - 39 109",
+    "category": "win",
+    "dtz": 11,
+    "moves": [
+      {
+        "move": "Qd4",
+        "uci": "d3d4",
+        "child_category": "loss",
+        "child_dtz": -10
+      },
+      {
+        "move": "Qc3",
+        "uci": "d3c3",
+        "child_category": "loss",
+        "child_dtz": -14
+      },
+      {
+        "move": "Qb1",
+        "uci": "d3b1",
+        "child_category": "draw",
+        "child_dtz": 0
+      },
+      {
+        "move": "Qd1",
+        "uci": "d3d1",
+        "child_category": "draw",
+        "child_dtz": 0
+      },
+      {
+        "move": "Qc2",
+        "uci": "d3c2",
+        "child_category": "draw",
+        "child_dtz": 0
+      },
+      {
+        "move": "Qd2",
+        "uci": "d3d2",
+        "child_category": "draw",
+        "child_dtz": 0
+      },
+      {
+        "move": "Qe2",
+        "uci": "d3e2",
+        "child_category": "draw",
+        "child_dtz": 0
+      },
+      {
+        "move": "Qa3",
+        "uci": "d3a3",
+        "child_category": "draw",
+        "child_dtz": 0
+      },
+      {
+        "move": "Qb3",
+        "uci": "d3b3",
+        "child_category": "draw",
+        "child_dtz": 0
+      },
+      {
+        "move": "Qe3",
+        "uci": "d3e3",
+        "child_category": "draw",
+        "child_dtz": 0
+      },
+      {
+        "move": "Qh3",
+        "uci": "d3h3",
+        "child_category": "draw",
+        "child_dtz": 0
+      },
+      {
+        "move": "Qc4",
+        "uci": "d3c4",
+        "child_category": "draw",
+        "child_dtz": 0
+      },
+      {
+        "move": "Qe4",
+        "uci": "d3e4",
+        "child_category": "draw",
+        "child_dtz": 0
+      },
+      {
+        "move": "Qb5",
+        "uci": "d3b5",
+        "child_category": "draw",
+        "child_dtz": 0
+      },
+      {
+        "move": "Qd5",
+        "uci": "d3d5",
+        "child_category": "draw",
+        "child_dtz": 0
+      },
+      {
+        "move": "Qd7",
+        "uci": "d3d7",
+        "child_category": "draw",
+        "child_dtz": 0
+      },
+      {
+        "move": "Qd8",
+        "uci": "d3d8",
+        "child_category": "draw",
+        "child_dtz": 0
+      },
+      {
+        "move": "Kh3",
+        "uci": "g4h3",
+        "child_category": "draw",
+        "child_dtz": 0
+      },
+      {
+        "move": "Kh4",
+        "uci": "g4h4",
+        "child_category": "draw",
+        "child_dtz": 0
+      },
+      {
+        "move": "Kg5",
+        "uci": "g4g5",
+        "child_category": "draw",
+        "child_dtz": 0
+      },
+      {
+        "move": "Kh5",
+        "uci": "g4h5",
+        "child_category": "draw",
+        "child_dtz": 0
+      },
+      {
+        "move": "Qf1",
+        "uci": "d3f1",
+        "child_category": "win",
+        "child_dtz": 1
+      },
+      {
+        "move": "Qf3",
+        "uci": "d3f3",
+        "child_category": "win",
+        "child_dtz": 1
+      },
+      {
+        "move": "Qg3",
+        "uci": "d3g3",
+        "child_category": "win",
+        "child_dtz": 1
+      },
+      {
+        "move": "Qf5",
+        "uci": "d3f5",
+        "child_category": "win",
+        "child_dtz": 1
+      },
+      {
+        "move": "Qa6",
+        "uci": "d3a6",
+        "child_category": "win",
+        "child_dtz": 1
+      },
+      {
+        "move": "Qd6",
+        "uci": "d3d6",
+        "child_category": "win",
+        "child_dtz": 1
+      },
+      {
+        "move": "Qg6+",
+        "uci": "d3g6",
+        "child_category": "win",
+        "child_dtz": 1
+      },
+      {
+        "move": "Qh7+",
+        "uci": "d3h7",
+        "child_category": "win",
+        "child_dtz": 1
+      }
+    ]
+  }
+}

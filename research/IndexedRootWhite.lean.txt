@@ -1,0 +1,6 @@
+import ChessIndexedClaimSearch
+open OMA.S_wp_first_move_advantage_in_chess
+set_option maxHeartbeats 85000 in
+set_option maxRecDepth 8192 in
+example : ChessIndexedClaimSearch.search .white 21751 initial [] = true := by
+  decide +kernel

@@ -1,0 +1,221 @@
+{
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checked_modules": 15,
+  "verified_prior_modules": 71,
+  "audited_declarations": {
+    "ChessRepetitionSpacing.bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessRepetitionSpacing.initialTrace": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ChessRepetitionSpacing.repetition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessRepetitionSpacing.claim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessRepetitionClock.claim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessRepetitionClock.repetition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessRepetitionClock.quietWindow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTightRepetition.marker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTightOpeningLoops.classify": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessRepetitionLimits.reached16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessRepetitionLimits.firstClaim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessRepetitionLimits.firstThree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessRepetitionLimits.firstFive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessClockFilteredSearch.equivalent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessClockFilteredSearch.exact_root": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessAnnouncedIndex.next_valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessAnnouncedIndex.claim_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessIndexedClaimSearch.equivalent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessIndexedClaimSearch.exact_root": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessPletnevLast.uniqueAnnouncement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessPletnevLast.claimLast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessPletnevLast.allReplies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessPletnevLast.countChoices": [
+      "propext"
+    ],
+    "ChessTalKristiansen.uniqueNext": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalKristiansen.forcedMateAfterKf1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalKristiansen.countChoices": [
+      "propext"
+    ],
+    "ChessTalRemaining.count": [
+      "propext"
+    ],
+    "ChessTalRemaining.both58_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalKristiansen.reached59": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalKristiansen.reached60": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalKristiansen.white58": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalKristiansen.onlyMove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessTalKristiansen.both59": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "flags": [
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-DwarningAsError=true"
+  ],
+  "attempts": {
+    "IndexedOpeningAttempt.lean.txt": {
+      "sha256": "3695ecba36f13cd6cccc21d286501456c4734b4dccb7aeee23b839083407a350",
+      "final_declaration_line": 1539,
+      "verdict": {
+        "file": "proofs/wp-first-move-advantage-in-chess.lean",
+        "type": "proof",
+        "problem": "wp-first-move-advantage-in-chess",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAStatements.S_wp_first_move_advantage_in_chess",
+        "errors": [],
+        "target": "type_of% @OMA.S_wp_first_move_advantage_in_chess.main",
+        "decl": "OMA.S_wp_first_move_advantage_in_chess.main",
+        "prerequisite": "statements/wp-first-move-advantage-in-chess.lean",
+        "verdict": "rejected",
+        "reason": "does not compile",
+        "log": "OMASubmission_2898.lean:1541:2: error: (kernel) deterministic timeout\nOMA_AUDIT_fdb687b42e3b208493fe661a4f496da6\n'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+      }
+    },
+    "ClockFilteredOpeningAttempt.lean.txt": {
+      "sha256": "696c6fcbcea475112d23738be3bd4fd5be33f8e012eabd5b68248b597534a8f2",
+      "final_declaration_line": 1362,
+      "verdict": {
+        "file": "proofs/wp-first-move-advantage-in-chess.lean",
+        "type": "proof",
+        "problem": "wp-first-move-advantage-in-chess",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAStatements.S_wp_first_move_advantage_in_chess",
+        "errors": [],
+        "target": "type_of% @OMA.S_wp_first_move_advantage_in_chess.main",
+        "decl": "OMA.S_wp_first_move_advantage_in_chess.main",
+        "prerequisite": "statements/wp-first-move-advantage-in-chess.lean",
+        "verdict": "rejected",
+        "reason": "does not compile",
+        "log": "OMASubmission_798.lean:1364:2: error: (kernel) deterministic timeout\nOMA_AUDIT_ff3aaeb7e5681c35655c33224852d694\n'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+      }
+    }
+  },
+  "separate_runs": {
+    "white": "kernel deterministic timeout",
+    "black": "kernel deterministic timeout",
+    "heartbeats": 85000
+  },
+  "upstream_proof_submitted": false
+}

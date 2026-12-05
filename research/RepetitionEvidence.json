@@ -1,0 +1,210 @@
+{
+  "python_chess": "1.11.2",
+  "cpp_engine": "Disservin/chess-library 0.9.12",
+  "five_ply": {
+    "paths": 4865609,
+    "boards": 822518,
+    "board_clock": 1424202,
+    "ordinary": 1424202,
+    "guarded_paths": 64,
+    "guarded_keys": 4,
+    "sufficient_keys": 1424206,
+    "exceptions": {
+      "rnbqkbnr/pppppppp/8/8/8/7N/PPPPPPPP/RNBQKB1R b KQkq - 5 3": 16,
+      "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 5 3": 16,
+      "rnbqkbnr/pppppppp/8/8/8/2N5/PPPPPPPP/R1BQKBNR b KQkq - 5 3": 16,
+      "rnbqkbnr/pppppppp/8/8/8/N7/PPPPPPPP/R1BQKBNR b KQkq - 5 3": 16
+    }
+  },
+  "six_ply": {
+    "paths_by_marker_count": {
+      "0": 119058020,
+      "1": 2240,
+      "2": 64
+    },
+    "extra_keys_by_marker_count": {
+      "1": 96,
+      "2": 16
+    },
+    "flagged_board_clock_pairs": 80,
+    "sufficient_keys": 18885466
+  },
+  "partitioned_census": {
+    "5": {
+      "depth": 5,
+      "parent_paths": 197281,
+      "parents_with_clock": 94564,
+      "child_records": 2349804,
+      "boards": 822518,
+      "board_clock": 1424202,
+      "ordinary": 1424202,
+      "no_ordinary_at_minimum": 0
+    },
+    "6": {
+      "depth": 6,
+      "parent_paths": 4865609,
+      "parents_with_clock": 1424202,
+      "child_records": 34996244,
+      "boards": 9417681,
+      "board_clock": 18885354,
+      "ordinary": 18885354,
+      "no_ordinary_at_minimum": 0
+    }
+  },
+  "board_only_reference": "https://oeis.org/A083276",
+  "policy": {
+    "families": {
+      "first": 1,
+      "second": 9,
+      "common": 18,
+      "sibling": 231,
+      "tail": 47
+    },
+    "obligations": 306,
+    "distinct_boards": 306
+  },
+  "master_ids": "MasterHistoryIds.txt",
+  "master_summary": {
+    "positions": 9973,
+    "old_entries": 31405,
+    "retained_entries": 2236,
+    "old_nonempty": 6157,
+    "empty_signature": 9621,
+    "remembered_positions": 352,
+    "current_third_or_later": 22,
+    "current_fifth_or_later": 0
+  },
+  "benchmark_environment": "single-process arm64 macOS, C++17 -O3, monotonic wall time, includes cache setup and key lookups",
+  "benchmark_results": [
+    {
+      "mode": "plain",
+      "extra_plies": 1,
+      "paths": 4865609,
+      "calls": 4865609,
+      "mating_lines": 10828,
+      "seconds": 0.987889
+    },
+    {
+      "mode": "cache",
+      "extra_plies": 1,
+      "paths": 4865609,
+      "calls": 1424206,
+      "mating_lines": 10828,
+      "seconds": 0.978487
+    },
+    {
+      "mode": "cache",
+      "extra_plies": 1,
+      "paths": 4865609,
+      "calls": 1424206,
+      "mating_lines": 10828,
+      "seconds": 0.951281
+    },
+    {
+      "mode": "plain",
+      "extra_plies": 1,
+      "paths": 4865609,
+      "calls": 4865609,
+      "mating_lines": 10828,
+      "seconds": 0.970591
+    },
+    {
+      "mode": "plain",
+      "extra_plies": 1,
+      "paths": 4865609,
+      "calls": 4865609,
+      "mating_lines": 10828,
+      "seconds": 0.976975
+    },
+    {
+      "mode": "cache",
+      "extra_plies": 1,
+      "paths": 4865609,
+      "calls": 1424206,
+      "mating_lines": 10828,
+      "seconds": 1.05512
+    },
+    {
+      "mode": "cache",
+      "extra_plies": 2,
+      "paths": 4865609,
+      "calls": 1424206,
+      "mating_lines": 435767,
+      "seconds": 8.93969
+    },
+    {
+      "mode": "plain",
+      "extra_plies": 2,
+      "paths": 4865609,
+      "calls": 4865609,
+      "mating_lines": 435767,
+      "seconds": 26.2739
+    },
+    {
+      "mode": "plain",
+      "extra_plies": 2,
+      "paths": 4865609,
+      "calls": 4865609,
+      "mating_lines": 435767,
+      "seconds": 26.319
+    },
+    {
+      "mode": "cache",
+      "extra_plies": 2,
+      "paths": 4865609,
+      "calls": 1424206,
+      "mating_lines": 435767,
+      "seconds": 9.00463
+    },
+    {
+      "mode": "cache",
+      "extra_plies": 2,
+      "paths": 4865609,
+      "calls": 1424206,
+      "mating_lines": 435767,
+      "seconds": 9.10595
+    },
+    {
+      "mode": "plain",
+      "extra_plies": 2,
+      "paths": 4865609,
+      "calls": 4865609,
+      "mating_lines": 435767,
+      "seconds": 26.2306
+    }
+  ],
+  "benchmark_medians": {
+    "1": {
+      "plain": 0.976975,
+      "cache": 0.978487,
+      "ratio": 0.9984547571914599
+    },
+    "2": {
+      "plain": 26.2739,
+      "cache": 9.00463,
+      "ratio": 2.9178211653338337
+    }
+  },
+  "fries_alternative_paths": {
+    "short": [
+      "f7f8",
+      "g6h7",
+      "f8f7",
+      "h7g6",
+      "f7f8",
+      "g6h7",
+      "f8f7",
+      "h7g6"
+    ],
+    "long": [
+      "f7f8",
+      "g6h7",
+      "c8e8",
+      "h7h8",
+      "f8f7",
+      "h8h7",
+      "e8c8",
+      "h7g6"
+    ]
+  }
+}

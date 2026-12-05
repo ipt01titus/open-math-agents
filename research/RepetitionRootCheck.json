@@ -1,0 +1,183 @@
+{
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "new_modules": 14,
+  "verified_prior_modules": 88,
+  "strict_flags": [
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-DwarningAsError=true"
+  ],
+  "audited_declarations": {
+    "ChessRepeatGuard.descent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessRepeatGuard.rank_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessRepeatValue.outcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessRepeatValue.full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessHistorySignature.exact_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessHistorySignature.equivalent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessHistoryTrim.formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessHistoryTrim.preserves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessFiveKnightLoops.all64": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessSixPlySignature.shape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessSixPlySignature.exact_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessCyclePruned.exact_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessCyclePruned.root_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessHistoryDominanceOrder.transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessHistoryDominanceOrder.from_fresh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessGuardedEvaluator.exact_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessRepeatedMateWitness.thirdReached": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessRepeatedMateWitness.fifthReached": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessRepeatedMateWitness.sameTwice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessRepeatedMateWitness.differentBlackValues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessFriesRepetition.shortReached": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessFriesRepetition.longReached": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessFriesRepetition.differentClaimRights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessFriesRepetition.bothShort": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessFriesRepetition.whiteWinsLong": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessPletnev.reached86": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessPletnev.claim73": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessPletnev.whiteCouldDraw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChessPletnev.noClaimAfterCapture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "root_attempt_sha256": "e64973e93c19f10a9c194fb8e2f4f51e5c149aed1932cee6421d9a715ce7b1e3",
+  "final_theorem_line": 9534,
+  "official_local_check": {
+    "file": "proofs/wp-first-move-advantage-in-chess.lean",
+    "type": "proof",
+    "problem": "wp-first-move-advantage-in-chess",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAStatements.S_wp_first_move_advantage_in_chess",
+    "errors": [],
+    "target": "type_of% @OMA.S_wp_first_move_advantage_in_chess.main",
+    "decl": "OMA.S_wp_first_move_advantage_in_chess.main",
+    "prerequisite": "statements/wp-first-move-advantage-in-chess.lean",
+    "verdict": "rejected",
+    "reason": "does not compile",
+    "log": "OMASubmission_85849.lean:9537:4: error: (kernel) deterministic timeout\nOMASubmission_85849.lean:9534:80: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (85000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nOMA_AUDIT_3b3fa30dee6059708faca5354268a989\n'OMA.solution' depends on axioms: [propext, sorryAx]"
+  },
+  "separate_root_runs": {
+    "white": "kernel deterministic timeout",
+    "black": "kernel deterministic timeout",
+    "heartbeats": 85000
+  },
+  "original_proof_submitted": false
+}

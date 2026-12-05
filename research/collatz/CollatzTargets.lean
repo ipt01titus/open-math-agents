@@ -260,7 +260,7 @@ private theorem good_unit_suffix (n : ℕ) (hn : 0<n) :
         exact ⟨j+1,by simpa [Function.iterate_succ_apply,ordinary,hev] using hj⟩
     · exact ⟨n,hn,h3,id⟩
 
-private theorem good_after {n b : ℕ} (j : ℕ) (h : ordinary^[j] n=b) (hg : Good n) : Good b := by
+theorem good_after {n b : ℕ} (j : ℕ) (h : ordinary^[j] n=b) (hg : Good n) : Good b := by
   obtain ⟨s,hs⟩ := hg
   by_cases hj : j≤s
   · refine ⟨s-j,?_⟩

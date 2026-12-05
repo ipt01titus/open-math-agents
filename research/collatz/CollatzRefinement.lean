@@ -193,7 +193,7 @@ private theorem base_add (r j : ℕ) : base (r+j)=base r*729^j := by
   rw [show 6*(r+j)+5=(6*r+5)+6*j by ring,pow_add,pow_mul]; rfl
 
 /-- Exact binary precision gained by squaring 729. -/
-private theorem full_period (m : ℕ) :
+theorem full_period (m : ℕ) :
     ∃ w : ℤ, w%2=1 ∧ (729:ℤ)^(2^m)=1+2^(m+3)*w := by
   induction m with
   | zero => exact ⟨91,by decide,by decide⟩

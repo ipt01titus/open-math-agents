@@ -162,7 +162,7 @@ theorem orbit_add (a b : ℕ) (z : ℤ) :
   | zero => simp [orbit]
   | succ a ih => simpa [Nat.succ_add, orbit] using ih (step z)
 
-private theorem odd_run (m : ℕ) (w : ℤ) :
+theorem odd_run (m : ℕ) (w : ℤ) :
     orbit m (2^m*w-1) = 3^m*w-1 := by
   induction m generalizing w with
   | zero => simp [orbit]
@@ -239,7 +239,7 @@ def odds : ℕ → ℤ → ℕ
   | 0, _ => 0
   | t+1, x => odds t (step x) + (if x % 2 = 0 then 0 else 1)
 
-private theorem odds_add (t s : ℕ) (x : ℤ) :
+theorem odds_add (t s : ℕ) (x : ℤ) :
     odds (t+s) x = odds t x + odds s (orbit t x) := by
   induction t generalizing x with
   | zero => simp [odds, orbit]

@@ -54,6 +54,36 @@ theorem slabCharge (w : Nat → Nat) (xs : List Nat) (cap : Nat)
     have hx := bounded x (by simp)
     simpa [Nat.succ_mul, Nat.add_comm] using Nat.add_le_add hx h
 
+/-- An intersection bound can be taken separately in each allocation class. -/
+theorem sumLocalMin {α : Type} (p q : α → Nat) (xs : List α) :
+    (xs.map (fun x => min (p x) (q x))).sum ≤
+      min (xs.map p).sum (xs.map q).sum := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    simp only [List.map_cons, List.sum_cons]
+    exact Nat.le_min.mpr
+      ⟨Nat.add_le_add (Nat.min_le_left _ _) (Nat.le_trans ih (Nat.min_le_left _ _)),
+       Nat.add_le_add (Nat.min_le_right _ _) (Nat.le_trans ih (Nat.min_le_right _ _))⟩
+
+/-- Rounding the previous reached count down still represents every actual
+    next hit count. Its signed reward can only rise when endpoint fees fall. -/
+theorem optimisticShadowStep (shadow : Nat → Nat)
+    (mono : ∀ a b, a ≤ b → shadow a ≤ shadow b)
+    (lo old hits actual cap reward fee : Nat)
+    (hlo : lo ≤ old) (hm : hits ≤ cap) (hactual : shadow old + hits ≤ actual) :
+    ∃ modeled, modeled ≤ actual ∧ modeled - shadow lo = hits ∧
+      modeled ≤ shadow lo + cap ∧ reward * hits + fee * modeled ≤
+        reward * hits + fee * actual := by
+  let modeled := shadow lo + hits
+  have lower : modeled ≤ actual :=
+    Nat.le_trans (Nat.add_le_add_right (mono _ _ hlo) hits) hactual
+  refine ⟨modeled, lower, ?_, Nat.add_le_add_left hm _, ?_⟩
+  · simp [modeled]
+  · exact Nat.add_le_add_left (Nat.mul_le_mul_left fee lower) _
+
 end SudokuQuantileTransport
 #print axioms SudokuQuantileTransport.quantileWindow
 #print axioms SudokuQuantileTransport.slabCharge
+#print axioms SudokuQuantileTransport.sumLocalMin
+#print axioms SudokuQuantileTransport.optimisticShadowStep

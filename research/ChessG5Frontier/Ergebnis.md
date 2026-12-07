@@ -2,6 +2,8 @@
 
 **Der Ausgang bei perfektem Spiel aus der Grundstellung ist offen.** Für die feste Eröffnung **1…g5 und 2…c6** liefert dieser Lauf eine überprüfbare hinreichende Bedingung für ein Remis. Es bleiben 267 ausdrücklich angegebene Stellungen mit Weiß am Zug. Könnte Schwarz in jeder von ihnen bis zum Ende mindestens Remis halten, wäre der Remisbeweis für die Grundstellung vollständig. Ein erzwungener Weißsieg in einer dieser Stellungen würde genau diesen Ansatz widerlegen. Andere Eröffnungsstrategien blieben möglich.
 
+Für 64 disjunkte Eröffnungspaare ist bereits bewiesen, dass Schwarz jeweils mindestens eine der beiden Stellungen bis zum Partieende halten kann. Die Farbsymmetrie hinter diesem Ergebnis ist im Zusatzbericht am Beispiel der Skandinavischen Verteidigung erklärt. [64 Eröffnungspaare](./Gespiegelte-Eroeffnungen.md) · [Was ein Sieg aus der Grundstellung voraussetzt](./Entscheidungsbedingung.md)
+
 ## Die 267 Stellungen
 
 Nach 1…g5 gibt es über alle weißen Erstzüge hinweg 444 legale Zugfolgen bis zum zweiten weißen Zug. Schwarz kann in jedem Fall 2…c6 spielen. Zugumstellungen führen zu 267 verschiedenen Stellungen. In jedem Fall steht der Halbzugzähler wieder auf null. Die vorausgegangenen Stellungen können nach dem Bauernzug für spätere Remisansprüche weggelassen werden. Das ergibt eine gemeinsame, exakt bestimmte Beweisaufgabe für Zugfolgen, die auf dasselbe Brett führen. Die vollständigen Rochade- und En-passant-Rechte gehören zum Vergleich.
@@ -33,3 +35,5 @@ Das Archiv enthält die Lean-Quellen zu den elf erzwungenen Weißsiegen nach 1.e
 [Frühere Mattvarianten und einzeln nachspielbare Partien](https://github.com/ipt01titus/open-math-agents/tree/e8a381eef1a3e713a97e5f098087e7437a1c4554/research/ChessSecondReplyAudit) · [Offizielle Aufgabenstellung](https://lefttosolve.com/p/wp-first-move-advantage-in-chess)
 
 [Belegpaket mit Lean-Quellen, Originaldaten und Prüfprotokollen](./Schach-g5-c6-Belegpaket.zip)
+
+Eine weitere Suche in den acht offenen Stellungen nach 1.e3 f6 2.Ld3 prüfte die nächstgrößere Mattfrist. Alle 16 Läufe (zwei Programme pro Stellung) erreichten das Zeitlimit von je 300 Sekunden. Für diese acht Stellungen ergibt sich daraus keine neue Mattgrenze. Der Modellkontingentverbrauch ist unbekannt.

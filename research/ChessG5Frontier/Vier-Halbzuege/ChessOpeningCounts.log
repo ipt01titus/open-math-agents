@@ -1,0 +1,3 @@
+'ChessOpeningObligations.moves_distinct' depends on axioms: [propext]
+'ChessOpeningObligations.black435' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessOpeningObligations.whiteBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]

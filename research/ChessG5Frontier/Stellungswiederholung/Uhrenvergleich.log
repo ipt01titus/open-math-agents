@@ -1,0 +1,10 @@
+All tactical proof trees independently replayed: {'W': 675, 'L': 8}
+All 969 previously published mirror relations satisfied in each model.
+Minimum unresolved four-ply histories for White and Black: 309 429
+All differences lie on the five nodes from the root to the isolated leaf.
+Independently identified differing four-ply histories: ['g1f3g8f6f3e5f6e4']
+PASS: three complete assignments checked with python-chess 1.11.2
+All histories, minimax equations, transpositions, colour reversals, checkmates and mate-in-one witnesses verified.
+Paths 206604 canonical states 98705 tactical constraints by depth {(4, 'W'): 347, (4, 'L'): 8}
+White minimum 314 Black total 435
+Verified monotonicity for both players in all three models: 23159 adjacent clock pairs on 20023 boards.

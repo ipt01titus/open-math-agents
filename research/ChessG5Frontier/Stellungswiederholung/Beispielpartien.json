@@ -1,0 +1,104 @@
+{
+  "live_pair": {
+    "winning": [
+      "e2e4",
+      "g7g6",
+      "f1c4",
+      "f8g7",
+      "b1a3",
+      "f7f6",
+      "d1h5",
+      "e8f8",
+      "a3b1",
+      "g6g5",
+      "h5d1",
+      "b8a6",
+      "b1a3",
+      "a6b8",
+      "a3b1",
+      "f8e8",
+      "d1h5"
+    ],
+    "drawing": [
+      "e2e4",
+      "g7g6",
+      "f1c4",
+      "f8g7",
+      "b1a3",
+      "f7f6",
+      "d1h5",
+      "e8f8",
+      "a3b1",
+      "g6g5",
+      "h5d1",
+      "f8e8",
+      "d1h5",
+      "e8f8",
+      "h5d1",
+      "f8e8",
+      "d1h5"
+    ],
+    "fen": "rnbqk1nr/ppppp1bp/5p2/6pQ/2B1P3/8/PPPP1PPP/RNB1K1NR b KQ - 7 9",
+    "announcements": [
+      "e8f8"
+    ],
+    "paths": [
+      [
+        "e8f8",
+        "h5f7"
+      ]
+    ]
+  },
+  "knight_screen": {
+    "moves": [
+      "b1a3",
+      "g8f6",
+      "a3b1",
+      "f6h5",
+      "b1a3",
+      "h5f6",
+      "a3b1",
+      "f6g4",
+      "b1c3",
+      "g4f6",
+      "c3b1",
+      "f6h5",
+      "b1c3",
+      "h5f6",
+      "c3b1",
+      "f6g8",
+      "g1f3",
+      "b8c6",
+      "f3g1",
+      "c6a5",
+      "g1f3",
+      "a5c6",
+      "f3g1",
+      "c6b4",
+      "g1h3",
+      "b4c6",
+      "h3g1",
+      "c6a5",
+      "g1h3",
+      "a5c6",
+      "h3g1",
+      "c6b8"
+    ],
+    "san": "1. Na3 Nf6 2. Nb1 Nh5 3. Na3 Nf6 4. Nb1 Ng4 5. Nc3 Nf6 6. Nb1 Nh5 7. Nc3 Nf6 8. Nb1 Ng8 9. Nf3 Nc6 10. Ng1 Na5 11. Nf3 Nc6 12. Ng1 Nb4 13. Nh3 Nc6 14. Ng1 Na5 15. Nh3 Nc6 16. Ng1 Nb8",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 32 17",
+    "next_claims": {
+      "g1h3": [
+        "b8c6"
+      ],
+      "g1f3": [
+        "b8c6"
+      ],
+      "b1c3": [
+        "g8f6"
+      ],
+      "b1a3": [
+        "g8f6"
+      ]
+    }
+  }
+}

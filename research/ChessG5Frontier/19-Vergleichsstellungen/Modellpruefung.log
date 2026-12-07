@@ -1,0 +1,3 @@
+Independently replayed every new census certificate: 707
+PASS: {"cells": 400, "complete_witnesses": 1200, "sizes": {"19": 8, "20": 152, "30": 144, "31": 96}}
+Every legal edge, 98705 states, 206604 histories, 1200 witnesses.

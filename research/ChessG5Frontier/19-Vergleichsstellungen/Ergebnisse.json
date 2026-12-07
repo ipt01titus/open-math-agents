@@ -1,0 +1,119 @@
+{
+  "status": "Open: neither proved nor refuted",
+  "exact_root_value": null,
+  "support_sizes": {
+    "19": 8,
+    "20": 152,
+    "30": 144,
+    "31": 96
+  },
+  "independent_models": {
+    "single_pivot": 1206,
+    "minimum_pivot": 1200,
+    "file_cases": 73
+  },
+  "two_ply_mate_search": {
+    "horizon6": {
+      "tested": 400,
+      "further_attacker_moves": 6,
+      "forced_mate_boards": {
+        "W": 0,
+        "B": 0
+      }
+    },
+    "diagonal7": {
+      "tested": 8,
+      "further_attacker_moves": 7,
+      "forced_mate_boards": {
+        "W": 0,
+        "B": 0
+      }
+    },
+    "efile7": {
+      "tested": 19,
+      "further_attacker_moves": 7,
+      "forced_mate_boards": {
+        "W": 0,
+        "B": 0
+      }
+    }
+  },
+  "mirrored_census": {
+    "1": {
+      "mirrored_pairs_after_opening": 1,
+      "attacker_moves": 5,
+      "histories": 177,
+      "fens": 149,
+      "wins": 0,
+      "by_file_and_distance": {}
+    },
+    "2": {
+      "mirrored_pairs_after_opening": 2,
+      "attacker_moves": 4,
+      "histories": 4289,
+      "fens": 2537,
+      "wins": 0,
+      "by_file_and_distance": {}
+    },
+    "3": {
+      "mirrored_pairs_after_opening": 3,
+      "attacker_moves": 3,
+      "histories": 112077,
+      "fens": 36398,
+      "wins": 48,
+      "by_file_and_distance": {
+        "a1": 3,
+        "b1": 3,
+        "c1": 19,
+        "d1": 12,
+        "e1": 4,
+        "e2": 3,
+        "g1": 2,
+        "h1": 2
+      }
+    }
+  },
+  "two_to_four_transpositions": 64,
+  "fourth_move_search": {
+    "e2e3e7e6f1c4f8c5d1h5d8h4c4e6": {
+      "legal": 43,
+      "white": {
+        "Bb6": 2,
+        "Bd4": 2,
+        "Bxe3": 2,
+        "Bf8": 2,
+        "d6": 2,
+        "Kf8": 1,
+        "Qd8": 1
+      },
+      "black": {}
+    }
+  },
+  "five_move_counterplay": {
+    "e2e3e7e6f1c4": {
+      "legal": 30,
+      "white": {},
+      "black": {}
+    },
+    "e2e3e7e6f1c4f8c5d1h5": {
+      "legal": 30,
+      "white": {
+        "e5": 1
+      },
+      "black": {}
+    },
+    "e2e3e7e6f1c4f8c5d1h5d8h4c4e6": {
+      "legal": 43,
+      "white": {
+        "Bb6": 2,
+        "Bd4": 2,
+        "Bxe3": 2,
+        "Bf8": 2,
+        "d6": 2,
+        "Kf8": 1,
+        "Qd8": 1
+      },
+      "black": {}
+    }
+  }
+}

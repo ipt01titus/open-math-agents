@@ -1,0 +1,18 @@
+{
+  "3": {
+    "B1": 8,
+    "B2": 8
+  },
+  "4": {
+    "B0": 8,
+    "B1": 8,
+    "W1": 347,
+    "W2": 303,
+    "W3": 25
+  },
+  "exposed_five": {
+    "tested_histories": 908,
+    "white_wins": 125,
+    "outside_four": 0
+  }
+}

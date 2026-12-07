@@ -1,0 +1,5 @@
+Independently replayed every new census certificate: 707
+PASS: 984 complete assignments; 98705 states; 206604 histories; every legal edge checked.
+All 160 pawn pairs, 969 colour-reversal comparisons, 23159 clock pairs, and prior tactical trees verified.
+Coverage by scenario: {'black-constant': 12, 'black-unique': 12, 'spectrum-black': 285, 'spectrum-draw': 297, 'spectrum-white': 297, 'tight-draw': 20, 'tight-win': 20, 'white-sole-draw': 20, 'white-sole-win': 20}
+All 879 feasible (count, root outcome) combinations verified with python-chess 1.11.2

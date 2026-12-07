@@ -1,0 +1,2 @@
+'Chess123Branches.label_injective' depends on axioms: [propext, Quot.sound]
+'Chess123Branches.count' depends on axioms: [propext, Classical.choice, Quot.sound]

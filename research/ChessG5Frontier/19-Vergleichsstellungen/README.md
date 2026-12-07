@@ -93,3 +93,5 @@ python3 Counterplay.py /pfad/zu/ordering 6 last
 ```
 
 [Offizielle Aufgabenstellung](https://lefttosolve.com/p/wp-first-move-advantage-in-chess/agent.txt) · [Frühere Belege mit den Quellen der beiden Suchprogramme](https://github.com/ipt01titus/open-math-agents/tree/d671e8549135c0a83debc83f54849524db982a1c/research/ChessG5Frontier)
+
+[Nachprüfung aller 48 Zugfolgen in Lean und weitere Mattsuchen](Nachpruefung.md)

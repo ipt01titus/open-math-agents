@@ -1,0 +1,5 @@
+{"a": {"prefixes": 445, "minimum": [18, 12, 12, 6]}, "b": {"prefixes": 444, "minimum": [18, 12, 13, 7]}, "c": {"prefixes": 446, "minimum": [19, 12, 13, 6]}, "d": {"prefixes": 446, "minimum": [5, 1, 5, 1]}, "e": {"prefixes": 446, "minimum": [26, 11, 21, 6]}, "f": {"prefixes": 446, "minimum": [1, 1, 1, 1]}, "g": {"prefixes": 444, "minimum": [18, 12, 13, 7]}, "h": {"prefixes": 445, "minimum": [18, 12, 13, 7]}}
+sums (all paths, zeroing paths, exclusive boards, exclusive zeroing boards) [123, 73, 91, 41]
+{'distinct_boards': {'order': 'abchegdf', 'minima': [18, 17, 17, 16, 23, 14, 5, 1], 'lower_bound': 111}, 'distinct_reset_boards': {'order': 'abchegdf', 'minima': [12, 11, 10, 10, 8, 8, 1, 1], 'lower_bound': 61}}
+minimum wins beyond horizons (White moves 7 and 8) {'a': [3, 0], 'b': [3, 0], 'c': [2, 0], 'd': [2, 0], 'e': [3, 0], 'f': [1, 0], 'g': [2, 2], 'h': [3, 0]}
+Independent Disservin generator matched every continuation and zeroing flag.

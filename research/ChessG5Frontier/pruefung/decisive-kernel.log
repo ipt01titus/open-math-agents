@@ -1,0 +1,2 @@
+'ChessDecisivePrefixes.decisivePrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessDecisivePrefixes.decisiveFresh' depends on axioms: [propext, Classical.choice, Quot.sound]

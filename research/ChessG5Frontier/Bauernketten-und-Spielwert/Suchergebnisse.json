@@ -1,0 +1,49 @@
+{
+  "status": "Open",
+  "root_result": null,
+  "verified_lemma": "ChessChainEndpoint.shortReduction",
+  "valid_transitions": 800,
+  "candidate_transitions": 1024,
+  "graph_nodes": 256,
+  "legal_chains": 12026,
+  "remaining_chains": 9410,
+  "excluded_chains": 2616,
+  "white_mate_census_depth": 5,
+  "distinct_side_positions": 18192,
+  "refuted_transitions": 28,
+  "certified_wins": 36,
+  "white_mate_distances": {
+    "1": 20,
+    "2": 16
+  },
+  "example": "1. h3 h6 2. e3 f5 3. Qh5+ g6 4. Qxg6#",
+  "short_chain": "afhbgcde",
+  "short_nonloss_obligations": 139,
+  "e_chain": "egfhcdab",
+  "e_nonloss_obligations": 200,
+  "short_chain_white_search": [
+    7,
+    0
+  ],
+  "endpoint_search": [
+    8,
+    0
+  ],
+  "all_black_search": [
+    4,
+    0
+  ],
+  "short_chain_black_search": [
+    6,
+    0
+  ],
+  "both_fixed_e_file_candidates_white_mate_search": 6,
+  "fixed_knight_legal_white_moves": 30,
+  "fixed_knight_excludes_white_mate_through_move": 9,
+  "tenth_white_move_independently_checked": [
+    "a2a3",
+    "e1e2"
+  ],
+  "binary_frontier_models": 169,
+  "minimum_binary_answers_with_all_eight_refuted": 28
+}

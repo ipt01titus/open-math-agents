@@ -388,9 +388,21 @@ private theorem dyadic_escape {R T : ℕ} {b : ℕ → ℤ} {s : ℕ → ℚ}
   have := cap (2^j) (Nat.one_le_pow _ _ (by decide))
   omega
 
-set_option maxHeartbeats 15000000 in
-set_option maxRecDepth 20000 in
-private theorem odd_origin {R T : ℕ} {b : ℕ → ℤ} {s : ℕ → ℚ} (law : ∀ m : ℕ, 0 < m →
+private def hitsWindow (m : ℕ) (x : ℚ) : Bool := decide (6 < x) ||
+    ((x.den%2 == 0) && (List.range 8).any (fun k => decide (0<k ∧ m ≤ 2^k ∧ 2^k+2 < x.den)))
+
+private abbrev replayCut : ℕ → ℕ → ℕ → ℤ → ℚ → Bool :=
+    Nat.rec (fun _ _ _ _ => false) (fun _ prev R m v x =>
+      hitsWindow m x || (
+        let z : ℤ × ℚ := if (v : ℚ) = x*m then (x.num, 0)
+          else let g := v.gcd (m : ℤ)
+               if g=1 then (v+m+R, x+1) else (v/(g : ℤ), x/g)
+        prev R (m+1) z.1 z.2))
+
+private def ordinarySeedAt (R j : ℕ) : ℤ := if j=0 then -1 else if j=1 then 1
+    else if j=2 then (R:ℤ)-1 else (R:ℤ)+1
+
+private theorem window_safe {R T : ℕ} {b : ℕ → ℤ} {s : ℕ → ℚ} (law : ∀ m : ℕ, 0 < m →
       let g := (b m).gcd (m : ℤ)
       if (b m : ℚ) = s m * m then b (m+1) = (s m).num ∧ s (m+1) = 0
       else if g = 1 then b (m+1) = b m + m + R ∧ s (m+1) = s m+1
@@ -398,35 +410,31 @@ private theorem odd_origin {R T : ℕ} {b : ℕ → ℤ} {s : ℕ → ℚ} (law 
     (hr : 4 ≤ R) (odd : R%2=1)
     (rangeS : ∀ i ≥ 1, 0 ≤ s i ∧ s i ≤ 6)
     (cap : ∀ i ≥ 1, (s i).den ≤ T)
-    (seed : b 1 = -1 ∨ b 1 = 1 ∨ b 1 = (R : ℤ)-1 ∨ b 1 = (R : ℤ)+1) :
-    Odd (s 1).den := by
-  -- Only windows needed by the two finite certificates are tested.
-  -- Each test is independently justified by dyadic_escape.
-  let cut (m : ℕ) (x : ℚ) : Bool := decide (6 < x) ||
-    ((x.den%2 == 0) && (List.range 8).any (fun k => decide (0<k ∧ m ≤ 2^k ∧ 2^k+2 < x.den)))
-  have live (m : ℕ) (hm : 0 < m) : cut m (s m) = false := by
+    (m : ℕ) (hm : 0 < m) : hitsWindow m (s m) = false := by
     apply Bool.eq_false_iff.mpr
     intro ht
-    simp only [cut,Bool.or_eq_true,Bool.and_eq_true,beq_iff_eq,
+    simp only [hitsWindow,Bool.or_eq_true,Bool.and_eq_true,beq_iff_eq,
       decide_eq_true_eq,List.any_eq_true] at ht
     rcases ht with h | ⟨he,k,_,hk,hp,hd⟩
     · exact (not_lt_of_ge (rangeS m hm).2) h
     · exact dyadic_escape law odd cap hm hk hp hd (by omega)
 
   -- At offsets 5,7,...,29 the signed value and slope are known exactly.
-  let exactCheck : ℕ → ℕ → ℕ → ℤ → ℚ → Bool :=
-    Nat.rec (fun _ _ _ _ => false) (fun _ prev R m v x =>
-      cut m x || (
-        let z : ℤ × ℚ := if (v : ℚ) = x*m then (x.num, 0)
-          else let g := v.gcd (m : ℤ)
-               if g=1 then (v+m+R, x+1) else (v/(g : ℤ), x/g)
-        prev R (m+1) z.1 z.2))
-  have exactSound (k m : ℕ) (hm : 0 < m) : exactCheck k R m (b m) (s m) = false := by
+
+private theorem replay_safe {R T : ℕ} {b : ℕ → ℤ} {s : ℕ → ℚ} (law : ∀ m : ℕ, 0 < m →
+      let g := (b m).gcd (m : ℤ)
+      if (b m : ℚ) = s m * m then b (m+1) = (s m).num ∧ s (m+1) = 0
+      else if g = 1 then b (m+1) = b m + m + R ∧ s (m+1) = s m+1
+      else b (m+1) * (g : ℤ) = b m ∧ s (m+1)*(g : ℚ) = s m)
+    (hr : 4 ≤ R) (odd : R%2=1)
+    (rangeS : ∀ i ≥ 1, 0 ≤ s i ∧ s i ≤ 6)
+    (cap : ∀ i ≥ 1, (s i).den ≤ T)
+    (k m : ℕ) (hm : 0 < m) : replayCut k R m (b m) (s m) = false := by
     induction k generalizing m with
     | zero => rfl
     | succ k ih =>
-      change (cut m (s m) || _) = false
-      rw [live m hm,Bool.false_or]
+      change (hitsWindow m (s m) || _) = false
+      rw [window_safe law hr odd rangeS cap m hm,Bool.false_or]
       have h := law m hm
       dsimp only at h
       by_cases hp : (b m : ℚ) = s m*m
@@ -449,8 +457,26 @@ private theorem odd_origin {R T : ℕ} {b : ℕ → ℤ} {s : ℕ → ℚ} (law 
           rw [← bg,← sg]
           exact ih (m+1) (by omega)
 
-  let seedAt (R j : ℕ) : ℤ := if j=0 then -1 else if j=1 then 1
-    else if j=2 then (R:ℤ)-1 else (R:ℤ)+1
+
+
+set_option maxHeartbeats 15000000 in
+set_option maxRecDepth 20000 in
+private theorem odd_origin {R T : ℕ} {b : ℕ → ℤ} {s : ℕ → ℚ} (law : ∀ m : ℕ, 0 < m →
+      let g := (b m).gcd (m : ℤ)
+      if (b m : ℚ) = s m * m then b (m+1) = (s m).num ∧ s (m+1) = 0
+      else if g = 1 then b (m+1) = b m + m + R ∧ s (m+1) = s m+1
+      else b (m+1) * (g : ℤ) = b m ∧ s (m+1)*(g : ℚ) = s m)
+    (hr : 4 ≤ R) (odd : R%2=1)
+    (rangeS : ∀ i ≥ 1, 0 ≤ s i ∧ s i ≤ 6)
+    (cap : ∀ i ≥ 1, (s i).den ≤ T)
+    (seed : b 1 = -1 ∨ b 1 = 1 ∨ b 1 = (R : ℤ)-1 ∨ b 1 = (R : ℤ)+1) :
+    Odd (s 1).den := by
+  let cut := hitsWindow
+  let exactCheck := replayCut
+  let seedAt := ordinarySeedAt
+  have live (m : ℕ) (hm : 0 < m) : cut m (s m) = false := window_safe law hr odd rangeS cap m hm
+  have exactSound (k m : ℕ) (hm : 0 < m) : exactCheck k R m (b m) (s m) = false :=
+    replay_safe law hr odd rangeS cap k m hm
   have smallTable : (List.range 13).all (fun r => (List.range 12).all (fun n =>
       (List.range 2).all (fun d => (List.range 4).all (fun j =>
         exactCheck 32 (5+2*r) 1 (seedAt (5+2*r) j)
@@ -612,6 +638,177 @@ private theorem odd_origin {R T : ℕ} {b : ℕ → ℤ} {s : ℕ → ℚ} (law 
     contradiction
 
 
+private def smallRow (R j q : ℕ) : Bool :=
+  if 12 ≤ R then (List.range ((q-1)/(R-7))).all (fun u =>
+    replayCut 48 R 1 1 (((u+1:ℕ):ℚ)/q))
+  else (List.range (6*q+1)).all (fun u =>
+    replayCut 48 R 1 (ordinarySeedAt R j) ((u:ℚ)/q))
+
+set_option maxHeartbeats 24000000 in
+set_option maxRecDepth 20000 in
+private theorem certRow5 : (List.range 4).all (fun j =>
+  (List.range 16).all (fun i => smallRow 5 j (2*i+1))) = true := by decide +kernel
+
+set_option maxHeartbeats 24000000 in
+set_option maxRecDepth 20000 in
+private theorem certRow7 : (List.range 4).all (fun j =>
+  (List.range 16).all (fun i => smallRow 7 j (2*i+1))) = true := by decide +kernel
+
+set_option maxHeartbeats 24000000 in
+set_option maxRecDepth 20000 in
+private theorem certRow9 : (List.range 4).all (fun j =>
+  (List.range 16).all (fun i => smallRow 9 j (2*i+1))) = true := by decide +kernel
+
+set_option maxHeartbeats 24000000 in
+set_option maxRecDepth 20000 in
+private theorem certRow11 : (List.range 4).all (fun j =>
+  (List.range 16).all (fun i => smallRow 11 j (2*i+1))) = true := by decide +kernel
+
+set_option maxHeartbeats 24000000 in
+set_option maxRecDepth 20000 in
+private theorem certRow13 : (List.range 1).all (fun j =>
+  (List.range 16).all (fun i => smallRow 13 j (2*i+1))) = true := by decide +kernel
+
+set_option maxHeartbeats 24000000 in
+set_option maxRecDepth 20000 in
+private theorem certRow15 : (List.range 1).all (fun j =>
+  (List.range 16).all (fun i => smallRow 15 j (2*i+1))) = true := by decide +kernel
+
+set_option maxHeartbeats 24000000 in
+set_option maxRecDepth 20000 in
+private theorem certRow17 : (List.range 1).all (fun j =>
+  (List.range 16).all (fun i => smallRow 17 j (2*i+1))) = true := by decide +kernel
+
+set_option maxHeartbeats 24000000 in
+set_option maxRecDepth 20000 in
+private theorem certRow19 : (List.range 1).all (fun j =>
+  (List.range 16).all (fun i => smallRow 19 j (2*i+1))) = true := by decide +kernel
+
+set_option maxHeartbeats 24000000 in
+set_option maxRecDepth 20000 in
+private theorem certRow21 : (List.range 1).all (fun j =>
+  (List.range 16).all (fun i => smallRow 21 j (2*i+1))) = true := by decide +kernel
+
+set_option maxHeartbeats 24000000 in
+set_option maxRecDepth 20000 in
+private theorem certRow23 : (List.range 1).all (fun j =>
+  (List.range 16).all (fun i => smallRow 23 j (2*i+1))) = true := by decide +kernel
+
+set_option maxHeartbeats 24000000 in
+set_option maxRecDepth 20000 in
+private theorem certRow25 : (List.range 1).all (fun j =>
+  (List.range 16).all (fun i => smallRow 25 j (2*i+1))) = true := by decide +kernel
+
+set_option maxHeartbeats 24000000 in
+set_option maxRecDepth 20000 in
+private theorem certRow27 : (List.range 1).all (fun j =>
+  (List.range 16).all (fun i => smallRow 27 j (2*i+1))) = true := by decide +kernel
+
+set_option maxHeartbeats 24000000 in
+set_option maxRecDepth 20000 in
+private theorem certRow29 : (List.range 1).all (fun j =>
+  (List.range 16).all (fun i => smallRow 29 j (2*i+1))) = true := by decide +kernel
+
+set_option maxHeartbeats 24000000 in
+set_option maxRecDepth 20000 in
+private theorem certRow31 : (List.range 1).all (fun j =>
+  (List.range 16).all (fun i => smallRow 31 j (2*i+1))) = true := by decide +kernel
+
+set_option maxHeartbeats 24000000 in
+set_option maxRecDepth 20000 in
+private theorem certRow33 : (List.range 1).all (fun j =>
+  (List.range 16).all (fun i => smallRow 33 j (2*i+1))) = true := by decide +kernel
+
+set_option maxHeartbeats 24000000 in
+set_option maxRecDepth 20000 in
+private theorem certRow35 : (List.range 1).all (fun j =>
+  (List.range 16).all (fun i => smallRow 35 j (2*i+1))) = true := by decide +kernel
+
+set_option maxHeartbeats 24000000 in
+set_option maxRecDepth 20000 in
+private theorem certRow37 : (List.range 1).all (fun j =>
+  (List.range 16).all (fun i => smallRow 37 j (2*i+1))) = true := by decide +kernel
+
+private theorem minimum_denominator {R T : ℕ} {b : ℕ → ℤ} {s : ℕ → ℚ} (law : ∀ m : ℕ, 0 < m →
+      let g := (b m).gcd (m : ℤ)
+      if (b m : ℚ) = s m * m then b (m+1) = (s m).num ∧ s (m+1) = 0
+      else if g = 1 then b (m+1) = b m + m + R ∧ s (m+1) = s m+1
+      else b (m+1) * (g : ℤ) = b m ∧ s (m+1)*(g : ℚ) = s m)
+    (hr : 4 ≤ R) (odd : R%2=1)
+    (rangeS : ∀ i ≥ 1, 0 ≤ s i ∧ s i ≤ 6)
+    (cap : ∀ i ≥ 1, (s i).den ≤ T)
+    (seed : b 1 = -1 ∨ b 1 = 1 ∨ b 1 = (R : ℤ)-1 ∨ b 1 = (R : ℤ)+1)
+    (od : Odd (s 1).den)
+    (high : 12 ≤ R → b 1 = 1 ∧ 0 < s 1 ∧ ((R:ℚ)-7)*s 1 < 1) :
+    31 < (s 1).den := by
+  by_contra! hsmall
+  let q := (s 1).den
+  let p := (s 1).num.natAbs
+  have qr : 0 < q := (s 1).den_pos
+  have qbound : q ≤ 31 := hsmall
+  have qpos : (0:ℚ)<q := by exact_mod_cast qr
+  have xr := rangeS 1 (by decide)
+  have nx := (s 1).num_div_den
+  have mulx : ((s 1).num : ℚ) = s 1*q := (div_eq_iff qpos.ne').mp nx
+  have pn : 0 ≤ (s 1).num := by exact_mod_cast (show (0:ℚ) ≤ (s 1).num by rw [mulx]; exact mul_nonneg xr.1 qpos.le)
+  have pz : (p:ℤ)=(s 1).num := Int.natAbs_of_nonneg pn
+  have pq : (p:ℚ) = s 1*q := by rw [← Int.cast_natCast,pz,mulx]
+  have pmax : p ≤ 6*q := by exact_mod_cast (show (p:ℚ) ≤ 6*q by rw [pq]; exact mul_le_mul_of_nonneg_right xr.2 qpos.le)
+  have form : (p:ℚ)/q=s 1 := (div_eq_iff qpos.ne').2 pq
+  obtain ⟨i,hi⟩ : ∃ i : Fin 16, q=2*i.val+1 := by
+    obtain ⟨k,hk⟩ := od
+    change q = 2*k+1 at hk
+    exact ⟨⟨k,by omega⟩,hk⟩
+  have actual := replay_safe law hr odd rangeS cap 48 1 (by decide)
+  by_cases big : 12 ≤ R
+  · obtain ⟨hv,hp,ineq⟩ := high big
+    have pp : 0 < p := by exact_mod_cast (show (0:ℚ)<p by rw [pq]; exact mul_pos hp qpos)
+    have ineq' := mul_lt_mul_of_pos_right ineq qpos
+    have natcast : ((R-7:ℕ):ℚ)=(R:ℚ)-7 := Nat.cast_sub (by omega)
+    have strict : (R-7)*p<q := by
+      exact_mod_cast (show ((R-7:ℕ):ℚ)*(p:ℚ)<q by rw [natcast,pq]; nlinarith only [ineq'])
+    have Rlim := (Nat.le_mul_of_pos_right (R-7) pp).trans_lt strict
+    have table : (List.range 1).all (fun j => (List.range 16).all
+        (fun i => smallRow R j (2*i+1))) = true := by
+      rcases (show R=13 ∨ R=15 ∨ R=17 ∨ R=19 ∨ R=21 ∨ R=23 ∨ R=25 ∨ R=27 ∨ R=29 ∨ R=31 ∨ R=33 ∨ R=35 ∨ R=37 by omega) with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+      · exact certRow13
+      · exact certRow15
+      · exact certRow17
+      · exact certRow19
+      · exact certRow21
+      · exact certRow23
+      · exact certRow25
+      · exact certRow27
+      · exact certRow29
+      · exact certRow31
+      · exact certRow33
+      · exact certRow35
+      · exact certRow37
+    have row := List.all_eq_true.mp (List.all_eq_true.mp table 0 (by decide)) i.val (List.mem_range.mpr i.isLt)
+    rw [←hi,smallRow,if_pos big] at row
+    have quot : p ≤ (q-1)/(R-7) := (Nat.le_div_iff_mul_le (by omega)).2 (by rw [Nat.mul_comm]; omega)
+    have r := List.all_eq_true.mp row (p-1) (List.mem_range.mpr (by omega))
+    rw [show p-1+1=p by omega,form,←hv,actual] at r
+    contradiction
+  · obtain ⟨j,hj⟩ : ∃ j : Fin 4, b 1 = ordinarySeedAt R j.val := by
+      rcases seed with hh|hh|hh|hh
+      · exact ⟨0,hh⟩
+      · exact ⟨1,hh⟩
+      · exact ⟨2,hh⟩
+      · exact ⟨3,hh⟩
+    have table : (List.range 4).all (fun j => (List.range 16).all
+        (fun i => smallRow R j (2*i+1))) = true := by
+      rcases (show R=5 ∨ R=7 ∨ R=9 ∨ R=11 by omega) with rfl|rfl|rfl|rfl
+      · exact certRow5
+      · exact certRow7
+      · exact certRow9
+      · exact certRow11
+    have row := List.all_eq_true.mp (List.all_eq_true.mp table j.val (List.mem_range.mpr j.isLt)) i.val (List.mem_range.mpr i.isLt)
+    rw [←hi,smallRow,if_neg big] at row
+    have r := List.all_eq_true.mp row p (List.mem_range.mpr (by omega))
+    rw [form,←hj,actual] at r
+    contradiction
+
 /-- For an odd denominator q, all permitted numerators belong to the same
 residue class modulo the power of two forced by the complete dyadic windows
 before q. The prefix uses only the signed starting value and the offset. -/
@@ -629,7 +826,9 @@ private theorem numerator_sieve {R T : ℕ} {b : ℕ → ℤ} {s : ℕ → ℚ}
       F (m+1) = ((if g=1 then z.1+m+R else z.1/(g:ℤ)),
         z.2.1*g, (if g=1 then z.2.2+z.2.1 else z.2.2))) :
     ∀ k : ℕ, 2^(k+2)+3 ≤ (s 1).den →
-      ((2:ℤ)^(k+1)) ∣ (s 1).num + ((s 1).den:ℤ)*(F (2^(k+2)+3)).2.2 := by
+      ((2:ℤ)^(k+1) ∣ (s 1).num + ((s 1).den:ℤ)*(F (2^(k+2)+3)).2.2) ∧
+      ∀ e : ℕ, 2^e ∣ (F (2^(k+2)+3)).2.1 →
+        (2:ℤ)^e ∣ (s 1).num + ((s 1).den:ℤ)*(F (2^(k+2)+3)).2.2 := by
   let q := (s 1).den
   have large (m : ℕ) (hp : 0 < m) (hm : m < q) : m < (s m).den :=
     lt_of_lt_of_le hm (Nat.le_of_dvd (s m).den_pos (carry law (i:=1) (by decide) hp hm.le))
@@ -735,13 +934,16 @@ private theorem numerator_sieve {R T : ℕ} {b : ℕ → ℤ} {s : ℕ → ℚ}
     dsimp only [q]
     exact_mod_cast (show ((s N).num:ℚ)*(s 1).den*(F N).2.1 =
         ((s 1).num+((s 1).den:ℚ)*(F N).2.2)*(s N).den by linear_combination z')
-  have da : (2:ℤ)^(k+1) ∣ ((F N).2.1:ℤ) := by exact_mod_cast power k hk
-  have dd := da.trans (dvd_mul_left (((F N).2.1):ℤ) ((s N).num*q))
-  rw [cross] at dd
-  apply Int.dvd_of_dvd_mul_left_of_gcd_one dd
-  change ((2:ℤ)^(k+1)).natAbs.gcd ((s N).den:ℤ).natAbs = 1
-  rw [Int.natAbs_pow,Int.natAbs_natCast]
-  exact (Nat.coprime_two_left.mpr od).pow_left (k+1)
+  have allP (e : ℕ) (factor : 2^e ∣ (F N).2.1) :
+      (2:ℤ)^e ∣ (s 1).num + ((s 1).den:ℤ)*(F N).2.2 := by
+    have da : (2:ℤ)^e ∣ ((F N).2.1:ℤ) := by exact_mod_cast factor
+    have dd := da.trans (dvd_mul_left (((F N).2.1):ℤ) ((s N).num*q))
+    rw [cross] at dd
+    apply Int.dvd_of_dvd_mul_left_of_gcd_one dd
+    change ((2:ℤ)^e).natAbs.gcd ((s N).den:ℤ).natAbs = 1
+    rw [Int.natAbs_pow,Int.natAbs_natCast]
+    exact (Nat.coprime_two_left.mpr od).pow_left e
+  exact ⟨allP (k+1) (power k hk),allP⟩
 
 private theorem normalized_walk {R T : ℕ} (hT : 0 < T) (C : ℕ → ℤ) (S : ℕ → ℕ)
     (edge : ∀ j : ℕ,
@@ -1241,7 +1443,8 @@ def H1 : Prop :=
         let g := z.1.gcd (j:ℤ)
         ((if g=1 then z.1+j+R else z.1/(g:ℤ)), z.2.1*g,
           (if g=1 then z.2.2+z.2.1 else z.2.2)))
-  (Odd x.den ∧ ∃ c : Fin 31, (12 ≤ R → c.val=0) ∧ x.num-(o:ℤ)*x.den =
+  (31 < x.den ∧ Odd x.den ∧ (∀ k e : ℕ, 2^(k+2)+3 ≤ x.den → 2^e ∣ (F (2^(k+2)+3)).2.1 →
+    (2:ℤ)^e ∣ x.num+(x.den:ℤ)*(F (2^(k+2)+3)).2.2) ∧ ∃ c : Fin 31, (12 ≤ R → c.val=0) ∧ x.num-(o:ℤ)*x.den =
     if x.den < 7 then (c.val:ℤ) else
       let k := (x.den-3).log2-2
       let d : ℤ := 2^(k+1)
@@ -1515,8 +1718,16 @@ theorem main : H1 → H2 → OMA.R_oeis_a262922_R2.H2 := by
       rw [mul_div_assoc',div_lt_iff₀ pos,one_mul]
       exact_mod_cast (show (5:ℤ)*n<T by omega)
     have choice := scaled_choice o od lower (upper 1) tight
-      (fun k => (F (2^(k+2)+3)).2.2) hv
-    exact ⟨od,choice⟩
+      (fun k => (F (2^(k+2)+3)).2.2) (fun k hk => (hv k hk).1)
+    have sharp (big : 12 ≤ R) : C 1=1 ∧ 0<xj 1 ∧ ((R:ℚ)-7)*xj 1<1 := by
+      obtain ⟨one,posn,ineq,_⟩ := highSeed big
+      refine ⟨one,div_pos (by exact_mod_cast posn) pos,?_⟩
+      dsimp only [xj]
+      rw [mul_div_assoc',div_lt_iff₀ pos,one_mul]
+      exact_mod_cast ineq
+    have above := minimum_denominator (T:=T) (b:=C) (s:=xj) law hR odd
+      (fun j _ => ⟨by dsimp [xj]; positivity,upper j⟩) cap seed.1 od sharp
+    exact ⟨above,od,fun k e hk hd => (hv k hk).2 e hd,choice⟩
   · exact h2 R T hR hT hspace hexp (by omega) v n seed.1 (bound 1) seed.2 energy highSeed works
 
 end OMA.R_oeis_a262922_R2_H2_R1

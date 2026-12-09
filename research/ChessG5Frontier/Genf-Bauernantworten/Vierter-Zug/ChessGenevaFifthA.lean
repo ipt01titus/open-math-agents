@@ -1,0 +1,38 @@
+import ChessGenevaFourthA
+import ChessGenevaFifthCore
+namespace ChessGenevaFifthA
+open OMA.S_wp_first_move_advantage_in_chess ChessGenevaMaterial ChessGenevaFifthCore ChessSparseCandidates ChessMoveDecisions
+set_option maxHeartbeats 220000000
+set_option maxRecDepth 22000
+def start := ChessGenevaFourthA.mid
+def entries : List Entry := [
+  ⟨⟨(7,7),(6,7),none⟩,(ChessDefenseAdvance.packed 0x9a78ab9cccbc0cc000000000000020000060000000000006660666635410453 .white true false true true none),⟨(6,0),(5,2),none⟩,(ChessDefenseAdvance.packed 0x9a78ab9cccbc0cc000000000000020000060000005000006660666630410453 .black true false true true none)⟩,
+  ⟨⟨(3,7),(2,6),none⟩,(ChessDefenseAdvance.packed 0x90a70ab9cccbc8cc000000000000020000060000000000006660666635410453 .white true true true true none),⟨(2,4),(2,6),none⟩,(ChessDefenseAdvance.packed 0x90a70ab9cccbc2cc000000000000000000060000000000006660666635410453 .black true true true true none)⟩,
+  ⟨⟨(3,7),(1,5),none⟩,(ChessDefenseAdvance.packed 0x90a70ab9cccbc0cc000000800000020000060000000000006660666635410453 .white true true true true none),⟨(2,4),(1,5),none⟩,(ChessDefenseAdvance.packed 0x90a70ab9cccbc0cc000000200000000000060000000000006660666635410453 .black true true true true none)⟩,
+  ⟨⟨(3,7),(0,4),none⟩,(ChessDefenseAdvance.packed 0x90a70ab9cccbc0cc000000000000020800060000000000006660666635410453 .white true true true true none),⟨(2,4),(0,4),none⟩,(ChessDefenseAdvance.packed 0x90a70ab9cccbc0cc000000000000000200060000000000006660666635410453 .black true true true true none)⟩,
+  ⟨⟨(1,7),(2,5),none⟩,(ChessDefenseAdvance.packed 0x90a78a09cccbc0cc00000b000000020000060000000000006660666635410453 .white true true true true none),⟨(6,0),(5,2),none⟩,(ChessDefenseAdvance.packed 0x90a78a09cccbc0cc00000b000000020000060000005000006660666630410453 .black true true true true none)⟩,
+  ⟨⟨(1,7),(0,5),none⟩,(ChessDefenseAdvance.packed 0x90a78a09cccbc0cc0000000b0000020000060000000000006660666635410453 .white true true true true none),⟨(2,4),(3,5),none⟩,(ChessDefenseAdvance.packed 0x90a78a09cccbc0cc0000200b0000000000060000000000006660666635410453 .black true true true true none)⟩,
+  ⟨⟨(4,6),(6,7),none⟩,(ChessDefenseAdvance.packed 0x9ba78ab9ccc0c0cc000000000000020000060000000000006660666635410453 .white true true true true none),⟨(2,4),(7,4),none⟩,(ChessDefenseAdvance.packed 0x9ba78ab9ccc0c0cc000000002000000000060000000000006660666635410453 .black true true true true none)⟩,
+  ⟨⟨(4,6),(6,5),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9ccc0c0cc0b0000000000020000060000000000006660666635410453 .white true true true true none),⟨(2,4),(7,4),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9ccc0c0cc0b0000002000000000060000000000006660666635410453 .black true true true true none)⟩,
+  ⟨⟨(4,6),(2,5),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9ccc0c0cc00000b000000020000060000000000006660666635410453 .white true true true true none),⟨(2,4),(7,4),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9ccc0c0cc00000b002000000000060000000000006660666635410453 .black true true true true none)⟩,
+  ⟨⟨(4,6),(5,4),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9ccc0c0cc0000000000b0020000060000000000006660666635410453 .white true true true true none),⟨(2,4),(5,4),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9ccc0c0cc000000000020000000060000000000006660666635410453 .black true true true true none)⟩,
+  ⟨⟨(4,6),(3,4),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9ccc0c0cc000000000000b20000060000000000006660666635410453 .white true true true true none),⟨(2,4),(3,4),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9ccc0c0cc000000000000200000060000000000006660666635410453 .black true true true true none)⟩,
+  ⟨⟨(7,6),(7,5),none⟩,(ChessDefenseAdvance.packed 0x90a78ab90ccbc0ccc00000000000020000060000000000006660666635410453 .white true true true true none),⟨(6,0),(5,2),none⟩,(ChessDefenseAdvance.packed 0x90a78ab90ccbc0ccc00000000000020000060000005000006660666630410453 .black true true true true none)⟩,
+  ⟨⟨(6,6),(6,5),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9c0cbc0cc0c0000000000020000060000000000006660666635410453 .white true true true true none),⟨(6,0),(5,2),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9c0cbc0cc0c0000000000020000060000005000006660666630410453 .black true true true true none)⟩,
+  ⟨⟨(5,6),(5,5),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9cc0bc0cc00c000000000020000060000000000006660666635410453 .white true true true true none),⟨(6,0),(5,2),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9cc0bc0cc00c000000000020000060000005000006660666630410453 .black true true true true none)⟩,
+  ⟨⟨(3,6),(3,5),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9cccb00cc0000c0000000020000060000000000006660666635410453 .white true true true true none),⟨(2,4),(7,4),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9cccb00cc0000c0002000000000060000000000006660666635410453 .black true true true true none)⟩,
+  ⟨⟨(1,6),(1,5),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9cccbc00c000000c00000020000060000000000006660666635410453 .white true true true true none),⟨(2,4),(3,5),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9cccbc00c000020c00000000000060000000000006660666635410453 .black true true true true none)⟩,
+  ⟨⟨(0,6),(0,5),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9cccbc0c00000000c0000020000060000000000006660666635410453 .white true true true true none),⟨(6,0),(5,2),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9cccbc0c00000000c0000020000060000005000006660666630410453 .black true true true true none)⟩,
+  ⟨⟨(7,6),(7,4),none⟩,(ChessDefenseAdvance.packed 0x90a78ab90ccbc0cc00000000c000020000060000000000006660666635410453 .white true true true true (some (7,5))),⟨(6,0),(5,2),none⟩,(ChessDefenseAdvance.packed 0x90a78ab90ccbc0cc00000000c000020000060000005000006660666630410453 .black true true true true none)⟩,
+  ⟨⟨(6,6),(6,4),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9c0cbc0cc000000000c00020000060000000000006660666635410453 .white true true true true (some (6,5))),⟨(2,4),(6,4),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9c0cbc0cc000000000200000000060000000000006660666635410453 .black true true true true none)⟩,
+  ⟨⟨(5,6),(5,4),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9cc0bc0cc0000000000c0020000060000000000006660666635410453 .white true true true true (some (5,5))),⟨(4,3),(4,4),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9cc0bc0cc0000000000c6020000000000000000006660666635410453 .black true true true true none)⟩,
+  ⟨⟨(3,6),(3,4),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9cccb00cc000000000000c20000060000000000006660666635410453 .white true true true true (some (3,5))),⟨(4,3),(4,4),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9cccb00cc000000000006c20000000000000000006660666635410453 .black true true true true none)⟩,
+  ⟨⟨(1,6),(1,4),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9cccbc00c00000000000002c000060000000000006660666635410453 .white true true true true (some (1,5))),⟨(2,4),(1,4),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9cccbc00c000000000000002000060000000000006660666635410453 .black true true true true none)⟩,
+  ⟨⟨(0,6),(0,4),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9cccbc0c0000000000000020c00060000000000006660666635410453 .white true true true true (some (0,5))),⟨(6,0),(5,2),none⟩,(ChessDefenseAdvance.packed 0x90a78ab9cccbc0c0000000000000020c00060000005000006660666630410453 .black true true true true none)⟩]
+def bound (_ : Move) : Int := 2
+theorem cover : allLegal start (fun m => entries.any (fun e => decide (e.black = m))) = true := by decide +kernel
+theorem tests : entries.all (test start bound) = true := by decide +kernel
+theorem floorAfter (b : Move) (l : Legal start b) : ∃ w, Reaches (play start b) w (bound b) :=
+  holds (entries := entries) cover tests b l
+#print axioms floorAfter
+end ChessGenevaFifthA

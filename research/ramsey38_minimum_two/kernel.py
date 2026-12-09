@@ -30,8 +30,15 @@ def generate(root):
     imports=''.join('import '+f.stem+'\n' for f in files)
     aggregate=d/'Complete.lean'
     terms=[f.stem+'.certificates' for f in files]
-    proofs=[f.stem+'.checked' for f in files]
-    aggregate.write_text(imports+'import Necessary\nimport LowFacts\nopen RamseyRowCertificate\nnamespace RamseyCensus\nset_option maxRecDepth 32768\nset_option maxHeartbeats 0\ndef cases : List (List Nat × List Nat) := '+ ' ++ '.join(terms)+'\ntheorem checked : cases.all validated = true := by\n  simp only [cases, List.all_append, '+', '.join(proofs)+', Bool.true_and]\ntheorem closes (cover : HistogramCoverage cases) : OMA.R_RamseyNumbers_ramsey_number_three_eight_R3_H2_R1_H2_R1.H2 := closes_from_histograms cases checked cover\ntheorem closes_minimum_two (cover : HistogramCoverage cases) : OMA.R_RamseyNumbers_ramsey_number_three_eight_R3.H2 :=\n  OMA.R_RamseyNumbers_ramsey_number_three_eight_R3_H2_R1.main LowRamsey.solution\n    (OMA.R_RamseyNumbers_ramsey_number_three_eight_R3_H2_R1_H2_R1.main OMA.solution (closes cover))\ntheorem closes_ramsey_number (singleton : OMA.R_RamseyNumbers_ramsey_number_three_eight_R3.H1)\n    (cover : HistogramCoverage cases) : type_of% @RamseyNumbers.ramsey_number_three_eight :=\n  OMA.R_RamseyNumbers_ramsey_number_three_eight_R3.main singleton (closes_minimum_two cover)\n#print axioms closes_ramsey_number\nend RamseyCensus\n')
+    join_lemma = '''private theorem joinChecked (a b : List (List Nat × List Nat))
+    (ha : a.all validated = true) (hb : b.all validated = true) :
+    (a ++ b).all validated = true := by
+  rw [List.all_append, ha, hb]; rfl
+'''
+    check_proof = files[-1].stem + '.checked'
+    for f in reversed(files[:-1]):
+        check_proof = f'(joinChecked {f.stem}.certificates _ {f.stem}.checked {check_proof})'
+    aggregate.write_text(imports+'import Necessary\nimport LowFacts\nopen RamseyRowCertificate\nnamespace RamseyCensus\nset_option maxRecDepth 32768\nset_option maxHeartbeats 0\ndef cases : List (List Nat × List Nat) := '+ ' ++ '.join(terms)+'\n'+join_lemma+'theorem checked : cases.all validated = true :=\n  '+check_proof+'\ntheorem closes (cover : HistogramCoverage cases) : OMA.R_RamseyNumbers_ramsey_number_three_eight_R3_H2_R1_H2_R1.H2 := closes_from_histograms cases checked cover\ntheorem closes_minimum_two (cover : HistogramCoverage cases) : OMA.R_RamseyNumbers_ramsey_number_three_eight_R3.H2 :=\n  OMA.R_RamseyNumbers_ramsey_number_three_eight_R3_H2_R1.main LowRamsey.solution\n    (OMA.R_RamseyNumbers_ramsey_number_three_eight_R3_H2_R1_H2_R1.main OMA.solution (closes cover))\ntheorem closes_ramsey_number (singleton : OMA.R_RamseyNumbers_ramsey_number_three_eight_R3.H1)\n    (cover : HistogramCoverage cases) : type_of% @RamseyNumbers.ramsey_number_three_eight :=\n  OMA.R_RamseyNumbers_ramsey_number_three_eight_R3.main singleton (closes_minimum_two cover)\n#print axioms closes_ramsey_number\nend RamseyCensus\n')
     return files
 if __name__=='__main__':
     a=argparse.ArgumentParser();a.add_argument('root',type=Path);a.add_argument('--jobs',type=int,default=2);args=a.parse_args()

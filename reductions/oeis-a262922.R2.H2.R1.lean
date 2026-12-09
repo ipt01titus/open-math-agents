@@ -787,9 +787,9 @@ private theorem normalized_cap {T S : ℕ} (hT : 0 < T) : ((S:ℚ)/T).den ≤ T 
   exact Nat.le_of_dvd hT (Int.natCast_dvd_natCast.mp dvd)
 
 private theorem numerator_choice {R q : ℕ} {p : ℤ} (od : Odd q)
-    (lo : 0 ≤ p) (hi : p ≤ 6*(q:ℤ)) (tight : 65 ≤ R → 5*p < (q:ℤ)) (U : ℕ → ℕ)
+    (lo : 0 ≤ p) (hi : p ≤ 6*(q:ℤ)) (tight : 12 ≤ R → 5*p < (q:ℤ)) (U : ℕ → ℕ)
     (sieve : ∀ k : ℕ, 2^(k+2)+3 ≤ q → (2:ℤ)^(k+1) ∣ p+(q:ℤ)*U k) :
-    ∃ c : Fin 31, (65 ≤ R → c.val=0) ∧ p = if q < 7 then (c.val:ℤ) else
+    ∃ c : Fin 31, (12 ≤ R → c.val=0) ∧ p = if q < 7 then (c.val:ℤ) else
       let k := (q-3).log2-2
       let d : ℤ := 2^(k+1)
       (-(q:ℤ)*U k)%d + c.val*d := by
@@ -835,12 +835,12 @@ private theorem numerator_choice {R q : ℕ} {p : ℤ} (od : Odd q)
     rw [←castD,←hmod,cc,mul_comm]
     exact (Int.emod_add_mul_ediv p d).symm
 
-private theorem scaled_choice {R : ℕ} {v : ℤ} {x : ℚ} (offset : ℕ)
+private theorem scaled_choice {R : ℕ} {x : ℚ} (offset : ℕ)
     (od : Odd x.den) (lower : (offset:ℚ) ≤ x) (upper : x ≤ 6)
-    (energy : ((R:ℚ)-5)*x < v+6) (room : (v:ℚ)+6-((R:ℚ)-5)*offset ≤ 12)
+    (tight : 12 ≤ R → 5*x < 1)
     (U : ℕ → ℕ) (sieve : ∀ k : ℕ, 2^(k+2)+3 ≤ x.den →
       (2:ℤ)^(k+1) ∣ x.num+(x.den:ℤ)*U k) :
-    ∃ c : Fin 31, (65 ≤ R → c.val=0) ∧ x.num - (offset:ℤ)*x.den =
+    ∃ c : Fin 31, (12 ≤ R → c.val=0) ∧ x.num - (offset:ℤ)*x.den =
       if x.den < 7 then (c.val:ℤ) else
         let k := (x.den-3).log2-2
         let d : ℤ := 2^(k+1)
@@ -853,11 +853,9 @@ private theorem scaled_choice {R : ℕ} {v : ℤ} {x : ℚ} (offset : ℕ)
   · exact_mod_cast (show (x.num:ℚ)-(offset:ℚ)*x.den ≤ 6*x.den by
       rw [xn]; nlinarith only [mul_le_mul_of_nonneg_right upper qp.le,mul_nonneg off qp.le])
   · intro big
-    have coeff : (60:ℚ) ≤ (R:ℚ)-5 := by exact_mod_cast (show (60:ℤ) ≤ (R:ℤ)-5 by omega)
-    have tight : 5*(x-offset) < 1 := by
-      nlinarith only [room,energy,mul_le_mul_of_nonneg_right coeff (sub_nonneg.mpr lower)]
+    have scaled : 5*(x-offset)<1 := by linarith only [tight big,off]
     exact_mod_cast (show 5*((x.num:ℚ)-(offset:ℚ)*x.den) < x.den by
-      rw [xn]; nlinarith only [mul_lt_mul_of_pos_right tight qp])
+      rw [xn]; nlinarith only [mul_lt_mul_of_pos_right scaled qp])
   · intro k hk
     convert sieve k hk using 1
     push_cast
@@ -964,7 +962,8 @@ private theorem origin_constraints {R T : ℕ} (hR : 4 ≤ R) (hT : 0 < T)
       (C j*T ≠ (S j : ℤ)*j ∧ ∃ g : ℕ, 0 < g ∧
         (∀ i : ℤ, (C j+i*S j).gcd ((j : ℤ)+i*T) = g) ∧
         ((g = 1 ∧ S (j+1) = S j+T ∧ C (j+1) = C j+j+R) ∨
-         (2 ≤ g ∧ S (j+1)*g = S j ∧ C (j+1)*g = C j)))) : C 0 ≠ 0 ∧ ((R:ℤ)-5)*S 1-C 1*T < 6*T := by
+         (2 ≤ g ∧ S (j+1)*g = S j ∧ C (j+1)*g = C j)))) : C 0 ≠ 0 ∧ ((R:ℤ)-5)*S 1-C 1*T < 6*T ∧
+      (12 ≤ R → 1 < C 0 ∧ 0 < S 0 ∧ ((R:ℤ)-7)*S 0 < C 0*T) := by
   let E (j : ℕ) : ℤ := ((j:ℤ)+R-6)*S j-C j*T
   have tpos : (0:ℤ) < T := by exact_mod_cast hT
   have next (j : ℕ) (old : E j < 6*(T:ℤ)) : E (j+1) < 6*(T:ℤ) := by
@@ -1003,7 +1002,44 @@ private theorem origin_constraints {R T : ℕ} (hR : 4 ≤ R) (hT : 0 < T)
     rw [←ep j t]
     have := Nat.le_mul_of_pos_right t hT
     exact after _ (by omega)
-  refine ⟨?_, by convert every 1 using 1; dsimp [E]; ring⟩
+  have high (big : 12 ≤ R) : 1 < C 0 ∧ 0 < S 0 ∧ ((R:ℤ)-7)*S 0 < C 0*T := by
+    let j := T-1
+    have link : j+1=T := by dsimp [j]; omega
+    have jz : (j:ℤ)=(T:ℤ)-1 := by exact_mod_cast (show (j:ℤ)=(T:ℤ)-1 by omega)
+    have ps : S T=S 0 := by simpa using per 0
+    have pc : C T=C 0+S 0 := by simpa using drift 0
+    have e := every j
+    dsimp only [E] at e
+    rcases edge j with ⟨eq,_,cp,prod,_⟩ | ⟨_,g,_,hw,ops⟩
+    · have gs : (0:ℤ) < (S j).gcd T := by exact_mod_cast Nat.gcd_pos_of_pos_right (S j) hT
+      have spos : (0:ℤ) < S j := prod ▸ mul_pos cp gs
+      have fac : (S j:ℤ)=((S j:ℤ)-C j)*T := by rw [jz] at eq; linear_combination eq
+      have facpos : 0 < (S j:ℤ)-C j := by
+        by_contra! h
+        nlinarith only [fac,spos,mul_nonpos_of_nonpos_of_nonneg h tpos.le]
+      have sge : (T:ℤ) ≤ S j := by
+        have hh := mul_le_mul_of_nonneg_right (show (1:ℤ) ≤ (S j:ℤ)-C j by omega) tpos.le
+        linarith
+      have ge := mul_le_mul_of_nonneg_right (show (6:ℤ) ≤ (R:ℤ)-6 by omega) spos.le
+      exfalso
+      nlinarith only [eq,e,sge,ge]
+    · have h := hw (-1)
+      rw [show (j:ℤ)+(-1)*(T:ℤ) = -1 by linarith,Int.gcd_neg] at h
+      have one : g=1 := by simpa using h.symm
+      rcases ops with ⟨_,hs,hc⟩ | ⟨h,_,_⟩
+      · rw [link,ps] at hs
+        rw [link,pc] at hc
+        have sz : (S j:ℤ) = (S 0:ℤ)-T := by omega
+        have bz : C j = C 0 + S 0 - (j:ℤ)-R := by omega
+        rw [sz,bz,jz] at e
+        have sharp : ((R:ℤ)-7)*S 0 < C 0*T := by linarith only [e]
+        refine ⟨?_,by omega,sharp⟩
+        by_contra! small
+        have le := mul_le_mul_of_nonneg_right small tpos.le
+        have ge := mul_le_mul_of_nonneg_right (show (1:ℤ) ≤ (R:ℤ)-7 by omega) (show (0:ℤ) ≤ S 0 by positivity)
+        nlinarith only [le,ge,sharp,show (T:ℤ) ≤ S 0 by omega]
+      · omega
+  refine ⟨?_, (by convert every 1 using 1; dsimp [E]; ring), high⟩
   intro zero
   have both (k : ℕ) : S (k*T)=S 0 ∧ C (k*T)=C 0+k*S 0 := by
     induction k with
@@ -1085,19 +1121,20 @@ private theorem origin_constraints {R T : ℕ} (hR : 4 ≤ R) (hT : 0 < T)
     have nr : (7:ℚ)-R ≤ 0 := by exact_mod_cast (show (7:ℤ)-R≤0 by omega)
     nlinarith [mul_nonpos_of_nonpos_of_nonneg nr rg]
 
-/-- At odd offsets there are at most 31 numerators per seed and reduced denominator, and at most one for R ≥ 65. -/
+/-- At odd offsets there are at most 31 numerators per seed and reduced denominator, and at most one for R ≥ 13. -/
 def H1 : Prop :=
   ∀ R T : ℕ, 4 ≤ R → 0 < T → R+3 ≤ T → 2^R ≤ 24576*T → R%2=1 →
   ∀ (v : ℤ) (s : ℕ), (v = -1 ∨ v = 1 ∨ v = (R : ℤ)-1 ∨ v = (R : ℤ)+1) → s ≤ 6*T →
   let o : ℕ := if v = -1 ∨ v = 1 then 0 else 1
   o*T ≤ s → ((R:ℤ)-5)*s-v*T < 6*T →
+  (12 ≤ R → v=1 ∧ 0<s ∧ ((R:ℤ)-7)*(s:ℤ)<T) →
   let x := (s:ℚ)/T
   let F : ℕ → ℤ × ℕ × ℕ := Nat.rec (v,1,0) (fun j z =>
       if j=0 then z else
         let g := z.1.gcd (j:ℤ)
         ((if g=1 then z.1+j+R else z.1/(g:ℤ)), z.2.1*g,
           (if g=1 then z.2.2+z.2.1 else z.2.2)))
-  (Odd x.den ∧ ∃ c : Fin 31, (65 ≤ R → c.val=0) ∧ x.num-(o:ℤ)*x.den =
+  (Odd x.den ∧ ∃ c : Fin 31, (12 ≤ R → c.val=0) ∧ x.num-(o:ℤ)*x.den =
     if x.den < 7 then (c.val:ℤ) else
       let k := (x.den-3).log2-2
       let d : ℤ := 2^(k+1)
@@ -1123,6 +1160,7 @@ def H2 : Prop :=
   ∀ (v : ℤ) (s : ℕ), (v = -1 ∨ v = 1 ∨ v = (R : ℤ)-1 ∨ v = (R : ℤ)+1) → s ≤ 6*T →
   let o : ℕ := if v = -1 ∨ v = 1 then 0 else 1
   o*T ≤ s → ((R:ℤ)-5)*s-v*T < 6*T →
+  (12 ≤ R → v=1 ∧ 0<s ∧ ((R:ℤ)-7)*(s:ℤ)<T) →
   let walk : ℕ → ℤ × ℕ := Nat.rec (v,s) (fun j z =>
     let m : ℤ := (j : ℤ) + 1
     let g := z.1.gcd m
@@ -1294,7 +1332,7 @@ theorem main : H1 → H2 → OMA.R_oeis_a262922_R2.H2 := by
     push_cast
     ring
   obtain ⟨jflat,hflat⟩ := zeroSeed
-  obtain ⟨nz,energy⟩ := origin_constraints hR hT C S bound per drift
+  obtain ⟨nz,energy,high⟩ := origin_constraints hR hT C S bound per drift
     ⟨jflat.val+1,hflat,flatpos _ hflat⟩ edge
   let v := C 1
   let n := S 1
@@ -1314,8 +1352,28 @@ theorem main : H1 → H2 → OMA.R_oeis_a262922_R2.H2 := by
       · have vs := ordinary_seed (R:=0) (a:=C 0) (v:=v) hg (Or.inr hc)
         have ids : v = -1 ∨ v = 1 := by norm_num at vs; tauto
         exact ⟨ids.imp_right Or.inl,by simp [o,ids]⟩
+  have highSeed (big : 12 ≤ R) : v=1 ∧ 0<n ∧ ((R:ℤ)-7)*(n:ℤ)<T := by
+    obtain ⟨cb,up,sharp⟩ := high big
+    rcases edge 0 with ⟨hz,_⟩ | ⟨_,g,_,hw,ops⟩
+    · simp only [Nat.cast_zero,mul_zero] at hz
+      exact False.elim (nz ((mul_eq_zero.mp hz).resolve_right (by exact_mod_cast hT.ne')))
+    have ge := hw 0
+    simp only [zero_mul,add_zero,Nat.cast_zero,Int.gcd_zero_right] at ge
+    have gh : (g:ℤ)=C 0 := by rw [←ge,Int.natAbs_of_nonneg (by omega)]
+    rcases ops with ⟨one,_,_⟩ | ⟨_,hs,hc⟩
+    · omega
+    · rw [←gh] at hc
+      have gne : (g:ℤ) ≠ 0 := by omega
+      have vc : v=1 := mul_right_cancel₀ gne (by simpa only [one_mul,v] using hc)
+      have np : 0<n := by
+        have hp : 0 < n*g := by change 0<S 1*g; rw [show S 1*g=S 0 from hs]; exact up
+        exact Nat.pos_of_mul_pos_right hp
+      have sz : (n:ℤ)*C 0 = S 0 := by rw [←gh]; exact_mod_cast hs
+      rw [←sz] at sharp
+      have hh : (((R:ℤ)-7)*(n:ℤ))*C 0 < (T:ℤ)*C 0 := by nlinarith only [sharp]
+      exact ⟨vc,np,lt_of_mul_lt_mul_right hh (by omega : (0:ℤ) ≤ C 0)⟩
   by_cases odd : R%2=1
-  · apply h1 R T hR hT hspace hexp odd v n seed.1 (bound 1) seed.2 energy _ works
+  · apply h1 R T hR hT hspace hexp odd v n seed.1 (bound 1) seed.2 energy highSeed _ works
     let xj (j : ℕ) := (S j:ℚ)/T
     have law := normalized_walk hT C S edge
     have upper (j : ℕ) : xj j ≤ 6 := (div_le_iff₀ (by exact_mod_cast hT)).2 (by exact_mod_cast bound j)
@@ -1337,23 +1395,16 @@ theorem main : H1 → H2 → OMA.R_oeis_a262922_R2.H2 := by
     have hv := numerator_sieve (T:=T) (b:=C) (s:=xj) law odd cap od F rfl ff
     have pos : (0:ℚ)<T := by exact_mod_cast hT
     have lower : (o:ℚ) ≤ xj 1 := (le_div_iff₀ pos).mpr (by exact_mod_cast seed.2)
-    have eq : ((R:ℚ)-5)*xj 1 < v+6 := by
+    have tight (hr : 12 ≤ R) : 5*xj 1 < 1 := by
+      obtain ⟨_,_,sharp⟩ := highSeed hr
+      have coeff : (5:ℤ) ≤ (R:ℤ)-7 := by omega
+      have comp := mul_le_mul_of_nonneg_right coeff (show (0:ℤ)≤n by positivity)
       dsimp only [xj]
-      rw [mul_div_assoc',div_lt_iff₀ pos]
-      exact_mod_cast (show ((R:ℤ)-5)*(S 1:ℤ) < (v+6)*T by dsimp only [v]; nlinarith only [energy])
-    have room : (v:ℚ)+6-((R:ℚ)-5)*o ≤ 12 := by
-      rcases seed.1 with h|h|h|h
-      · norm_num [o,h]
-      · norm_num [o,h]
-      · have hnot : ¬(v = -1 ∨ v = 1) := by omega
-        have oo : o=1 := if_neg hnot
-        rw [oo,h]; push_cast; linarith
-      · have hnot : ¬(v = -1 ∨ v = 1) := by omega
-        have oo : o=1 := if_neg hnot
-        rw [oo,h]; push_cast; linarith
-    have choice := scaled_choice o od lower (upper 1) eq room
+      rw [mul_div_assoc',div_lt_iff₀ pos,one_mul]
+      exact_mod_cast (show (5:ℤ)*n<T by omega)
+    have choice := scaled_choice o od lower (upper 1) tight
       (fun k => (F (2^(k+2)+3)).2.2) hv
     exact ⟨od,choice⟩
-  · exact h2 R T hR hT hspace hexp (by omega) v n seed.1 (bound 1) seed.2 energy works
+  · exact h2 R T hR hT hspace hexp (by omega) v n seed.1 (bound 1) seed.2 energy highSeed works
 
 end OMA.R_oeis_a262922_R2_H2_R1

@@ -963,7 +963,7 @@ private theorem origin_constraints {R T : ℕ} (hR : 4 ≤ R) (hT : 0 < T)
         (∀ i : ℤ, (C j+i*S j).gcd ((j : ℤ)+i*T) = g) ∧
         ((g = 1 ∧ S (j+1) = S j+T ∧ C (j+1) = C j+j+R) ∨
          (2 ≤ g ∧ S (j+1)*g = S j ∧ C (j+1)*g = C j)))) : C 0 ≠ 0 ∧ ((R:ℤ)-5)*S 1-C 1*T < 6*T ∧
-      (12 ≤ R → 1 < C 0 ∧ 0 < S 0 ∧ ((R:ℤ)-7)*S 0 < C 0*T) := by
+      (12 ≤ R → 1 < C 0 ∧ T ≤ S 0 ∧ ((R:ℤ)-7)*S 0 < C 0*T) := by
   let E (j : ℕ) : ℤ := ((j:ℤ)+R-6)*S j-C j*T
   have tpos : (0:ℤ) < T := by exact_mod_cast hT
   have next (j : ℕ) (old : E j < 6*(T:ℤ)) : E (j+1) < 6*(T:ℤ) := by
@@ -1002,7 +1002,7 @@ private theorem origin_constraints {R T : ℕ} (hR : 4 ≤ R) (hT : 0 < T)
     rw [←ep j t]
     have := Nat.le_mul_of_pos_right t hT
     exact after _ (by omega)
-  have high (big : 12 ≤ R) : 1 < C 0 ∧ 0 < S 0 ∧ ((R:ℤ)-7)*S 0 < C 0*T := by
+  have high (big : 12 ≤ R) : 1 < C 0 ∧ T ≤ S 0 ∧ ((R:ℤ)-7)*S 0 < C 0*T := by
     let j := T-1
     have link : j+1=T := by dsimp [j]; omega
     have jz : (j:ℤ)=(T:ℤ)-1 := by exact_mod_cast (show (j:ℤ)=(T:ℤ)-1 by omega)
@@ -1121,13 +1121,120 @@ private theorem origin_constraints {R T : ℕ} (hR : 4 ≤ R) (hT : 0 < T)
     have nr : (7:ℚ)-R ≤ 0 := by exact_mod_cast (show (7:ℤ)-R≤0 by omega)
     nlinarith [mul_nonpos_of_nonpos_of_nonneg nr rg]
 
+/-- A signed value two periods back stays below an envelope depending on the
+distance to modulus zero. At a reset its new value is a reduced numerator,
+and the denominator divides that distance. -/
+private theorem intercept_upper {R T : ℕ} (hT : 0 < T) (space : R+3 ≤ T)
+    (C : ℕ → ℤ) (S : ℕ → ℕ) (bound : ∀ j, S j ≤ 6*T)
+    (per : ∀ j, S (j+T)=S j) (drift : ∀ j, C (j+T)=C j+S j)
+    (first : C 1 ≤ R+1) (edge : ∀ j : ℕ, (C j*T = (S j : ℤ)*j ∧ S (j+1) = 0 ∧ 0 < C (j+1) ∧
+        C (j+1)*((S j).gcd T : ℤ) = S j ∧ C (j+1) ≤ S j) ∨
+      (C j*T ≠ (S j : ℤ)*j ∧ ∃ g : ℕ, 0 < g ∧
+        (∀ i : ℤ, (C j+i*S j).gcd ((j : ℤ)+i*T) = g) ∧
+        ((g = 1 ∧ S (j+1) = S j+T ∧ C (j+1) = C j+j+R) ∨
+         (2 ≤ g ∧ S (j+1)*g = S j ∧ C (j+1)*g = C j)))) :
+    C 0 ≤ 6+((R:ℤ)+6)^2 := by
+  let K := R+6
+  let L := 2*T
+  let W (j : ℕ) : ℤ := 6*((j:ℤ)+1)+((K-j:ℕ):ℤ)*K
+  have floorW (j : ℕ) : 6*((j:ℤ)+1) ≤ W j := by
+    dsimp only [W]; exact le_add_of_nonneg_right (by positivity)
+  have substep (j : ℕ) : W (j+1)+(R:ℤ)-(j+1) ≤ W j := by
+    by_cases hj : j < K
+    · have h : K-j=K-(j+1)+1 := by omega
+      dsimp only [W]
+      rw [h]; push_cast
+      dsimp only [K]; push_cast; nlinarith
+    · have h : K-j=0 := by omega
+      have hh : K-(j+1)=0 := by omega
+      dsimp only [W]; rw [h,hh]; push_cast; dsimp only [K] at hj; omega
+  have doubleW (j : ℕ) : W (j+1) ≤ 2*W j := by
+    have e : ((K-(j+1):ℕ):ℤ) ≤ ((K-j:ℕ):ℤ) := by omega
+    have h := mul_le_mul_of_nonneg_right e (show (0:ℤ)≤K by positivity)
+    have h0 := floorW j
+    dsimp only [W] at *
+    push_cast
+    linarith
+  have law := normalized_walk hT C S edge
+  have pos : (0:ℚ) < T := by exact_mod_cast hT
+  have walk (n : ℕ) (hp : 1 ≤ n) (hn : n ≤ L) :
+      C n-2*S n ≤ W (L-n) := by
+    induction n, hp using Nat.le_induction with
+    | base =>
+      have lo := floorW (L-1)
+      dsimp only [L] at *
+      omega
+    | succ n hp ih =>
+      let j := L-(n+1)
+      have diff : L-n=j+1 := by dsimp [j]; omega
+      have sum : n+(j+1)=L := by dsimp [j]; omega
+      have iz : (n:ℤ)+(j+1)=2*T := by exact_mod_cast sum
+      have old := ih (by omega)
+      rw [diff] at old
+      change C (n+1)-2*S (n+1) ≤ W j
+      rcases edge n with ⟨eq,hz,_,_,_⟩ | ⟨_,g,_,_,ops⟩
+      · let x : ℚ := (S n:ℚ)/T
+        have prop : (C n:ℚ)=x*n := by
+          dsimp [x]; rw [div_mul_eq_mul_div,eq_div_iff pos.ne']; exact_mod_cast eq
+        have tr := law n hp
+        dsimp only at tr
+        rw [if_pos prop] at tr
+        have eqj : ((2*(S n:ℤ)-C n:ℤ):ℚ)=x*((j+1:ℕ):ℚ) := by
+          dsimp [x]; rw [div_mul_eq_mul_div,eq_div_iff pos.ne']
+          exact_mod_cast (show (2*(S n:ℤ)-C n)*(T:ℤ)=(S n:ℤ)*(j+1) by
+            nlinarith only [eq,show (S n:ℤ)*((n:ℤ)+(j+1))=(S n:ℤ)*(2*T) by rw [iz]])
+        have dq : x.den ≤ j+1 := by
+          by_contra! h
+          exact (not_prop (Nat.zero_lt_succ j) h) eqj
+        have posq : (0:ℚ)<x.den := by exact_mod_cast x.den_pos
+        have num := (div_eq_iff posq.ne').mp x.num_div_den
+        have xmax : x ≤ 6 := (div_le_iff₀ pos).mpr (by exact_mod_cast bound n)
+        have nu : x.num ≤ 6*(x.den:ℤ) := by
+          exact_mod_cast (show (x.num:ℚ) ≤ 6*(x.den:ℚ) by rw [num]; exact mul_le_mul_of_nonneg_right xmax posq.le)
+        have nw := floorW j
+        rw [hz]; simp only [Nat.cast_zero,mul_zero,sub_zero]
+        have vv : C (n+1)=x.num := tr.1
+        omega
+      · rcases ops with ⟨_,hs,hc⟩ | ⟨hg,hs,hc⟩
+        · rw [hs,hc]; push_cast
+          linarith only [old,substep j,iz]
+        · have hs' : (S (n+1):ℤ)*g=S n := by exact_mod_cast hs
+          have relate : (C (n+1)-2*(S (n+1):ℤ))*g=C n-2*(S n:ℤ) := by linear_combination hc-2*hs'
+          have wpos : 0 ≤ W j := by have := floorW j; omega
+          have mulW := mul_le_mul_of_nonneg_right (show (2:ℤ)≤g by exact_mod_cast hg) wpos
+          by_contra! bad
+          have gt := mul_lt_mul_of_pos_right bad (show (0:ℤ)<g by exact_mod_cast (by omega : 0<g))
+          nlinarith only [gt,relate,mulW,old,doubleW j]
+  have final := walk L (by dsimp [L]; omega) le_rfl
+  have s0 : S T=S 0 := by simpa using per 0
+  have c0 : C T=C 0+S 0 := by simpa using drift 0
+  have hh : L=T+T := by dsimp [L]; omega
+  rw [Nat.sub_self,hh,drift,per,c0,s0] at final
+  dsimp [W,K] at final
+  nlinarith only [final]
+
+private theorem ordinary_seed {R : ℕ} {a v : ℤ} (hg : 0 < a.natAbs)
+    (h : (a.natAbs = 1 ∧ v = a + R) ∨ (v * (a.natAbs : ℤ) = a)) :
+    (v = -1 ∨ v = 1 ∨ v = (R : ℤ)-1 ∨ v = (R : ℤ)+1) := by
+  rcases Int.natAbs_eq a with ha | ha <;> rcases h with ⟨_,_⟩ | he
+  · omega
+  · have eq : (v-1)*(a.natAbs : ℤ)=0 := by linear_combination he+ha
+    have := (mul_eq_zero.mp eq).resolve_right (by omega)
+    omega
+  · omega
+  · have eq : (v+1)*(a.natAbs : ℤ)=0 := by linear_combination he+ha
+    have := (mul_eq_zero.mp eq).resolve_right (by omega)
+    omega
+
+
 /-- At odd offsets there are at most 31 numerators per seed and reduced denominator, and at most one for R ≥ 13. -/
 def H1 : Prop :=
   ∀ R T : ℕ, 4 ≤ R → 0 < T → R+3 ≤ T → 2^R ≤ 24576*T → R%2=1 →
   ∀ (v : ℤ) (s : ℕ), (v = -1 ∨ v = 1 ∨ v = (R : ℤ)-1 ∨ v = (R : ℤ)+1) → s ≤ 6*T →
   let o : ℕ := if v = -1 ∨ v = 1 then 0 else 1
   o*T ≤ s → ((R:ℤ)-5)*s-v*T < 6*T →
-  (12 ≤ R → v=1 ∧ 0<s ∧ ((R:ℤ)-7)*(s:ℤ)<T) →
+  (12 ≤ R → v=1 ∧ 0<s ∧ ((R:ℤ)-7)*(s:ℤ)<T ∧
+    ∃ g : ℕ, g ∣ T ∧ R-6 ≤ g ∧ g ≤ (R+6)^2+6 ∧ T ≤ s*g ∧ s*g ≤ 6*T) →
   let x := (s:ℚ)/T
   let F : ℕ → ℤ × ℕ × ℕ := Nat.rec (v,1,0) (fun j z =>
       if j=0 then z else
@@ -1160,7 +1267,8 @@ def H2 : Prop :=
   ∀ (v : ℤ) (s : ℕ), (v = -1 ∨ v = 1 ∨ v = (R : ℤ)-1 ∨ v = (R : ℤ)+1) → s ≤ 6*T →
   let o : ℕ := if v = -1 ∨ v = 1 then 0 else 1
   o*T ≤ s → ((R:ℤ)-5)*s-v*T < 6*T →
-  (12 ≤ R → v=1 ∧ 0<s ∧ ((R:ℤ)-7)*(s:ℤ)<T) →
+  (12 ≤ R → v=1 ∧ 0<s ∧ ((R:ℤ)-7)*(s:ℤ)<T ∧
+    ∃ g : ℕ, g ∣ T ∧ R-6 ≤ g ∧ g ≤ (R+6)^2+6 ∧ T ≤ s*g ∧ s*g ≤ 6*T) →
   let walk : ℕ → ℤ × ℕ := Nat.rec (v,s) (fun j z =>
     let m : ℤ := (j : ℤ) + 1
     let g := z.1.gcd m
@@ -1175,19 +1283,6 @@ def H2 : Prop :=
       z.2 ≤ 6*T ∧ (z.2 = 0 → 0 < z.1) ∧
         (δ ≠ 0 → ∀ k : Fin δ.natAbs,
           (z.1 + (k.val : ℤ) * z.2).gcd (m + (k.val : ℤ) * T) = z.1.gcd m))
-
-private theorem ordinary_seed {R : ℕ} {a v : ℤ} (hg : 0 < a.natAbs)
-    (h : (a.natAbs = 1 ∧ v = a + R) ∨ (v * (a.natAbs : ℤ) = a)) :
-    (v = -1 ∨ v = 1 ∨ v = (R : ℤ)-1 ∨ v = (R : ℤ)+1) := by
-  rcases Int.natAbs_eq a with ha | ha <;> rcases h with ⟨_,_⟩ | he
-  · omega
-  · have eq : (v-1)*(a.natAbs : ℤ)=0 := by linear_combination he+ha
-    have := (mul_eq_zero.mp eq).resolve_right (by omega)
-    omega
-  · omega
-  · have eq : (v+1)*(a.natAbs : ℤ)=0 := by linear_combination he+ha
-    have := (mul_eq_zero.mp eq).resolve_right (by omega)
-    omega
 
 theorem main : H1 → H2 → OMA.R_oeis_a262922_R2.H2 := by
   rintro h1 h2 R u T N hR hu hT hspace hexp htail ⟨x,hx,hzero⟩
@@ -1352,7 +1447,8 @@ theorem main : H1 → H2 → OMA.R_oeis_a262922_R2.H2 := by
       · have vs := ordinary_seed (R:=0) (a:=C 0) (v:=v) hg (Or.inr hc)
         have ids : v = -1 ∨ v = 1 := by norm_num at vs; tauto
         exact ⟨ids.imp_right Or.inl,by simp [o,ids]⟩
-  have highSeed (big : 12 ≤ R) : v=1 ∧ 0<n ∧ ((R:ℤ)-7)*(n:ℤ)<T := by
+  have highSeed (big : 12 ≤ R) : v=1 ∧ 0<n ∧ ((R:ℤ)-7)*(n:ℤ)<T ∧
+      ∃ g : ℕ, g ∣ T ∧ R-6 ≤ g ∧ g ≤ (R+6)^2+6 ∧ T ≤ n*g ∧ n*g ≤ 6*T := by
     obtain ⟨cb,up,sharp⟩ := high big
     rcases edge 0 with ⟨hz,_⟩ | ⟨_,g,_,hw,ops⟩
     · simp only [Nat.cast_zero,mul_zero] at hz
@@ -1366,12 +1462,28 @@ theorem main : H1 → H2 → OMA.R_oeis_a262922_R2.H2 := by
       have gne : (g:ℤ) ≠ 0 := by omega
       have vc : v=1 := mul_right_cancel₀ gne (by simpa only [one_mul,v] using hc)
       have np : 0<n := by
-        have hp : 0 < n*g := by change 0<S 1*g; rw [show S 1*g=S 0 from hs]; exact up
+        have hp : 0 < n*g := by change 0<S 1*g; rw [show S 1*g=S 0 from hs]; exact lt_of_lt_of_le hT up
         exact Nat.pos_of_mul_pos_right hp
       have sz : (n:ℤ)*C 0 = S 0 := by rw [←gh]; exact_mod_cast hs
+      have w : ((R:ℤ)-7)*(T:ℤ) < C 0*T := (mul_le_mul_of_nonneg_left (by exact_mod_cast up) (by omega : (0:ℤ)≤R-7)).trans_lt sharp
+      have low : (R:ℤ)-7 < C 0 := lt_of_mul_lt_mul_right w (by positivity : (0:ℤ)≤T)
+      have val : C 1 ≤ R+1 := by rcases seed.1 with h|h|h|h <;> dsimp only [v] at h <;> omega
+      have upperC := intercept_upper hT hspace C S bound per drift val edge
+      have ub : (g:ℤ) ≤ ((R:ℤ)+6)^2+6 := by linarith
+      have ng := hw 1
+      simp only [one_mul,Nat.cast_zero,zero_add] at ng
+      have dv : g ∣ T := by
+        apply Int.natCast_dvd_natCast.mp
+        rw [←ng]
+        exact Int.gcd_dvd_right _ _
       rw [←sz] at sharp
       have hh : (((R:ℤ)-7)*(n:ℤ))*C 0 < (T:ℤ)*C 0 := by nlinarith only [sharp]
-      exact ⟨vc,np,lt_of_mul_lt_mul_right hh (by omega : (0:ℤ) ≤ C 0)⟩
+      refine ⟨vc,np,lt_of_mul_lt_mul_right hh (by omega : (0:ℤ) ≤ C 0),g,dv,by omega,by exact_mod_cast ub,?_,?_⟩
+      · change T ≤ S 1*g
+        rwa [hs]
+      · change S 1*g ≤ 6*T
+        rw [hs]
+        exact bound 0
   by_cases odd : R%2=1
   · apply h1 R T hR hT hspace hexp odd v n seed.1 (bound 1) seed.2 energy highSeed _ works
     let xj (j : ℕ) := (S j:ℚ)/T
@@ -1396,7 +1508,7 @@ theorem main : H1 → H2 → OMA.R_oeis_a262922_R2.H2 := by
     have pos : (0:ℚ)<T := by exact_mod_cast hT
     have lower : (o:ℚ) ≤ xj 1 := (le_div_iff₀ pos).mpr (by exact_mod_cast seed.2)
     have tight (hr : 12 ≤ R) : 5*xj 1 < 1 := by
-      obtain ⟨_,_,sharp⟩ := highSeed hr
+      obtain ⟨_,_,sharp,_⟩ := highSeed hr
       have coeff : (5:ℤ) ≤ (R:ℤ)-7 := by omega
       have comp := mul_le_mul_of_nonneg_right coeff (show (0:ℤ)≤n by positivity)
       dsimp only [xj]

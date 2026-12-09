@@ -1,0 +1,72 @@
+[
+ {
+  "tag": "c-queen",
+  "san": "Ne7",
+  "fen": "rnbqkb1r/pp1pnppp/8/2p1Q3/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 1 4",
+  "score": 210,
+  "mate": null,
+  "depth": 28,
+  "nodes": 14000106,
+  "pv": "4. Qxc5 Nbc6 5. Nc3 d6 6. Qe3 g6 7. d4 Bg7 8. d5 Nb4 9. Qd2 O-O 10. a3 Na6"
+ },
+ {
+  "tag": "c-queen",
+  "san": "Be7",
+  "fen": "rnbqk1nr/pp1pbppp/8/2p1Q3/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 1 4",
+  "score": 229,
+  "mate": null,
+  "depth": 27,
+  "nodes": 14000267,
+  "pv": "4. Qxg7 Bf6 5. Qg3 d6 6. Nc3 Ne7 7. Qf3 Bg7 8. Bc4 O-O 9. d3 Nbc6 10. Nge2 b5"
+ },
+ {
+  "tag": "c-queen",
+  "san": "Qe7",
+  "fen": "rnb1kbnr/pp1pqppp/8/2p1Q3/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 1 4",
+  "score": 166,
+  "mate": null,
+  "depth": 30,
+  "nodes": 14000683,
+  "pv": "4. Qxe7+ Bxe7 5. b3 Nf6 6. Nc3 b6 7. g3 O-O 8. Bb2 Bb7 9. Bg2 Na6 10. Nh3 Nc7"
+ },
+ {
+  "tag": "g-bishop",
+  "san": "Nh6",
+  "fen": "rnbqkb1r/pppp1p1p/7n/4p1pQ/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 2 4",
+  "score": 252,
+  "mate": null,
+  "depth": 25,
+  "nodes": 14000389,
+  "pv": "4. d3 Rg8 5. Nf3 Qf6 6. Bxg5 Qg6 7. Qxg6 Rxg6 8. Nc3 c6 9. Bxh6 Rxh6 10. Nxe5 d6"
+ },
+ {
+  "tag": "g-bishop",
+  "san": "Qe7",
+  "fen": "rnb1kbnr/ppppqp1p/8/4p1pQ/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 2 4",
+  "score": 60,
+  "mate": null,
+  "depth": 31,
+  "nodes": 14000123,
+  "pv": "4. Nc3 Nf6 5. Qd1 Nc6 6. Nge2 Bg7 7. a4 h6 8. O-O O-O 9. Ng3 d6 10. a5 Nd4"
+ },
+ {
+  "tag": "g-bishop",
+  "san": "Qf6",
+  "fen": "rnb1kbnr/pppp1p1p/5q2/4p1pQ/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 2 4",
+  "score": 181,
+  "mate": null,
+  "depth": 29,
+  "nodes": 14000440,
+  "pv": "4. Nf3 d6 5. Nxg5 Nh6 6. Nc3 c6 7. d3 Be7 8. Qe2 Qg7 9. h4 f6 10. Qh5+ Qg6"
+ },
+ {
+  "tag": "g-bishop",
+  "san": "d5",
+  "fen": "rnbqkbnr/ppp2p1p/8/3pp1pQ/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 4",
+  "score": 150,
+  "mate": null,
+  "depth": 27,
+  "nodes": 14000163,
+  "pv": "4. Bxd5 Qe7 5. Nc3 Nf6 6. Qd1 h6 7. Nge2 c6 8. Bb3 Na6 9. d4 Bd7 10. f3 O-O-O"
+ }
+]

@@ -827,8 +827,9 @@ private theorem numerator_sieve {R T : ℕ} {b : ℕ → ℤ} {s : ℕ → ℚ}
         z.2.1*g, (if g=1 then z.2.2+z.2.1 else z.2.2))) :
     ∀ k : ℕ, 2^(k+2)+3 ≤ (s 1).den →
       ((2:ℤ)^(k+1) ∣ (s 1).num + ((s 1).den:ℤ)*(F (2^(k+2)+3)).2.2) ∧
-      ∀ e : ℕ, 2^e ∣ (F (2^(k+2)+3)).2.1 →
-        (2:ℤ)^e ∣ (s 1).num + ((s 1).den:ℤ)*(F (2^(k+2)+3)).2.2 := by
+      (∀ e : ℕ, 2^e ∣ (F (2^(k+2)+3)).2.1 →
+        (2:ℤ)^e ∣ (s 1).num + ((s 1).den:ℤ)*(F (2^(k+2)+3)).2.2) ∧
+      (4 ≤ k → 1024 ∣ (F 67).2.1 → (2:ℤ)^(k+6) ∣ (s 1).num + ((s 1).den:ℤ)*(F (2^(k+2)+3)).2.2) := by
   let q := (s 1).den
   have large (m : ℕ) (hp : 0 < m) (hm : m < q) : m < (s m).den :=
     lt_of_lt_of_le hm (Nat.le_of_dvd (s m).den_pos (carry law (i:=1) (by decide) hp hm.le))
@@ -901,6 +902,16 @@ private theorem numerator_sieve {R T : ℕ} {b : ℕ → ℤ} {s : ℕ → ℚ}
       have h' := (ih hq).trans (grows (2^(k+2)+3) (2^(k+1+2)) (by omega) (by omega) (by omega))
       have w := window (k+1+2) (2^(k+1)) (by omega) hk h'
       simpa only [pow_succ 2 (k+1),Nat.mul_comm 2 (2^(k+1))] using w
+  have amplified (l : ℕ) (hq : 2^(l+6)+3 ≤ q) (base : 1024 ∣ (F 67).2.1) :
+      2^(l+10) ∣ (F (2^(l+6)+3)).2.1 := by
+    induction l with
+    | zero => exact base
+    | succ l ih =>
+      have scale : 2^(l+1+6)=2^(l+6)*2 := pow_succ _ _
+      have four : 4 ≤ 2^(l+6) := Nat.pow_le_pow_right (by decide : 0<2) (by omega : 2≤l+6)
+      have hh := (ih (by omega)).trans (grows (2^(l+6)+3) (2^(l+1+6)) (by omega) (by omega) (by omega))
+      have w := window (l+1+6) (2^(l+10)) (by omega) (by omega) hh
+      simpa only [pow_succ 2 (l+10),Nat.mul_comm 2 (2^(l+10))] using w
   intro k hk
   let M := 2^(k+2)
   let N := M+3
@@ -943,7 +954,12 @@ private theorem numerator_sieve {R T : ℕ} {b : ℕ → ℤ} {s : ℕ → ℚ}
     change ((2:ℤ)^e).natAbs.gcd ((s N).den:ℤ).natAbs = 1
     rw [Int.natAbs_pow,Int.natAbs_natCast]
     exact (Nat.coprime_two_left.mpr od).pow_left e
-  exact ⟨allP (k+1) (power k hk),allP⟩
+  refine ⟨allP (k+1) (power k hk),allP,?_⟩
+  intro k4 base
+  apply allP
+  obtain ⟨l,hl⟩ : ∃ l, k=l+4 := ⟨k-4,by omega⟩
+  subst k
+  exact amplified l hk base
 
 private theorem normalized_walk {R T : ℕ} (hT : 0 < T) (C : ℕ → ℤ) (S : ℕ → ℕ)
     (edge : ∀ j : ℕ,
@@ -1443,7 +1459,9 @@ def H1 : Prop :=
         let g := z.1.gcd (j:ℤ)
         ((if g=1 then z.1+j+R else z.1/(g:ℤ)), z.2.1*g,
           (if g=1 then z.2.2+z.2.1 else z.2.2)))
-  (31 < x.den ∧ Odd x.den ∧ (∀ k e : ℕ, 2^(k+2)+3 ≤ x.den → 2^e ∣ (F (2^(k+2)+3)).2.1 →
+  (31 < x.den ∧ Odd x.den ∧ (R < 12 → 67 ≤ x.den →
+    let k := (x.den-3).log2-2
+    x.num = (-(x.den:ℤ)*(F (2^(k+2)+3)).2.2)%((2:ℤ)^(k+6))) ∧ (∀ k e : ℕ, 2^(k+2)+3 ≤ x.den → 2^e ∣ (F (2^(k+2)+3)).2.1 →
     (2:ℤ)^e ∣ x.num+(x.den:ℤ)*(F (2^(k+2)+3)).2.2) ∧ ∃ c : Fin 31, (12 ≤ R → c.val=0) ∧ x.num-(o:ℤ)*x.den =
     if x.den < 7 then (c.val:ℤ) else
       let k := (x.den-3).log2-2
@@ -1719,6 +1737,37 @@ theorem main : H1 → H2 → OMA.R_oeis_a262922_R2.H2 := by
       exact_mod_cast (show (5:ℤ)*n<T by omega)
     have choice := scaled_choice o od lower (upper 1) tight
       (fun k => (F (2^(k+2)+3)).2.2) (fun k hk => (hv k hk).1)
+    have single (sm : R<12) (large : 67 ≤ (xj 1).den) :
+        let q := (xj 1).den
+        let k := (q-3).log2-2
+        (xj 1).num = (-(q:ℤ)*(F (2^(k+2)+3)).2.2)%((2:ℤ)^(k+6)) := by
+      have base : 1024 ∣ (F 67).2.1 := by
+        rcases (show R=5 ∨ R=7 ∨ R=9 ∨ R=11 by omega) with rfl|rfl|rfl|rfl <;>
+          rcases seed.1 with h|h|h|h <;> dsimp only [F] <;> rw [h] <;> decide +kernel
+      let q := (xj 1).den
+      let k := (q-3).log2-2
+      have nz : q-3 ≠ 0 := by dsimp [q]; omega
+      have lg : 6 ≤ (q-3).log2 := (Nat.le_log2 nz).mpr (by dsimp only [q]; norm_num; omega)
+      have ke : k+2=(q-3).log2 := by dsimp [k]; omega
+      have le := Nat.log2_self_le nz
+      have lt := Nat.lt_log2_self (n:=q-3)
+      rw [←ke] at le lt
+      have bigM : 64 ≤ 2^(k+2) := Nat.pow_le_pow_right (by decide : 0<2) (by omega : 6≤k+2)
+      have dbl : 2^(k+2+1)=2^(k+2)*2 := pow_succ _ _
+      have size : (2:ℕ)^(k+6)=2^(k+2)*16 := by rw [show k+6=k+2+4 by omega,pow_add]; norm_num
+      have hden := (xj 1).den_pos
+      have dv := (hv k (by change 2^(k+2)+3≤q; omega)).2.2 (by omega) base
+      have qp : (0:ℚ)<q := by exact_mod_cast hden
+      have pn : (((xj 1).num:ℚ))=xj 1*q := (div_eq_iff qp.ne').mp (xj 1).num_div_den
+      have p0 : 0 ≤ (xj 1).num := by exact_mod_cast (show (0:ℚ)≤(xj 1).num by rw [pn]; dsimp [xj]; positivity)
+      have p6 : (xj 1).num ≤ 6*(q:ℤ) := by
+        exact_mod_cast (show ((xj 1).num:ℚ)≤6*q by rw [pn]; exact mul_le_mul_of_nonneg_right (upper 1) qp.le)
+      have d6 : 6*q<2^(k+6) := by omega
+      have ps : (xj 1).num < (2:ℤ)^(k+6) := p6.trans_lt (by exact_mod_cast d6)
+      change (xj 1).num = (-(q:ℤ)*(F (2^(k+2)+3)).2.2)%((2:ℤ)^(k+6))
+      rw [←Int.emod_eq_of_lt p0 ps]
+      apply Int.modEq_iff_dvd.mpr
+      simpa only [neg_add_rev,neg_mul,sub_eq_add_neg] using (dvd_neg.mpr dv)
     have sharp (big : 12 ≤ R) : C 1=1 ∧ 0<xj 1 ∧ ((R:ℚ)-7)*xj 1<1 := by
       obtain ⟨one,posn,ineq,_⟩ := highSeed big
       refine ⟨one,div_pos (by exact_mod_cast posn) pos,?_⟩
@@ -1727,7 +1776,7 @@ theorem main : H1 → H2 → OMA.R_oeis_a262922_R2.H2 := by
       exact_mod_cast ineq
     have above := minimum_denominator (T:=T) (b:=C) (s:=xj) law hR odd
       (fun j _ => ⟨by dsimp [xj]; positivity,upper j⟩) cap seed.1 od sharp
-    exact ⟨above,od,fun k e hk hd => (hv k hk).2 e hd,choice⟩
+    exact ⟨above,od,single,fun k e hk hd => (hv k hk).2.1 e hd,choice⟩
   · exact h2 R T hR hT hspace hexp (by omega) v n seed.1 (bound 1) seed.2 energy highSeed works
 
 end OMA.R_oeis_a262922_R2_H2_R1

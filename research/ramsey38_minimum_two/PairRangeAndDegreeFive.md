@@ -40,3 +40,17 @@ The upper incidence total 49 comes from seven colors of degree at most seven. At
 The degree-five calculation reproduces the first minimum-degree split in [McKay and Zhang (1992)](https://users.cecs.anu.edu.au/~bdm/papers/McKayRamsey_R38.pdf) using the pairwise six-set condition. [Radziszowski and Kreher](https://repository.rit.edu/article/640/) give the completeness of the 191 seeds. For degrees six and seven there are additional seed classes.
 
 The kernel-checked file `NeighborhoodSeed.lean` derives the pairwise hitting condition for every vertex of any hypothetical graph on 28 vertices. Instantiating it at degree five gives precisely the condition checked above on 22-vertex seeds.
+
+## Seeds that extend to 22 vertices
+
+A minimum-degree-six vertex leaves 21 nonneighbors. Each of its six neighbors has at least five neighbors among those 21: it is adjacent to the chosen vertex and to none of the other five neighbors. Enlarge each trace independently to a maximal independent set of the seed, retaining the lower bound of five elements. The enlarged traces must satisfy a condition for every nonempty choice of k traces. Their union must meet every independent set of size 8-k in the seed. Otherwise the k neighbors with that independent set give eight independent vertices in the original graph. This condition is monotone under enlargement. A trace can be repeated and the verifier explicitly allows repetitions.
+
+Applying this test to each of the 22 vertex deletions from each of the 191 catalogue parents excludes all 4,202 parent/deleted-vertex choices in 57,869,767 search nodes. A fast dynamic program tests independence on the vertices avoided by any selected traces. All counts in this section retain labelled deletions, including isomorphic seeds.
+
+If the minimum degree is seven, the whole graph is seven-regular, since no degree exceeds seven. Deleting a vertex and its seven neighbors leaves 20 vertices. Each of its seven neighbors has exactly six neighbors in the seed. The 20 seed vertices have total degree 140 in the original graph, of which 42 are edges to the seven neighbors. Thus the seed has 49 edges. At each seed vertex x a feasible family of seven independent six-sets must cover x exactly 7 minus its seed degree times.
+
+Of the 44,121 parent/deleted-pair choices, 374 leave precisely 49 seed edges. A search through 58,373,698 nodes found no family satisfying both the pairwise six-set condition and the exact coverage counts. The two counts are necessary even before testing the additional conditions on three or more traces.
+
+Together the three minimum-degree computations give the following restriction: choose a vertex of minimum degree in a hypothetical counterexample. Its nonneighbor subgraph cannot be an induced subgraph of any of the 191 catalogue graphs on 22 vertices. For degrees six and seven, this result covers only seeds that admit such an embedding. Other seeds still require a separate argument. The finite enumerations use JavaScript outside the Lean kernel.
+
+Run `node verify_catalogue_deletions.js r37_22.g6` to reproduce both deletion checks. The optional final argument `six` or `seven` selects one computation.

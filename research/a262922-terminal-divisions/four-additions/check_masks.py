@@ -130,7 +130,7 @@ def local_choices(p,L,s,edges):
 
 def maximal_patterns(choices):
     # Keep one representative for each maximal coverage, sufficient for existence.
-    masks=sorted(set(mask for mask,e in choices),key=int.bit_count,reverse=True)
+    masks=sorted(set(mask for mask,e in choices),key=lambda n:bin(n).count("1"),reverse=True)
     keep=[]
     for m in masks:
         if not any((m|u)==u for u in keep):keep.append(m)

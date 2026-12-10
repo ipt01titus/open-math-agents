@@ -1,0 +1,31 @@
+{
+  "three_add_nonzero_D_rows": 0,
+  "three_add_zero_D_rows": [
+    [
+      0,
+      2,
+      1
+    ],
+    [
+      1,
+      0,
+      4
+    ]
+  ],
+  "two_add_nonzero_D_rows": [
+    [
+      -3,
+      0,
+      1
+    ],
+    [
+      -1,
+      1,
+      4
+    ]
+  ],
+  "internal_words_checked": 15,
+  "partitions": 23,
+  "balls": 1476,
+  "conclusion": "No three-add excursion from 7 at R=4. Any two-add excursion must start at 3 modulo 7. The known 1-to-7 word therefore requires at least four additions before its next reset."
+}

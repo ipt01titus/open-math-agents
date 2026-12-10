@@ -1,10 +1,11 @@
-"""Rebuild the order-13 census and the seven example checks using the pinned Lean kernel."""
+"""Rebuild either the small census or the rooted order-17 census using the pinned Lean kernel."""
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import os
 from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 
 source = Path(__file__).resolve().parent
@@ -13,9 +14,12 @@ print(f"Certificate directory {directory}", flush=True)
 version = subprocess.check_output(["lean", "--version"], text=True)
 if "4.33.1" not in version:
     raise RuntimeError("Run using lake env in the pinned formal-conjectures checkout")
-for name in ["RCBase", "RCChecker", "RCAxis", "RCValid", "RCExamples"]:
+if sys.argv[1:] not in ([], ["--rooted"]):
+    raise SystemExit("usage: verify.py [--rooted]")
+rooted = bool(sys.argv[1:])
+for name in ["RCBase", "RCChecker", "RCAxis", "RCValid", "RCExamples"] + (["RCRoot", "RCEmbed", "RCSeed", "RCThree", "RCSeven", "RC22"] if rooted else []):
     shutil.copyfile(source / (name + ".lean"), directory / (name + ".lean"))
-subprocess.run(["node", str(source / "census.mjs"), "--lean-dir", str(directory)], check=True)
+subprocess.run(["node", str(source / "census.mjs"), "--rooted-lean-dir" if rooted else "--lean-dir", str(directory)], check=True)
 env = os.environ.copy()
 env["LEAN_PATH"] = str(directory) + os.pathsep + env.get("LEAN_PATH", "")
 dependencies = {}
@@ -28,6 +32,8 @@ def visit(name):
     for m in deps:
         visit(m)
 targets = ["RCL4_9", "RCL5_13", "RCL5_14", "RCExamples"]
+if rooted:
+    targets += ["RCThree", "RCSeven", "RCTerminal", "RC22"]
 for target in targets:
     visit(target)
 def compile_one(name):

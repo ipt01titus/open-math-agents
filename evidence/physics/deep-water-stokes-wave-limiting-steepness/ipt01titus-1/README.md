@@ -3,10 +3,10 @@
 For the symmetric extreme gravity wave on infinite water, with height measured from crest to trough, this computation gives
 
 $$
-  0.1410634839765 \le H/\lambda \le 0.1410634839834 .
+  0.14106348397843 \le H/\lambda \le 0.14106348398144 .
 $$
 
-The width is exactly $6.9\times10^{-12}$. Run `python -I run.py` with NumPy 2.2.6 and mpmath 1.3.0. The final JSON line contains outward-rounded decimal rationals. All three of the checks below are performed during this run.
+The width is exactly $3.01\times10^{-12}$. Run `python -I run.py` with the project dependencies (NumPy 2.2.6 and mpmath 1.3.0). The final JSON line contains outward-rounded decimal rationals.
 
 | Quantity | Upper bound rounded up |
 |---|---:|
@@ -130,13 +130,35 @@ $$
  \exp\left(\frac1{3\pi}\int_0^\pi\log(I/\rho)\,ds\right).
 $$
 
-For $I_0=E/\kappa$, the mean-value property for $h$ yields $S[I_0]=3\,2^{2/3}\exp(2v(\pi)+h(0))/(4\pi\kappa)$. The residual program bounds $J_* =\sup|J(s)|/s$. With $g_E\le\inf E/s$, the ball gives
+For $I_0=E/\kappa$, the mean-value property for $h$ yields $S[I_0]=3\,2^{2/3}\exp(2v(\pi)+h(0))/(4\pi\kappa)$. Let $r$ be the verified fixed-point radius and define the weighted kernel integral
 
 $$
- |I/I_0-1|\le\epsilon=(J_*+\kappa r p\pi^\beta/(1+\beta))/g_E .
+ V(s)=\int_0^s\int_0^\pi G(u,t)t^{\beta-1}\,dt\,du .
 $$
 
-The functional is increasing in $I$ and homogeneous of degree one. The final enclosure is therefore $\big[(1-\epsilon)S[I_0],\,(1+\epsilon)S[I_0]\big]$, with both ends rounded outward.
+Positivity of $G$, the weighted ball bound and the Lipschitz bound for sine give $|I-I_{\bar f}|\le rV(s)/3$. The half-line estimate gives $V(s)\le M_\ell s^{1+\beta}/(1+\beta)$. A second bound, uniform up to the trough, uses $V(s)\le V(\pi)$. Put $Q(t)=\int_0^\pi G(u,t)\,du$. Changing variables in the two integrals of the log-sines gives $Q'(t)=(2/\pi)\log\cot(t/2)$ and $Q(0)=Q(\pi)=0$. These logarithmic endpoint singularities are integrable. Integrating $Q(t)t^{\beta-1}$ by parts, then reflecting the right half about $\pi/2$, yields
+
+$$
+ \frac{V(\pi)}{\pi}=\frac{2}{\beta\pi^2}
+ \int_0^{\pi/2}\big[(\pi-t)^\beta-t^\beta\big]\log\cot(t/2)\,dt .
+$$
+
+Both factors are nonnegative and decreasing. On $2{,}048$ equal panels the verifier uses left endpoint values except on the first panel $[0,d]$. There $\pi^\beta\log(2/t)$ majorizes the integrand since $\tan(t/2)\ge t/2$. Its integral is $\pi^\beta d[1+\log(2/d)]$. The resulting upper bound $A$ for $V(\pi)/\pi$ is below $0.819$.
+
+On each residual subcell we enclose the ratio $T=I/I_0$ by
+
+$$
+ T(s)\ \in\ 1-\frac{J(s)}{E(s)}
+   +[-1,1]\frac{\kappa r}{3 E(s)}
+   \min\!\left(\frac{M_\ell s^{1+\beta}}{1+\beta},\pi A\right).
+$$
+
+Here $J(s)$ retains its signed interval from that subcell. On $[0,s_0]$ we divide both numerator and denominator by $s$ and use the analytic crest estimates for $J(s)/s$ and $E(s)/s$ above. At the trough we use the final signed primitive $J(\pi)$, $E(\pi)=2e^{3v(\pi)}$ and $V(\pi)\le\pi A$. All ratio intervals are checked positive. Multiplying each interval for $\log T$ by its subcell length in $s$ (including the crest interval) encloses its integral. The final two endpoints come from interval evaluation of
+
+$$
+ S[I]=S[I_0]\,T(\pi)^{2/3}
+ \exp\left(\frac1{3\pi}\int_0^\pi\log T(s)\,ds\right).
+$$
 
 ## Arithmetic and reproduction
 

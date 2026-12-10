@@ -125,13 +125,28 @@ def subcell_tables(N, divisions):
     return table
 
 
-def uniform_residual(aa, rows, v0, kappa):
-    """Bound R, the weighted fixed-point defect and the normalized integral of R."""
+def trough_mass_upper(panels=2048):
+    """Upper bound for V(pi)/pi by integration of a decreasing function."""
+    step = PI / (2 * panels)
+    total = PI**BETA * step * (1 + iv.log(2 / step))
+    for j in range(1, panels):
+        t = step * j
+        weight = (PI - t) ** BETA - t**BETA
+        total += step * weight * iv.log(1 / iv.tan(t / 2))
+    return (2 * total / (BETA * PI**2)).b
+
+
+def uniform_residual(aa, rows, v0, kappa, trough_mass):
+    """Enclose the defect and retain the cell data needed for the physical height."""
     s0 = PI / 2**128
     cv, M, crest = globals_for_residual(aa, rows, kappa, s0)
     e0 = (2 / PI) * iv.exp(3 * (v0 - cv * s0 ** aa[1]))
     j0 = crest * s0 ** (1 + BETA) / (1 + BETA)
     J = hull(-j0, j0)
+    mass_coeff = iv.tan(PI * BETA / 2) / (BETA * (1 + BETA))
+    mass_cap = (PI * trough_mass).b
+    crest_shift = crest * s0**BETA / ((1 + BETA) * e0)
+    height_cells = [(s0, hull(-crest_shift, crest_shift), mass_coeff * s0**BETA / e0)]
     dmax = (
         crest
         * (1 + (kappa + crest * s0**BETA) / (e0 * (1 + BETA)))
@@ -174,12 +189,15 @@ def uniform_residual(aa, rows, v0, kappa):
                 E = 2 * iv.sin(ss / 2) * iv.exp(3 * v)
                 Ep = kappa * iv.sin(theta) + R
                 require(E > 0 and E - Jbox > 0, "Nonpositive integrated profile")
+                length = sm * (iv.exp(half * LN2 * x1) - iv.exp(half * LN2 * x0))
+                mass = min(mass_cap, (mass_coeff * ss.b ** (1 + BETA)).b)
+                height_cells.append((length, -Jbox / E, mass / E))
                 defect = ss ** (1 - BETA) * (Ep * Jbox / E - R) / (E - Jbox)
                 dmax = max(dmax, abs(defect).b)
                 rmax = max(rmax, abs(R).b)
                 avg_R = max(avg_R, (abs(Jbox) / ss).b)
             count += 1
-    return rmax, dmax, avg_R, count
+    return rmax, dmax, avg_R, count, height_cells, J
 
 
 ALPHA_HEX = [
@@ -495,7 +513,11 @@ def report_interval(x, digits=14):
 
 def main():
     aa, rows, v0, kappa = inputs()
-    R, delta, J, count = uniform_residual(aa, rows, v0, kappa)
+    trough_mass = trough_mass_upper()
+    require(trough_mass < q("0.819"), "Finite-period kernel mass")
+    R, delta, J, count, height_cells, Jpi = uniform_residual(
+        aa, rows, v0, kappa, trough_mass
+    )
     D, gamma, gE, thmax, M, small = upper_D(aa, rows, v0, kappa, R)
     require(D < q("0.76") and delta < q("1e-10"), "Linear or residual check failed")
     rad = (q("1.01") * delta / (1 - D)).b
@@ -513,9 +535,20 @@ def main():
     )
     h0 = sum(poly[0] for poly in rows)
     S0 = 3 * iv.mpf(2) ** (2 * O / 3) * iv.exp(2 * vpi + h0) / (4 * PI * kappa)
-    eps = (J + kappa * rad * p * PI**BETA / (1 + BETA)) / gE
-    require(eps < 1, "Relative-integral error too large")
-    result = report_interval(S0 * hull(1 - eps, 1 + eps))
+    amplitude = kappa * rad / 3
+    log_integral = Z
+    for length, shift, mass_over_E in height_cells:
+        error = amplitude * mass_over_E
+        ratio = 1 + shift + hull(-error, error)
+        require(length > 0 and ratio > 0, "Height integral domain")
+        log_integral += length * iv.log(ratio)
+    Epi = 2 * iv.exp(3 * vpi)
+    trough_error = amplitude * PI * trough_mass
+    trough_ratio = 1 + (hull(-trough_error, trough_error) - Jpi) / Epi
+    require(trough_ratio > 0, "Trough height domain")
+    result = report_interval(
+        S0 * trough_ratio ** (2 * O / 3) * iv.exp(log_integral / (3 * PI))
+    )
     require(Fraction(result[1]) - Fraction(result[0]) < Fraction(1, 10**8), "Width")
     print(
         "log cells",
@@ -534,6 +567,8 @@ def main():
         fhi(rad),
         "E/s>=",
         flo(gE),
+        "trough mass<=",
+        fhi(trough_mass),
     )
     print(json.dumps({"interval": result}))
 

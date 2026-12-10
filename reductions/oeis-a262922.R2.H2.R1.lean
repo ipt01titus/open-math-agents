@@ -17,6 +17,13 @@ even offsets. The written argument, executable replay and local Lean lemmas
 are available at the pinned research revision:
 https://github.com/ipt01titus/open-math-agents/tree/2e2d0de663100f5701237490ad880cb15cdbcbff/research/a262922-denominator-gaps
 
+Bounding every slope denominator by the period instead gives T > 10^1000
+at all offsets using two finite computations. A separate written argument
+uses the final R-6 fixed divisions to give superexponential growth of the
+minimum possible period as the offset increases. Both verifiers and the
+precise status of the terminal-product formalization are recorded here:
+https://github.com/ipt01titus/open-math-agents/tree/ade4a0e00adaa1461efd24cb2940ac2d3a8866d7/research/a262922-terminal-divisions
+
 Credit: @ipt01titus.
 -/
 namespace OMA.R_oeis_a262922_R2_H2_R1

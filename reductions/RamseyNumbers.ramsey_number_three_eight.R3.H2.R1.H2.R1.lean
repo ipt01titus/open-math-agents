@@ -3,7 +3,8 @@ import OMAReductions.R_RamseyNumbers_ramsey_number_three_eight_R3_H2_R1
 /-! Graphs at the top two incidence budgets must contain two independent
 seven-sets, with one common vertex and a perfect matching of the six
 exclusive vertices on each side. Their color classes are neighborhoods of
-two distinct vertices of the original independent seven-set. -/
+two distinct vertices of the original independent seven-set. A certified classification
+of eighteen pair rows shows at most seventeen supports have size two. -/
 -- Credit: @ipt01titus
 namespace OMA.R_RamseyNumbers_ramsey_number_three_eight_R3_H2_R1_H2_R1
 open Finset SimpleGraph
@@ -12,20 +13,22 @@ def H1 : Prop :=
     (∀ v, Gᶜ.IsClique (G.neighborSet v)) →
     (∀ i j, G.Adj i j → Disjoint (A i) (A j)) →
     (∀ i, 2 ≤ (A i).card) → 48 ≤ (∑ i, (A i).card) → (∑ i, (A i).card) ≤ 49 →
-    (∀ s : Finset (Option (Fin 20)), Gᶜ.IsClique s → s.card ≤ (s.biUnion A).card) → (let col := fun (c : Fin 7) => univ.filter (fun i => c ∈ A i)
+    (∀ s : Finset (Option (Fin 20)), Gᶜ.IsClique s → s.card ≤ (s.biUnion A).card) → ((let col := fun (c : Fin 7) => univ.filter (fun i => c ∈ A i)
      ∃ a b : (Fin 7), a ≠ b ∧ (col a).card = 7 ∧ (col b).card = 7 ∧
     (col a ∩ col b).card = 1 ∧
-    ∃ f : ↥(col a \ col b) ≃ ↥(col b \ col a), ∀ i, G.Adj i.val (f i).val)
+    ∃ f : ↥(col a \ col b) ≃ ↥(col b \ col a), ∀ i, G.Adj i.val (f i).val) ∧
+       (univ.filter (fun i => (A i).card = 2)).card ≤ 17)
 
 def H2 : Prop :=
   ∀ (G : SimpleGraph (Option (Fin 20))) (A : (Option (Fin 20)) → Finset (Fin 7)),
     (∀ v, Gᶜ.IsClique (G.neighborSet v)) →
     (∀ i j, G.Adj i j → Disjoint (A i) (A j)) →
     (∀ i, 2 ≤ (A i).card) → 48 ≤ (∑ i, (A i).card) → (∑ i, (A i).card) ≤ 49 →
-    (let col := fun (c : Fin 7) => univ.filter (fun i => c ∈ A i)
+    ((let col := fun (c : Fin 7) => univ.filter (fun i => c ∈ A i)
      ∃ a b : (Fin 7), a ≠ b ∧ (col a).card = 7 ∧ (col b).card = 7 ∧
     (col a ∩ col b).card = 1 ∧
-    ∃ f : ↥(col a \ col b) ≃ ↥(col b \ col a), ∀ i, G.Adj i.val (f i).val) → ∃ s : Finset (Option (Fin 20)), Gᶜ.IsClique s ∧ (s.biUnion A).card < s.card
+    ∃ f : ↥(col a \ col b) ≃ ↥(col b \ col a), ∀ i, G.Adj i.val (f i).val) ∧
+       (univ.filter (fun i => (A i).card = 2)).card ≤ 17) → ∃ s : Finset (Option (Fin 20)), Gᶜ.IsClique s ∧ (s.biUnion A).card < s.card
 
 theorem main : H1 → H2 → OMA.R_RamseyNumbers_ramsey_number_three_eight_R3_H2_R1.H2 := by
   intro frame residual

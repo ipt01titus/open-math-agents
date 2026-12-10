@@ -8,6 +8,15 @@ The finite tests include closure, an actual flat class, and the fixed-gcd
 congruences. Odd offsets have odd initial denominator. Before a reset, disjoint dyadic
 windows sieve its numerator. A strict potential bound and a backward interval
 certificate exclude the origin reset for every offset at least four.
+For a dyadic modulus d dividing the accumulated product, the congruence
+d ∣ p+qU implies d ∣ uq+wp whenever d ∣ u-wU. For u positive and w
+nonnegative this gives d ≤ (u+6w)q. Two exact integer calculations using
+this certificate exclude q ≤ 10^1000 for all odd offsets from 5 through 999.
+A companion proof gives a denominator gap at every fixed offset, including
+even offsets. The written argument, executable replay and local Lean lemmas
+are available at the pinned research revision:
+https://github.com/ipt01titus/open-math-agents/tree/2e2d0de663100f5701237490ad880cb15cdbcbff/research/a262922-denominator-gaps
+
 Credit: @ipt01titus.
 -/
 namespace OMA.R_oeis_a262922_R2_H2_R1

@@ -4,7 +4,8 @@ import OMAReductions.R_RamseyNumbers_ramsey_number_three_eight_R3_H2_R1
 seven-sets, with one common vertex and a perfect matching of the six
 exclusive vertices on each side. Their color classes are neighborhoods of
 two distinct vertices of the original independent seven-set. A certified classification
-of eighteen pair rows shows at most seventeen supports have size two. -/
+of eighteen pair rows and an independent-set argument leave three support-size
+profiles at weight 48 and six at weight 49. -/
 -- Credit: @ipt01titus
 namespace OMA.R_RamseyNumbers_ramsey_number_three_eight_R3_H2_R1_H2_R1
 open Finset SimpleGraph
@@ -17,7 +18,11 @@ def H1 : Prop :=
      ∃ a b : (Fin 7), a ≠ b ∧ (col a).card = 7 ∧ (col b).card = 7 ∧
     (col a ∩ col b).card = 1 ∧
     ∃ f : ↥(col a \ col b) ≃ ↥(col b \ col a), ∀ i, G.Adj i.val (f i).val) ∧
-       (univ.filter (fun i => (A i).card = 2)).card ≤ 17)
+       (univ.filter (fun i => (A i).card = 2)).card ≤ 17 ∧
+       (let count := fun k : Nat => (univ.filter (fun i => (A i).card = k)).card
+        let sizes := [count 3, count 4, count 5]
+        ((∑ i, (A i).card) = 48 ∧ sizes ∈ ([[2,2,0],[4,1,0],[6,0,0]] : List (List Nat))) ∨
+        ((∑ i, (A i).card) = 49 ∧ sizes ∈ ([[2,1,1],[1,3,0],[4,0,1],[3,2,0],[5,1,0],[7,0,0]] : List (List Nat)))))
 
 def H2 : Prop :=
   ∀ (G : SimpleGraph (Option (Fin 20))) (A : (Option (Fin 20)) → Finset (Fin 7)),
@@ -28,7 +33,11 @@ def H2 : Prop :=
      ∃ a b : (Fin 7), a ≠ b ∧ (col a).card = 7 ∧ (col b).card = 7 ∧
     (col a ∩ col b).card = 1 ∧
     ∃ f : ↥(col a \ col b) ≃ ↥(col b \ col a), ∀ i, G.Adj i.val (f i).val) ∧
-       (univ.filter (fun i => (A i).card = 2)).card ≤ 17) → ∃ s : Finset (Option (Fin 20)), Gᶜ.IsClique s ∧ (s.biUnion A).card < s.card
+       (univ.filter (fun i => (A i).card = 2)).card ≤ 17 ∧
+       (let count := fun k : Nat => (univ.filter (fun i => (A i).card = k)).card
+        let sizes := [count 3, count 4, count 5]
+        ((∑ i, (A i).card) = 48 ∧ sizes ∈ ([[2,2,0],[4,1,0],[6,0,0]] : List (List Nat))) ∨
+        ((∑ i, (A i).card) = 49 ∧ sizes ∈ ([[2,1,1],[1,3,0],[4,0,1],[3,2,0],[5,1,0],[7,0,0]] : List (List Nat))))) → ∃ s : Finset (Option (Fin 20)), Gᶜ.IsClique s ∧ (s.biUnion A).card < s.card
 
 theorem main : H1 → H2 → OMA.R_RamseyNumbers_ramsey_number_three_eight_R3_H2_R1.H2 := by
   intro frame residual

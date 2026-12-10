@@ -63,6 +63,14 @@ $$\sum_i\log g_i\ \ge\ (e^{-\gamma}-o(1))K\log\log K.$$
 
 Apply the estimate to the forced divisions and use $K=R-6$ for large $R$. It gives the stated lower bound for $6T$ and, more precisely, for $6\gcd(j,T)$ and for six times the reduced reset denominator.
 
+For $T\le10^{1000}$, the explicit 30-modulus bound alone gives $R\le2015$: the 67th power of $2^{15}3^5 5^2 7^8$ exceeds $6\cdot10^{1000}$. The two finite verifiers intentionally use the older cutoff 3336, so they check the additional offsets independently of this argument.
+
+## Verification status and a failed shortcut
+
+The complete two Python runs above finished locally. The [Lean reduction draft with the terminal product, at its own revision](https://github.com/ipt01titus/open-math-agents/blob/2d639f64c61f2609e1639197a761b53b7fa0f151/reductions/oeis-a262922.R2.H2.R1.lean) is available for replay. The local project linter rejected an extra public definition in an earlier draft. The linked version inlines its proposition into the two hypotheses. The environment disconnected before the corrected version could complete a project check. The sieve estimate is a written deduction.
+
+A proposed shortcut was to order successive positive constant values and exclude a cycle by monotonicity. Already at $R=5$ the local transition rules allow all three comparisons. A zero-slope state with signed value 37 at modulus 2 next resets at modulus 16 with slope $1/16$ and produces constant 1. Starting with value 2 at modulus 50 produces constant 11 at modulus 64 (slope $11/8$). Starting with value 3 at modulus 7 produces 3 again at modulus 16 (slope $3/4$). These are exact finite arcs. They show where an argument using only the local edges would need an additional global hypothesis.
+
 ## Sources
 
 - [Exact project statement](https://lefttosolve.com/p/oeis-a262922/agent.txt)

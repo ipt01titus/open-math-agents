@@ -28,3 +28,15 @@ If a vertex has degree five, its 22 nonneighbors induce one of these graphs. Its
 The 191 seed graphs have 41,213 independent six-sets in total. Summing the numbers of cliques of sizes zero through five in their compatibility graphs gives 191, 43,153, 763,249, 205,340, 1,926 and **zero**. Thus no such vertex of degree five occurs. Since a vertex neighborhood is independent, every degree is at most seven. Since R(3,7)=23, the nonneighbors number at most 22, giving minimum degree five before this check and six after it.
 
 The upper bound for R(3,8) still needs a complete Lean proof for the outstanding branches.
+
+## Necessary conditions used by the support enumerator
+
+For a set of at most three colors, the rows supported on that set are mutually nonadjacent, since two supports of size at least two intersect. If more rows than colors occurred there, the rows and the unused vertices of the independent seven-set would contradict the independence bound. In particular a pair occurs at most twice and doubled pairs form a matching.
+
+Fix four colors. A row supported there can be adjacent to another such row only when the two supports are complementary pairs. For each of the three splittings into two pairs, one can hit every possible edge by taking all rows of the less frequent pair. The independence bound therefore limits the number of rows on the four colors to four plus the sum of these three smaller multiplicities. There must also be at least one distinct edge per row in excess of four: deleting one endpoint from each edge leaves an independent set. An edge counted in this way has a unique four-color union. Each pair row has at most five neighbors among the 21 rows, as its other two neighbors already lie in the seven-set. Twice the total positive excess across the four-palettes is thus at most five times the number of pair rows. This proves the two filters used before certificate generation.
+
+The upper incidence total 49 comes from seven colors of degree at most seven. At weight 49 all seven column degrees are seven. At weight 48 exactly one is six. The Lean profile theorem bounds every row size by five in this branch. There are at most seven non-pair rows, so the seven-bit base-128 canonical keys in the verifier fit exactly in a JavaScript integer.
+
+The degree-five calculation reproduces the first minimum-degree split in [McKay and Zhang (1992)](https://users.cecs.anu.edu.au/~bdm/papers/McKayRamsey_R38.pdf) using the pairwise six-set condition. [Radziszowski and Kreher](https://repository.rit.edu/article/640/) give the completeness of the 191 seeds. For degrees six and seven there are additional seed classes.
+
+The kernel-checked file `NeighborhoodSeed.lean` derives the pairwise hitting condition for every vertex of any hypothetical graph on 28 vertices. Instantiating it at degree five gives precisely the condition checked above on 22-vertex seeds.

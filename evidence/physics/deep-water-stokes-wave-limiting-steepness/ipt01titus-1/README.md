@@ -8,6 +8,8 @@ $$
 
 The width is exactly $3.01\times10^{-12}$. Run `python -I run.py` with the project dependencies (NumPy 2.2.6 and mpmath 1.3.0). The final JSON line contains outward-rounded decimal rationals.
 
+The original PR description records the first enclosure, of width $6.9\times10^{-12}$. The current claim above uses the signed primitive on each subcell and a finite-period kernel estimate at the trough. Two native macOS arm64 runs on CPython 3.12.16 with mpmath 1.3.0 and NumPy 2.3.5 printed $[0.14106348397844,\,0.14106348398143]$. A timed run took 51.8 seconds and used 104.2 MiB peak RSS. The project format checker and exact rational interval comparator passed locally.
+
 | Quantity | Upper bound rounded up |
 |---|---:|
 | Weighted fixed-point residual | $2.356\times10^{-12}$ |

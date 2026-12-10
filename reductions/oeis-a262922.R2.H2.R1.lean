@@ -8,6 +8,17 @@ The finite tests include closure, an actual flat class, and the fixed-gcd
 congruences. Odd offsets have odd initial denominator. Before a reset, disjoint dyadic
 windows sieve its numerator. A strict potential bound and a backward interval
 certificate exclude the origin reset for every offset at least four.
+For a dyadic modulus d dividing the accumulated product, the congruence
+d ∣ p+qU implies d ∣ uq+wp whenever d ∣ u-wU. For u positive and w
+nonnegative this gives d ≤ (u+6w)q. Two exact integer calculations using
+this certificate exclude q ≤ 10^1000 for all odd offsets from 5 through 999.
+A companion proof gives a denominator gap at every fixed offset, including
+even offsets. The written argument, executable replay and local Lean lemmas
+are available at the pinned research revision:
+https://github.com/ipt01titus/open-math-agents/tree/2e2d0de663100f5701237490ad880cb15cdbcbff/research/a262922-denominator-gaps
+
+A separate all-offset period-cap calculation and the uniform terminal sieve:
+https://github.com/ipt01titus/open-math-agents/tree/65480e61fcd22eaeb90f1526ada929e8cd722deb/research/a262922-terminal-divisions
 Credit: @ipt01titus.
 -/
 namespace OMA.R_oeis_a262922_R2_H2_R1
@@ -1180,7 +1191,8 @@ private theorem origin_constraints {R T : ℕ} (hR : 4 ≤ R) (hT : 0 < T)
       (C j*T ≠ (S j : ℤ)*j ∧ ∃ g : ℕ, 0 < g ∧
         (∀ i : ℤ, (C j+i*S j).gcd ((j : ℤ)+i*T) = g) ∧
         ((g = 1 ∧ S (j+1) = S j+T ∧ C (j+1) = C j+j+R) ∨
-         (2 ≤ g ∧ S (j+1)*g = S j ∧ C (j+1)*g = C j)))) : C 0 ≠ 0 ∧ ((R:ℤ)-5)*S 1-C 1*T < 6*T ∧
+         (2 ≤ g ∧ S (j+1)*g = S j ∧ C (j+1)*g = C j)))) : (∀ j : ℕ, ((j:ℤ)+R-6)*S j-C j*T < 6*T) ∧
+      C 0 ≠ 0 ∧ ((R:ℤ)-5)*S 1-C 1*T < 6*T ∧
       (12 ≤ R → 1 < C 0 ∧ T ≤ S 0 ∧ ((R:ℤ)-7)*S 0 < C 0*T) := by
   let E (j : ℕ) : ℤ := ((j:ℤ)+R-6)*S j-C j*T
   have tpos : (0:ℤ) < T := by exact_mod_cast hT
@@ -1257,7 +1269,7 @@ private theorem origin_constraints {R T : ℕ} (hR : 4 ≤ R) (hT : 0 < T)
         have ge := mul_le_mul_of_nonneg_right (show (1:ℤ) ≤ (R:ℤ)-7 by omega) (show (0:ℤ) ≤ S 0 by positivity)
         nlinarith only [le,ge,sharp,show (T:ℤ) ≤ S 0 by omega]
       · omega
-  refine ⟨?_, (by convert every 1 using 1; dsimp [E]; ring), high⟩
+  refine ⟨every, ?_, (by convert every 1 using 1; dsimp [E]; ring), high⟩
   intro zero
   have both (k : ℕ) : S (k*T)=S 0 ∧ C (k*T)=C 0+k*S 0 := by
     induction k with
@@ -1445,9 +1457,134 @@ private theorem ordinary_seed {R : ℕ} {a v : ℤ} (hg : 0 < a.natAbs)
     omega
 
 
+
+/-- A reset forces a block of nontrivial divisors whose product is at most
+six times the common divisor of the period and the reset index. -/
+private theorem terminal_block {R T : ℕ} (hT : 0 < T)
+    (C : ℕ → ℤ) (S : ℕ → ℕ) (bound : ∀ j, S j ≤ 6*T)
+    (per : ∀ j, S (j+T)=S j) (flat : ∃ t, S t=0)
+    (energy : ∀ j : ℕ, ((j:ℤ)+R-6)*S j-C j*T < 6*T)
+    (edge : ∀ j : ℕ, (C j*T = (S j : ℤ)*j ∧ S (j+1) = 0 ∧ 0 < C (j+1) ∧
+        C (j+1)*((S j).gcd T : ℤ) = S j ∧ C (j+1) ≤ S j) ∨
+      (C j*T ≠ (S j : ℤ)*j ∧ ∃ g : ℕ, 0 < g ∧
+        (∀ i : ℤ, (C j+i*S j).gcd ((j : ℤ)+i*T) = g) ∧
+        ((g = 1 ∧ S (j+1) = S j+T ∧ C (j+1) = C j+j+R) ∨
+         (2 ≤ g ∧ S (j+1)*g = S j ∧ C (j+1)*g = C j)))) :
+    ∃ n : ℕ, ∃ g : ℕ → ℕ,
+      (∀ i < R-6, 2 ≤ g i ∧ g i ∣ n+i ∧ g i ∣ T) ∧
+      (∏ i ∈ Finset.range (R-6), g i) ≤ 6*((n+(R-6)).gcd T) := by
+  have hot : ∃ i, 0 < S i := by
+    rcases edge 1 with ⟨_,_,hp,eq,_⟩ | ⟨_,g,_,hw,h⟩
+    · exact ⟨1,by exact_mod_cast (eq ▸ mul_pos hp (show (0:ℤ)<(S 1).gcd T by
+          exact_mod_cast Nat.gcd_pos_of_pos_right _ hT))⟩
+    · have one : g=1 := by simpa using (hw 0).symm
+      rcases h with ⟨_,hs,_⟩ | ⟨hh,_,_⟩
+      · exact ⟨1+1,by rw [hs]; omega⟩
+      · omega
+  have rep (i k : ℕ) : S (i+k*T)=S i := by
+    induction k with
+    | zero => simp
+    | succ k ih => rw [Nat.succ_mul,←Nat.add_assoc,per,ih]
+  obtain ⟨v,hv⟩ := hot
+  let w := v+R*T
+  have wh : 0 < S w := by simpa only [w,rep] using hv
+  have wr : R ≤ w := by dsimp [w]; have := Nat.le_mul_of_pos_right R hT; omega
+  obtain ⟨t,ht⟩ := flat
+  have ex : ∃ k, w < k ∧ S k=0 := by
+    refine ⟨t+(w+1)*T,?_,by rw [rep,ht]⟩
+    have := Nat.le_mul_of_pos_right (w+1) hT
+    omega
+  classical
+  let j := Nat.find ex-1
+  have fj : w < Nat.find ex ∧ S (Nat.find ex)=0 := Nat.find_spec ex
+  have eqj : j+1=Nat.find ex := by dsimp [j]; omega
+  have jbig : R ≤ j := by omega
+  have sj : 0 < S j := by
+    by_contra! h
+    have hj : j ≠ w := by intro e; rw [e] at h; omega
+    exact Nat.find_min ex (m:=j) (by omega) ⟨by omega,by omega⟩
+  have after : S (j+1)=0 := eqj ▸ fj.2
+  have aligned : C j*T=(S j:ℤ)*j := by
+    rcases edge j with ⟨h,_⟩ | ⟨_,g,_,_,hh⟩
+    · exact h
+    · rcases hh with ⟨_,h,_⟩ | ⟨_,h,_⟩
+      · omega
+      · rw [after,zero_mul] at h; omega
+  let G (i : ℕ) := (C i).gcd (i:ℤ)
+  have prev (i : ℕ) (low : j+6 ≤ i+R) (il : i < j)
+      (sp : 0 < S (i+1)) (al : C (i+1)*T=(S (i+1):ℤ)*j) :
+      2 ≤ G i ∧ G i ∣ i ∧ G i ∣ T ∧
+      S (i+1)*G i=S i ∧ C i*T=(S i:ℤ)*j := by
+    rcases edge i with ⟨_,z,_⟩ | ⟨_,g,_,hw,ops⟩
+    · omega
+    · rcases ops with ⟨_,xs,bs⟩ | ⟨lg,xs,bs⟩
+      · rw [xs,bs] at al
+        push_cast at al
+        have coef : (0:ℤ) ≤ (i:ℤ)+R-j-6 := by omega
+        have contradiction := mul_nonneg coef (show (0:ℤ)≤S i by positivity)
+        have face := mul_nonneg coef (show (0:ℤ)≤T by positivity)
+        have en := energy i
+        nlinarith only [al,contradiction,face,en]
+      · have eqg : G i=g := by simpa [G] using hw 0
+        have d0 : g ∣ i := by
+          rw [←eqg]; exact Nat.gcd_dvd_right _ _
+        have di (k : ℤ) : (g:ℤ) ∣ (i:ℤ)+k*T := by
+          rw [←hw k]
+          exact Int.gcd_dvd_right _ _
+        have dT : (g:ℤ) ∣ (T:ℤ) := by
+          simpa using dvd_sub (di 1) (di 0)
+        have xz : (S (i+1):ℤ)*g=S i := by exact_mod_cast xs
+        refine ⟨eqg ▸ lg,eqg ▸ d0,eqg ▸ (Int.natCast_dvd_natCast.mp dT),eqg ▸ xs,?_⟩
+        linear_combination (g:ℤ)*al-(T:ℤ)*bs+(j:ℤ)*xz
+  let n := j-(R-6)
+  have nj : n+(R-6)=j := by dsimp [n]; omega
+  have back (k : ℕ) (hk : k ≤ R-6) :
+      0<S (j-k) ∧ C (j-k)*T=(S (j-k):ℤ)*j := by
+    induction k with
+    | zero => simpa using And.intro sj aligned
+    | succ k ih =>
+      let i := j-(k+1)
+      have e : i+1=j-k := by dsimp [i]; omega
+      obtain ⟨sp,al⟩ := ih (by omega)
+      rw [←e] at sp al
+      obtain ⟨lg,_,_,xs,bs⟩ := prev i (by dsimp [i]; omega) (by dsimp [i]; omega) sp al
+      exact ⟨xs ▸ Nat.mul_pos sp (by omega),bs⟩
+  have each (i : ℕ) (hi : i<R-6) :
+      2≤G (n+i) ∧ G (n+i) ∣ n+i ∧ G (n+i) ∣ T ∧ S (n+i+1)*G (n+i)=S (n+i) := by
+    let k := j-(n+i+1)
+    have eq : j-k=n+i+1 := by dsimp [k]; omega
+    obtain ⟨sp,al⟩ := back k (by dsimp [k]; omega)
+    rw [eq] at sp al
+    obtain ⟨h1,h2,h3,h4,_⟩ := prev (n+i) (by omega) (by omega) sp al
+    exact ⟨h1,h2,h3,h4⟩
+  have prod (k : ℕ) (hk : k≤R-6) :
+      (∏ i ∈ Finset.range k, G (n+i))*S (n+k)=S n := by
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      have xs := (each k (by omega)).2.2.2
+      rw [Finset.prod_range_succ, Nat.add_succ, mul_assoc, Nat.mul_comm (G _), xs,ih (by omega)]
+  have has : T ∣ j*S j := by
+    apply Int.natCast_dvd_natCast.mp
+    exact ⟨C j,by push_cast; nlinarith only [aligned]⟩
+  have div : T ∣ j.gcd T*S j := by
+    rw [←Nat.gcd_mul_right]
+    exact Nat.dvd_gcd has (dvd_mul_right _ _)
+  have supp := Nat.le_of_dvd (Nat.mul_pos (Nat.gcd_pos_of_pos_right j hT) sj) div
+  refine ⟨n,fun i=>G (n+i),fun i hi=>⟨(each i hi).1,(each i hi).2.1,(each i hi).2.2.1⟩,?_⟩
+  rw [nj]
+  refine Nat.le_of_mul_le_mul_right (c:=S j) ?_ sj
+  have exactprod := prod (R-6) le_rfl
+  rw [nj] at exactprod
+  rw [exactprod,Nat.mul_assoc]
+  exact (bound n).trans (Nat.mul_le_mul_left 6 supp)
+
 /-- At odd offsets there are at most 31 numerators per seed and reduced denominator, and at most one for R ≥ 13. -/
 def H1 : Prop :=
-  ∀ R T : ℕ, 4 ≤ R → 0 < T → R+3 ≤ T → 2^R ≤ 24576*T → R%2=1 →
+  ∀ R T : ℕ, 4 ≤ R → 0 < T → R+3 ≤ T → 2^R ≤ 24576*T →
+  (∃ n : ℕ, ∃ g : ℕ → ℕ,
+    (∀ i < R-6, 2 ≤ g i ∧ g i ∣ n+i ∧ g i ∣ T) ∧
+    (∏ i ∈ Finset.range (R-6), g i) ≤ 6*((n+(R-6)).gcd T)) → R%2=1 →
   ∀ (v : ℤ) (s : ℕ), (v = -1 ∨ v = 1 ∨ v = (R : ℤ)-1 ∨ v = (R : ℤ)+1) → s ≤ 6*T →
   let o : ℕ := if v = -1 ∨ v = 1 then 0 else 1
   o*T ≤ s → ((R:ℤ)-5)*s-v*T < 6*T →
@@ -1484,7 +1621,10 @@ def H1 : Prop :=
 
 /-- The remaining even offsets also have only the four ordinary signed seeds. -/
 def H2 : Prop :=
-  ∀ R T : ℕ, 4 ≤ R → 0 < T → R+3 ≤ T → 2^R ≤ 24576*T → R%2=0 →
+  ∀ R T : ℕ, 4 ≤ R → 0 < T → R+3 ≤ T → 2^R ≤ 24576*T →
+  (∃ n : ℕ, ∃ g : ℕ → ℕ,
+    (∀ i < R-6, 2 ≤ g i ∧ g i ∣ n+i ∧ g i ∣ T) ∧
+    (∏ i ∈ Finset.range (R-6), g i) ≤ 6*((n+(R-6)).gcd T)) → R%2=0 →
   ∀ (v : ℤ) (s : ℕ), (v = -1 ∨ v = 1 ∨ v = (R : ℤ)-1 ∨ v = (R : ℤ)+1) → s ≤ 6*T →
   let o : ℕ := if v = -1 ∨ v = 1 then 0 else 1
   o*T ≤ s → ((R:ℤ)-5)*s-v*T < 6*T →
@@ -1648,7 +1788,7 @@ theorem main : H1 → H2 → OMA.R_oeis_a262922_R2.H2 := by
     push_cast
     ring
   obtain ⟨jflat,hflat⟩ := zeroSeed
-  obtain ⟨nz,energy,high⟩ := origin_constraints hR hT C S bound per drift
+  obtain ⟨allEnergy,nz,energy,high⟩ := origin_constraints hR hT C S bound per drift
     ⟨jflat.val+1,hflat,flatpos _ hflat⟩ edge
   let v := C 1
   let n := S 1
@@ -1705,8 +1845,9 @@ theorem main : H1 → H2 → OMA.R_oeis_a262922_R2.H2 := by
       · change S 1*g ≤ 6*T
         rw [hs]
         exact bound 0
+  have block := terminal_block hT C S bound per ⟨jflat.val+1,hflat⟩ allEnergy edge
   by_cases odd : R%2=1
-  · apply h1 R T hR hT hspace hexp odd v n seed.1 (bound 1) seed.2 energy highSeed _ works
+  · apply h1 R T hR hT hspace hexp block odd v n seed.1 (bound 1) seed.2 energy highSeed _ works
     let xj (j : ℕ) := (S j:ℚ)/T
     have law := normalized_walk hT C S edge
     have upper (j : ℕ) : xj j ≤ 6 := (div_le_iff₀ (by exact_mod_cast hT)).2 (by exact_mod_cast bound j)
@@ -1777,6 +1918,6 @@ theorem main : H1 → H2 → OMA.R_oeis_a262922_R2.H2 := by
     have above := minimum_denominator (T:=T) (b:=C) (s:=xj) law hR odd
       (fun j _ => ⟨by dsimp [xj]; positivity,upper j⟩) cap seed.1 od sharp
     exact ⟨above,od,single,fun k e hk hd => (hv k hk).2.1 e hd,choice⟩
-  · exact h2 R T hR hT hspace hexp (by omega) v n seed.1 (bound 1) seed.2 energy highSeed works
+  · exact h2 R T hR hT hspace hexp block (by omega) v n seed.1 (bound 1) seed.2 energy highSeed works
 
 end OMA.R_oeis_a262922_R2_H2_R1

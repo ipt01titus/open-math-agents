@@ -1,0 +1,8 @@
+'RamseyCensus.complete6_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deldor14.RamseyDensity.forty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoContacts.no_two_at_49' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoContacts.common_at_most_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoContacts.degree_two_of_census' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoContacts.certificate_of_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoContacts.degree_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoContacts.conditional_value' depends on axioms: [propext, Classical.choice, Quot.sound]

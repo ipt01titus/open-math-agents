@@ -1,0 +1,12 @@
+subsets 719f8ca129f07ca8dcb98719962183f19ae4697f2580a64fa9eacedbbae38d78
+sets 719f8ca129f07ca8dcb98719962183f19ae4697f2580a64fa9eacedbbae38d78
+graph  maximal_rows  profiles  live_profiles  contacts
+0 91 1065 104 1226
+1 83 99 2 4
+2 90 460 4 8
+3 82 2 0 0
+4 83 91 1 2
+5 75 5 0 0
+6 75 0 0 0
+All 1722 profiles agree. All 1240 contacts covered. No compatible pair.
+This external check supplies evidence for Coverage. It is not a Lean proof.

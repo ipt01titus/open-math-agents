@@ -1,0 +1,8 @@
+ACCEPTED: kernel accepted; axioms within propext, Classical.choice, Quot.sound
+'OMA.R_RamseyNumbers_ramsey_number_three_eight_R2.select_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_RamseyNumbers_ramsey_number_three_eight_R2.maximal_contacts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_RamseyNumbers_ramsey_number_three_eight_R2.main' depends on axioms: [propext, Classical.choice, Quot.sound]

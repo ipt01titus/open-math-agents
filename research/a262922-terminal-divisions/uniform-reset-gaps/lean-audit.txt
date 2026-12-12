@@ -1,0 +1,7 @@
+'A262922.Adaptive.exceptional_successor' depends on axioms: [propext]
+'A262922.Adaptive.projected_divisor' depends on axioms: [propext, Quot.sound]
+'A262922.Adaptive.cheap_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Adaptive.adaptive_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Adaptive.sync_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Adaptive.sync_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Adaptive.reset_translate' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,23 @@
+{
+  "additionExponent": 1024,
+  "modulusExponent": 1040,
+  "offsets": [
+    4,
+    1097
+  ],
+  "prefixes": 1095,
+  "maximumPrefix": 2736,
+  "totalPrefix": 2601304,
+  "candidateFirstResets": 39,
+  "distinctContinuationStates": 40,
+  "maximumContinuation": 1309,
+  "continuationResets": [
+    [
+      "4/1/1",
+      {
+        "m": 11,
+        "reset": 2
+      }
+    ]
+  ]
+}

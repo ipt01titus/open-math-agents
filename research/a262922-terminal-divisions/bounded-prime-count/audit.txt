@@ -1,0 +1,38 @@
+Lean 4.33.1 with the project Mathlib
+'A262922.Returns.move' depends on axioms: [propext, Quot.sound]
+'A262922.Returns.distance' depends on axioms: [propext]
+'A262922.Returns.factorial_bound' depends on axioms: [propext, Quot.sound]
+'A262922.Returns.excursion' depends on axioms: [propext, Quot.sound]
+'A262922.Returns.prime_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Returns.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Returns.short_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Units.overlapping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Units.paired_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Units.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Units.same_residue' depends on axioms: [propext, Quot.sound]
+'A262922.Units.unchanged' depends on axioms: [propext]
+'A262922.Units.negative_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Realization.reach' depends on axioms: [propext, Quot.sound]
+'A262922.Realization.realize' depends on axioms: [propext, Quot.sound]
+
+Projection tests
+R=4 possible y0 [2, 3, 4], first hits for 2,3,5 [2, 3, 10]
+R=5 possible y0 [4, 6], first hits for 2,3,5 [4, 6, 25]
+R=6 possible y0 [5, 7], first hits for 2,3,5 [2, 9, 10]
+R=7 possible y0 [6, 9, 10, 14], first hits for 2,3,5 [4, 3, 10]
+R=4 integer starts 1..5 fail by steps [3, 2, 3, 2, 1]
+R=5 integer starts 1..5 fail by steps [7, 4, 3, 2, 1]
+R=6 integer starts 1..5 fail by steps [8, 2, 6, 2, 1]
+R=7 integer starts 1..5 fail by steps [4, 3, 3, 2, 1]
+R=8 integer starts 1..5 fail by steps [4, 2, 4, 2, 1]
+R=9 integer starts 1..5 fail by steps [8, 4, 3, 2, 1]
+R=10 integer starts 1..5 fail by steps [3, 2, 3, 2, 1]
+R=11 integer starts 1..5 fail by steps [5, 4, 3, 2, 1]
+R=12 integer starts 1..5 fail by steps [7, 2, 4, 2, 1]
+
+Cycle search through 1024
+Stride comparisons passed: 18084
+Control R=0, T=2, (reset residue, constant) = [(0, 1), (1, 1)]
+Control R=1, T=4, (reset residue, constant) = [(1, 2), (3, 2)]
+Control R=2, T=4, (reset residue, constant) = [(1, 1), (3, 1)]
+No mixed cycle for R>=4, T=1..1024. Starts tested: 80831960

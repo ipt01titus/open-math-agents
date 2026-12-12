@@ -1,0 +1,44 @@
+Lean 4.33.1 with the project Mathlib
+'A262922.Clock.projection' depends on axioms: [propext, Quot.sound]
+'A262922.Clock.common_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Clock.next_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Clock.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Clock.integral_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Clock.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Packing.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Packing.large_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Packing.all_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Packing.phase_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Packing.rank_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Python 3 exact checks
+R=4 signed center interval 1..28
+R=4 seed=1 candidates=6 early=6 last required step=63002
+R=4 seed=5 candidates=7 early=7 last required step=63002
+R=5 signed center interval 1..32
+R=5 seed=1 candidates=6 early=6 last required step=59182
+R=5 seed=6 candidates=5 early=5 last required step=59182
+R=6 signed center interval 1..34
+R=6 seed=1 candidates=9 early=9 last required step=83930
+R=6 seed=7 candidates=3 early=3 last required step=83930
+R=7 signed center interval 1..40
+R=7 seed=1 candidates=6 early=6 last required step=46736
+R=7 seed=8 candidates=4 early=4 last required step=46736
+R=8 seed=1 candidates=5 early=5 last required step=22278
+R=8 seed=9 candidates=3 early=3 last required step=22278
+R=9 seed=1 candidates=6 early=6 last required step=27032
+R=9 seed=10 candidates=2 early=2 last required step=26442
+R=10 seed=1 candidates=5 early=5 last required step=69625
+R=10 seed=11 candidates=0 early=0 last required step=69625
+R=11 seed=1 candidates=5 early=5 last required step=40132
+R=11 seed=12 candidates=2 early=2 last required step=40132
+R=12 seed=1 candidates=4 early=4 last required step=34432
+R=12 seed=13 candidates=0 early=0 last required step=34432
+R=13 seed=1 candidates=4 early=4 last required step=37932
+R=13 seed=14 candidates=1 early=1 last required step=37932
+R=14 seed=1 candidates=2 early=2 last required step=25802
+R=14 seed=15 candidates=0 early=0 last required step=24638
+R=15 seed=1 candidates=1 early=1 last required step=24384
+R=15 seed=16 candidates=0 early=0 last required step=50165
+Distinct slopes per seed, summed: 86. Early: 86.
+Smallest early-path q at 129: 2651106702765588480000. All even and >2^70.

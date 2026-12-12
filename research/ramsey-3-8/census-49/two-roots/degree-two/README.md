@@ -2,7 +2,7 @@
 
 Research checkpoint by @ipt01titus, 12 December 2026. Apache-2.0.
 
-This directory studies H1 of [PR 273030](https://github.com/lefttosolve2/open-math-agents/pull/273030). It contains a kernel-checked restriction on a hypothetical regular counterexample, a reduction to a finite coverage statement and two external checks of that statement. **A Lean proof of Coverage is still required.** The two other hypotheses of the parent, H2 and H3, remain open here. No claim of an accepted solution is made.
+This directory studies H1 of [PR 273030](https://github.com/lefttosolve2/open-math-agents/pull/273030). It contains a kernel-checked restriction on a hypothetical regular counterexample, a reduction to a finite coverage statement and two external checks of that statement. **Update. The [kernel proof](kernel/README.md) now establishes Coverage and closes all of H1.** The two other hypotheses of the parent, H2 and H3, remain open here. No claim of an accepted solution is made.
 
 ## A structural result independent of the searches
 

@@ -1,0 +1,4162 @@
+{
+  "count": 29,
+  "scope": "Local reset words only, no closed cycle",
+  "rows": [
+    {
+      "R": 4,
+      "C": 1,
+      "first_update": 53,
+      "reset": 64,
+      "output": 7,
+      "word": [
+        1,
+        2,
+        1,
+        8,
+        1,
+        2,
+        1,
+        3,
+        1,
+        2,
+        7
+      ],
+      "least_stride": 83119680,
+      "previous_stride": 52365398400,
+      "improvement_factor": 630,
+      "tail_start": 1,
+      "lanes": [
+        {
+          "value": 1,
+          "modulus": 53,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 1,
+          "clock": 1
+        },
+        {
+          "value": 58,
+          "modulus": 54,
+          "slope": "1",
+          "gcd": 2,
+          "determinant": 4,
+          "clock": 4
+        },
+        {
+          "value": 29,
+          "modulus": 55,
+          "slope": "1/2",
+          "gcd": 1,
+          "determinant": 3,
+          "clock": 6
+        },
+        {
+          "value": 88,
+          "modulus": 56,
+          "slope": "3/2",
+          "gcd": 8,
+          "determinant": 8,
+          "clock": 16
+        },
+        {
+          "value": 11,
+          "modulus": 57,
+          "slope": "3/16",
+          "gcd": 1,
+          "determinant": 5,
+          "clock": 80
+        },
+        {
+          "value": 72,
+          "modulus": 58,
+          "slope": "19/16",
+          "gcd": 2,
+          "determinant": 50,
+          "clock": 160
+        },
+        {
+          "value": 36,
+          "modulus": 59,
+          "slope": "19/32",
+          "gcd": 1,
+          "determinant": 31,
+          "clock": 992
+        },
+        {
+          "value": 99,
+          "modulus": 60,
+          "slope": "51/32",
+          "gcd": 3,
+          "determinant": 108,
+          "clock": 576
+        },
+        {
+          "value": 33,
+          "modulus": 61,
+          "slope": "17/32",
+          "gcd": 1,
+          "determinant": 19,
+          "clock": 608
+        },
+        {
+          "value": 98,
+          "modulus": 62,
+          "slope": "49/32",
+          "gcd": 2,
+          "determinant": 98,
+          "clock": 448
+        },
+        {
+          "value": 49,
+          "modulus": 63,
+          "slope": "49/64",
+          "gcd": 7,
+          "determinant": 49,
+          "clock": 3136
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 41559840
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 27706560
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 16623936
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 11874240
+        },
+        {
+          "prime": 19,
+          "rejected_stride": 4374720
+        },
+        {
+          "prime": 31,
+          "rejected_stride": 2681280
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 241246114346189691889,
+      "reset": 241246114346189691900,
+      "output": 1,
+      "word": [
+        1,
+        10,
+        9,
+        2,
+        7,
+        3,
+        5,
+        1,
+        3,
+        41,
+        461
+      ],
+      "least_stride": 2143373400,
+      "previous_stride": 4253749566507000,
+      "improvement_factor": 1984605,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 241246114346189691889,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 241246114346189691900,
+          "modulus": 241246114346189691890,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 24124611434618969190,
+          "modulus": 241246114346189691891,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 2680512381624329910,
+          "modulus": 241246114346189691892,
+          "slope": "1/90",
+          "gcd": 2,
+          "determinant": 8,
+          "clock": 360
+        },
+        {
+          "value": 1340256190812164955,
+          "modulus": 241246114346189691893,
+          "slope": "1/180",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 1260
+        },
+        {
+          "value": 191465170116023565,
+          "modulus": 241246114346189691894,
+          "slope": "1/1260",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 7560
+        },
+        {
+          "value": 63821723372007855,
+          "modulus": 241246114346189691895,
+          "slope": "1/3780",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 18900
+        },
+        {
+          "value": 12764344674401571,
+          "modulus": 241246114346189691896,
+          "slope": "1/18900",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 37800
+        },
+        {
+          "value": 241258878690864093471,
+          "modulus": 241246114346189691897,
+          "slope": "18901/18900",
+          "gcd": 3,
+          "determinant": 56703,
+          "clock": 1071686700
+        },
+        {
+          "value": 80419626230288031157,
+          "modulus": 241246114346189691898,
+          "slope": "18901/56700",
+          "gcd": 41,
+          "determinant": 37802,
+          "clock": 2143373400
+        },
+        {
+          "value": 1961454298299708077,
+          "modulus": 241246114346189691899,
+          "slope": "461/56700",
+          "gcd": 461,
+          "determinant": 461,
+          "clock": 26138700
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 1071686700
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 714457800
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 428674680
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 306196200
+        },
+        {
+          "prime": 41,
+          "rejected_stride": 52277400
+        },
+        {
+          "prime": 461,
+          "rejected_stride": 4649400
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 241245358581585033889,
+      "reset": 241245358581585033900,
+      "output": 1,
+      "word": [
+        1,
+        10,
+        9,
+        2,
+        7,
+        3,
+        5,
+        1,
+        3,
+        461,
+        41
+      ],
+      "least_stride": 2143373400,
+      "previous_stride": 4253749566507000,
+      "improvement_factor": 1984605,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 241245358581585033889,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 241245358581585033900,
+          "modulus": 241245358581585033890,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 24124535858158503390,
+          "modulus": 241245358581585033891,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 2680503984239833710,
+          "modulus": 241245358581585033892,
+          "slope": "1/90",
+          "gcd": 2,
+          "determinant": 8,
+          "clock": 360
+        },
+        {
+          "value": 1340251992119916855,
+          "modulus": 241245358581585033893,
+          "slope": "1/180",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 1260
+        },
+        {
+          "value": 191464570302845265,
+          "modulus": 241245358581585033894,
+          "slope": "1/1260",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 7560
+        },
+        {
+          "value": 63821523434281755,
+          "modulus": 241245358581585033895,
+          "slope": "1/3780",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 18900
+        },
+        {
+          "value": 12764304686856351,
+          "modulus": 241245358581585033896,
+          "slope": "1/18900",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 37800
+        },
+        {
+          "value": 241258122886271890251,
+          "modulus": 241245358581585033897,
+          "slope": "18901/18900",
+          "gcd": 3,
+          "determinant": 56703,
+          "clock": 1071686700
+        },
+        {
+          "value": 80419374295423963417,
+          "modulus": 241245358581585033898,
+          "slope": "18901/56700",
+          "gcd": 461,
+          "determinant": 37802,
+          "clock": 2143373400
+        },
+        {
+          "value": 174445497387036797,
+          "modulus": 241245358581585033899,
+          "slope": "41/56700",
+          "gcd": 41,
+          "determinant": 41,
+          "clock": 2324700
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 1071686700
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 714457800
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 428674680
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 306196200
+        },
+        {
+          "prime": 41,
+          "rejected_stride": 52277400
+        },
+        {
+          "prime": 461,
+          "rejected_stride": 4649400
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 3859251355979024153389,
+      "reset": 3859251355979024153400,
+      "output": 1,
+      "word": [
+        1,
+        10,
+        9,
+        4,
+        7,
+        3,
+        5,
+        1,
+        3,
+        103,
+        367
+      ],
+      "least_stride": 8573266800,
+      "previous_stride": 34028196122214000,
+      "improvement_factor": 3969105,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 3859251355979024153389,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 3859251355979024153400,
+          "modulus": 3859251355979024153390,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 385925135597902415340,
+          "modulus": 3859251355979024153391,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 42880570621989157260,
+          "modulus": 3859251355979024153392,
+          "slope": "1/90",
+          "gcd": 4,
+          "determinant": 8,
+          "clock": 720
+        },
+        {
+          "value": 10720142655497289315,
+          "modulus": 3859251355979024153393,
+          "slope": "1/360",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 2520
+        },
+        {
+          "value": 1531448950785327045,
+          "modulus": 3859251355979024153394,
+          "slope": "1/2520",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 15120
+        },
+        {
+          "value": 510482983595109015,
+          "modulus": 3859251355979024153395,
+          "slope": "1/7560",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 37800
+        },
+        {
+          "value": 102096596719021803,
+          "modulus": 3859251355979024153396,
+          "slope": "1/37800",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 75600
+        },
+        {
+          "value": 3859353452575743175203,
+          "modulus": 3859251355979024153397,
+          "slope": "37801/37800",
+          "gcd": 3,
+          "determinant": 113403,
+          "clock": 4286633400
+        },
+        {
+          "value": 1286451150858581058401,
+          "modulus": 3859251355979024153398,
+          "slope": "37801/113400",
+          "gcd": 103,
+          "determinant": 75602,
+          "clock": 8573266800
+        },
+        {
+          "value": 12489816998627000567,
+          "modulus": 3859251355979024153399,
+          "slope": "367/113400",
+          "gcd": 367,
+          "determinant": 367,
+          "clock": 41617800
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 4286633400
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 2857755600
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 1714653360
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 1224752400
+        },
+        {
+          "prime": 103,
+          "rejected_stride": 83235600
+        },
+        {
+          "prime": 367,
+          "rejected_stride": 23360400
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 3859271863600875233389,
+      "reset": 3859271863600875233400,
+      "output": 1,
+      "word": [
+        1,
+        10,
+        9,
+        4,
+        7,
+        3,
+        5,
+        1,
+        3,
+        367,
+        103
+      ],
+      "least_stride": 8573266800,
+      "previous_stride": 34028196122214000,
+      "improvement_factor": 3969105,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 3859271863600875233389,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 3859271863600875233400,
+          "modulus": 3859271863600875233390,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 385927186360087523340,
+          "modulus": 3859271863600875233391,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 42880798484454169260,
+          "modulus": 3859271863600875233392,
+          "slope": "1/90",
+          "gcd": 4,
+          "determinant": 8,
+          "clock": 720
+        },
+        {
+          "value": 10720199621113542315,
+          "modulus": 3859271863600875233393,
+          "slope": "1/360",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 2520
+        },
+        {
+          "value": 1531457088730506045,
+          "modulus": 3859271863600875233394,
+          "slope": "1/2520",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 15120
+        },
+        {
+          "value": 510485696243502015,
+          "modulus": 3859271863600875233395,
+          "slope": "1/7560",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 37800
+        },
+        {
+          "value": 102097139248700403,
+          "modulus": 3859271863600875233396,
+          "slope": "1/37800",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 75600
+        },
+        {
+          "value": 3859373960740123933803,
+          "modulus": 3859271863600875233397,
+          "slope": "37801/37800",
+          "gcd": 3,
+          "determinant": 113403,
+          "clock": 4286633400
+        },
+        {
+          "value": 1286457986913374644601,
+          "modulus": 3859271863600875233398,
+          "slope": "37801/113400",
+          "gcd": 367,
+          "determinant": 75602,
+          "clock": 8573266800
+        },
+        {
+          "value": 3505335114205380503,
+          "modulus": 3859271863600875233399,
+          "slope": "103/113400",
+          "gcd": 103,
+          "determinant": 103,
+          "clock": 11680200
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 4286633400
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 2857755600
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 1714653360
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 1224752400
+        },
+        {
+          "prime": 103,
+          "rejected_stride": 83235600
+        },
+        {
+          "prime": 367,
+          "rejected_stride": 23360400
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 356895386515111928389,
+      "reset": 356895386515111928400,
+      "output": 173,
+      "word": [
+        1,
+        10,
+        9,
+        8,
+        7,
+        3,
+        5,
+        1,
+        3,
+        19,
+        23
+      ],
+      "least_stride": 34292613600,
+      "previous_stride": 1573516575036000,
+      "improvement_factor": 45885,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 356895386515111928389,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 356895386515111928400,
+          "modulus": 356895386515111928390,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 35689538651511192840,
+          "modulus": 356895386515111928391,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 3965504294612354760,
+          "modulus": 356895386515111928392,
+          "slope": "1/90",
+          "gcd": 8,
+          "determinant": 8,
+          "clock": 720
+        },
+        {
+          "value": 495688036826544345,
+          "modulus": 356895386515111928393,
+          "slope": "1/720",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 5040
+        },
+        {
+          "value": 70812576689506335,
+          "modulus": 356895386515111928394,
+          "slope": "1/5040",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 30240
+        },
+        {
+          "value": 23604192229835445,
+          "modulus": 356895386515111928395,
+          "slope": "1/15120",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 75600
+        },
+        {
+          "value": 4720838445967089,
+          "modulus": 356895386515111928396,
+          "slope": "1/75600",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 151200
+        },
+        {
+          "value": 356900107353557895489,
+          "modulus": 356895386515111928397,
+          "slope": "75601/75600",
+          "gcd": 3,
+          "determinant": 226803,
+          "clock": 17146306800
+        },
+        {
+          "value": 118966702451185965163,
+          "modulus": 356895386515111928398,
+          "slope": "75601/226800",
+          "gcd": 19,
+          "determinant": 151202,
+          "clock": 34292613600
+        },
+        {
+          "value": 6261405392167682377,
+          "modulus": 356895386515111928399,
+          "slope": "3979/226800",
+          "gcd": 23,
+          "determinant": 3979,
+          "clock": 902437200
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 17146306800
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 11430871200
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 6858522720
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 4898944800
+        },
+        {
+          "prime": 19,
+          "rejected_stride": 1804874400
+        },
+        {
+          "prime": 23,
+          "rejected_stride": 1490983200
+        },
+        {
+          "prime": 173,
+          "rejected_stride": 198223200
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 2684472742811521796389,
+      "reset": 2684472742811521796400,
+      "output": 23,
+      "word": [
+        1,
+        10,
+        9,
+        8,
+        7,
+        3,
+        5,
+        1,
+        3,
+        19,
+        173
+      ],
+      "least_stride": 34292613600,
+      "previous_stride": 11835581194836000,
+      "improvement_factor": 345135,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 2684472742811521796389,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 2684472742811521796400,
+          "modulus": 2684472742811521796390,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 268447274281152179640,
+          "modulus": 2684472742811521796391,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 29827474920128019960,
+          "modulus": 2684472742811521796392,
+          "slope": "1/90",
+          "gcd": 8,
+          "determinant": 8,
+          "clock": 720
+        },
+        {
+          "value": 3728434365016002495,
+          "modulus": 2684472742811521796393,
+          "slope": "1/720",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 5040
+        },
+        {
+          "value": 532633480716571785,
+          "modulus": 2684472742811521796394,
+          "slope": "1/5040",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 30240
+        },
+        {
+          "value": 177544493572190595,
+          "modulus": 2684472742811521796395,
+          "slope": "1/15120",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 75600
+        },
+        {
+          "value": 35508898714438119,
+          "modulus": 2684472742811521796396,
+          "slope": "1/75600",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 151200
+        },
+        {
+          "value": 2684508251710236234519,
+          "modulus": 2684472742811521796397,
+          "slope": "75601/75600",
+          "gcd": 3,
+          "determinant": 226803,
+          "clock": 17146306800
+        },
+        {
+          "value": 894836083903412078173,
+          "modulus": 2684472742811521796398,
+          "slope": "75601/226800",
+          "gcd": 19,
+          "determinant": 151202,
+          "clock": 34292613600
+        },
+        {
+          "value": 47096635994916425167,
+          "modulus": 2684472742811521796399,
+          "slope": "3979/226800",
+          "gcd": 173,
+          "determinant": 3979,
+          "clock": 902437200
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 17146306800
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 11430871200
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 6858522720
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 4898944800
+        },
+        {
+          "prime": 19,
+          "rejected_stride": 1804874400
+        },
+        {
+          "prime": 23,
+          "rejected_stride": 1490983200
+        },
+        {
+          "prime": 173,
+          "rejected_stride": 198223200
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 61742886174657970808389,
+      "reset": 61742886174657970808400,
+      "output": 1,
+      "word": [
+        1,
+        10,
+        9,
+        8,
+        7,
+        3,
+        5,
+        1,
+        3,
+        19,
+        3979
+      ],
+      "least_stride": 34292613600,
+      "previous_stride": 272218367481228000,
+      "improvement_factor": 7938105,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 61742886174657970808389,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 61742886174657970808400,
+          "modulus": 61742886174657970808390,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 6174288617465797080840,
+          "modulus": 61742886174657970808391,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 686032068607310786760,
+          "modulus": 61742886174657970808392,
+          "slope": "1/90",
+          "gcd": 8,
+          "determinant": 8,
+          "clock": 720
+        },
+        {
+          "value": 85754008575913848345,
+          "modulus": 61742886174657970808393,
+          "slope": "1/720",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 5040
+        },
+        {
+          "value": 12250572653701978335,
+          "modulus": 61742886174657970808394,
+          "slope": "1/5040",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 30240
+        },
+        {
+          "value": 4083524217900659445,
+          "modulus": 61742886174657970808395,
+          "slope": "1/15120",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 75600
+        },
+        {
+          "value": 816704843580131889,
+          "modulus": 61742886174657970808396,
+          "slope": "1/75600",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 151200
+        },
+        {
+          "value": 61743702879501550940289,
+          "modulus": 61742886174657970808397,
+          "slope": "75601/75600",
+          "gcd": 3,
+          "determinant": 226803,
+          "clock": 17146306800
+        },
+        {
+          "value": 20581234293167183646763,
+          "modulus": 61742886174657970808398,
+          "slope": "75601/226800",
+          "gcd": 19,
+          "determinant": 151202,
+          "clock": 34292613600
+        },
+        {
+          "value": 1083222857535114928777,
+          "modulus": 61742886174657970808399,
+          "slope": "3979/226800",
+          "gcd": 3979,
+          "determinant": 3979,
+          "clock": 902437200
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 17146306800
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 11430871200
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 6858522720
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 4898944800
+        },
+        {
+          "prime": 19,
+          "rejected_stride": 1804874400
+        },
+        {
+          "prime": 23,
+          "rejected_stride": 1490983200
+        },
+        {
+          "prime": 173,
+          "rejected_stride": 198223200
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 356895043012593212389,
+      "reset": 356895043012593212400,
+      "output": 173,
+      "word": [
+        1,
+        10,
+        9,
+        8,
+        7,
+        3,
+        5,
+        1,
+        3,
+        23,
+        19
+      ],
+      "least_stride": 34292613600,
+      "previous_stride": 1573516575036000,
+      "improvement_factor": 45885,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 356895043012593212389,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 356895043012593212400,
+          "modulus": 356895043012593212390,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 35689504301259321240,
+          "modulus": 356895043012593212391,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 3965500477917702360,
+          "modulus": 356895043012593212392,
+          "slope": "1/90",
+          "gcd": 8,
+          "determinant": 8,
+          "clock": 720
+        },
+        {
+          "value": 495687559739712795,
+          "modulus": 356895043012593212393,
+          "slope": "1/720",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 5040
+        },
+        {
+          "value": 70812508534244685,
+          "modulus": 356895043012593212394,
+          "slope": "1/5040",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 30240
+        },
+        {
+          "value": 23604169511414895,
+          "modulus": 356895043012593212395,
+          "slope": "1/15120",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 75600
+        },
+        {
+          "value": 4720833902282979,
+          "modulus": 356895043012593212396,
+          "slope": "1/75600",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 151200
+        },
+        {
+          "value": 356899763846495495379,
+          "modulus": 356895043012593212397,
+          "slope": "75601/75600",
+          "gcd": 3,
+          "determinant": 226803,
+          "clock": 17146306800
+        },
+        {
+          "value": 118966587948831831793,
+          "modulus": 356895043012593212398,
+          "slope": "75601/226800",
+          "gcd": 23,
+          "determinant": 151202,
+          "clock": 34292613600
+        },
+        {
+          "value": 5172460345601383991,
+          "modulus": 356895043012593212399,
+          "slope": "3287/226800",
+          "gcd": 19,
+          "determinant": 3287,
+          "clock": 745491600
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 17146306800
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 11430871200
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 6858522720
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 4898944800
+        },
+        {
+          "prime": 19,
+          "rejected_stride": 1804874400
+        },
+        {
+          "prime": 23,
+          "rejected_stride": 1490983200
+        },
+        {
+          "prime": 173,
+          "rejected_stride": 198223200
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 3249622373492100488389,
+      "reset": 3249622373492100488400,
+      "output": 19,
+      "word": [
+        1,
+        10,
+        9,
+        8,
+        7,
+        3,
+        5,
+        1,
+        3,
+        23,
+        173
+      ],
+      "least_stride": 34292613600,
+      "previous_stride": 14327282499012000,
+      "improvement_factor": 417795,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 3249622373492100488389,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 3249622373492100488400,
+          "modulus": 3249622373492100488390,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 324962237349210048840,
+          "modulus": 3249622373492100488391,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 36106915261023338760,
+          "modulus": 3249622373492100488392,
+          "slope": "1/90",
+          "gcd": 8,
+          "determinant": 8,
+          "clock": 720
+        },
+        {
+          "value": 4513364407627917345,
+          "modulus": 3249622373492100488393,
+          "slope": "1/720",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 5040
+        },
+        {
+          "value": 644766343946845335,
+          "modulus": 3249622373492100488394,
+          "slope": "1/5040",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 30240
+        },
+        {
+          "value": 214922114648948445,
+          "modulus": 3249622373492100488395,
+          "slope": "1/15120",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 75600
+        },
+        {
+          "value": 42984422929789689,
+          "modulus": 3249622373492100488396,
+          "slope": "1/75600",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 151200
+        },
+        {
+          "value": 3249665357915030278089,
+          "modulus": 3249622373492100488397,
+          "slope": "75601/75600",
+          "gcd": 3,
+          "determinant": 226803,
+          "clock": 17146306800
+        },
+        {
+          "value": 1083221785971676759363,
+          "modulus": 3249622373492100488398,
+          "slope": "75601/226800",
+          "gcd": 23,
+          "determinant": 151202,
+          "clock": 34292613600
+        },
+        {
+          "value": 47096599390072902581,
+          "modulus": 3249622373492100488399,
+          "slope": "3287/226800",
+          "gcd": 173,
+          "determinant": 3287,
+          "clock": 745491600
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 17146306800
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 11430871200
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 6858522720
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 4898944800
+        },
+        {
+          "prime": 19,
+          "rejected_stride": 1804874400
+        },
+        {
+          "prime": 23,
+          "rejected_stride": 1490983200
+        },
+        {
+          "prime": 173,
+          "rejected_stride": 198223200
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 61742791420160949932389,
+      "reset": 61742791420160949932400,
+      "output": 1,
+      "word": [
+        1,
+        10,
+        9,
+        8,
+        7,
+        3,
+        5,
+        1,
+        3,
+        23,
+        3287
+      ],
+      "least_stride": 34292613600,
+      "previous_stride": 272218367481228000,
+      "improvement_factor": 7938105,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 61742791420160949932389,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 61742791420160949932400,
+          "modulus": 61742791420160949932390,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 6174279142016094993240,
+          "modulus": 61742791420160949932391,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 686031015779566110360,
+          "modulus": 61742791420160949932392,
+          "slope": "1/90",
+          "gcd": 8,
+          "determinant": 8,
+          "clock": 720
+        },
+        {
+          "value": 85753876972445763795,
+          "modulus": 61742791420160949932393,
+          "slope": "1/720",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 5040
+        },
+        {
+          "value": 12250553853206537685,
+          "modulus": 61742791420160949932394,
+          "slope": "1/5040",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 30240
+        },
+        {
+          "value": 4083517951068845895,
+          "modulus": 61742791420160949932395,
+          "slope": "1/15120",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 75600
+        },
+        {
+          "value": 816703590213769179,
+          "modulus": 61742791420160949932396,
+          "slope": "1/75600",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 151200
+        },
+        {
+          "value": 61743608123751163701579,
+          "modulus": 61742791420160949932397,
+          "slope": "75601/75600",
+          "gcd": 3,
+          "determinant": 226803,
+          "clock": 17146306800
+        },
+        {
+          "value": 20581202707917054567193,
+          "modulus": 61742791420160949932398,
+          "slope": "75601/226800",
+          "gcd": 23,
+          "determinant": 151202,
+          "clock": 34292613600
+        },
+        {
+          "value": 894834900344219763791,
+          "modulus": 61742791420160949932399,
+          "slope": "3287/226800",
+          "gcd": 3287,
+          "determinant": 3287,
+          "clock": 745491600
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 17146306800
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 11430871200
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 6858522720
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 4898944800
+        },
+        {
+          "prime": 19,
+          "rejected_stride": 1804874400
+        },
+        {
+          "prime": 23,
+          "rejected_stride": 1490983200
+        },
+        {
+          "prime": 173,
+          "rejected_stride": 198223200
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 2684474496477148964389,
+      "reset": 2684474496477148964400,
+      "output": 23,
+      "word": [
+        1,
+        10,
+        9,
+        8,
+        7,
+        3,
+        5,
+        1,
+        3,
+        173,
+        19
+      ],
+      "least_stride": 34292613600,
+      "previous_stride": 11835581194836000,
+      "improvement_factor": 345135,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 2684474496477148964389,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 2684474496477148964400,
+          "modulus": 2684474496477148964390,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 268447449647714896440,
+          "modulus": 2684474496477148964391,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 29827494405301655160,
+          "modulus": 2684474496477148964392,
+          "slope": "1/90",
+          "gcd": 8,
+          "determinant": 8,
+          "clock": 720
+        },
+        {
+          "value": 3728436800662706895,
+          "modulus": 2684474496477148964393,
+          "slope": "1/720",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 5040
+        },
+        {
+          "value": 532633828666100985,
+          "modulus": 2684474496477148964394,
+          "slope": "1/5040",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 30240
+        },
+        {
+          "value": 177544609555366995,
+          "modulus": 2684474496477148964395,
+          "slope": "1/15120",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 75600
+        },
+        {
+          "value": 35508921911073399,
+          "modulus": 2684474496477148964396,
+          "slope": "1/75600",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 151200
+        },
+        {
+          "value": 2684510005399060037799,
+          "modulus": 2684474496477148964397,
+          "slope": "75601/75600",
+          "gcd": 3,
+          "determinant": 226803,
+          "clock": 17146306800
+        },
+        {
+          "value": 894836668466353345933,
+          "modulus": 2684474496477148964398,
+          "slope": "75601/226800",
+          "gcd": 173,
+          "determinant": 151202,
+          "clock": 34292613600
+        },
+        {
+          "value": 5172466291713025121,
+          "modulus": 2684474496477148964399,
+          "slope": "437/226800",
+          "gcd": 19,
+          "determinant": 437,
+          "clock": 99111600
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 17146306800
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 11430871200
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 6858522720
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 4898944800
+        },
+        {
+          "prime": 19,
+          "rejected_stride": 1804874400
+        },
+        {
+          "prime": 23,
+          "rejected_stride": 1490983200
+        },
+        {
+          "prime": 173,
+          "rejected_stride": 198223200
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 3249620459453233580389,
+      "reset": 3249620459453233580400,
+      "output": 19,
+      "word": [
+        1,
+        10,
+        9,
+        8,
+        7,
+        3,
+        5,
+        1,
+        3,
+        173,
+        23
+      ],
+      "least_stride": 34292613600,
+      "previous_stride": 14327282499012000,
+      "improvement_factor": 417795,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 3249620459453233580389,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 3249620459453233580400,
+          "modulus": 3249620459453233580390,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 324962045945323358040,
+          "modulus": 3249620459453233580391,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 36106893993924817560,
+          "modulus": 3249620459453233580392,
+          "slope": "1/90",
+          "gcd": 8,
+          "determinant": 8,
+          "clock": 720
+        },
+        {
+          "value": 4513361749240602195,
+          "modulus": 3249620459453233580393,
+          "slope": "1/720",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 5040
+        },
+        {
+          "value": 644765964177228885,
+          "modulus": 3249620459453233580394,
+          "slope": "1/5040",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 30240
+        },
+        {
+          "value": 214921988059076295,
+          "modulus": 3249620459453233580395,
+          "slope": "1/15120",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 75600
+        },
+        {
+          "value": 42984397611815259,
+          "modulus": 3249620459453233580396,
+          "slope": "1/75600",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 151200
+        },
+        {
+          "value": 3249663443850845395659,
+          "modulus": 3249620459453233580397,
+          "slope": "75601/75600",
+          "gcd": 3,
+          "determinant": 226803,
+          "clock": 17146306800
+        },
+        {
+          "value": 1083221147950281798553,
+          "modulus": 3249620459453233580398,
+          "slope": "75601/226800",
+          "gcd": 173,
+          "determinant": 151202,
+          "clock": 34292613600
+        },
+        {
+          "value": 6261393918787756061,
+          "modulus": 3249620459453233580399,
+          "slope": "437/226800",
+          "gcd": 23,
+          "determinant": 437,
+          "clock": 99111600
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 17146306800
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 11430871200
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 6858522720
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 4898944800
+        },
+        {
+          "prime": 19,
+          "rejected_stride": 1804874400
+        },
+        {
+          "prime": 23,
+          "rejected_stride": 1490983200
+        },
+        {
+          "prime": 173,
+          "rejected_stride": 198223200
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 61742674887862090928389,
+      "reset": 61742674887862090928400,
+      "output": 1,
+      "word": [
+        1,
+        10,
+        9,
+        8,
+        7,
+        3,
+        5,
+        1,
+        3,
+        173,
+        437
+      ],
+      "least_stride": 34292613600,
+      "previous_stride": 272218367481228000,
+      "improvement_factor": 7938105,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 61742674887862090928389,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 61742674887862090928400,
+          "modulus": 61742674887862090928390,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 6174267488786209092840,
+          "modulus": 61742674887862090928391,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 686029720976245454760,
+          "modulus": 61742674887862090928392,
+          "slope": "1/90",
+          "gcd": 8,
+          "determinant": 8,
+          "clock": 720
+        },
+        {
+          "value": 85753715122030681845,
+          "modulus": 61742674887862090928393,
+          "slope": "1/720",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 5040
+        },
+        {
+          "value": 12250530731718668835,
+          "modulus": 61742674887862090928394,
+          "slope": "1/5040",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 30240
+        },
+        {
+          "value": 4083510243906222945,
+          "modulus": 61742674887862090928395,
+          "slope": "1/15120",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 75600
+        },
+        {
+          "value": 816702048781244589,
+          "modulus": 61742674887862090928396,
+          "slope": "1/75600",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 151200
+        },
+        {
+          "value": 61743491589910872172989,
+          "modulus": 61742674887862090928397,
+          "slope": "75601/75600",
+          "gcd": 3,
+          "determinant": 226803,
+          "clock": 17146306800
+        },
+        {
+          "value": 20581163863303624057663,
+          "modulus": 61742674887862090928398,
+          "slope": "75601/226800",
+          "gcd": 173,
+          "determinant": 151202,
+          "clock": 34292613600
+        },
+        {
+          "value": 118966265105801295131,
+          "modulus": 61742674887862090928399,
+          "slope": "437/226800",
+          "gcd": 437,
+          "determinant": 437,
+          "clock": 99111600
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 17146306800
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 11430871200
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 6858522720
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 4898944800
+        },
+        {
+          "prime": 19,
+          "rejected_stride": 1804874400
+        },
+        {
+          "prime": 23,
+          "rejected_stride": 1490983200
+        },
+        {
+          "prime": 173,
+          "rejected_stride": 198223200
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 61742712243073455392389,
+      "reset": 61742712243073455392400,
+      "output": 1,
+      "word": [
+        1,
+        10,
+        9,
+        8,
+        7,
+        3,
+        5,
+        1,
+        3,
+        437,
+        173
+      ],
+      "least_stride": 34292613600,
+      "previous_stride": 272218367481228000,
+      "improvement_factor": 7938105,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 61742712243073455392389,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 61742712243073455392400,
+          "modulus": 61742712243073455392390,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 6174271224307345539240,
+          "modulus": 61742712243073455392391,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 686030136034149504360,
+          "modulus": 61742712243073455392392,
+          "slope": "1/90",
+          "gcd": 8,
+          "determinant": 8,
+          "clock": 720
+        },
+        {
+          "value": 85753767004268688045,
+          "modulus": 61742712243073455392393,
+          "slope": "1/720",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 5040
+        },
+        {
+          "value": 12250538143466955435,
+          "modulus": 61742712243073455392394,
+          "slope": "1/5040",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 30240
+        },
+        {
+          "value": 4083512714488985145,
+          "modulus": 61742712243073455392395,
+          "slope": "1/15120",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 75600
+        },
+        {
+          "value": 816702542897797029,
+          "modulus": 61742712243073455392396,
+          "slope": "1/75600",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 151200
+        },
+        {
+          "value": 61743528945616353189429,
+          "modulus": 61742712243073455392397,
+          "slope": "75601/75600",
+          "gcd": 3,
+          "determinant": 226803,
+          "clock": 17146306800
+        },
+        {
+          "value": 20581176315205451063143,
+          "modulus": 61742712243073455392398,
+          "slope": "75601/226800",
+          "gcd": 437,
+          "determinant": 151202,
+          "clock": 34292613600
+        },
+        {
+          "value": 47096513307106295339,
+          "modulus": 61742712243073455392399,
+          "slope": "173/226800",
+          "gcd": 173,
+          "determinant": 173,
+          "clock": 39236400
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 17146306800
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 11430871200
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 6858522720
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 4898944800
+        },
+        {
+          "prime": 19,
+          "rejected_stride": 1804874400
+        },
+        {
+          "prime": 23,
+          "rejected_stride": 1490983200
+        },
+        {
+          "prime": 173,
+          "rejected_stride": 198223200
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 61742867929142077616389,
+      "reset": 61742867929142077616400,
+      "output": 1,
+      "word": [
+        1,
+        10,
+        9,
+        8,
+        7,
+        3,
+        5,
+        1,
+        3,
+        3287,
+        23
+      ],
+      "least_stride": 34292613600,
+      "previous_stride": 272218367481228000,
+      "improvement_factor": 7938105,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 61742867929142077616389,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 61742867929142077616400,
+          "modulus": 61742867929142077616390,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 6174286792914207761640,
+          "modulus": 61742867929142077616391,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 686031865879356417960,
+          "modulus": 61742867929142077616392,
+          "slope": "1/90",
+          "gcd": 8,
+          "determinant": 8,
+          "clock": 720
+        },
+        {
+          "value": 85753983234919552245,
+          "modulus": 61742867929142077616393,
+          "slope": "1/720",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 5040
+        },
+        {
+          "value": 12250569033559936035,
+          "modulus": 61742867929142077616394,
+          "slope": "1/5040",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 30240
+        },
+        {
+          "value": 4083523011186645345,
+          "modulus": 61742867929142077616395,
+          "slope": "1/15120",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 75600
+        },
+        {
+          "value": 816704602237329069,
+          "modulus": 61742867929142077616396,
+          "slope": "1/75600",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 151200
+        },
+        {
+          "value": 61743684633744314945469,
+          "modulus": 61742867929142077616397,
+          "slope": "75601/75600",
+          "gcd": 3,
+          "determinant": 226803,
+          "clock": 17146306800
+        },
+        {
+          "value": 20581228211248104981823,
+          "modulus": 61742867929142077616398,
+          "slope": "75601/226800",
+          "gcd": 3287,
+          "determinant": 151202,
+          "clock": 34292613600
+        },
+        {
+          "value": 6261401950486189529,
+          "modulus": 61742867929142077616399,
+          "slope": "23/226800",
+          "gcd": 23,
+          "determinant": 23,
+          "clock": 5216400
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 17146306800
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 11430871200
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 6858522720
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 4898944800
+        },
+        {
+          "prime": 19,
+          "rejected_stride": 1804874400
+        },
+        {
+          "prime": 23,
+          "rejected_stride": 1490983200
+        },
+        {
+          "prime": 173,
+          "rejected_stride": 198223200
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 61742773174645056740389,
+      "reset": 61742773174645056740400,
+      "output": 1,
+      "word": [
+        1,
+        10,
+        9,
+        8,
+        7,
+        3,
+        5,
+        1,
+        3,
+        3979,
+        19
+      ],
+      "least_stride": 34292613600,
+      "previous_stride": 272218367481228000,
+      "improvement_factor": 7938105,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 61742773174645056740389,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 61742773174645056740400,
+          "modulus": 61742773174645056740390,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 6174277317464505674040,
+          "modulus": 61742773174645056740391,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 686030813051611741560,
+          "modulus": 61742773174645056740392,
+          "slope": "1/90",
+          "gcd": 8,
+          "determinant": 8,
+          "clock": 720
+        },
+        {
+          "value": 85753851631451467695,
+          "modulus": 61742773174645056740393,
+          "slope": "1/720",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 5040
+        },
+        {
+          "value": 12250550233064495385,
+          "modulus": 61742773174645056740394,
+          "slope": "1/5040",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 30240
+        },
+        {
+          "value": 4083516744354831795,
+          "modulus": 61742773174645056740395,
+          "slope": "1/15120",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 75600
+        },
+        {
+          "value": 816703348870966359,
+          "modulus": 61742773174645056740396,
+          "slope": "1/75600",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 151200
+        },
+        {
+          "value": 61743589877993927706759,
+          "modulus": 61742773174645056740397,
+          "slope": "75601/75600",
+          "gcd": 3,
+          "determinant": 226803,
+          "clock": 17146306800
+        },
+        {
+          "value": 20581196625997975902253,
+          "modulus": 61742773174645056740398,
+          "slope": "75601/226800",
+          "gcd": 3979,
+          "determinant": 151202,
+          "clock": 34292613600
+        },
+        {
+          "value": 5172454542849453607,
+          "modulus": 61742773174645056740399,
+          "slope": "19/226800",
+          "gcd": 19,
+          "determinant": 19,
+          "clock": 4309200
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 17146306800
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 11430871200
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 6858522720
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 4898944800
+        },
+        {
+          "prime": 19,
+          "rejected_stride": 1804874400
+        },
+        {
+          "prime": 23,
+          "rejected_stride": 1490983200
+        },
+        {
+          "prime": 173,
+          "rejected_stride": 198223200
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 6861171941859994844389,
+      "reset": 6861171941859994844400,
+      "output": 1,
+      "word": [
+        1,
+        10,
+        9,
+        8,
+        7,
+        3,
+        5,
+        1,
+        19,
+        23,
+        173
+      ],
+      "least_stride": 34292613600,
+      "previous_stride": 90739455827076000,
+      "improvement_factor": 2646035,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 6861171941859994844389,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 6861171941859994844400,
+          "modulus": 6861171941859994844390,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 686117194185999484440,
+          "modulus": 6861171941859994844391,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 76235243798444387160,
+          "modulus": 6861171941859994844392,
+          "slope": "1/90",
+          "gcd": 8,
+          "determinant": 8,
+          "clock": 720
+        },
+        {
+          "value": 9529405474805548395,
+          "modulus": 6861171941859994844393,
+          "slope": "1/720",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 5040
+        },
+        {
+          "value": 1361343639257935485,
+          "modulus": 6861171941859994844394,
+          "slope": "1/5040",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 30240
+        },
+        {
+          "value": 453781213085978495,
+          "modulus": 6861171941859994844395,
+          "slope": "1/15120",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 75600
+        },
+        {
+          "value": 90756242617195699,
+          "modulus": 6861171941859994844396,
+          "slope": "1/75600",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 151200
+        },
+        {
+          "value": 6861262698102612040099,
+          "modulus": 6861171941859994844397,
+          "slope": "75601/75600",
+          "gcd": 19,
+          "determinant": 226803,
+          "clock": 17146306800
+        },
+        {
+          "value": 361119089373821686321,
+          "modulus": 6861171941859994844398,
+          "slope": "3979/75600",
+          "gcd": 23,
+          "determinant": 7958,
+          "clock": 601624800
+        },
+        {
+          "value": 15700829972774855927,
+          "modulus": 6861171941859994844399,
+          "slope": "173/75600",
+          "gcd": 173,
+          "determinant": 173,
+          "clock": 13078800
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 17146306800
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 11430871200
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 6858522720
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 4898944800
+        },
+        {
+          "prime": 19,
+          "rejected_stride": 1804874400
+        },
+        {
+          "prime": 23,
+          "rejected_stride": 1490983200
+        },
+        {
+          "prime": 173,
+          "rejected_stride": 198223200
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 6861146149016962916389,
+      "reset": 6861146149016962916400,
+      "output": 1,
+      "word": [
+        1,
+        10,
+        9,
+        8,
+        7,
+        3,
+        5,
+        1,
+        19,
+        173,
+        23
+      ],
+      "least_stride": 34292613600,
+      "previous_stride": 90739455827076000,
+      "improvement_factor": 2646035,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 6861146149016962916389,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 6861146149016962916400,
+          "modulus": 6861146149016962916390,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 686114614901696291640,
+          "modulus": 6861146149016962916391,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 76234957211299587960,
+          "modulus": 6861146149016962916392,
+          "slope": "1/90",
+          "gcd": 8,
+          "determinant": 8,
+          "clock": 720
+        },
+        {
+          "value": 9529369651412448495,
+          "modulus": 6861146149016962916393,
+          "slope": "1/720",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 5040
+        },
+        {
+          "value": 1361338521630349785,
+          "modulus": 6861146149016962916394,
+          "slope": "1/5040",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 30240
+        },
+        {
+          "value": 453779507210116595,
+          "modulus": 6861146149016962916395,
+          "slope": "1/15120",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 75600
+        },
+        {
+          "value": 90755901442023319,
+          "modulus": 6861146149016962916396,
+          "slope": "1/75600",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 151200
+        },
+        {
+          "value": 6861236904918404939719,
+          "modulus": 6861146149016962916397,
+          "slope": "75601/75600",
+          "gcd": 19,
+          "determinant": 226803,
+          "clock": 17146306800
+        },
+        {
+          "value": 361117731837810786301,
+          "modulus": 6861146149016962916398,
+          "slope": "3979/75600",
+          "gcd": 173,
+          "determinant": 7958,
+          "clock": 601624800
+        },
+        {
+          "value": 2087385733166536337,
+          "modulus": 6861146149016962916399,
+          "slope": "23/75600",
+          "gcd": 23,
+          "determinant": 23,
+          "clock": 1738800
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 17146306800
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 11430871200
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 6858522720
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 4898944800
+        },
+        {
+          "prime": 19,
+          "rejected_stride": 1804874400
+        },
+        {
+          "prime": 23,
+          "rejected_stride": 1490983200
+        },
+        {
+          "prime": 173,
+          "rejected_stride": 198223200
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 6861167926818801044389,
+      "reset": 6861167926818801044400,
+      "output": 1,
+      "word": [
+        1,
+        10,
+        9,
+        8,
+        7,
+        3,
+        5,
+        1,
+        23,
+        19,
+        173
+      ],
+      "least_stride": 34292613600,
+      "previous_stride": 90739455827076000,
+      "improvement_factor": 2646035,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 6861167926818801044389,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 6861167926818801044400,
+          "modulus": 6861167926818801044390,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 686116792681880104440,
+          "modulus": 6861167926818801044391,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 76235199186875567160,
+          "modulus": 6861167926818801044392,
+          "slope": "1/90",
+          "gcd": 8,
+          "determinant": 8,
+          "clock": 720
+        },
+        {
+          "value": 9529399898359445895,
+          "modulus": 6861167926818801044393,
+          "slope": "1/720",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 5040
+        },
+        {
+          "value": 1361342842622777985,
+          "modulus": 6861167926818801044394,
+          "slope": "1/5040",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 30240
+        },
+        {
+          "value": 453780947540925995,
+          "modulus": 6861167926818801044395,
+          "slope": "1/15120",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 75600
+        },
+        {
+          "value": 90756189508185199,
+          "modulus": 6861167926818801044396,
+          "slope": "1/75600",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 151200
+        },
+        {
+          "value": 6861258683008309229599,
+          "modulus": 6861167926818801044397,
+          "slope": "75601/75600",
+          "gcd": 23,
+          "determinant": 226803,
+          "clock": 17146306800
+        },
+        {
+          "value": 298315594913404749113,
+          "modulus": 6861167926818801044398,
+          "slope": "3287/75600",
+          "gcd": 19,
+          "determinant": 6574,
+          "clock": 496994400
+        },
+        {
+          "value": 15700820784916039427,
+          "modulus": 6861167926818801044399,
+          "slope": "173/75600",
+          "gcd": 173,
+          "determinant": 173,
+          "clock": 13078800
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 17146306800
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 11430871200
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 6858522720
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 4898944800
+        },
+        {
+          "prime": 19,
+          "rejected_stride": 1804874400
+        },
+        {
+          "prime": 23,
+          "rejected_stride": 1490983200
+        },
+        {
+          "prime": 173,
+          "rejected_stride": 198223200
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 6861138118934575316389,
+      "reset": 6861138118934575316400,
+      "output": 1,
+      "word": [
+        1,
+        10,
+        9,
+        8,
+        7,
+        3,
+        5,
+        1,
+        23,
+        173,
+        19
+      ],
+      "least_stride": 34292613600,
+      "previous_stride": 90739455827076000,
+      "improvement_factor": 2646035,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 6861138118934575316389,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 6861138118934575316400,
+          "modulus": 6861138118934575316390,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 686113811893457531640,
+          "modulus": 6861138118934575316391,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 76234867988161947960,
+          "modulus": 6861138118934575316392,
+          "slope": "1/90",
+          "gcd": 8,
+          "determinant": 8,
+          "clock": 720
+        },
+        {
+          "value": 9529358498520243495,
+          "modulus": 6861138118934575316393,
+          "slope": "1/720",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 5040
+        },
+        {
+          "value": 1361336928360034785,
+          "modulus": 6861138118934575316394,
+          "slope": "1/5040",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 30240
+        },
+        {
+          "value": 453778976120011595,
+          "modulus": 6861138118934575316395,
+          "slope": "1/15120",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 75600
+        },
+        {
+          "value": 90755795224002319,
+          "modulus": 6861138118934575316396,
+          "slope": "1/75600",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 151200
+        },
+        {
+          "value": 6861228874729799318719,
+          "modulus": 6861138118934575316397,
+          "slope": "75601/75600",
+          "gcd": 23,
+          "determinant": 226803,
+          "clock": 17146306800
+        },
+        {
+          "value": 298314298901295622553,
+          "modulus": 6861138118934575316398,
+          "slope": "3287/75600",
+          "gcd": 173,
+          "determinant": 6574,
+          "clock": 496994400
+        },
+        {
+          "value": 1724360109256044061,
+          "modulus": 6861138118934575316399,
+          "slope": "19/75600",
+          "gcd": 19,
+          "determinant": 19,
+          "clock": 1436400
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 17146306800
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 11430871200
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 6858522720
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 4898944800
+        },
+        {
+          "prime": 19,
+          "rejected_stride": 1804874400
+        },
+        {
+          "prime": 23,
+          "rejected_stride": 1490983200
+        },
+        {
+          "prime": 173,
+          "rejected_stride": 198223200
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 61742905284353442080389,
+      "reset": 61742905284353442080400,
+      "output": 1,
+      "word": [
+        1,
+        10,
+        9,
+        8,
+        7,
+        3,
+        5,
+        1,
+        57,
+        23,
+        173
+      ],
+      "least_stride": 34292613600,
+      "previous_stride": 272218367481228000,
+      "improvement_factor": 7938105,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 61742905284353442080389,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 61742905284353442080400,
+          "modulus": 61742905284353442080390,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 6174290528435344208040,
+          "modulus": 61742905284353442080391,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 686032280937260467560,
+          "modulus": 61742905284353442080392,
+          "slope": "1/90",
+          "gcd": 8,
+          "determinant": 8,
+          "clock": 720
+        },
+        {
+          "value": 85754035117157558445,
+          "modulus": 61742905284353442080393,
+          "slope": "1/720",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 5040
+        },
+        {
+          "value": 12250576445308222635,
+          "modulus": 61742905284353442080394,
+          "slope": "1/5040",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 30240
+        },
+        {
+          "value": 4083525481769407545,
+          "modulus": 61742905284353442080395,
+          "slope": "1/15120",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 75600
+        },
+        {
+          "value": 816705096353881509,
+          "modulus": 61742905284353442080396,
+          "slope": "1/75600",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 151200
+        },
+        {
+          "value": 61743721989449795961909,
+          "modulus": 61742905284353442080397,
+          "slope": "75601/75600",
+          "gcd": 57,
+          "determinant": 226803,
+          "clock": 17146306800
+        },
+        {
+          "value": 1083223192797364841437,
+          "modulus": 61742905284353442080398,
+          "slope": "3979/226800",
+          "gcd": 23,
+          "determinant": 7958,
+          "clock": 1804874400
+        },
+        {
+          "value": 47096660556407167019,
+          "modulus": 61742905284353442080399,
+          "slope": "173/226800",
+          "gcd": 173,
+          "determinant": 173,
+          "clock": 39236400
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 17146306800
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 11430871200
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 6858522720
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 4898944800
+        },
+        {
+          "prime": 19,
+          "rejected_stride": 1804874400
+        },
+        {
+          "prime": 23,
+          "rejected_stride": 1490983200
+        },
+        {
+          "prime": 173,
+          "rejected_stride": 198223200
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 61742788752054583076389,
+      "reset": 61742788752054583076400,
+      "output": 1,
+      "word": [
+        1,
+        10,
+        9,
+        8,
+        7,
+        3,
+        5,
+        1,
+        57,
+        173,
+        23
+      ],
+      "least_stride": 34292613600,
+      "previous_stride": 272218367481228000,
+      "improvement_factor": 7938105,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 61742788752054583076389,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 61742788752054583076400,
+          "modulus": 61742788752054583076390,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 6174278875205458307640,
+          "modulus": 61742788752054583076391,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 686030986133939811960,
+          "modulus": 61742788752054583076392,
+          "slope": "1/90",
+          "gcd": 8,
+          "determinant": 8,
+          "clock": 720
+        },
+        {
+          "value": 85753873266742476495,
+          "modulus": 61742788752054583076393,
+          "slope": "1/720",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 5040
+        },
+        {
+          "value": 12250553323820353785,
+          "modulus": 61742788752054583076394,
+          "slope": "1/5040",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 30240
+        },
+        {
+          "value": 4083517774606784595,
+          "modulus": 61742788752054583076395,
+          "slope": "1/15120",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 75600
+        },
+        {
+          "value": 816703554921356919,
+          "modulus": 61742788752054583076396,
+          "slope": "1/75600",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 151200
+        },
+        {
+          "value": 61743605455609504433319,
+          "modulus": 61742788752054583076397,
+          "slope": "75601/75600",
+          "gcd": 57,
+          "determinant": 226803,
+          "clock": 17146306800
+        },
+        {
+          "value": 1083221148344026393567,
+          "modulus": 61742788752054583076398,
+          "slope": "3979/226800",
+          "gcd": 173,
+          "determinant": 7958,
+          "clock": 1804874400
+        },
+        {
+          "value": 6261393921063736379,
+          "modulus": 61742788752054583076399,
+          "slope": "23/226800",
+          "gcd": 23,
+          "determinant": 23,
+          "clock": 5216400
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 17146306800
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 11430871200
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 6858522720
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 4898944800
+        },
+        {
+          "prime": 19,
+          "rejected_stride": 1804874400
+        },
+        {
+          "prime": 23,
+          "rejected_stride": 1490983200
+        },
+        {
+          "prime": 173,
+          "rejected_stride": 198223200
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 61742810529856421204389,
+      "reset": 61742810529856421204400,
+      "output": 1,
+      "word": [
+        1,
+        10,
+        9,
+        8,
+        7,
+        3,
+        5,
+        1,
+        69,
+        19,
+        173
+      ],
+      "least_stride": 34292613600,
+      "previous_stride": 272218367481228000,
+      "improvement_factor": 7938105,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 61742810529856421204389,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 61742810529856421204400,
+          "modulus": 61742810529856421204390,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 6174281052985642120440,
+          "modulus": 61742810529856421204391,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 686031228109515791160,
+          "modulus": 61742810529856421204392,
+          "slope": "1/90",
+          "gcd": 8,
+          "determinant": 8,
+          "clock": 720
+        },
+        {
+          "value": 85753903513689473895,
+          "modulus": 61742810529856421204393,
+          "slope": "1/720",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 5040
+        },
+        {
+          "value": 12250557644812781985,
+          "modulus": 61742810529856421204394,
+          "slope": "1/5040",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 30240
+        },
+        {
+          "value": 4083519214937593995,
+          "modulus": 61742810529856421204395,
+          "slope": "1/15120",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 75600
+        },
+        {
+          "value": 816703842987518799,
+          "modulus": 61742810529856421204396,
+          "slope": "1/75600",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 151200
+        },
+        {
+          "value": 61743627233699408723199,
+          "modulus": 61742810529856421204397,
+          "slope": "75601/75600",
+          "gcd": 69,
+          "determinant": 226803,
+          "clock": 17146306800
+        },
+        {
+          "value": 894835177299991430771,
+          "modulus": 61742810529856421204398,
+          "slope": "3287/226800",
+          "gcd": 19,
+          "determinant": 6574,
+          "clock": 1490983200
+        },
+        {
+          "value": 47096588278946917409,
+          "modulus": 61742810529856421204399,
+          "slope": "173/226800",
+          "gcd": 173,
+          "determinant": 173,
+          "clock": 39236400
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 17146306800
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 11430871200
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 6858522720
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 4898944800
+        },
+        {
+          "prime": 19,
+          "rejected_stride": 1804874400
+        },
+        {
+          "prime": 23,
+          "rejected_stride": 1490983200
+        },
+        {
+          "prime": 173,
+          "rejected_stride": 198223200
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 61742871461428022552389,
+      "reset": 61742871461428022552400,
+      "output": 1,
+      "word": [
+        1,
+        10,
+        9,
+        8,
+        7,
+        3,
+        5,
+        1,
+        69,
+        173,
+        19
+      ],
+      "least_stride": 34292613600,
+      "previous_stride": 272218367481228000,
+      "improvement_factor": 7938105,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 61742871461428022552389,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 61742871461428022552400,
+          "modulus": 61742871461428022552390,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 6174287146142802255240,
+          "modulus": 61742871461428022552391,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 686031905126978028360,
+          "modulus": 61742871461428022552392,
+          "slope": "1/90",
+          "gcd": 8,
+          "determinant": 8,
+          "clock": 720
+        },
+        {
+          "value": 85753988140872253545,
+          "modulus": 61742871461428022552393,
+          "slope": "1/720",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 5040
+        },
+        {
+          "value": 12250569734410321935,
+          "modulus": 61742871461428022552394,
+          "slope": "1/5040",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 30240
+        },
+        {
+          "value": 4083523244803440645,
+          "modulus": 61742871461428022552395,
+          "slope": "1/15120",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 75600
+        },
+        {
+          "value": 816704648960688129,
+          "modulus": 61742871461428022552396,
+          "slope": "1/75600",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 151200
+        },
+        {
+          "value": 61743688166076983240529,
+          "modulus": 61742871461428022552397,
+          "slope": "75601/75600",
+          "gcd": 69,
+          "determinant": 226803,
+          "clock": 17146306800
+        },
+        {
+          "value": 894836060377927293341,
+          "modulus": 61742871461428022552398,
+          "slope": "3287/226800",
+          "gcd": 173,
+          "determinant": 6574,
+          "clock": 1490983200
+        },
+        {
+          "value": 5172462776751024817,
+          "modulus": 61742871461428022552399,
+          "slope": "19/226800",
+          "gcd": 19,
+          "determinant": 19,
+          "clock": 4309200
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 17146306800
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 11430871200
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 6858522720
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 4898944800
+        },
+        {
+          "prime": 19,
+          "rejected_stride": 1804874400
+        },
+        {
+          "prime": 23,
+          "rejected_stride": 1490983200
+        },
+        {
+          "prime": 173,
+          "rejected_stride": 198223200
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 6861116341132737188389,
+      "reset": 6861116341132737188400,
+      "output": 1,
+      "word": [
+        1,
+        10,
+        9,
+        8,
+        7,
+        3,
+        5,
+        1,
+        173,
+        19,
+        23
+      ],
+      "least_stride": 34292613600,
+      "previous_stride": 90739455827076000,
+      "improvement_factor": 2646035,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 6861116341132737188389,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 6861116341132737188400,
+          "modulus": 6861116341132737188390,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 686111634113273718840,
+          "modulus": 6861116341132737188391,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 76234626012585968760,
+          "modulus": 6861116341132737188392,
+          "slope": "1/90",
+          "gcd": 8,
+          "determinant": 8,
+          "clock": 720
+        },
+        {
+          "value": 9529328251573246095,
+          "modulus": 6861116341132737188393,
+          "slope": "1/720",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 5040
+        },
+        {
+          "value": 1361332607367606585,
+          "modulus": 6861116341132737188394,
+          "slope": "1/5040",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 30240
+        },
+        {
+          "value": 453777535789202195,
+          "modulus": 6861116341132737188395,
+          "slope": "1/15120",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 75600
+        },
+        {
+          "value": 90755507157840439,
+          "modulus": 6861116341132737188396,
+          "slope": "1/75600",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 151200
+        },
+        {
+          "value": 6861207096639895028839,
+          "modulus": 6861116341132737188397,
+          "slope": "75601/75600",
+          "gcd": 173,
+          "determinant": 226803,
+          "clock": 17146306800
+        },
+        {
+          "value": 39660156627976271843,
+          "modulus": 6861116341132737188398,
+          "slope": "437/75600",
+          "gcd": 19,
+          "determinant": 874,
+          "clock": 66074400
+        },
+        {
+          "value": 2087376664630330097,
+          "modulus": 6861116341132737188399,
+          "slope": "23/75600",
+          "gcd": 23,
+          "determinant": 23,
+          "clock": 1738800
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 17146306800
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 11430871200
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 6858522720
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 4898944800
+        },
+        {
+          "prime": 19,
+          "rejected_stride": 1804874400
+        },
+        {
+          "prime": 23,
+          "rejected_stride": 1490983200
+        },
+        {
+          "prime": 173,
+          "rejected_stride": 198223200
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 6861112326091543388389,
+      "reset": 6861112326091543388400,
+      "output": 1,
+      "word": [
+        1,
+        10,
+        9,
+        8,
+        7,
+        3,
+        5,
+        1,
+        173,
+        23,
+        19
+      ],
+      "least_stride": 34292613600,
+      "previous_stride": 90739455827076000,
+      "improvement_factor": 2646035,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 6861112326091543388389,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 6861112326091543388400,
+          "modulus": 6861112326091543388390,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 686111232609154338840,
+          "modulus": 6861112326091543388391,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 76234581401017148760,
+          "modulus": 6861112326091543388392,
+          "slope": "1/90",
+          "gcd": 8,
+          "determinant": 8,
+          "clock": 720
+        },
+        {
+          "value": 9529322675127143595,
+          "modulus": 6861112326091543388393,
+          "slope": "1/720",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 5040
+        },
+        {
+          "value": 1361331810732449085,
+          "modulus": 6861112326091543388394,
+          "slope": "1/5040",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 30240
+        },
+        {
+          "value": 453777270244149695,
+          "modulus": 6861112326091543388395,
+          "slope": "1/15120",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 75600
+        },
+        {
+          "value": 90755454048829939,
+          "modulus": 6861112326091543388396,
+          "slope": "1/75600",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 151200
+        },
+        {
+          "value": 6861203081545592218339,
+          "modulus": 6861112326091543388397,
+          "slope": "75601/75600",
+          "gcd": 173,
+          "determinant": 226803,
+          "clock": 17146306800
+        },
+        {
+          "value": 39660133419338683343,
+          "modulus": 6861112326091543388398,
+          "slope": "437/75600",
+          "gcd": 23,
+          "determinant": 874,
+          "clock": 66074400
+        },
+        {
+          "value": 1724353626927768841,
+          "modulus": 6861112326091543388399,
+          "slope": "19/75600",
+          "gcd": 19,
+          "determinant": 19,
+          "clock": 1436400
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 17146306800
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 11430871200
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 6858522720
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 4898944800
+        },
+        {
+          "prime": 19,
+          "rejected_stride": 1804874400
+        },
+        {
+          "prime": 23,
+          "rejected_stride": 1490983200
+        },
+        {
+          "prime": 173,
+          "rejected_stride": 198223200
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 61742849683626184424389,
+      "reset": 61742849683626184424400,
+      "output": 1,
+      "word": [
+        1,
+        10,
+        9,
+        8,
+        7,
+        3,
+        5,
+        1,
+        519,
+        19,
+        23
+      ],
+      "least_stride": 34292613600,
+      "previous_stride": 272218367481228000,
+      "improvement_factor": 7938105,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 61742849683626184424389,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 61742849683626184424400,
+          "modulus": 61742849683626184424390,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 6174284968362618442440,
+          "modulus": 61742849683626184424391,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 686031663151402049160,
+          "modulus": 61742849683626184424392,
+          "slope": "1/90",
+          "gcd": 8,
+          "determinant": 8,
+          "clock": 720
+        },
+        {
+          "value": 85753957893925256145,
+          "modulus": 61742849683626184424393,
+          "slope": "1/720",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 5040
+        },
+        {
+          "value": 12250565413417893735,
+          "modulus": 61742849683626184424394,
+          "slope": "1/5040",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 30240
+        },
+        {
+          "value": 4083521804472631245,
+          "modulus": 61742849683626184424395,
+          "slope": "1/15120",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 75600
+        },
+        {
+          "value": 816704360894526249,
+          "modulus": 61742849683626184424396,
+          "slope": "1/75600",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 151200
+        },
+        {
+          "value": 61743666387987078950649,
+          "modulus": 61742849683626184424397,
+          "slope": "75601/75600",
+          "gcd": 519,
+          "determinant": 226803,
+          "clock": 17146306800
+        },
+        {
+          "value": 118966601903635990271,
+          "modulus": 61742849683626184424398,
+          "slope": "437/226800",
+          "gcd": 19,
+          "determinant": 874,
+          "clock": 198223200
+        },
+        {
+          "value": 6261400100191367909,
+          "modulus": 61742849683626184424399,
+          "slope": "23/226800",
+          "gcd": 23,
+          "determinant": 23,
+          "clock": 5216400
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 17146306800
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 11430871200
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 6858522720
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 4898944800
+        },
+        {
+          "prime": 19,
+          "rejected_stride": 1804874400
+        },
+        {
+          "prime": 23,
+          "rejected_stride": 1490983200
+        },
+        {
+          "prime": 173,
+          "rejected_stride": 198223200
+        }
+      ]
+    },
+    {
+      "R": 4,
+      "C": 7,
+      "first_update": 61742754929129163548389,
+      "reset": 61742754929129163548400,
+      "output": 1,
+      "word": [
+        1,
+        10,
+        9,
+        8,
+        7,
+        3,
+        5,
+        1,
+        519,
+        23,
+        19
+      ],
+      "least_stride": 34292613600,
+      "previous_stride": 272218367481228000,
+      "improvement_factor": 7938105,
+      "tail_start": 0,
+      "lanes": [
+        {
+          "value": 7,
+          "modulus": 61742754929129163548389,
+          "slope": "0",
+          "gcd": 1,
+          "determinant": 7,
+          "clock": 7
+        },
+        {
+          "value": 61742754929129163548400,
+          "modulus": 61742754929129163548390,
+          "slope": "1",
+          "gcd": 10,
+          "determinant": 10,
+          "clock": 10
+        },
+        {
+          "value": 6174275492912916354840,
+          "modulus": 61742754929129163548391,
+          "slope": "1/10",
+          "gcd": 9,
+          "determinant": 9,
+          "clock": 90
+        },
+        {
+          "value": 686030610323657372760,
+          "modulus": 61742754929129163548392,
+          "slope": "1/90",
+          "gcd": 8,
+          "determinant": 8,
+          "clock": 720
+        },
+        {
+          "value": 85753826290457171595,
+          "modulus": 61742754929129163548393,
+          "slope": "1/720",
+          "gcd": 7,
+          "determinant": 7,
+          "clock": 5040
+        },
+        {
+          "value": 12250546612922453085,
+          "modulus": 61742754929129163548394,
+          "slope": "1/5040",
+          "gcd": 3,
+          "determinant": 6,
+          "clock": 30240
+        },
+        {
+          "value": 4083515537640817695,
+          "modulus": 61742754929129163548395,
+          "slope": "1/15120",
+          "gcd": 5,
+          "determinant": 5,
+          "clock": 75600
+        },
+        {
+          "value": 816703107528163539,
+          "modulus": 61742754929129163548396,
+          "slope": "1/75600",
+          "gcd": 1,
+          "determinant": 4,
+          "clock": 151200
+        },
+        {
+          "value": 61743571632236691711939,
+          "modulus": 61742754929129163548397,
+          "slope": "75601/75600",
+          "gcd": 519,
+          "determinant": 226803,
+          "clock": 17146306800
+        },
+        {
+          "value": 118966419329935822181,
+          "modulus": 61742754929129163548398,
+          "slope": "437/226800",
+          "gcd": 23,
+          "determinant": 874,
+          "clock": 198223200
+        },
+        {
+          "value": 5172453014345035747,
+          "modulus": 61742754929129163548399,
+          "slope": "19/226800",
+          "gcd": 19,
+          "determinant": 19,
+          "clock": 4309200
+        }
+      ],
+      "minimality_checks": [
+        {
+          "prime": 2,
+          "rejected_stride": 17146306800
+        },
+        {
+          "prime": 3,
+          "rejected_stride": 11430871200
+        },
+        {
+          "prime": 5,
+          "rejected_stride": 6858522720
+        },
+        {
+          "prime": 7,
+          "rejected_stride": 4898944800
+        },
+        {
+          "prime": 19,
+          "rejected_stride": 1804874400
+        },
+        {
+          "prime": 23,
+          "rejected_stride": 1490983200
+        },
+        {
+          "prime": 173,
+          "rejected_stride": 198223200
+        }
+      ]
+    }
+  ]
+}

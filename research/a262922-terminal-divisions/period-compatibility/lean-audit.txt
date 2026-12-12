@@ -1,0 +1,7 @@
+'A262922.PrimitiveClock.primitive_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.PrimitiveClock.tail_iff_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.PrimitiveClock.primitive_tail_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.PrimitiveClock.scaled_tail_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.PrimitiveClock.stride_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.PrimitiveClock.increments_divisible' depends on axioms: [propext, Quot.sound]
+'A262922.PrimitiveClock.lane_tail_clock' depends on axioms: [propext, Classical.choice, Quot.sound]

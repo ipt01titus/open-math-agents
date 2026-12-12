@@ -77,6 +77,27 @@ theorem all_translates {a b c d K : ℕ}
     have dv := Nat.dvd_gcd (replay e) (replay f)
     rwa [(initial _ lt).gcd_eq_one] at dv)
 
+/-- Finite test using the sharper invariant q*x-n*m, after removing g.
+The slopes of the two linear forms have ratio n/q. -/
+theorem finite_lane {a b c d n q K : ℕ} (parallel : c*n = d*q)
+    (label : a*n ≠ b*q) (upper : a*n ≤ b*q+K) (lower : b*q ≤ a*n+K)
+    (initial : ∀ t < K, (a+c*t).Coprime (b+d*t)) :
+    ∀ t, (a+c*t).Coprime (b+d*t) := by
+  apply all_translates _ initial
+  intro t p _ ha hb
+  have u := dvd_mul_of_dvd_left ha n
+  have v := dvd_mul_of_dvd_left hb q
+  rw [add_mul, mul_right_comm c t n, parallel] at u
+  rw [add_mul, mul_right_comm d t q] at v
+  rcases lt_or_gt_of_ne label with h | h
+  · have dv : p ∣ b*q-a*n := by
+      simpa only [Nat.add_sub_add_right] using Nat.dvd_sub v u
+    exact (Nat.le_of_dvd (by omega) dv).trans (by omega)
+  · have dv : p ∣ a*n-b*q := by
+      simpa only [Nat.add_sub_add_right] using Nat.dvd_sub u v
+    exact (Nat.le_of_dvd (by omega) dv).trans (by omega)
+
+#print axioms finite_lane
 #print axioms reduced_test
 #print axioms update
 #print axioms det_bound

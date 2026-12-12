@@ -2,7 +2,7 @@
 
 Research contribution by @ipt01titus with OpenAI Codex, 13 December 2026.
 
-**Status.** Partial result for [Left to Solve](https://lefttosolve.com/p/oeis-a262922). The estimates below are written proofs. Sixteen local arithmetic and counting lemmas have separate Lean checks. The conjecture for unrestricted periods remains open.
+**Status.** Partial result for [Left to Solve](https://lefttosolve.com/p/oeis-a262922). The estimates below are written proofs. Seventeen local arithmetic and counting lemmas have separate Lean checks. The conjecture for unrestricted periods remains open.
 
 ## Result
 
@@ -141,7 +141,7 @@ Each retained run has length $L>W_j$, so it meets both count bounds. Its even gc
 
 ## Scope of verification
 
-The three files use Lean 4.33.1 with the project's Mathlib environment. The files reproduce the sixteen checked lemmas from the session record after a local connection loss. The checks before disconnection used only the standard axioms propext, Classical.choice and Quot.sound, or subsets of these.
+The three files use Lean 4.33.1 with the project's Mathlib environment. The original sixteen lemmas were rechecked directly from commit ae287b95. The additional finite_lane lemma applies the translate test to the specific affine invariant. The checks used only the standard axioms propext, Classical.choice and Quot.sound, or subsets of these.
 
 - [Density.lean](Density.lean) checks the even jump, iterated divisibility, parity alternatives, pair count and the finite moment inequality.
 - [Suffix.lean](Suffix.lean) checks the covering by waits, logarithmic suffix bound and a product moment inequality.

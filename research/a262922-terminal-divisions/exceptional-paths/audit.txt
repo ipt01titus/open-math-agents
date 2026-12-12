@@ -1,0 +1,14 @@
+'A262922.Paths.one_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Paths.no_square' depends on axioms: [propext]
+'A262922.Paths.different_offsets' depends on axioms: [propext, Quot.sound]
+'A262922.Paths.pin_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Paths.parameter_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Paths.path_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Paths.many_cheap' depends on axioms: [propext, Quot.sound]
+'A262922.Paths.geom_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Paths.cannot_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+encodings by number of exceptions (3, 8, 8, 17) {0: 109, 1: 712, 2: 1150, 3: 530, 4: 99, 5: 1}
+encodings by number of exceptions (7, 4, 11, 19) {0: 287, 1: 1108, 2: 485, 3: 262, 4: 112}
+encodings by number of exceptions (11, 7, 9, 23) {0: 160, 1: 3662, 2: 10165, 3: 10104, 4: 3635, 5: 383}
+spacing tests 3450
+synchronization tests 139368

@@ -42,3 +42,5 @@ The linear-size expression $F_n$ itself is easy to evaluate. The example rules o
 ## Reproduction
 
 Use the project's pinned formal-conjectures Lake environment. Download only the original `research/KoATMachineBridge.lean` from the commit above into an input directory; its Git blob ID is `63f3f583f1366898a5e42b39523b661d6db0e32e`. Compile that module with Lean and add its directory to `LEAN_PATH`. Compile `PNPKoATExactClock.lean` and `PNPProjectionTradeoff.lean` in the same environment and replay each with `leanchecker`. Both modules were compiled and replayed locally. The first imports the exact candidate model. The second imports only Mathlib.
+
+The [reference generator and finite checks](check_projection_tradeoff.py) validate the existential projection and uniqueness of the failed-clause signatures on 5,460 data assignments across 24 encodings. They also check the claimed clause counts in six even-size examples. Run `python3 -B check_projection_tradeoff.py`.

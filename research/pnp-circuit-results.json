@@ -1,0 +1,21 @@
+{
+  "experiment": {
+    "accepted": 23,
+    "agreesWithDirect": true,
+    "arity": 3,
+    "budget": 8,
+    "codeCount": 511,
+    "distinctImages": 23,
+    "parityRejected": true,
+    "rejected": 233,
+    "tableCount": 256
+  },
+  "original_n1": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "default_n2_code_count": "4835703278458516698824703",
+  "execution_ms": 2560
+}

@@ -1,0 +1,23 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'A262922.Shift.ordinary_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Shift.unit_forward' depends on axioms: [propext, Quot.sound]
+'A262922.Shift.at_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Shift.scale_sync' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Shift.equal_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Shift.fraction_forces' depends on axioms: [propext]
+'A262922.Shift.integral_excludes' depends on axioms: [propext, Quot.sound]
+'A262922.Shift.same_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Shift.integral_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Compare.end_denom' depends on axioms: [propext, Quot.sound]
+'A262922.Compare.pin_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Compare.inverse_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Compare.narrow' depends on axioms: [propext, Quot.sound]
+'A262922.Compare.recover' depends on axioms: [propext]
+'A262922.Compare.separation' depends on axioms: [propext, Quot.sound]
+'A262922.Compare.block_product' depends on axioms: [propext, Quot.sound]
+'A262922.Compare.clear_window' depends on axioms: [propext, Quot.sound]
+CRT windows 118, slope/residue cases 480
+Prime-power lift counts 556
+Projected rational transitions 12648
+Seed-one offsets 521216, pairs of distinct slopes 175
+Inverse-window candidates for R=8..512, j=1..1024: 0

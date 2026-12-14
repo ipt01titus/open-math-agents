@@ -1,0 +1,38 @@
+[Event "Gemeinsame Stellung im sechsten Zug"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "Weiss"]
+[Black "Schwarz"]
+[Result "*"]
+
+1. e4 e5 2. Qh5 c5 3. Qxe5+ Qe7 4. Qxe7+ Kxe7
+(4... Nxe7 5. Nf3 Ng8 6. Nc3 Kd8)
+(4... Bxe7 5. Nf3 Bf8 6. Nc3 Kd8)
+5. Nf3 Ke8 6. Nc3 Kd8 *
+
+[Event "Ausnahme mit Laeuferschlag"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "Weiss"]
+[Black "Schwarz"]
+[Result "*"]
+
+1. e4 e5 2. Qh5 c5 3. Qxe5+ Qe7 4. Qxe7+ Kxe7
+(4... Nxe7 5. d3 Ng8 6. Bg5 f6 7. Bxf6 Kf7)
+(4... Bxe7 5. d3 Bf8 6. Bg5 f6 7. Bxf6 Kf7)
+5. d3 Ke8 6. Bg5 f6 7. Bxf6 Kf7 *
+
+[Event "Ausnahme mit Rueckzug"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "Weiss"]
+[Black "Schwarz"]
+[Result "*"]
+
+1. e4 e5 2. Qh5 c5 3. Qxe5+ Qe7 4. Qxe7+ Kxe7
+(4... Nxe7 5. d4 Ng8 6. Bg5 f6 7. Be3 Kd8)
+(4... Bxe7 5. d4 Bf8 6. Bg5 f6 7. Be3 Kd8)
+5. d4 Ke8 6. Bg5 f6 7. Be3 Kd8 *

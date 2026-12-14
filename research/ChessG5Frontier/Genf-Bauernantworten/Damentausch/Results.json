@@ -1,0 +1,64 @@
+{
+  "inputs": {
+    "B7": {
+      "positions": 68,
+      "sha256": "05bb19fccf2b743030b22c38a48b14ec0bc2fe97f69b2c21911cb2e59a25a970"
+    },
+    "W5": {
+      "positions": 67,
+      "sha256": "737d3ceaff8eefcda3e46da2d618f9c98fa77b4f2954c52c6b66d48bdeff26b3"
+    },
+    "W6": {
+      "positions": 411,
+      "sha256": "cc45f078765a57be3c1beccb6a1d98a8067e6e6c88ceb0bdff90d6467e4d966d"
+    },
+    "after_black_6": 742,
+    "after_black_7": 67,
+    "free_response_counts": {
+      "d2d3": {
+        "e8e7": 182,
+        "f8e7": 586,
+        "g8e7": 483
+      },
+      "d2d4": {
+        "e8e7": 189,
+        "f8e7": 632,
+        "g8e7": 523
+      }
+    },
+    "full_fens": 642,
+    "histories": 2427,
+    "paths_per_recapture": 809,
+    "white_plan_rows": 69
+  },
+  "search": {
+    "Probe": {
+      "B7": {
+        "completed": 68,
+        "forced": 0
+      },
+      "W5": {
+        "completed": 67,
+        "forced": 0
+      },
+      "W6": {
+        "completed": 411,
+        "forced": 0
+      }
+    },
+    "ProbeIndependent": {
+      "B7": {
+        "completed": 68,
+        "forced": 0
+      },
+      "W5": {
+        "completed": 67,
+        "forced": 0
+      },
+      "W6": {
+        "completed": 411,
+        "forced": 0
+      }
+    }
+  }
+}

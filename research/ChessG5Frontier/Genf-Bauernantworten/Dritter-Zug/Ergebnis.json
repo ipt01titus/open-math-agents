@@ -1,0 +1,36 @@
+{
+  "Probe": {
+    "checked": 1374,
+    "forced_mate_in_6_or_less": 0
+  },
+  "ProbeIndependent": {
+    "checked": 1374,
+    "forced_mate_in_6_or_less": 0
+  },
+  "c7c5": {
+    "allow_mate_in_one": 114,
+    "endpoints": 880,
+    "fens": 689,
+    "legal": 24048,
+    "paths": 874,
+    "routes": {
+      "d7": 2,
+      "e7": 869,
+      "f7": 3
+    }
+  },
+  "g7g5": {
+    "allow_mate_in_one": 95,
+    "endpoints": 874,
+    "fens": 685,
+    "legal": 23861,
+    "paths": 868,
+    "routes": {
+      "d7": 2,
+      "e7": 863,
+      "f7": 3
+    }
+  },
+  "positions": 1374,
+  "sha256_fen": "430b0eed7fee616756c69c29c27fe278c5267f004b97b0072dd5d4be19a3c1fe"
+}

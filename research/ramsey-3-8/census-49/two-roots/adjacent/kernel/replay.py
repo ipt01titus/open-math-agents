@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent
 MODULES = ("SixCandidates Adjacent Improved FourShared Bridge Rebuild Direct Exact "
            "Triple Overlap Switch Reroot OneGap Split Separated Profile TestPair "
            "PairHints Scan Label Avoid PairDegree LinkPair Frontier "
-           "Deficit EqualDebt HighRoot TotalRoot SparseRoot FullRows").split()
+           "Deficit EqualDebt HighRoot TotalRoot SparseRoot FullRows PairRoute").split()
 ALLOW = {"propext", "Classical.choice", "Quot.sound"}
 
 def check(prior, kernel, boundary, d, launcher):
@@ -56,7 +56,8 @@ def check(prior, kernel, boundary, d, launcher):
                 "no_sharing","boundary","no47","frontier_iff","remaining_frontier")}
     required.update("LastPair."+t for t in ("checked","label","avoid","pairDegree","impossiblePair"))
     required.update("RootCount."+t for t in ("bounds","exceptional","dense","select","assemble",
-                "sparse_stop","lower97","full_rows","lift_three","lift_four","remaining","step"))
+                "sparse_stop","lower97","full_rows","lift_three","lift_four","remaining","step",
+                "masks","sound_test","combine_tests","by_pairs"))
     if required-seen:
         raise ValueError("Missing axiom reports "+str(required-seen))
     text="\n".join(reports)+"\n"

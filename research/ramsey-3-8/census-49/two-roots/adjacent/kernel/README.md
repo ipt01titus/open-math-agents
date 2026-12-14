@@ -38,6 +38,25 @@ Besides k ≤ 1 the only possibilities are (k,f,T) = (2,24,24) or (7,14,84). Equ
 
 [HighRoot.lean](HighRoot.lean) now finds a degree-seven root whose neighbours all have degree seven. To apply this to arbitrary rows, [SparseRoot.lean](SparseRoot.lean) first excludes m ≤ 47 under Three and Four. Hence every counterexample has at least 97 edges. [TotalRoot.lean](TotalRoot.lean) constructs a graph with exactly m + 7 + ∑ᵢ |Mᵢ| edges from any failed row test. At m = 48 even a single short row would leave at most 96 edges. This proves the transfer to the previous conditions without assuming that changing the root preserves the pivot.
 
+## Testing pairs instead of all subsets on the 36-edge boundary
+
+[PairRoute.lean](PairRoute.lean) gives an alternative sufficient condition. For a row R of size six, record the independent six-sets disjoint from R. A common entry in the records of two distinct row positions gives an independent eight. The two positions need not have different rows. A repeated row is feasible for the pair tests only if its record is empty.
+
+The theorem `RootCount.sound_test` permits a superset of the candidate rows and a subset of the independent six-sets as witnesses. For the boundary, `RootCount.combine_tests` proves that `Below36` together with `Pair36 k` implies `Three`. The parameter k selects which vertices require column checks. At k = 3, a vertex of D-degree six, five or four may occur in at most one, two or three chosen rows respectively. The degree-three columns need no test in this formulation.
+
+**External audit, not yet certified in Lean.** Run `node pairs.js` and compare with [pairs.json](pairs.json). [The program](pairs.js) uses the [previous generation procedure](../README.md) and checks its output graphs again. In the 3,775 classes it finds 616,357 possible rows of size six. For each pair of rows it intersects their bit sets of missed independent six-sets. The search tries nondecreasing row indices, retaining a duplicate only if the diagonal test succeeds. At each level it decrements the remaining column capacities for the row just chosen. A branch is pruned when a later row would exceed a capacity or fail a pair test.
+
+| First condition excluding a seven-row family | Classes |
+| --- | ---: |
+| Pair tests alone | 3,721 |
+| Additionally check vertices of degree six | 0 |
+| Additionally check vertices of degree five | 13 |
+| Additionally check vertices of degree four | 41 |
+
+The 54 exceptional class indices are zero-based in generator order. In 24 classes one row can repeat under the pair test alone, and in two classes two rows can repeat. The independent all-subsets search restricted to size six visits 1,419,396 nodes, compared with 1,646,161 for the previous maximal-row search.
+
+The data suggest targeting `Pair36 3`. A formal proof still has to cover all possible labelled cores up to relabelling, certify the list of six-sets, and verify the pair and capacity searches. Neither the class counts nor the output of JavaScript are premises of a Lean theorem here.
+
 ## Reproduction
 
 Follow the [boundary instructions](../../boundary/README.md) through all three prior builds. Use Lean 4.33.1 in formal-conjectures at `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. Set KERNEL47 to this directory's absolute path. Run from that Lake project with a fresh output directory.
@@ -47,4 +66,4 @@ lake env python3 -B "$KERNEL47/replay.py" "$PWD/two-contacts-build" "$PWD/degree
 diff -u "$KERNEL47/lean-check.txt" "$PWD/degree-three-build/lean-check.txt"
 ```
 
-[replay.py](replay.py) checks the prerequisite source digests, generates PairHints and Scan, compiles 30 modules and audits the axiom reports. The [recorded audit](lean-check.txt) covers 41 declarations. [scan.py](scan.py) proposes data and builds a tree of kernel decisions. The proofs use neither native evaluation nor a trusted answer from Python. Use distinct module names across build directories. In particular, the earlier build already contains a module named Hints.
+[replay.py](replay.py) checks the prerequisite source digests, generates PairHints and Scan, compiles 31 modules and audits the axiom reports. The [recorded audit](lean-check.txt) covers 45 declarations. [scan.py](scan.py) proposes data and builds a tree of kernel decisions. The proofs use neither native evaluation nor a trusted answer from Python. Use distinct module names across build directories. In particular, the earlier build already contains a module named Hints.

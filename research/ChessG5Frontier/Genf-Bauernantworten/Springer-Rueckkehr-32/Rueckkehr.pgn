@@ -1,0 +1,44 @@
+[Event "Zweite Grundstellung ohne vorherigen Remisanspruch"]
+[Site "Analyse"]
+[Date "2026.12.15"]
+[Round "-"]
+[White "Weiss"]
+[Black "Schwarz"]
+[Result "*"]
+
+1. Na3 Na6 2. Nb1 Nf6 3. Na3 Ng8 4. Nb1 Nb4 5. Nc3 Nc6 6. Nb1 Na5 7. Nc3 Nc6 8. Nb1
+Nf6 9. Nf3 Nb8
+{ Hier steht das Springerpaar f3 und f6 zum ersten Mal auf dem Brett. Weiß ist am Zug. }
+10. Ng1
+{ Schwarz ist am Zug. Nur der Springer f6 steht außerhalb der Grundstellung. }
+10... Nd5 11. Nf3 Nf6
+{ Hier steht das Springerpaar f3 und f6 zum zweiten Mal auf dem Brett. Weiß ist am Zug. }
+12. Ng1
+{ Schwarz ist am Zug. Nur der Springer f6 steht außerhalb der Grundstellung. }
+12... Ng4 13. Nh3 Nh6 14. Ng1 Na6 15. Nh3 Nb8 16. Ng1 Ng8
+{ Die Grundstellung erscheint zum zweiten Mal. Bisher konnte keine Seite Remis beanspruchen. Hier endet die Rückkehr. Ab Zug 17 folgen Beispiele für die möglichen Reklamationen. }
+17. Nf3
+{ Schwarz kann jetzt Nf6 ankündigen und Remis beanspruchen. Die folgenden Züge setzen voraus, dass Schwarz darauf verzichtet. }
+( 17. Na3
+{ Schwarz kann jetzt Na6 ankündigen und Remis beanspruchen. Die folgenden Züge setzen voraus, dass Schwarz darauf verzichtet. }
+17... Na6
+{ Weiß kann sofort Remis beanspruchen oder Nb1 ankündigen und Remis beanspruchen. }
+( 17... Nc6 { Weiß kann Nb1 ankündigen und Remis beanspruchen. } ) ( 17... Nf6
+{ Weiß kann Nb1 ankündigen und Remis beanspruchen. } ) ( 17... Nh6
+{ Weiß kann Nb1 ankündigen und Remis beanspruchen. } ) ) ( 17. Nc3
+{ Schwarz kann jetzt Nc6 ankündigen und Remis beanspruchen. Die folgenden Züge setzen voraus, dass Schwarz darauf verzichtet. }
+17... Nc6
+{ Weiß kann sofort Remis beanspruchen oder Nb1 ankündigen und Remis beanspruchen. }
+( 17... Na6 { Weiß kann Nb1 ankündigen und Remis beanspruchen. } ) ( 17... Nf6
+{ Weiß kann Nb1 ankündigen und Remis beanspruchen. } ) ( 17... Nh6
+{ Weiß kann Nb1 ankündigen und Remis beanspruchen. } ) ) ( 17. Nh3
+{ Schwarz kann jetzt Nh6 ankündigen und Remis beanspruchen. Die folgenden Züge setzen voraus, dass Schwarz darauf verzichtet. }
+17... Nh6
+{ Weiß kann sofort Remis beanspruchen oder Ng1 ankündigen und Remis beanspruchen. }
+( 17... Na6 { Weiß kann Ng1 ankündigen und Remis beanspruchen. } ) ( 17... Nc6
+{ Weiß kann Ng1 ankündigen und Remis beanspruchen. } ) ( 17... Nf6
+{ Weiß kann Ng1 ankündigen und Remis beanspruchen. } ) ) 17... Nf6
+{ Weiß kann sofort Remis beanspruchen oder Ng1 ankündigen und Remis beanspruchen. }
+( 17... Na6 { Weiß kann Ng1 ankündigen und Remis beanspruchen. } ) ( 17... Nc6
+{ Weiß kann Ng1 ankündigen und Remis beanspruchen. } ) ( 17... Nh6
+{ Weiß kann Ng1 ankündigen und Remis beanspruchen. } ) *

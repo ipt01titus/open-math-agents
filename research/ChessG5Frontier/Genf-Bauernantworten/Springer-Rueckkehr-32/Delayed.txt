@@ -1,0 +1,25 @@
+UCI: b1a3 b8a6 a3b1 g8f6 b1a3 f6g8 a3b1 a6b4 b1c3 b4c6 c3b1 c6a5 b1c3 a5c6 c3b1 g8f6 g1f3 c6b8 f3g1 f6d5 g1f3 d5f6 f3g1 f6g4 g1h3 g4h6 h3g1 b8a6 g1h3 a6b8 h3g1 h6g8
+SAN: 1. Na3 Na6 2. Nb1 Nf6 3. Na3 Ng8 4. Nb1 Nb4 5. Nc3 Nc6 6. Nb1 Na5 7. Nc3 Nc6 8. Nb1 Nf6 9. Nf3 Nb8 10. Ng1 Nd5 11. Nf3 Nf6 12. Ng1 Ng4 13. Nh3 Nh6 14. Ng1 Na6 15. Nh3 Nb8 16. Ng1 Ng8
+After 16...Ng8: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 32 17
+Visited positions by multiplicity: {1: 15, 2: 9}
+No immediate or announced draw claim at any of the 33 prefixes.
+After b1a3 Black can announce b8a6
+  b1a3 b8a6 White can announce a3b1 or claim now
+  b1a3 b8c6 White can announce a3b1
+  b1a3 g8f6 White can announce a3b1
+  b1a3 g8h6 White can announce a3b1
+After b1c3 Black can announce b8c6
+  b1c3 b8a6 White can announce c3b1
+  b1c3 b8c6 White can announce c3b1 or claim now
+  b1c3 g8f6 White can announce c3b1
+  b1c3 g8h6 White can announce c3b1
+After g1f3 Black can announce g8f6
+  g1f3 b8a6 White can announce f3g1
+  g1f3 b8c6 White can announce f3g1
+  g1f3 g8f6 White can announce f3g1 or claim now
+  g1f3 g8h6 White can announce f3g1
+After g1h3 Black can announce g8h6
+  g1h3 b8a6 White can announce h3g1
+  g1h3 b8c6 White can announce h3g1
+  g1h3 g8f6 White can announce h3g1
+  g1h3 g8h6 White can announce h3g1 or claim now

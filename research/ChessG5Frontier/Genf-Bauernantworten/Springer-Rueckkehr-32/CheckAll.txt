@@ -1,0 +1,5 @@
+Distinct positions in the prefix graph: 95
+Actual third visit: False Claim available, including by announcement: False Routes: 107712
+Actual third visit: False Claim available, including by announcement: True Routes: 891072
+Actual third visit: True Claim available, including by announcement: True Routes: 184896
+Total: 1183680

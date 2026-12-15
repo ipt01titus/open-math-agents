@@ -1,0 +1,39 @@
+A262922  |  Eighth centers  |  local checks  |  2026-12-15
+Signed-window representatives
+-20000..1 K=3 E=240 worst=240 remaining=315
+-20000..1 K=8 E=700 worst=700 remaining=186
+-20000..1 K=8 E=2200 worst=2195 remaining=51
+-20000..1 K=12 E=12000 worst=11983 remaining=0
+4..20000 K=3 E=240 worst=240 remaining=313
+4..20000 K=8 E=700 worst=700 remaining=177
+4..20000 K=8 E=2200 worst=2200 remaining=55
+4..20000 K=12 E=12000 worst=11975 remaining=0
+Verified 39999 distinct representatives with slopes modulo 16.
+control 2 valid transitions 240260
+control 3 valid transitions 240260
+Verified 466 additional representatives with slopes modulo 16.
+Transfer exceptions remaining 77
+
+Integer-center extension
+10000001..12000000 start=8 end=120 remaining 12707
+10000001..12000000 start=32 end=400 remaining 1022
+10000001..12000000 start=0 end=400 remaining 93
+10000001..12000000 start=120 end=4000 remaining 15
+10000001..12000000 start=0 end=10000 remaining 0
+Verified 2000000 distinct offsets, 1999056 near -R and 944 positive.
+
+fa3ed2817981a75b1470c9f7ae2b4fcb834a407b2780a47ada7a2367cbc05a3d  witnesses.txt
+7a8eeb201c267014eb9c698997e0990cead9695c62eab4669d7d6c03c9d8c5a3  range.txt
+8785f3a0b63bfa010e2ab51f35418db29430729b57e61ed1a51bc6a6c6331af7  lifts.txt
+
+Lean 4.33.1 with project Mathlib
+'A262922.Eighths.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Eighths.clear_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Eighths.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Eighths.denom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Eighths.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Eighths.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Eighths.no_zero' depends on axioms: [propext, Quot.sound]
+'A262922.Eighths.reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Eighths.periodic_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.ZeroClass.checked' depends on axioms: [propext]

@@ -1,0 +1,7 @@
+Normalized FEN inputs, lexicographically sorted, UTF-8, LF after each line.
+White moves 7-12: 403 inputs, SHA-256 3390ca18b66f1b2593cb7fee22b54c52760d8be633fdcc7861980c2dc06fff43
+Probe verified 403 entries, 0 forced mates within horizon.
+ProbeIndependent verified 403 entries, 0 forced mates within horizon.
+White moves 7-13: 33 inputs, SHA-256 092dda074c342df5c4a0735136aee7098db842e5ce094e3d5f4be2e6bee3a78b
+Probe verified 33 entries, 0 forced mates within horizon.
+ProbeIndependent verified 33 entries, 0 forced mates within horizon.

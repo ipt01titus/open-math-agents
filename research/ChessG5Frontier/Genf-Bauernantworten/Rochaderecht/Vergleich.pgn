@@ -1,0 +1,20 @@
+[Event "Konstruiertes Beispiel – Mit Rochaderecht"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "1"]
+[White "Weiß"]
+[Black "Schwarz"]
+[Result "1-0"]
+
+1. Nh3 Na6 2. Ng5 Nb8 3. Nf3 Nc6 { Ab hier sind die Figurenaufstellungen in beiden Partien gleich. Bis zum 95. Zug folgen identische Züge. } 4. Ne5 Nxe5 5. f4 g5 6. fxe5 f6 7. exf6 Nxf6 8. h4 gxh4 9. a3 a5 10. g3 hxg3 11. Bg2 b6 12. Bxa8 Bh6 13. Be4 Nxe4 14. e3 Nxd2 15. Qxd2 Bxe3 16. Qxe3 Kf7 17. Qxb6 Qe8 18. Qxc7 Qd8 19. Qxc8 Qb6 20. Qxd7 Qxb2 21. Qxe7+ Kg6 22. Qxh7+ Kf6 23. Qxh8+ Kf5 24. Qa8 Qxc2 25. Qxa5+ Qc5 26. Qc3 Qxa3 27. Qxg3 Qa2 28. Qb3 Qxb1 29. Qb2 Qc2 30. Qb3 Qb2 31. Qa2 Qh8 32. Qb2 Qh6 33. Qh8 Qc6 34. Qg8 Qa8 35. Qe8 Qc8 36. Qc6 Qb7 37. Qg2 Qb2 38. Qg7 Qf6 39. Qc7 Qh8 40. Qg3 Qh4 41. Bb2 Qh5 42. Qa3 Qh3 43. Qa2 Qh2 44. Qb3 Qxb2 45. Qxb2 { Letzter Schlagzug. Der Halbzugzähler steht auf null. } 45... Ke6 46. Ra2 Kf7 47. Qb6 Ke7 48. Rg2 Kf7 49. Qe6+ Kf8 50. Qe5 Kf7 51. Qe8+ Kf6 52. Qh5 Ke6 53. Qb5 Kf7 54. Qf5+ Ke7 55. Qc8 Kd6 56. Qh8 Kc7 57. Qa8 Kd6 58. Qf3 Ke5 59. Qd3 Kf6 60. Qe3 Kf5 61. Qg1 Ke4 62. Qe3+ Kd5 63. Qg1 Kc6 64. Qe3 Kd6 65. Qc3 Ke6 66. Qb3+ Ke7 67. Qb1 Kd6 68. Qb4+ Kc6 69. Qa4+ Kc5 70. Qe8 Kd4 71. Qb8 Kd5 72. Qg3 Ke6 73. Qd3 Ke5 74. Qc4 Kf6 75. Qd4+ Ke7 76. Qc4 Kf8 77. Qe4 Kf7 78. Qh4 Kf8 79. Qb4+ Ke8 80. Qc4 Ke7 81. Qc6 Kd8 82. Qf6+ Kc8 83. Qa6+ Kd8 84. Qa3 Kd7 85. Qa6 Ke8 86. Qa1 Kd8 87. Qe5 Kd7 88. Qh5 Kc6 89. Qe5 Kb7 90. Qf5 Kc6 91. Qh3 Kd5 92. Qh2 Ke4 93. Qg1 Kf4 94. Qd4+ Kf3 { 99 Halbzüge seit dem letzten Schlagzug. Die kurze Rochade ist möglich. } 95. O-O# { Matt. Schwarz bekommt keine Gelegenheit mehr zum Remisanspruch. } 1-0
+
+[Event "Konstruiertes Beispiel – Ohne Rochaderecht"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "2"]
+[White "Weiß"]
+[Black "Schwarz"]
+[Result "1/2-1/2"]
+
+1. Nf3 Na6 2. Rg1 { Der Turm verlässt h1. Das kurze Rochaderecht ist unwiderruflich verloren. } 2... Nb8 3. Rh1 Nc6 { Ab hier sind die Figurenaufstellungen in beiden Partien gleich. Bis zum 95. Zug folgen identische Züge. } 4. Ne5 Nxe5 5. f4 g5 6. fxe5 f6 7. exf6 Nxf6 8. h4 gxh4 9. a3 a5 10. g3 hxg3 11. Bg2 b6 12. Bxa8 Bh6 13. Be4 Nxe4 14. e3 Nxd2 15. Qxd2 Bxe3 16. Qxe3 Kf7 17. Qxb6 Qe8 18. Qxc7 Qd8 19. Qxc8 Qb6 20. Qxd7 Qxb2 21. Qxe7+ Kg6 22. Qxh7+ Kf6 23. Qxh8+ Kf5 24. Qa8 Qxc2 25. Qxa5+ Qc5 26. Qc3 Qxa3 27. Qxg3 Qa2 28. Qb3 Qxb1 29. Qb2 Qc2 30. Qb3 Qb2 31. Qa2 Qh8 32. Qb2 Qh6 33. Qh8 Qc6 34. Qg8 Qa8 35. Qe8 Qc8 36. Qc6 Qb7 37. Qg2 Qb2 38. Qg7 Qf6 39. Qc7 Qh8 40. Qg3 Qh4 41. Bb2 Qh5 42. Qa3 Qh3 43. Qa2 Qh2 44. Qb3 Qxb2 45. Qxb2 { Letzter Schlagzug. Der Halbzugzähler steht auf null. } 45... Ke6 46. Ra2 Kf7 47. Qb6 Ke7 48. Rg2 Kf7 49. Qe6+ Kf8 50. Qe5 Kf7 51. Qe8+ Kf6 52. Qh5 Ke6 53. Qb5 Kf7 54. Qf5+ Ke7 55. Qc8 Kd6 56. Qh8 Kc7 57. Qa8 Kd6 58. Qf3 Ke5 59. Qd3 Kf6 60. Qe3 Kf5 61. Qg1 Ke4 62. Qe3+ Kd5 63. Qg1 Kc6 64. Qe3 Kd6 65. Qc3 Ke6 66. Qb3+ Ke7 67. Qb1 Kd6 68. Qb4+ Kc6 69. Qa4+ Kc5 70. Qe8 Kd4 71. Qb8 Kd5 72. Qg3 Ke6 73. Qd3 Ke5 74. Qc4 Kf6 75. Qd4+ Ke7 76. Qc4 Kf8 77. Qe4 Kf7 78. Qh4 Kf8 79. Qb4+ Ke8 80. Qc4 Ke7 81. Qc6 Kd8 82. Qf6+ Kc8 83. Qa6+ Kd8 84. Qa3 Kd7 85. Qa6 Ke8 86. Qa1 Kd8 87. Qe5 Kd7 88. Qh5 Kc6 89. Qe5 Kb7 90. Qf5 Kc6 91. Qh3 Kd5 92. Qh2 Ke4 93. Qg1 Kf4 94. Qd4+ Kf3 { 99 Halbzüge seit dem letzten Schlagzug. Weiß könnte jetzt mit einem angekündigten Zug Remis beanspruchen. } 95. Rf1+ { Schwarz beansprucht nach 100 Halbzügen Remis. Das Schachgebot ändert das Ergebnis nicht. } 1/2-1/2
+

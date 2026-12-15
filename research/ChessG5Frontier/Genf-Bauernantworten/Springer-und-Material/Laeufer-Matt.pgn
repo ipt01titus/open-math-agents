@@ -1,0 +1,29 @@
+[Event "Bishop recapture and mating finish"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "1-0"]
+
+1. e4 e5 2. Qh5 c5 3. Qxe5+ Qe7 4. Qxe7+ Bxe7 5. Nc3 Kd8 6. e5 Kc7 7. Bb5 Bd8 8. Nd5# 1-0
+
+[Event "Bishop recapture and mating finish"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "0-1"]
+
+1. e4 e5 2. Qh5 c5 3. Qxe5+ Qe7 4. Qxe7+ Bxe7 5. f4 d5 6. g4 Bxg4 7. exd5 Bh4# 0-1
+
+[Event "Bishop recapture and mating finish"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "0-1"]
+
+1. e4 e5 2. Qh5 c5 3. Qxe5+ Qe7 4. Qxe7+ Bxe7 5. g4 d5 6. f4 Bxg4 7. exd5 Bh4# 0-1

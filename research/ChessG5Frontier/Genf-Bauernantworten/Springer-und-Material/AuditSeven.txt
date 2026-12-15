@@ -1,0 +1,6 @@
+e8e7 rows=16180 B6=366192 W7=10257485 B7=241735858 W7mate=3 W7stalemate=0 B7mate=9 B7stalemate=0 changed=0
+changed f8e7 f2f4 d7d5 g2g4 c8g4 raw=1 score=0 terminal W7 B7 pairs: a2a3 e7h4 b2b3 e7h4 c2c3 e7h4 h2h3 e7h4 e4e5 e7h4 f4f5 e7h4 a2a4 e7h4 b2b4 e7h4 c2c4 e7h4 e4d5 e7h4 b1a3 e7h4 b1c3 e7h4
+changed f8e7 g2g4 d7d5 f2f4 c8g4 raw=1 score=0 terminal W7 B7 pairs: a2a3 e7h4 b2b3 e7h4 c2c3 e7h4 h2h3 e7h4 e4e5 e7h4 f4f5 e7h4 a2a4 e7h4 b2b4 e7h4 c2c4 e7h4 e4d5 e7h4 b1a3 e7h4 b1c3 e7h4
+f8e7 rows=18320 B6=466348 W7=12929857 B7=339606652 W7mate=0 W7stalemate=0 B7mate=102 B7stalemate=0 changed=2
+g8e7 rows=16247 B6=375870 W7=10545879 B7=258582695 W7mate=6 W7stalemate=0 B7mate=31 B7stalemate=0 changed=0
+verified rows=50747 B6=1208410 W7=33733221 B7=839925205 W7mate=9 W7stalemate=0 B7mate=142 B7stalemate=0 changed=2

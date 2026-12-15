@@ -1,0 +1,6 @@
+White through move 10. 1823 sorted normalized FENs, LF-terminated SHA-256 649e565499454fb46da11cb04f05324d7d04ea7ebc327f29fb93c91a70688503
+Probe and ProbeIndependent: 0 forced White mates within the specified horizon.
+White through move 12. 435 sorted normalized FENs, LF-terminated SHA-256 c069155188efe3d5078ddfd1000405df2957e891ce30fb3b210bc92f3f260b1f
+Probe and ProbeIndependent: 0 forced White mates within the specified horizon.
+Equal-material plan through move 12. 515 sorted normalized FENs, LF-terminated SHA-256 59108e3ce2000a28d66e325ffa55cec6684bf770a7c058d612888016fb0e52d3
+Probe and ProbeIndependent: 0 forced White mates within the specified horizon.

@@ -1,0 +1,10 @@
+e4 e5 Qh5 c5 Qxe5+ Qe7 Qxe7+ Bxe7 f4 d5 g4 Bxg4
+rn2k1nr/pp2bppp/8/2pp4/4PPb1/8/PPPP3P/RNB1KBNR w KQkq - 0 7
+White seventh move | material only | terminal-aware | minimizing replies
+exd5 | 1 | -100 | Bh4#
+Bb5+ | 0 | 0 | Bd7, Kd8, Kf8, Nc6, Nd7
+e4 e5 Qh5 c5 Qxe5+ Qe7 Qxe7+ Bxe7 g4 d5 f4 Bxg4
+rn2k1nr/pp2bppp/8/2pp4/4PPb1/8/PPPP3P/RNB1KBNR w KQkq - 0 7
+White seventh move | material only | terminal-aware | minimizing replies
+exd5 | 1 | -100 | Bh4#
+Bb5+ | 0 | 0 | Bd7, Kd8, Kf8, Nc6, Nd7

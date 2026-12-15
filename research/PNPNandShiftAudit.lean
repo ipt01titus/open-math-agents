@@ -1,0 +1,31 @@
+import PNPNandShiftGuard
+
+#print axioms ResetScan.Shift.total
+#print axioms ResetScan.Shift.many
+#print axioms ResetScan.Shift.inject
+#print axioms ResetScan.Shift.diagonal
+#print axioms ResetScan.Shift.identitySlice
+#print axioms ResetScan.Shift.lower
+#print axioms ResetScan.Shift.width
+#print axioms ResetScan.Shift.cubesFactor
+#print axioms ResetScan.Shift.cubesLower
+#print axioms ResetScan.Shift.maskedCubes
+#print axioms ResetScan.Shift.maskedLower
+#print axioms ResetScan.Shift.overflow
+#print axioms ResetScan.Shift.easy
+#print axioms ResetScan.Shift.errors
+#print axioms ResetScan.Shift.Learn.cover_iff
+#print axioms ResetScan.Shift.Learn.online
+#print axioms ResetScan.Shift.Learn.exactTest
+#print axioms ResetScan.Shift.Learn.recoverOne
+#print axioms ResetScan.Shift.Learn.hidden
+#print axioms ResetScan.Shift.Learn.payloadBound
+#print axioms ResetScan.Shift.Learn.isolateGrouped
+#print axioms ResetScan.Shift.Nested.survives
+#print axioms ResetScan.Shift.Nested.allOverflow
+#print axioms ResetScan.Shift.Nested.sameAll
+#print axioms ResetScan.Shift.Nested.embeddedInj
+#print axioms ResetScan.Shift.Nested.blind
+#print axioms ResetScan.Shift.Nested.cheapTable
+#print axioms ResetScan.Shift.Nested.resistant
+#print axioms ResetScan.Shift.Nested.errors

@@ -1,0 +1,41 @@
+A262922  |  Local checks  |  2026-12-15
+Finite exclusion and transfer
+7500001..10000000 start=8 end=120 remaining 16112
+7500001..10000000 start=32 end=400 remaining 1287
+7500001..10000000 start=0 end=400 remaining 99
+7500001..10000000 start=120 end=4000 remaining 10
+7500001..10000000 start=0 end=10000 remaining 0
+Verified 2500000 distinct offsets, 2498802 near -R and 1198 positive.
+additional 1061
+additional checks 1061, distinct c 2499457
+Excluded mod 510510: even 30, odd 0, total 30, witness C at r=3440: 1
+verified classes 30 modulo 510510
+4b92f6434288cf60ade6610b480a892731d9df2e8a15390ecf1350e410525479  certificates.txt
+e692fdd71fa881c31a1998f5aa8f22211d274244451f452839f7dd17a9585665  morecert
+a21d2c4aa8f06e3ee8631662532590c6fedc0a14b6b52d0f1d96f944f1062ea0  residues.txt
+960c23e08879512bcded1d1e7426bf2286b4969f4e84990177608771922ea56b  distances.txt
+
+Bounded denominator test
+Exhaustive small reconstruction checks 20168
+Untruncated prefix checks 1074
+R 7500001 to 7510000 q <= 2^512
+count 10000 steps 25561794 maximum 3022
+prefix SHA256 890fcd21c3538a6c3da343b125943ba64c83dbd1c90adb6be06185d76e776fc3
+survivors 0
+
+Supporting Lean declarations
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'A262922.Progression.checked' depends on axioms: [propext]
+'A262922.Window.restart' depends on axioms: [propext, Quot.sound]
+'A262922.Window.pair' depends on axioms: [propext, Quot.sound]
+'A262922.Window.squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Window.no_multiple' depends on axioms: [propext, Quot.sound]
+'A262922.Window.count_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Alignment.addition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Alignment.division' depends on axioms: [propext]
+'A262922.Alignment.precision' depends on axioms: [propext, Quot.sound]
+'A262922.Alignment.back' depends on axioms: [propext]
+'A262922.Alignment.determinant' depends on axioms: [propext]
+'A262922.Alignment.uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Alignment.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262922.Alignment.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]

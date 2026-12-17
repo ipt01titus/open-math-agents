@@ -1,0 +1,11 @@
+[Event "Spiegelstrategie auf der f-Linie"]
+[Site "Analyse"]
+[Date "2026.12.17"]
+[Round "-"]
+[White "Weiss"]
+[Black "Schwarz"]
+[Result "1-0"]
+
+1. f3 f6 2. Kf2 Kf7 3. e4 e5 4. Ke3 Ke6 5. Qe2 Qe7
+{Schwarz hat fünfmal gespiegelt. Ab hier darf Schwarz frei wählen.}
+6. Qc4+ Kd6 (6... d5 7. Qxd5#) 7. Qd5# 1-0

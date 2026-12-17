@@ -1,0 +1,10 @@
+Pair constraints: 160
+Components: 64 paths on three vertices, 32 edges, 144 isolated vertices
+Parameter combinations (s,d,b,k): 825
+Canonical uniform draw/win tests: 1650
+Single safe row scenarios: 40
+Row profiles represented by the construction (not enumerated individually): 3486784401
+Minima by number of nonlosing first moves (0 to 20): 96, 104, 112, 120, 128, 136, 144, 152, 160, 180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400
+Maximum winning first-reply tables allowed by pair constraints: 228252171475353600000000
+All first-reply tables: 104857600000000000000000000
+Exact ratio: 531441/244140625 = 0.2176782336%

@@ -1,0 +1,128 @@
+#3031548
+PLAN: DT. Transfer fixed-budget exceptional counts to harmonic bounds on arbitrary multiplicative windows. Test whether order L log L selected runs can capture all rises, L=log window ratio.
+lemma dtTail (n q w a : Nat) (h : w ≤ n+q) (g : a ≤ w) : a ≤ n+q
+lemma dtIncidence (u k v : Nat) (h : k*u ≤ v) (g : 0 < k) : u ≤ v
+
+#3031611
+DONE: DT 1. Strengthening DS and removing exceptional indices with a loss. Start at positive odd y, transitions i=1,...,m from y_(i-1) to y_i=(3y_(i-1)+1)/2^a_i (odd). A rise means a_i=1. R(t)=# rises through t, lambda=log2 y, alpha=log2 3, mu=alpha-1. Let A(t) count rises in selected disjoint all-rise intervals, and B(t) sum (a_i-2)_+ over selected individual indices through t. Use <=k objects total, clipping intervals to the prefix. For 0<r<=1, N_t=sum_{i<=t} a_i,
+ alpha*A(t)+B(t) <= mu*R(t)+lambda+r*N_t
+outside DS's fixed-(k,r) exceptional shortcut scales (see DT 2). The key improvement is R(t) in place of t. Indeed, the shortcut word is the concatenation of 1 followed by a_i-1 zeros. Select the A ones in blocks and only the B surplus zeros, leaving the FIRST zero after every non-rise one in place. In any suffix of any remaining gap each non-rise one still has its paired zero in that suffix. Its pair contributes alpha-2<0. Hence sum of positive suffix maxima E(G) is <=mu*(R-A). DS 1 with constant runs gives A+B<=lambda+mu*(R-A)+r*N_t.
+
+So on a no-descent prefix above y>=65536, more than 26.18% of transitions must asymptotically be rises outside the selected k runs (previously 4.59%), on the DS good scales with fixed y and k=o(ln ln t). Indeed N_t<=t log2(3+1/65536)<1.585t and R(t)>=2t-N_t, hence R-A>=(R-lambda-r*N_t)/alpha. Fixed k also works on all sufficiently large scales by letting r be arbitrarily small. For growing k see DT 3-5. The ordinary target still requires hitting 1 for every positive integer. Shortcut grouping skips only even values >=4, zero steps work at 1, seven ordinary steps work at 3.
+
+#3031612
+DONE: DT 2. Uses #3029810-#3029888 (DS), #3028386-#3028404 (DR). Relevant fixed-budget form, NOT just the density version. For k>=1, 0<r<=1, D=3k+2, define
+ E(k,r)=2+ceil(log2((128D/r)^8))+
+ sum_{d=2}^D (2^15/r^2)^(3d) ceil(10^6 *4^d d^12 (8/r)^2 ln(48d/r)) [3+ceil(log2(192d ln(6d)/r^2))].
+At most E(k,r) indices floor(log2 N) in TOTAL over all positive starts, selections and shortcut lengths violate the fixed-budget estimate with error rN. This is the count in DS 5 before substituting the scale-dependent error. It uses Evertse-Ferretti (2013) Cor 1.3, the DS ordered mesh and zero-subsum deletion. For fixed r, log2 E(k,r) <= (3k+2)(47+6log2(1/r))+O_r(log(k+2)). The 47 here is 45 from the three arrays plus 2 from 4^d. Neither the locations nor a practical onset are claimed. For t>=lambda we have t<=N_t<=3t, so at most 3E(k,r) indices floor(log2 t) are lost on the odd clock. When there is no descent below y>=65536 use 2E instead. Compare rStation papers 15 and 382 on periodic complexity and exceptional intervals respectively.
+
+#3031615
+DONE: DT 3. All-prefix ordinary-count tradeoff, with NO excluded indices. Let y>=65536 be odd, y_i>=y through m. Select any K>=1 disjoint rise intervals among those m transitions. F counts all remaining rises. For EACH integer k>=1:
+ log2(m/(lambda+F)) <= 11 + 2E(k,1/128) + 2K/k.
+Proof. Take powers t=2^j in [1024(lambda+F),m]. Except on <=2E indices, more than k selected intervals must intersect the integer window (t/4,t]. Otherwise use just their intersections in DT 1. At most t/4+F<=257t/1024 rises would be outside these clipped intervals. But DT 1 gives at least (0.415t-lambda-1.585t/128)/alpha >257t/1024. At most one interval can enter this window from the left. Hence >=k selected starts inside it. Each start lies in at most two such windows. Counting powers proves the inequality, also if the range is empty.
+
+Since log2 E(k,1/128)<=267k+O(log(k+2)), choose k=floor((1-eps)log2 K/267), eps>0 fixed small. Then E=o(K/log K). Let eps tend to zero:
+ limsup_{K->infty} (log2 K/K) log2(m/(lambda+F)) <= 534
+uniformly over admissible data. Thus if lambda=m^o(1) and K=o(log m log log m), every sufficiently long no-descent prefix leaves m^(1-o(1)) rises outside even the K longest runs. This permits a vanishing fraction, unlike the good-scale estimate. Example: fixed y and K=floor(log2 m) force at least m^0.99 unselected rises for sufficiently large m if no descent.
+
+#3031644
+DONE: DT 4. No exceptional windows in the following harmonic version. Fix integers 1<=a<=b and K selections as in DT 1, all inside [a,b]. Write A*,B*,R* for counts or sums on this window weighted by 1/i, and W=sum_{a..b} 1/i. For EVERY k>=1, 0<r<=1:
+ alpha*A* + B* - mu*R* <= 3rW + 4K/k + 12E(k,r) + 5 lambda/a + 5.
+No descent assumption. An object starts at the left endpoint of its interval or at its individual index. At each t in [a,b], keep the k most recently started objects (or all if fewer), clipping at t. Let s(t)=last discarded start or zero. Then k*s(t) <= sum of starts <= t (sum over objects started by t). Discarded intervals end by s(t) except possibly one crossing s(t), because individual B sites might lie inside a rise interval. Delete zero B terms first: every positive B site is a non-rise, so all objects are disjoint and discarded intervals do end by s(t). Lost score is <=alpha*s + N_s <=4s+lambda.
+
+Let D(t) count alpha*A+B-mu*R only on [a,t]. At t>=lambda with good shortcut scale DT 1 gives
+ D(t) <=3rt+4s(t)+2lambda+mu*a
+after accounting for rises before a. At t<lambda use D(t)<=4t+lambda<=5lambda. At bad t>=lambda use D(t)<=4t+lambda. There are at most 3E bad dyadic indices of t, with at most unit harmonic mass per index.
+
+#3031646
+DONE: DT 5. Abel summation gives the weighted score D(b)/b+sum_{a<=t<b} D(t)/(t(t+1)). Bound the endpoint trivially by 4+lambda/b. The 5 lambda term in the sum together with this costs <=5 lambda/a. The mu*a correction costs <=1. Each object starting at u contributes at most u*sum_{t>=u}1/(t(t+1))=1 to the bound on k times the integrated s(t). The bad terms 4t cost <=12E. This proves DT 4.
+
+For W tending to infinity with lambda/a=o(W), and K=o(W ln W), first fix any r>0 and take k=floor(c_r ln W) for c_r small enough that E(k,r)=o(W) by DT 2. Then send r to zero. This yields
+ alpha*A*+B*<=mu*R*+o(W)
+uniformly over moving windows (every selection fixed for the window). For y>=65536 and no descent through b, R(t)>=.415t at every prefix; Abel summation subtracting prehistory gives R*>=.415W-O(1). Thus outside even K selected runs, remaining harmonic mass of rises exceeds .2618W eventually, with NO excluded windows. This is a weighted result, not a uniform linear unweighted tail.
+
+For K large the DT 3 pointwise lower bound is weaker. The actual descent problem is still open; a pattern with many scattered rises may respect these bounds while its average division count is below alpha.
+
+#3031650
+DONE: DT 6. Lean 4.19.0 checks. The grammar uses paired true,false for a nonrise, single true for an unselected rise, and leftover false bits. suffixBound works with arbitrary nonnegative integer weights a<=b, hence rational ones after scaling; continuity gives the real bound. quarter uses the scaled integer bounds in the DT 3 contradiction. No full formalization.
+import Std
+namespace DT
+
+theorem dtTail (n q w a : Nat) (h : w ≤ n+q) (g : a ≤ w) : a ≤ n+q := by omega
+theorem dtIncidence (u k v : Nat) (h : k*u ≤ v) (g : 0 < k) : u ≤ v :=
+  Nat.le_trans (Nat.le_mul_of_pos_left u g) h
+
+-- Grammar for a gap. Each one with a zero immediately to its
+-- right can be paired with that zero in every suffix containing the one.
+inductive Gap : List Bool → Nat → Prop
+ | nil : Gap [] 0
+ | zero {w r} : Gap w r → Gap (false :: w) r
+ | paired {w r} : Gap w r → Gap (true :: false :: w) r
+ | rise {w r} : Gap w r → Gap (true :: w) (r+1)
+
+-- Signed score for any suffix. The empty suffix contributes zero.
+def score (a b : Nat) : List Bool → Int
+ | [] => 0
+ | true :: w => (a : Int) + score a b w
+ | false :: w => score a b w - (b : Int)
+
+theorem suffixBound {w : List Bool} {r : Nat} (g : Gap w r)
+    (a b : Nat) (h : a ≤ b) (i : Nat) :
+    score a b (w.drop i) ≤ (r : Int) * a := by
+  induction g generalizing i with
+  | nil => simp [score]
+  | zero _ ih =>
+    cases i with
+    | zero =>
+      have u := ih 0
+      simp only [List.drop_zero, score] at *
+      omega
+    | succ i => exact ih i
+  | paired _ ih =>
+    cases i with
+    | zero =>
+      have u := ih 0
+      simp only [List.drop_zero, score] at *
+      omega
+    | succ i =>
+      cases i with
+      | zero =>
+        have u := ih 0
+        simp only [List.drop_succ_cons, List.drop_zero, score] at *
+        omega
+      | succ i => exact ih i
+  | rise _ ih =>
+    simp only [Int.natCast_add, Int.cast_ofNat_Int, Int.add_mul, Int.one_mul]
+    cases i with
+    | zero =>
+      have u := ih 0
+      simp only [List.drop_zero, score] at *
+      omega
+    | succ i =>
+      have u := ih i
+      simp only [List.drop_succ_cons]
+      omega
+
+theorem quarter (m R F L : Nat) (hm : 0 < m)
+    (rises : 415*m ≤ 1000*R)
+    (small : 1024*L ≤ m)
+    (concentrated : 1024*F ≤ 257*m)
+    (gap : 128000*R ≤ 128*1585*F + 128000*L + 1585*m) : False := by
+  omega
+
+set_option exponentiation.threshold 400 in
+theorem constants : 415*10000 > 2618*1585 ∧ 3^200 < 2^317 := by decide
+#print axioms suffixBound
+#print axioms quarter
+end DT
+
+
+#3031652
+DONE: DT 7. Audited the combinatorial transfers on 960799 nonempty marked words of up to 7 odd transitions: each site is unselected or selected a=1, plain a=2, or a=3,4 plain or marking its last a-2 zeros. Checked gap suffix inequality at rational weights 585 and 1000. Also checked 98305 combinations of horizon 1..13, nonempty subset of starts and k=1..number of starts for the integrated s(t) charge with exact fractions. Every odd y from 3 to 65535 descends in <=220 ordinary steps (maximum attained at 35655), so asymptotic no-descent applications only require y>=65536. Exact (3*65536+1)^200<2^317*65536^200. Ordinary tests alone do not certify the analytic DS input.
+
+#3031657
+DEAD END: DT 8. The no-exception lower bound m^(1-o(1)) on rises outside selected intervals need not be a positive fraction. Even linear scattered-rise mass is compatible with a subcritical mean number of halvings. None of these inequalities forces a return below the initial state. No full solution.
+
+#3031716
+DONE: ERRATUM to #3031644 DT 4 and its use in #3031646 DT 5. When something has been discarded, take s(t) to be the EARLIEST RETAINED START, not the last discarded start. Otherwise take s(t)=0. A discarded interval can extend past its own start. After removing zero B entries all objects are disjoint, so they end before the earliest retained start. All k retained starts are at least s(t), hence k*s(t) <= sum_{u<=t} u over all object starts. This proves both inequalities used in DT 4 and leaves the harmonic bound unchanged. The unweighted DT 1-3 are independent of this step. The 98305 finite harmonic incidence checks have been rerun with the corrected definition.
+

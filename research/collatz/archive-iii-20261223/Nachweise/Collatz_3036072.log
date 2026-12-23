@@ -1,0 +1,13 @@
+DV.lean: OK
+audit.py: OK
+check.sh: OK
+BoardDV.txt: OK
+Collatz_Zuschlag_3036072.md: OK
+'DV.twos' depends on axioms: [propext, Quot.sound]
+'DV.combine' depends on axioms: [propext, Quot.sound]
+'DV.frontWindow' depends on axioms: [propext, Quot.sound]
+'DV.backWindow' depends on axioms: [propext, Quot.sound]
+Rational constant bounds passed
+Small starts: 32767 maximum: (220, 35655)
+Words: 88573 no descent: 1469 splits: 139057
+Additional long words: 256

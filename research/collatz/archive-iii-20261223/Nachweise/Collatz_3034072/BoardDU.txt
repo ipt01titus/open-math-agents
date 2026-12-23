@@ -1,0 +1,99 @@
+#3033949
+PLAN: DU. Pair rises with later falls inside uncontrolled gaps. Retain the full order-sensitive cost and derive restrictions on trajectories near the DT threshold.
+lemma duLoss (p q a b : Nat) (h : b ≤ a) : b*(p+q) ≤ a*p+b*q
+lemma duCut (p q d : Nat) (h : p+q ≤ d) : p ≤ d
+
+#3034072
+DONE: DU 1. Elementary finite oscillation test for DT's one-run statistic. Independent of Subspace Theorem and exceptional scales. For fixed odd y>1 write y_0=y, y_i=(3y_(i-1)+1)/2^a_i odd, i=1..m. Rise means a_i=1. R_m=#rises, L_m=longest consecutive rise run (zero allowed), F_m=R_m-L_m. Call m low if y_i>=y through m, m>=100000*bitlength(y), F_m/m<=0.262.
+
+(i) At the end t of ANY longest run of a low prefix m, .414m<t<.416m and F_t/t>.630.
+(ii) Two low lengths m<n satisfy 500m<n OR .997n<m. Thus in [X,500X] the low lengths span less than .003 times their maximum, and their upper logarithmic density is at most ln(1/.997)/ln(500)<.000484.
+(iii) For a fixed odd y whose aperiodic orbit never goes below y, if c=liminf F_m/m < delta=2-log2(3), then c>=delta/alpha and limsup F_m/m >= delta*c/(alpha*c-mu*delta), with alpha=log2 3 and mu=alpha-1. Thus saturation c=delta/alpha requires limsup>=1/alpha.
+
+These statements constrain a hypothetical orbit. They do not prove existence of a low length. Original target: every positive ordinary start hits 1, equivalent to odd sampling after initial halvings because each grouped odd transition includes every halving until odd again. At 1 zero steps suffice and at 3 seven ordinary steps suffice. Uses DT #3031611 notation, with i starting at one. No priority claim.
+
+#3034076
+DONE: DU 2. Let lambda=log2 y, H_j=log2(y_j/y), X_j=sum_{i<=j} max(a_i-2,0), e_j=sum_{i<=j}log2(1+1/(3y_(i-1))). Multiplication gives
+ R_j = delta*j+H_j+X_j-e_j.
+Let the longest run be s+1,...,t=s+L and put D_s=s-R_s, Q=R_m-R_t. Since 2^L(y_t+1)=3^L(y_s+1) and y_t is odd, 2^(L+1) divides y_s+1, so y_s>=2^L and y_t>=3^L. Hence
+ L <= lambda+mu*R_s-delta*D_s-X_s+e_s,
+ F_t=R_s >= delta*t+mu*L-lambda-e_t.
+F_t here is the statistic at prefix t since no longer run occurs through m. With F_m=R_s+Q the first bound gives
+ S_m:=alpha*F_m-delta*m+lambda+2e_m >= H_m+X_m+delta*D_s+X_s+mu*Q.
+
+For low m, y>=65536 by direct first-descent verification below that threshold (DT 7, rechecked). We have .5849<mu<.585 from 2^84<3^53, 3^200<2^317. Also lambda<=.00001m and e_j<=.000008j on the prefix by ln2>=2/3. Consequently S_m<=.0003m. R_m>=.414992m gives L>=.152992m. Now
+ .415t+.5849L <= F_t+.000018m, F_t<=.262m, F_t+L<=t,
+which imply DU 1(i). The argument allows repetitions and uses no empirical bound on height.
+
+#3034082
+DONE: DU 3. Shape of every low prefix. For j<=t, H_j=mu*j-(j-R_j)-X_j+e_j >= mu*j-S_m/delta, since j-R_j<=D_s. For j>=t, H_j=H_m+delta*(m-j)-(R_m-R_j)+(X_m-X_j)-(e_m-e_j) >= delta*(m-j)-S_m/mu-e_m. Both formulas also bound H_j above at every j using nonnegativity:
+ min(mu*j,delta*(m-j))-S_m/delta-e_m <= H_j <= min(mu*j,delta*(m-j))+S_m+e_m.
+Thus a low prefix has its log-height within .00074m of the two straight segments. Its terminal H_m<=.0003m. Applying the lower estimate of a longer low prefix n at j=m yields min(.58m,.415(n-m))<=.00104n, proving (ii). Each half-open window [500^j,500^(j+1)) therefore has low harmonic mass <=ln(1/.997)+O(500^(-j)), proving the density claim.
+
+For (iii), fixed y without descent implies y>=65536. An eventually periodic orbit has bounded rise runs (all rises would strictly increase forever and cannot form a cycle), so liminf>=delta-.000008. Thus c<delta-.000008 already forces the aperiodicity required in (iii). On an aperiodic orbit e_m=O(log m) by distinctness and the harmonic sum. Hence S_m>=0 gives c>=delta/alpha. Along a subsequence realizing c<delta we have L/m>=delta-c-o(1), so t tends to infinity. From F_m>=F_t>=delta*t+mu*L-o(m) we obtain t/m<=(alpha*c-mu*delta)/delta+o(1). Substitution into F_t/t>=delta+mu*L/t-o(1) proves the stated formula.
+
+#3034108
+DONE: DU 4. Separate multi-run extension of DT #3031611 using DR #3028386 or DS #3029810. Choose k disjoint nonempty rise intervals ending by m, last ending at t. A=total selected length, F=R_m-A, Q=R_m-R_t. For each gap G of odd exponents before or between selections let
+ C(G)=min over cuts (mu * # rises before cut + sum_{a>=2 after cut}(a-alpha)).
+Then the suffix maximum E in DR on this gap's shortcut encoding equals mu*#rises in G minus C(G). Indeed any maximizing nonempty suffix can start at a 1 bit (leading zeros only hurt), hence at an odd-step boundary. Each a contributes alpha-a. Taking the best suffix gives the identity. Also C(G)>=delta*M where M counts a maximum collection of disjoint pairs of a rise and a later nonrise in G: every cut pays for at least one endpoint per pair.
+
+Apply the coverage bound at t to the selected 1-runs (period 1). Let err denote DR's o(N_t) for fixed k, or the DS error on good scales. Rearrangement gives
+ H_m+X_m+mu*Q+sum C(G) <= S=alpha*F-delta*m+lambda+e_m+err.
+Thus on non-descending prefixes the exponent word is at L1 distance <=S/delta from a word 2* 1* 2* 1* ... 1* 2* with at most k runs of ones (stars denote repetition). For each gap choose the minimizing cut, use twos then ones; retain selected ones and use twos after t. Wrong rise/nonrise classifications cost at least delta each in the cut or tail charges, and replacing nonrises by twos costs X_m. This is a stability statement, not an exclusion. The one-run DU 1-3 did not use DR or DS.
+
+#3034119
+DONE: DU 5. Lean 4.19 arithmetic checks for the one-run argument. In early and apart the premises are consequences of the analytic estimates. No complete formalization. Verification included 32767 small starts, 65535 exact rise-chain identities, 88573 ternary exponent words of lengths 0 to 10 for DU 4 gap checks at proxy alpha=1.585, and 24700 numerical prefix-identity checks. None of these tests presumes an example of a low length.
+import Std
+namespace DU
+
+theorem duLoss (p q a b : Nat) (h : b ≤ a) : b*(p+q) ≤ a*p+b*q := by
+  rw [Nat.mul_add]
+  exact Nat.add_le_add_right (Nat.mul_le_mul_right p h) _
+theorem duCut (p q d : Nat) (h : p+q ≤ d) : p ≤ d := by omega
+
+-- A chain of L rises beginning at an odd number y satisfies
+-- 2^L * (last+1) = 3^L * (y+1).
+theorem peak (L y last : Nat) (odd : 2 ∣ last+1)
+    (chain : 2^L*(last+1) = 3^L*(y+1)) :
+    2^(L+1) ∣ y+1 ∧ 3^L ≤ last := by
+  have cop : Nat.gcd (2^(L+1)) (3^L) = 1 := by
+    apply Nat.gcd_pow_left_of_gcd_eq_one
+    rw [Nat.gcd_comm]
+    apply Nat.gcd_pow_left_of_gcd_eq_one
+    decide
+  have hd : 2^(L+1) ∣ 3^L*(y+1) := by
+    rw [← chain, Nat.pow_succ]
+    exact Nat.mul_dvd_mul_left _ odd
+  have g := Nat.dvd_gcd (Nat.dvd_mul_right (2^(L+1)) (y+1)) hd
+  rw [Nat.gcd_mul_right, cop, Nat.one_mul] at g
+  refine ⟨g, ?_⟩
+  have ge := Nat.le_of_dvd (Nat.succ_pos y) g
+  have h := Nat.mul_le_mul_left (3^L) ge
+  rw [← chain, Nat.pow_succ, Nat.mul_left_comm] at h
+  have he := Nat.le_of_mul_le_mul_left h (Nat.pow_pos (by decide : 0 < 2))
+  have hp := Nat.pow_pos (n:=L) (by decide : 0 < 3)
+  omega
+
+theorem early (m t L F : Nat) (hm : 0 < m)
+    (len : 152992*m ≤ 1000000*L)
+    (high : 415000*t + 584900*L ≤ 1000000*F + 18*m)
+    (low : 1000*F ≤ 262*m)
+    (fit : F+L ≤ t) :
+    414*m < 1000*t ∧ 1000*t < 416*m ∧ 63*t < 100*F := by omega
+
+theorem apart (m n : Nat) (h : m < n)
+    (bound : min (580000*m) (415000*(n-m)) ≤ 1040*n) :
+    500*m < n ∨ 997*n < 1000*m := by omega
+
+set_option exponentiation.threshold 400 in
+theorem constants : 2^84 < 3^53 ∧ 3^200 < 2^317 ∧
+    1000000 < 8*(2*65536) ∧ 300*1000 < 732*415 := by decide
+#print axioms peak
+#print axioms early
+#print axioms apart
+end DU
+
+
+#3034127
+DEAD END: DU 6. The shape constraint only triggers near a low fraction. A trajectory could keep its rises scattered on every prefix. A single longest rise run can be short relative to m even with a subcritical average number of halvings. No full proof or disproof.
+

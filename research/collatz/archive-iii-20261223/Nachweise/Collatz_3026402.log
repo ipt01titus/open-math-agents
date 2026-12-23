@@ -1,0 +1,28 @@
+Local.lean: OK
+check.sh: OK
+gapcalc.py: OK
+verify.py: OK
+deadline.py: OK
+BoardDP.txt: OK
+Collatz_Wechsel_3026402.md: OK
+'DP.groupArithmetic' depends on axioms: [propext, Quot.sound]
+'DP.large' depends on axioms: [propext, Quot.sound]
+'DP.determinant' depends on axioms: [propext]
+period lower 11571718688839 piece upper 11561308530187 gap 10410158652
+correction 5.466491153116106e-14 lower 5.99001063885601e-14
+Independent interval and grouped arithmetic passed
+72 11557764446783
+128 11557978345236
+256 11558467140126
+512 11559444854555
+1000 11561308530187
+1024 11561400281814
+4096 11573132494307
+1 95 247
+10 654 1692
+100 8876 22946
+1000 383612 991639
+100000 3179617940 8219312376
+6050001 11557764446783 29876821094936
+period lower 11571718688839 piece upper 11561308530187 gap 10410158652
+correction 5.466491153116106e-14 lower 5.99001063885601e-14

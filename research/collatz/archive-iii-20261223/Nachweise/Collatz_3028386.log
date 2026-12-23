@@ -1,0 +1,9 @@
+DR.lean: OK
+check.sh: OK
+audit.py: OK
+BoardDR.txt: OK
+Collatz_Anteile_3028386.md: OK
+'DR.separate' depends on axioms: [propext, Quot.sound]
+'DR.decimal' does not depend on any axioms
+Nonloop periodic words checked: 24462
+Mixed decompositions checked: 119410

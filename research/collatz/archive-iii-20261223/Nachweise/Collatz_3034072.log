@@ -1,0 +1,12 @@
+DU.lean: OK
+check.sh: OK
+audit.py: OK
+BoardDU.txt: OK
+Collatz_Spitzen_3034072.md: OK
+'DU.peak' depends on axioms: [propext, Quot.sound]
+'DU.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DU.apart' depends on axioms: [propext, Quot.sound]
+Ordinary descent tests: 32767, maximum (time,start): (220, 35655)
+Exact rise-chain identities: 65535
+Exact weighted gap and matching tests: 88573
+Numerical prefix checks before first drop: 24700

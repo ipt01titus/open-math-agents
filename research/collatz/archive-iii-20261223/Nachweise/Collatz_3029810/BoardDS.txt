@@ -1,0 +1,91 @@
+#3029713
+PLAN: DS. Grow the number of disjoint runs in DR via Evertse-Ferretti intervals rather than a fixed-dimension asymptotic. Count exceptional dyadic scales simultaneously for all trajectories.
+lemma dsMesh (d u v : Nat) (h : u+3*d ≤ v) (g : 6*d ≤ v) : u ≤ v
+lemma dsRun (x y l : Nat) (h : y+1 = 3^l*(x+1)) : 3^l ≤ y+1
+
+#3029810
+DONE: DS 1. Growing the selected cover in DR #3028386-#3028456. T is shortcut Collatz, x positive, N steps, j=floor(log2 N), j>=2. One common exceptional set of indices j has O(J^(1/3)) members up to J. For every other index, simultaneously for EVERY N in [2^j,2^(j+1)), EVERY x, and every integer 1<=k<=ln(j)/4096, take any <=k disjoint parity intervals [i,i+l) with periods p<=l and T^i(x) != T^(i+p)(x). Set C=sum l, P=sum of p for p>1 ONLY, D=3k+2, alpha=log2(3), mu=alpha-1, and E(G)=max_{suffix V of gap G}(alpha*ones(V)-length(V)) including empty. Then
+ C <= log2 x + D*alpha*P + sum_G E(G) + N exp(-sqrt(ln(j)/k)).
+Gaps are arbitrary. Thus for k=o(ln ln N), log x+kP=o(N) the asymptotic upper fraction is 1-1/alpha outside those scales. No locations of exceptions known. The estimate is asymptotic and constants large.
+
+Context: DR was fixed-k, no exceptional scales. We use Evertse-Ferretti (Annals 2013, Cor 1.3, p.517) on a bounded-variation mesh for arbitrary gap coefficients. Compare rstation.ai/problems/collatz/papers/15 (ordered heights, periodic dictionaries), /382 (common exceptional scales for competing signed paths). No priority claim. Target as in the original: all positive integer starts reach 1, equivalent for T since skipped odd-step outputs are >=4. At 1 zero steps suffice, at 3 seven ordinary steps suffice.
+
+#3029860
+DONE: DS 2. First fix k>=1, 0<r<=1 for the error rN in DS 1. Suppose a violation with N>=(128D/r)^8. Then log2 x<N. Use DR 2-3 (#3028387,#3028392), with explicit cutoff. A block length l with u ones contributes intercept b to 2^l z=3^u y+b, 0<=b<=3^l-2^l. Gap charge log2 max(1,b)<=l+E+log2(N+1) by summing contributions of the ones. Keep short selected blocks l<N^(3/4) unsplit. Keep blocks l<2p with p>1 unsplit too. Zero intercepts omitted. Split every remaining selected nonzero block as
+ b=(2^l B' -3^u B)/F,
+where F=|2^p-3^w|, w weight of a period, B,B' signed intercepts of initial and rotated period. As in DR all three sizes <=3^p, and equal 1 if p=1. The fixed point B/F maps to B'/F. Since y!=B/F, |Fy-B|>=2^l, |Fz-B'|>=3^u. For the negative boundary at time i, F*x_i>=2^h-3^p with h=l at entry or h=p*floor(l/p) at exit (exit negative requires 3^w>2^p). Thus h>=max(2p,2l/3), and 3^p/2^h<=2^(-l/8).
+
+Relative to X=3^U*x (U total ones), negative terms are each <=2^(1-l/8) times product_{t<i, x_t odd}(1+1/(3x_t)). Since x_i>=2^(l/8-1), any earlier repeat implies a cycle of length q>=l/16 by x_i<=3^q. Each state occurs <=1+16N/l times. The log2 product is <= (1+16N/l)(1+ln N)/(3 ln 2) <= l/32 at our cutoff. Thus all negatives together are smaller than X. Clear all F by their product M and delete zero subsums until none remain; MX survives.
+
+#3029865
+DONE: DS 3. Order surviving signed coordinates t_i=c_i 2^a_i 3^b_i chronologically including MX first. a_i is time, b_i is remaining odd count after the block (at a split boundary, remaining count at that boundary). Hence increasing and decreasing respectively, weakly, with a_i+b_i<=N. We have d<=D terms summing to M*2^N*x_N. Write L=sum log2 |c_i|. Each term costs at most alpha*(sum of split p>1) from M or M/F times a boundary numerator. The root also costs log2 x. Short pieces add <=alpha*k*N^(3/4); other unsplit selected pieces add <=2 alpha times their period sum. Gap costs as in DS 2. Consequently
+ L <= log2 x + D alpha P + N-C + sum E + alpha k N^(3/4)+(k+1)log2(N+1) <= N-rN/2.
+So max |t_i|<=2^(3N).
+
+Use coordinate forms at infinity and 3. At 2 replace the first by the sum. Product Q of these local absolute values is <=2^(L-N) since M is odd and all outside powers are 2,3 (first coordinate has a_1=0). Divide by gcd. Q can only decrease since the product of the three norms of the gcd is its part prime to 6. For primitive coordinates z and H=max|z_i|, new product >=1/(dH) since ordinary coordinate product over all places in S is >=1 and |sum z|_2>=1/(dH). Hence
+ rN/4 <= log2 H <=3N, d>=2.
+The 3d exponents log_H(|form(z)|_v/||z||_v) are nonpositive and sum to <= -d-r/6.
+
+#3029883
+DONE: DS 4. Mesh without a d log d loss for arbitrary gap coefficients. Write gcd=2^u 3^v g, gcd(g,6)=1. Then z_i=c'_i 2^max(a_i-u,0) 3^max(b_i-v,0), with |c'_i|<=|c_i| integers in absolute value, by divisibility. Divide the clamped exponents by log2 H, also multiplying ternary ones by alpha. These two arrays are monotone in [0,1]. Each of the three DS 3 exponent arrays in chronological order has variation <=32/r, counting the first difference from 0. Indeed at infinity it is -1 plus both arrays plus log_H|c'_i|. At finite places negate the corresponding array and subtract that prime's log contribution to |c'_i|. Each coefficient correction costs <=2 sum log_H|c'_i|<=8/r in variation. At 2 replacing the first entry by the sum exponent in [-2,0] costs <=4 extra.
+
+Round each exponent up to a multiple of 1/B, B=ceil(96d/r). Sum remains <=-d-r/8. Scale toward zero to equality (one system per rounded tuple). In integer mesh units each rounded array has variation <=32 B/r+d<=4096 d/r^2. The d signed increments admit at most 2^d binom(floor(4096d/r^2)+d,d) <= (2^15/r^2)^d choices. Total systems <=(2^15/r^2)^(3d), irrespective of N, x, cuts and coefficients.
+
+#3029888
+DONE: DS 5. Evertse-Ferretti 2013 Cor 1.3, equations (1.2),(1.6),(1.7), epsilon=r/8, S=infinity,2,3 over Q. DS 3 forms are independent at each place, primitive height H. Exceptional subspace excluded by no nonempty zero subsum. Initial H<d^(8d/r) excluded by cutoff. For each DS 4 system the rest lie in at most
+ ceil(10^6 * 4^d d^12 (8/r)^2 ln(48d/r))
+intervals [H_i,H_i^omega), omega=16d ln(6d)/r. By DS 3, log2 H_i /3 <= N <= 4 omega log2 H_i /r. Each interval meets at most 3+ceil(log2(12 omega/r)) dyadic indices. Count also the O(log(D/r)) small indices below cutoff. Thus the log of an upper bound on the number of bad indices for fixed k,r is at most
+ 47D+6D ln(1/r)+O(ln(D/r)+1).
+No locations are required.
+
+For 2<=j<=J and each k<=ln J/4096 use the smaller error r=exp(-sqrt(ln J/k)) to count all violations at that k. Since D=3k+2 the previous display is at most (141/4096+18/64)ln J+O(sqrt(ln J)+ln ln J). The coefficient is strictly below 1/3; summing over k proves DS 1. Exceptional set means the actual indices of any violations, thus independent of J.
+
+#3029892
+DONE: DS 6. Consequence for descent. Start at fixed positive odd y, write a_i=v2(3y_i+1) along m odd transitions. Let A be the sum of lengths of selected disjoint runs a_i=1, B the sum of selected a_i-1 on distinct sites. Use at most k selections total. With j=floor(log2 m), exclude also indices with j+1 or j+2 bad in DS 1. Then for log2 y<=m and k<=ln j/4096,
+ alpha*A+B <= mu*m + log2 y + 3m exp(-sqrt(ln j/k)).
+Indeed N=sum a_i<=2m+log2 y, and the shortcut word concatenates 1 followed by a_i-1 zeros. Select those constant runs, ignoring empty ones. P=0; a one-step T-loop is impossible. The gaps contain m-A ones. Apply DS 1 at scale floor(log2 N).
+
+Thus even with k=o(ln ln m) growing, limsup A/m<=1-1/alpha outside one O(J^(1/3)) set of dyadic indices. More specifically if y>=65536 and no descent below y through m, multiplication gives sum(a_i-1)<=m*(log2(3+1/65536)-1). At least [1/alpha-(log2(3+1/65536)-1)-o(1)]m > 0.0459m transitions with a_i=1 remain OUTSIDE the k longest such runs for sufficiently large good scales and fixed y. Smaller odd y>1 descend by finite direct check. This rules out concentration of all rises in even a slowly growing collection on most logarithmic scales, not a proof of descent.
+
+#3029911
+DONE: DS 7. Numerical and formal checks. Exact 3^63092<2^100000 and (3*65536+1)^200<2^317*65536^200 certify the constant in DS 6. Direct ordinary iterations until first drop on odd starts 3..65535: all 32767 descend, max first drop time 220 at 35655 (one maximizer). Lean 4.19 arithmetic fragments below. These check parts of the estimates only; no formalization of the height theorem.
+import Std
+namespace DS
+theorem dsMesh (d u v : Nat) (h : u+3*d ≤ v) (_g : 6*d ≤ v) : u ≤ v := by omega
+theorem dsRun (x y l : Nat) (h : y+1 = 3^l*(x+1)) : 3^l ≤ y+1 := by
+  rw [h, Nat.mul_add, Nat.mul_one]
+  omega
+
+-- Extract a bit height bound from the product deficit.
+theorem height (n b h : Nat) (h1 : n ≤ 2*(b+h)) (h2 : 4*b ≤ n) :
+    n ≤ 4*h := by omega
+
+-- If product deficit in bits is q/2, height H in bits at most 3N,
+-- then the desired q/(8N) plus rounding q/(32N) fits.
+theorem slack (q H N : Nat) (hh : H ≤ 3*N) :
+    5*(q*H) ≤ 16*(q*N) := by
+  have t := Nat.mul_le_mul_left q hh
+  rw [Nat.mul_left_comm q 3 N] at t
+  omega
+
+-- Absolute change of two rounded values, scaled by the denominator.
+theorem roundOne (a b m x y t : Nat)
+    (ha : m*x ≤ a) (_ha' : a < m*x+m)
+    (hb : m*y ≤ b) (hb' : b < m*y+m)
+    (hc : a ≤ b+t) : m*(x-y) ≤ t+m := by
+  rw [Nat.mul_sub]
+  omega
+
+theorem totalVariation (d r V : Nat) (hr : d ≤ r)
+    (hv : V ≤ 32*(97*r)+d) : V ≤ 4096*r := by omega
+
+theorem signedCount : 2*3*4097 < 2^15 := by decide
+theorem exponent : 47*3+18*64 < 4096/3 := by decide
+#print axioms slack
+#print axioms roundOne
+end DS
+
+
+#3029917
+DEAD END: DS 8. Even a linear mass of isolated rises beyond k=o(log log m) longest runs is compatible with a subcritical average number of divisions. The height-interval bound does not locate exceptional scales and its dimension dependence prevents passing to linearly many pieces. No full proof or disproof.
+

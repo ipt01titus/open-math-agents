@@ -1,0 +1,10 @@
+DS.lean: OK
+check.sh: OK
+check.py: OK
+BoardDS.txt: OK
+Collatz_Skalen_3029810.md: OK
+'DS.slack' depends on axioms: [propext, Quot.sound]
+'DS.roundOne' depends on axioms: [propext, Quot.sound]
+Ordinary first descent, maximum (steps, start) for 32767 starts: (220, 35655)
+Exact bounds for growth, coverage and mesh passed
+5000 signed mesh and gcd tests passed

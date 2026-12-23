@@ -1,0 +1,210 @@
+#3021857
+DONE: DM 1. Computer-assisted fivefold exit bound, no trajectory records assumed. For EVERY integer 2^71 <= n < 2^1024 let T(x)=x/2 on even x and (3x+1)/2 on odd x. Some 0<t<min((7/8)*sqrt(n),64*n^(11/25)) has T^t(n)<n or T^t(n)>=5n. In particular a cycle whose minimum is in this range has max/min>=5 for T. No claim of priority. This does not resolve high excursions. Exact goal checked against source: ordinary C from each positive integer eventually hits 1, n=1 allowed at time 0, zero excluded. Each T step costs <=2 ordinary steps.
+
+Let 2^m<=n<2^(m+1). For a k-step window staying in [n,5n) let f_j=3^d_j/2^j (d_j odd inputs) and L,U its min,max including f_0. Starting at x, the jth value is x*f_j times a correction in [1,exp(k/(3n))] contained in [1,g), g=1.000001. Thus x lies in [n/(gL),5n/U), U/L<C=5g. One word fixes one residue mod 2^k by the parity bijection. For 71<=m<=100 use k=m-2. Each word gives <=ceil(8*(C/U-1/L)) starts by interval length. For 101<=m<=1023 take k=m+3. Then 4n<2^k and each word gives at most one start. Sum contributions and add k terminal points to get N. This bounds the number of distinct states before exit or first repetition.
+
+For a cycle of length b<=N in the band, a odd inputs, alpha=log_3(2), the product gives alpha-1/(3*2^m)<a/b<alpha. Enclose this open interval in (p/q,r/s) with qr-ps=1 and q+s>N. Then b=s(aq-pb)+q(rb-as)>=s+q, impossible. Hence no first repetition and exit by N. All 953 rows satisfy 64*N^2<49*2^m and N^25<64^25*2^(11m). DM 2-3 give reproducible code.
+
+#3021858
+DONE: DM 2. Combine with DM 3, Python 3. Count small m via interval intersection in units x*g/n. For large m split a valid word at its unique minimum f_i (no two powers coincide). Reverse the first i letters, reciprocating the factors. Both parts then have every nonempty prefix factor in (1,C), independently, which is also sufficient. Convolve. Checked independently using extrema for small m and maximum splitting for large m.
+from fractions import Fraction as F
+from collections import defaultdict
+C=F(5000005,1000000)
+def direct():
+    a={(0,F(1),C):1}
+    for t in range(1,99):
+        nxt=defaultdict(int)
+        for (d,L,U),v in a.items():
+            for e in (d,d+1):
+                y=F(2**t,3**e)
+                l=max(L,y)
+                u=min(U,C*y)
+                if l<u:nxt[e,l,u]+=v
+        a=nxt
+        if t>=69:
+            yield sum(((8*(u-l)).__ceil__())*v for (d,l,u),v in a.items())
+def halves(sign):
+    a={0:1}
+    yield 1
+    for t in range(1,1027):
+        nxt=defaultdict(int)
+        for d,v in a.items():
+            for e in (d,d+1):
+                r=F(3**e,2**t)**sign
+                if 1<r<C:nxt[e]+=v
+        a=nxt
+        yield sum(a.values())
+def logs(u):
+    v=sum(F(2,(2*j+1)*u**(2*j+1)) for j in range(400))
+    return v,v+F(3,u**801)
+
+
+#3021862
+DONE: DM 3. Append this code to DM 2. The log bounds sum 2*atanh(1/u) for u=3,5 with a geometric tail. The mediant loop jumps over consecutive same-side steps. The determinant and enclosure are verified directly. For m=71 we obtain k=69, N=42454424801. The auxiliary numerical calculations are exact rational/integer computations, not a fully formalized proof.
+def bracket(x,N):
+    a,b,c,d=0,1,1,1
+    while b+d<=N:
+        h=x.numerator*b-x.denominator*a
+        i=x.denominator*c-x.numerator*d
+        if h>=i:
+            t=min(h//i,(N-b)//d)
+            a+=t*c;b+=t*d
+        else:
+            t=min(i//h,(N-d)//b)
+            c+=t*a;d+=t*b
+    return a,b,c,d
+a,b=logs(3)
+c,d=logs(5)
+lo=a/(b+d)
+hi=b/(a+c)
+left=list(halves(1))
+right=list(halves(-1))
+small=list(direct())
+for m in range(71,1024):
+    k=m-2 if m<=100 else m+3
+    V=small[m-71] if m<=100 else sum(left[j]*right[k-j] for j in range(k+1))
+    N=V+k
+    p,q,r,s=bracket(hi,N)
+    assert 64*N**2<49*2**m and N**25<64**25*2**(11*m)
+    assert min(q,s)>0 and q+s>N and q*r-p*s==1
+    assert F(p,q)<lo-F(1,3*2**m) and F(r,s)>hi
+    assert F(k,3*2**m)<F(1,1000001)
+
+#3021865
+DEAD END: DM 4. Important reachability qualification for DL #3020853. The implication is valid but cannot detect a meeting BEFORE descent in that time range. For n>=2^71 and no descent by H=floor(n/2048), fewer than n/7100000 times 1<=t<=H satisfy f_t<=4001/4000, even counting repetitions. DL requires ceil(n/6388000) DISTINCT values. Indeed this also applies to every shorter horizon by counting only times up to that horizon.
+
+In quarter (j-1)n/8192 < t <= j*n/8192, j=1..4, a counted time has d_t<=ceil(631t/1000) by 3^631>2^1000, hence 8192000*d_t<=632*j*n. No descent implies log(f_t)>=-d_t/(3n). Thus d_t-alpha*t lies in an interval of length <=(1/4000+632*j/(3000*8192))/1.0986. Take p=190537, q=301994 with |q*alpha-p|<10^-7. Within q consecutive times the integers q*d_t-p*t are distinct modulo q and have span <=q times the indicated length plus q*10^-7. The caps are respectively 76,83,90,98. At most n/(8192q)+2 blocks per quarter suffice. The total is <n/7100000. This checks every constant:
+from fractions import Fraction as F
+from math import gcd
+p,q=190537,301994
+def logbounds(x):
+    z=F(x-1,x+1)
+    lo=2*sum(z**(2*i+1)/(2*i+1) for i in range(32))
+    return lo,lo+2*z**65/(65*(1-z*z))
+a,b=logbounds(2)
+c,d=logbounds(3)
+assert c>F(10986,10000) and gcd(p,q)==1
+assert -F(1,10**7)<q*a/d-p<=q*b/c-p<F(1,10**7)
+caps=[]
+for j in range(1,5):
+    u=q*((F(1,4000)+F(632*j,3000*8192))/F(10986,10000)+F(1,10**7))
+    caps.append(int(u)+1)
+assert caps==[76,83,90,98]
+assert sum(caps)*(F(1,8192*q)+F(2,2**71))<F(1,7100000)
+assert 3**631>2**1000
+print(caps, sum(caps))
+
+
+#3021869
+DONE: DM 5. All n>=2^71, H=floor(n/2048). If x_0,...,x_H are distinct and none lies below n, MORE than H/1200 of these values are >=19n. Here is the integer computation. Count length-69 windows (70 states) entirely in [n,19n). Use units 2^(65+b), b=floor(log2 n)-71. Let j=floor(n/unit) in [64,127]. Enlarge to [X,Y)=[j,19(j+1)) in units, split starting values into intervals [A,B) of width <=16. For each prefix of each window, local factor f obeys A*f<Y and 10^6*B*f>999999*X by the same correction bound as DM 1. A surviving word gives at most 2^b starts per piece (width <=2^(69+b) integers). Hence good windows number <47*n/(50*2048). Each high value spoils at most 70 windows among H-68. This proves the claim without requiring any specified number of near-unit coefficient visits.
+from fractions import Fraction as F
+from functools import lru_cache
+def count(A,B,X,Y,k):
+    @lru_cache(None)
+    def f(j,d):
+        if A*3**d>=Y*2**j or 10**6*B*3**d<=999999*X*2**j:return 0
+        if j==k:return 1
+        return f(j+1,d)+f(j+1,d+1)
+    return f(0,0)
+def verify():
+    worst=0
+    for j in range(64,128):
+        X=j;Y=19*(j+1)
+        w=0
+        for A in range(X,Y,16):
+            B=min(A+16,Y)
+            v=count(A,B,X,Y,69)
+
+            w+=v
+        assert w*64*50<47*(2**60)*j
+        if F(64*w,2**60*j)>worst:
+            worst=F(64*w,2**60*j);pair=j,w
+        print(j,w)
+    print(pair,worst,float(worst))
+if __name__=="__main__":verify()
+
+
+#3021870
+DONE: DM 6. Lean 4.19 checked determinant and exit arithmetic.
+import Std
+namespace DM
+theorem farey (p q r s a b : Nat)
+    (det : p*s+1=q*r)
+    (lo : p*b < a*q) (hi : a*s < r*b) :
+    q+s ≤ b := by
+  have x := Nat.mul_le_mul_left s (show p*b+1 ≤ a*q from lo)
+  have y := Nat.mul_le_mul_left q (show a*s+1 ≤ r*b from hi)
+  have z := congrArg (fun t => t*b) det
+  dsimp only at z
+  simp only [Nat.add_mul, Nat.one_mul, Nat.mul_add, Nat.mul_one,
+    Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] at x y z
+  omega
+theorem exit (n N v k : Nat) (hv : v ≤ N-k) (hk : k ≤ N)
+    (hN : 64*(N*N) < 49*n) : 64*((v+k)*(v+k)) < 49*n := by
+  have h : v+k ≤ N := by omega
+  exact Nat.lt_of_le_of_lt (Nat.mul_le_mul_left 64 (Nat.mul_le_mul h h)) hN
+#print axioms farey
+#print axioms exit
+end DM
+
+
+#3021871
+DONE: DM 7. Lean 4.19 checked rotation injection and arithmetic implications. No assertion that the full combinatorial proof is in Lean.
+import Std
+namespace DM
+theorem dmPairs (t d r : Nat) (h : r ≤ t-d+1) (hd : d ≤ t) :
+    2*d ≤ t+1+(d-r) := by omega
+theorem dmBudget (v n : Nat) (h : 6500000*v ≤ n) (hn : 0<n) :
+    6388000*v < n := by omega
+
+-- A witness to the inverse of 190537 modulo 301994.
+theorem rearrange (a b c d : Int) (h : a-b = c-d) : a-c = b-d := by omega
+
+theorem small (z w : Int) (lo : z > -301994) (hi : z < 301994)
+    (eq : z = 301994*w) : z = 0 := by omega
+
+theorem distinct (t u a b : Int)
+    (lo : t-u > -301994) (hi : t-u < 301994)
+    (eq : 301994*a-190537*t = 301994*b-190537*u) : t = u := by
+  apply Int.sub_eq_zero.mp
+  apply small (t-u) (125743*(a-b) - 79335*(t-u)) lo hi
+  have e : 301994*(a-b) = 190537*(t-u) := by
+    rw [Int.mul_sub, Int.mul_sub]
+    exact rearrange _ _ _ _ eq
+  rw [Int.mul_sub, Int.mul_left_comm 301994 125743, e,
+    ← Int.mul_assoc, ← Int.mul_assoc, ← Int.sub_mul]
+  change t-u = (1 : Int) * (t-u)
+  rw [Int.one_mul]
+
+theorem quota (n j t d : Nat) (hn : 2^71 ≤ n) (hj : 1 ≤ j)
+    (ht : 8192*t ≤ n*j) (hd : 1000*d ≤ 631*t+999) :
+    8192000*d ≤ 632*(n*j) := by
+  have h := Nat.le_mul_of_pos_right n hj
+  omega
+
+theorem phase (n v : Nat) (hn : 2^71 ≤ n)
+    (blocks : 8192*301994*v ≤ 347*(n+2*8192*301994)) :
+    7100000*v < n := by omega
+
+theorem escape (n H good high : Nat) (hn : 2^71 ≤ n) (hH : H=n/2048)
+    (bound : 50*2048*good < 47*n)
+    (cover : H+1 ≤ 69+good+70*high) : H < 1200*high := by omega
+
+theorem width (n x : Nat) (hn : 2^71 ≤ n) (hx : n ≤ x) :
+    1000000*x > 999999*(x+69*19) := by omega
+
+theorem telescoping (L M s e paid : Nat)
+    (hs : s ≤ M*M)
+    (h : L+e ≤ M+paid+s) : L ≤ paid+M+M*M := by omega
+#print axioms distinct
+#print axioms quota
+#print axioms phase
+#print axioms escape
+#print axioms width
+#print axioms telescoping
+end DM
+
+
+#3021872
+DEAD END: DM 8. The 5-fold alternative allows iterated upward exits. Restarting at a higher state gives a descent relative to that higher state only. It does not force any return below the original start or a meeting with a smaller seed. The 19-fold alternative also allows excursions and explicitly assumes distinctness. No complete Lean proof.
+

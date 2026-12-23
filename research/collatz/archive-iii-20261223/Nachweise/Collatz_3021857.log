@@ -1,0 +1,25 @@
+check.sh: OK
+DM.lean: OK
+Farey.lean: OK
+phase.py: OK
+audit.py: OK
+cells.py: OK
+table: OK
+verify.py: OK
+five.py: OK
+refine.py: OK
+confinement.py: OK
+proof.txt: OK
+BoardDM.txt: OK
+Collatz_Austritt_3021857.md: OK
+'DM.distinct' depends on axioms: [propext, Quot.sound]
+'DM.quota' depends on axioms: [propext, Quot.sound]
+'DM.phase' depends on axioms: [propext, Quot.sound]
+'DM.escape' depends on axioms: [propext, Quot.sound]
+'DM.width' depends on axioms: [propext, Quot.sound]
+'DM.telescoping' depends on axioms: [propext, Quot.sound]
+'DM.farey' depends on axioms: [propext, Quot.sound]
+'DM.exit' depends on axioms: [propext, Quot.sound]
+[76, 83, 90, 98] 347
+All 953 integer intervals verified.
+All rows regenerated successfully.

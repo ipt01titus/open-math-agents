@@ -1,0 +1,42 @@
+Density.lean: OK
+Bound.lean: OK
+check.sh: OK
+demo.py: OK
+exact.py: OK
+density.py: OK
+uniform.py: OK
+check.py: OK
+strong.txt: OK
+small.txt: OK
+BoardDN.txt: OK
+Collatz_Austritt_3023453.md: OK
+'DN.rhinBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DN.density' depends on axioms: [propext, Quot.sound]
+'DN.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge and discrepancy checks passed
+Small denominators, short paths and comparison counts verified
+span 209030 / 24727
+71 127 27 29
+128 255 37 38
+256 511 55 58
+512 1023 92 92
+1024 2047 165 165
+2048 4095 309 310
+4096 8191 595 596
+8192 16383 1168 1171
+16384 32767 2313 2316
+32768 65535 4601 4606
+65536 131071 9177 9180
+131072 262143 18327 18328
+All certificate rows reproduced.
+10 36
+16 63
+32 211
+64 1235
+71 1778
+100 9319
+128 45187
+256 41681155
+512 25598005084675
+1023 2911338936689136274244610
+1024 3060093480899530098476035

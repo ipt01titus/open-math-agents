@@ -1,0 +1,12 @@
+DT.lean: OK
+check.sh: OK
+audit.py: OK
+BoardDT.txt: OK
+Collatz_Restanstiege_3031611.md: OK
+Collatz_Skalen_3029810.md: OK
+'DT.suffixBound' depends on axioms: [propext, Quot.sound]
+'DT.quarter' depends on axioms: [propext, Quot.sound]
+'DT.cutBound' depends on axioms: [propext, Quot.sound]
+Ordinary first descent, maximum (time, start) (220, 35655)
+Marked words 960799
+Harmonic incidence tests 98305

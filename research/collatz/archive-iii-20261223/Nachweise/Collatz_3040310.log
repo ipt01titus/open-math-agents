@@ -1,0 +1,14 @@
+DX.lean: OK
+audit.py: OK
+check.sh: OK
+BoardDX.txt: OK
+Collatz_Erste_Eins_3040310.md: OK
+'DX.cover' depends on axioms: [propext, Quot.sound]
+'DX.avoid' depends on axioms: [propext, Quot.sound]
+'DX.cutoff' depends on axioms: [propext, Quot.sound]
+Rational bounds passed
+y, tau, ordinary, F, first integer certificate: 3 2 7 0 5
+y, tau, ordinary, F, first integer certificate: 7 5 16 0 10
+y, tau, ordinary, F, first integer certificate: 27 41 111 19 91
+y, tau, ordinary, F, first integer certificate: 65535 44 130 12 119
+Starts: 32767 prefixes before hit: 1162798

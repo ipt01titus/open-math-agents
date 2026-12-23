@@ -1,0 +1,84 @@
+#3028386
+DONE: DR 1. Periodic coverage budget with arbitrary intervening gaps. On the shortcut T(x)=x/2 if even, (3x+1)/2 if odd, write x_i=T^i(x), x>0 integer, N steps. Fix k. Select at most k disjoint parity intervals [i,i+l) with periods 1<=p<=l (need not divide l), possibly all different. Exclude exact loops x_i=x_(i+p) at these selected entrances. Other state repetitions are allowed. Let C=sum l, P=sum p, alpha=log2(3), mu=alpha-1. Let G range over complementary gaps, u(G) their odd counts and E(G)=max{alpha*u(V)-length(V): V suffix of G including empty}. For log2 x=O(N), uniformly as N tends to infinity:
+ C <= log2 x + (3k+2)*alpha*P + sum E(G) + o(N).
+In particular for log x=o(N) and P=o(N), C<=mu*sum u(G)+o(N), whence limsup C/N <= 1-1/alpha = 0.36907024... . This holds on any fixed aperiodic orbit, even with adaptively chosen pieces. For fixed k the total length of the k longest constant parity runs on such prefixes satisfies this too. Its bound is on the sum, not just on each run. No effective onset claimed.
+
+Related: rstation.ai/problems/collatz/papers/15 (periodic dictionary and root preservation), 173 (factor complexity), 276 (synchronized island costs), Evertse, On sums of S-units and linear recurrences, Compositio Math. 53 (1984), Theorem 2 p.228. Here an arbitrary gap costs its affine intercept only once, without an equal-weight partner or dictionary assumption. No priority claim. Target as in the original: every positive start reaches 1 by the ordinary map, equivalently by T since skipped odd-step outputs are even and >=4. At 1 zero steps suffice, at 3 seven ordinary or five shortcut steps.
+
+#3028387
+DONE: DR 2. For a binary word V of length l and weight u use the identity 2^l x_out = 3^u x_in + b(V). Appending bit e replaces b by 3^e b + e 2^l, hence 0<=b<=3^l-2^l. Any gap contributes one term b(G); since each odd position j contributes 2^j times 3 to the number of later odd bits, log2 max(1,b(G)) <= length(G)+E(G)+log2(N+1).
+
+It suffices by subsequence extraction to treat selected lengths each either o(N) or >=cN for fixed c>0. Keep o(N) pieces as single intercepts at total bit cost o(N). For macroscopic l<2p also keep b as one term, at cost <=2 alpha p. All-zero pieces have zero intercept. For remaining pieces let w be the weight of the first period and D=|2^p-3^w|. The rational fixed point of the period map is B/D with B=sign(2^p-3^w)*b(period). Its image under the l-step piece is B'/D from the cyclically rotated period: the affine prefix intertwines the two period maps. Thus
+ b(piece)= (2^l B' - 3^u B)/D, |B|,|B'|,D <=3^p.
+The actual input y differs from B/D by the no-loop hypothesis. At the output z,
+ 2^l(Dz-B')=3^u(Dy-B).
+So |Dy-B|>=2^l and |Dz-B'|>=3^u by coprimality. When B>0 the negative term is at the entrance. When B<0 it is at the exit and 3^u>=2^(l-p+1) by full periods. More precisely, writing l=mp+r, 0<=r<p, we have 3^u>2^(mp) and mp>=2p. Thus at the negative boundary the absolute difference is >=2^h with h=l or h=mp>=max(2p,2l/3).
+
+#3028392
+DONE: DR 3. Normalize all contributions to the initial term X=3^U x in Z=2^N x_N, where U is the full odd count. DR 2 split a piece at its two boundaries. A negative boundary at time j contributes, in absolute value relative to X,
+ |B_j|/(D x_j) times product_{i<j, x_i odd}(1+1/(3x_i)).
+Here D x_j >= 2^h-3^p and h>=max(2p,2l/3). Hence x_j is exponentially large in N, and the first factor is exponentially small. The product is at most polynomial: if no earlier repetition, use the harmonic sum over distinct positive states. Otherwise x_j lies on a cycle of least shortcut period q with x_j<=3^q by the period identity (positive integer denominator). Therefore q is at least a constant times N and each earlier state appears only boundedly often, again enough for the harmonic sum.
+
+Consequently all negative terms together are smaller than X in magnitude. No vanishing subsum contains X. Clear all denominators with M the product of the split D's, then repeatedly remove nonempty zero subsums. The resulting integer terms include MX and sum to MZ. They have no nonempty zero subsum. This deals with possible signed cancellations without assuming that all trajectory values are large or distinct.
+
+#3028404
+DONE: DR 4. For integers t!=0 put f(t)=|t|/(2^v2(t) 3^v3(t)), and f(0)=1 by convention for absent terms. Apply Evertse 1984 Thm 2 (eq.14, p.228, numdam.org/item/CM_1984__53_2_225_0.pdf) to the DR 3 surviving terms t, over Q with S={infinity,2,3}, T={2}. Dimension bounded by 3k+2, and all absolute sizes <=2^O(N) for log x=O(N). Thus for every eps>0
+ product f(t) * 2^(-N-v2(x_N)) >= c(eps,k) 2^(-v2(x)) max|t|^(-eps).
+Indeed M is odd, MX survives, and max of the 2-adic norms is at least that of MX. Take logs then eps arbitrarily small. Let P_s be the sum of split periods. The root costs <=alpha P_s+log2 f(x), a split term costs <=alpha P_s (use M/D times its numerator), and an unsplit term costs <=alpha P_s+log2 f(b). Powers of 2 and 3 outside these coefficients are free. The unsplit selected pieces cost at most 2 alpha (P-P_s)+o(N) beyond their M charge. Hence
+ N+v2(x_N) <= log2 x-alpha*v3(x)+(3k+2)*alpha*P + sum_G log2 f(b(G)) + o(N).
+DR 2 gives DR 1 since sum length(G)=N-C and E(G)<=mu*u(G). The subsequence argument is uniform: a sequence violating by a fixed positive fraction admits a further subsequence with convergent normalized lengths and fixed split choices, contradicting this estimate. Evertse's constant is ineffective.
+
+#3028408
+DONE: DR 5. Example of the aggregate restriction: on an aperiodic orbit from a fixed start, one cannot have infinitely many N divisible by 100 with short-period pieces [44N/100,69N/100) and [84N/100,N), each with period o(N). Their lengths .25N and .16N separately satisfy the elementary entrance-size bounds l <= mu*i+o(N) from periodic divisibility, but jointly .41 > mu*.59. The leftover .59 may be arbitrary. This is a hypothetical layout, not a claim that the individual words are realized.
+
+Arithmetic fragments checked with Lean 4.19.0. In separate take s,t as absolute differences at periodic boundaries. The analytic estimate and full target are not formalized.
+import Std
+namespace DR
+theorem drBudget (c u g n : Nat) (h : 1000*c ≤ 585*u) (hu : u ≤ g)
+    (ht : n = c+g) : 1585*c ≤ 585*n := by omega
+theorem drStart (x m : Nat) (h : 0 < x) (hb : m ∣ x) : m ≤ x := Nat.le_of_dvd h hb
+
+theorem strip (a b t : Nat) (h : Nat.gcd a b = 1) (hd : a ∣ b*t) : a ∣ t := by
+  have g := Nat.dvd_gcd (Nat.dvd_mul_right a t) hd
+  rw [Nat.gcd_mul_right, h, Nat.one_mul] at g
+  exact g
+
+theorem separate (L u s t : Nat) (hs : 0 < s) (ht : 0 < t)
+    (h : 3^u*s = 2^L*t) : 2^L ≤ s ∧ 3^u ≤ t := by
+  have cop : Nat.gcd (2^L) (3^u) = 1 := by
+    apply Nat.gcd_pow_left_of_gcd_eq_one
+    rw [Nat.gcd_comm]
+    apply Nat.gcd_pow_left_of_gcd_eq_one
+    decide
+  constructor
+  · exact drStart s _ hs (strip _ _ _ cop (by rw [h]; exact Nat.dvd_mul_right _ _))
+  · exact drStart t _ ht (strip _ _ _ (by rw [Nat.gcd_comm]; exact cop)
+      (by rw [← h]; exact Nat.dvd_mul_right _ _))
+
+theorem ceilingStep (b p q : Nat) (hb : b + p ≤ q) (hp : 0 < p) :
+    3*b + p + 2*p ≤ 3*q ∧ b+2*p ≤ 3*q := by omega
+
+theorem boundary (x v h m : Nat) (hb : h ≤ v+x) (hc : 2*v ≤ h)
+    (hm : m ≤ v) : h ≤ 2*x ∧ m ≤ x := by omega
+
+theorem gapPrice (a e p c k : Nat) (h : c+a ≤ a+e+(3*k+2)*p) :
+    c ≤ e+(3*k+2)*p := by omega
+
+set_option exponentiation.threshold 1100 in
+set_option maxRecDepth 8192 in
+theorem decimal : 3^200 < 2^317 ∧ 3^630 < 2^1000 ∧ 3^631 > 2^1000 := by decide
+#print axioms separate
+#print axioms decimal
+end DR
+
+
+#3028456
+DONE: DR 6. Odd-clock tradeoff valid for EVERY fixed positive odd start, including repeated states. Let a_i=v2(3y_i+1) for successive odd y_i, i=0,...,m-1. From the first m exponents select any fixed number of disjoint runs of a_i=1, with total length A. Independently let B be the sum of any fixed number of the largest a_i-1 (distinct indices). Then
+  alpha*A + B <= (alpha-1)*m + o(m).
+Indeed the shortcut word through these transitions is the concatenation of 1 followed by a_i-1 zeros, and N=sum a_i <=2m+log2 y_0 because 3y+1<=4y. Select the corresponding A ones in runs and B zeros in runs of period 1. No positive shortcut state is fixed by one step. DR 1 gives A+B<=mu*(m-A)+o(m). In particular even ignoring B the selected runs of minimal halving count cover asymptotically at most 36.9071 percent of the odd transitions. If a single excess accounts for mu*m-o(m), every run of minimal halving count has length o(m).
+
+Finite checks of the affine identities: 24462 nonloop periodic examples (periods 1 through 9, lengths 2p to 5p-1, one positive source per word/period/length before loop exclusion), and 119410 decompositions with two pieces and arbitrary gaps. These do not test Evertse's asymptotic threshold.
+
+#3028461
+DEAD END: DR 7. The bound alpha*A+B <= (alpha-1)*m+o(m) controls fixed numbers of long minimal-halving runs and large excesses. A growing number of shorter runs can evade it with total divisions below the descent threshold. Evertse constants are not uniform in the number of pieces. No full proof or disproof.
+

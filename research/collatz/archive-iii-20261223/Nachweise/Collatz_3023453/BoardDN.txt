@@ -1,0 +1,189 @@
+#3023453
+DONE: DN 1. Uniform exit without an upper cutoff. Every integer n>1 leaves [n,3.239 n) within an explicit number of shortcut steps. T(x)=x/2 on even x and (3x+1)/2 on odd x. For 2..1023 at most 12 steps by inspection. For n>=1024 set m=floor(log2 n), k=m+3. Exit by V+k, V in DN 2. At m=71 this is 1778 steps. For m>=71 one may replace V by (k+1)*2^(9+floor(1726*k/24727)), so the deadline is O(log(n)*n^0.069803). Ratio is smaller than DM's 5 in its finite range. No trajectory records assumed. External input for very large m: Rhin as quoted by Waldschmidt, Linear Independence of Logarithms of Algebraic Numbers, p.106 of PDF https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/LIL.pdf . Related use of rotation estimates plus Rhin: rstation.ai/problems/collatz/papers/205. No priority claim or full Lean proof.
+
+Stronger frequency statement for any n>=1024. Let J=k+1. If J<=524288 put W=V. Else W=J*2^(9+floor(1726*k/24727)+ceil(22*J/524288)). In ANY H consecutive T states all >=n, H>=4W+k, more than (H-k)/2097152 states are >=3.239 n, counting repetitions. Exact goal checked: ordinary C from every positive integer must hit 1, time 0 allowed at 1, 0 excluded. Each T step costs <=2 C steps. Upper exits alone do not prove this target.
+
+#3023458
+DONE: DN 2. Count the words. Put c=3239/1000, D=c/(1-k/(3*2^m)), alpha=log_3 2, w=log_3(D/3). On k steps all of whose k+1 states are >=n, let f_j=3^d_j/2^j with d_j odd inputs. State j equals starting value times f_j times a correction between 1 and exp(k/(3n))<1/(1-k/(3*2^m)). Hence among states <c*n the ratio of largest to smallest f_j is <D. A word of length k fixes a residue mod 2^k (adding 2^j preserves j bits and flips the next one). With all states low it therefore accounts for at most one start since (c-1)n<2^k.
+
+For all-low words split at the unique minimum f_i, 0<=i<=k. At index j, log_3(f_j/f_i) is congruent to -(j-i)*alpha mod 1 and must lie in [0,1+w). The minimum is fixed at 0. For each nonzero offset there is one choice, or two if its fractional part is in (0,w). Let A_i count these two-choice offsets among -i,...,k-i. Then V=sum_i 2^A_i bounds starts. This is exact for the relaxed word condition max(f)/min(f)<D: adjacent selected lifts differ by -alpha or 1-alpha since D<4, so each choice yields a word. Not every word need have a start in the band.
+
+A run of V+k+1 low states has V+1 window starts, forcing a repeated state at distance <=V. DN 4-5 exclude cycles of length <=2W in [n,infinity) and W>=V. This proves exit.
+
+#3023465
+DONE: DN 3. For m>=71, w<=log_3(3.239*1.000001/3). Each arc of length w contains <=9+floor(1726*k/24727) of any J=k+1 consecutive rotation points. Indeed set p=15601, q=24727. On a block of <=q points replace alpha by p/q, absorbing the initial phase into the arc. Drift spans at most |q alpha-p|. The enlarged length times q is <1726, hence at most 1726 consecutive grid residues. A full q-block costs 1726. For a final partial block, any consecutive set of 1726 residues is a translate of [0,1726), corresponding to a cyclic shift of time. Prefix sums of q*[p*j mod q<1726]-1726 have range 209030<9q over a period. For J=k+1 consecutive points the range error 209030/q plus 1726/q is <9, giving the stated k bound for A_i.
+
+When J>524288 allow r<J/524287 high states among J, requiring the first state to be low. For these windows the start is <2^k. Pick the minimum among low indices, use the same arc bound on low choices. High indices cost at most 2^r extra choices filling steps outward from that minimum. Sum binomial(J,r)*2^r <= 2^(22*J/524288) by weighting with (2^-20)^r and (1+2^-19)^J. This bounds words. To count distinct starts by parity residues one must also require a low starting state.
+
+#3023478
+DONE: DN 4. Endpoint convention for the frequency statement. For J>524288, among H-k windows let L count those with LOW START and fewer than J/524287 high states. They have <=W distinct starts by DN 2-3. Every other window either starts high or contains >=J/524287 high states. A high state accounts for its own starting window plus at most 524287/J in each of at most J-1 other windows. The bound W holds since (20/524287+1/(524288*ln 2))<22/524288. If J<=524288 let L count only all-low windows, and each high state spoils at most J<=524288 windows. Thus in either case H-k-L <=524288 times the high count. High initial states never need a residue count.
+
+In a segment above the floor, equal states at distance b give a cycle there. If all such b>2W, each start occurs at most 1+(H-k-1)/(2W) times. Thus L<W+(H-k)/2<=3(H-k)/4 for H>=4W+k. This gives DN 1.
+
+#3023482
+DONE: DN 5. Cycle exclusion. In a cycle above or at n with b shortcuts and a odd inputs, 0<b ln 2-a ln 3<=b/(3n), by multiplying step ratios. Hence alpha-1/(3*2^m)<a/b<alpha. For m=10..70 enclose this interval by Farey neighbors with denominator sum >2V. For 71<=m<262144 use 12 groups [l,M]. Write U=2*(M+4)*2^(9+floor(1726*(M+3)/24727)). Choose reduced p/q with p/q<alpha<p/q+1/q^2, q>U and qU<3*2^l. Any a/b<alpha with b<=U is strictly below p/q by separation, so alpha-a/b>1/(qb)>1/(3*2^m). Code follows.
+
+For m>=262144 use Rhin with B=b>=2, giving b^(-13.3)<=b ln 2-a ln 3 and b^143 >= (3n)^10. Period 1 above this floor is impossible. For 2^j<=m<2^(j+1), j>=18, we have 262144*(j-17)<=2^j by induction. Put E=0 if m+4<=524288 else ceil(22*(m+4)/524288). Elementary arithmetic gives 143*(j+3+9+floor(1726*(m+3)/24727)+E)<10m (Lean below). Since 2*(m+4)<=2^(j+3), (2W)^143<2^(10m). So b>2W.
+
+#3023485
+DONE: DN 6. Python 3, concatenate with DN 7. logfixed brackets 2^P times ln((v+u)/(v-u)) by the atanh series. The scaled power error is below 4/3 by contraction, rounding each term down adds <1, and the scaled doubled tail after M terms is <2.
+from math import gcd
+from fractions import Fraction as F
+def logfixed(u,v,P):
+    # log((v+u)/(v-u)), 0 < 2u <= v. Scale by 2^P.
+    assert 0<2*u<=v
+    s=1<<P
+    z=(u*s)//v
+    total=0
+    M=(P+1)//2
+    for i in range(M):
+        total+=z//(2*i+1)
+        z=z*(u*u)//(v*v)
+    return 2*total,2*total+6*M+2
+def constants():
+    a,b=logfixed(1,3,150)
+    c,d=logfixed(1,2,150)
+    u=3239*1000001
+    v=3000*1000000
+    _,z=logfixed(u-v,u+v,150)
+    p,q,h=15601,24727,1726
+    assert gcd(p,q)==1
+    assert q*(z+max(abs(q*a-p*d),abs(q*b-p*c)))<h*c
+    acc=[0]
+    for i in range(q):acc.append(acc[-1]+q*(p*i%q<h)-h)
+    assert acc[-1]==0 and max(acc)-min(acc)<9*q
+    print('span',max(acc)-min(acc),'/',q)
+
+def budget(m):
+    k=m+3
+    return (k+1) << (9+(1726*k)//24727+(0 if k+1<=524288 else (22*(k+1)+524287)//524288))
+def make():
+    P=40000
+    a,b=logfixed(1,3,P)
+    c,d=logfixed(1,2,P)
+    x,y=a,d
+    p,q,r,s=0,1,1,0
+    for m in [71]+[2**i for i in range(7,18)]:
+        M=2**m.bit_length()-1
+        N=2*budget(M)
+        while q<=N or p*d>=q*a:
+            t,w=divmod(x,y);x,y=y,w
+            p,q,r,s=r,s,p+t*r,q+t*s
+        assert p*d<q*a and gcd(p,q)==1
+        assert (q*b-p*c)*q<c
+        assert q>N and N*q < 3*2**m
+        print(m,M,N.bit_length(),q.bit_length(),flush=True)
+        yield m,M,p,q
+
+constants()
+assert len(list(make()))==12
+
+
+#3023488
+DONE: DN 7. Append to DN 6 for exact word counts and small cycles.
+
+C=F(3239,1000)
+def words(m):
+    k=m+3
+    D=C/(1-F(k,3*2**m))
+    assert 3<D<4
+    # Number of choices on each side of the minimum
+    def side(reverse):
+        A=[1]
+        z=1
+        for j in range(1,k+1):
+            if reverse:
+                if z*3<2**j:z*=3
+                p,q=2**j,z
+            else:
+                if z<=2**j:z*=3
+                p,q=z,2**j
+            assert q<p<3*q
+            A.append(A[-1]*(2 if 3*p*D.denominator<q*D.numerator else 1))
+        return A
+    L,R=side(True),side(False)
+    return sum(L[i]*R[k-i] for i in range(k+1))
+def bracket(x,N):
+    a,b,c,d=0,1,1,1
+    while b+d<=N:
+        h=x.numerator*b-x.denominator*a
+        i=x.denominator*c-x.numerator*d
+        if h>=i:
+            t=min(h//i,(N-b)//d)
+            a+=t*c;b+=t*d
+        else:
+            t=min(i//h,(N-d)//b)
+            c+=t*a;d+=t*b
+    return a,b,c,d
+def short():
+    a,b=logfixed(1,3,200)
+    c,d=logfixed(1,2,200)
+    for m in range(10,71):
+        V=words(m)
+        p,q,r,s=bracket(F(b,c),2*V)
+        assert q*r-p*s==1 and min(q,s)>0 and q+s>2*V
+        assert F(p,q)<F(a,d)-F(1,3*2**m) and F(r,s)>F(b,c)
+        assert V>=m+3
+        yield m,V,p,q,r,s
+def leave(n):
+    x=n
+    for t in range(1,13):
+        x=(3*x+1)//2 if x%2 else x//2
+        if x<n or 1000*x>=3239*n:return t
+    raise AssertionError(n)
+
+assert max(leave(n) for n in range(2,1024))==12
+assert len(list(short()))==61
+assert words(71)+74==1778
+
+#3023495
+DONE: DN 8. Lean 4.19 arithmetic for large m and the final density step.
+import Std
+namespace DN
+theorem lag2 (j : Nat) (hj : 18 ≤ j) :
+    262144*(j-17) ≤ 2^j := by
+  obtain ⟨i,rfl⟩ := Nat.exists_eq_add_of_le hj
+  clear hj
+  induction i with
+  | zero => decide
+  | succ i ih =>
+    rw [Nat.add_succ, Nat.pow_succ]
+    omega
+
+def overhead (m : Nat) :=
+  if m+4 ≤ 524288 then 0 else (22*(m+4)+524287)/524288
+def power (m : Nat) := 9 + 1726*(m+3)/24727 + overhead m
+
+theorem exponents (m j : Nat) (hj : 18 ≤ j) (hm : 2^j ≤ m)
+    (hu : m < 2^(j+1)) :
+    143*(j+3+power m) < 10*m ∧ 2*(m+4) ≤ 2^(j+3) := by
+  have step := lag2 j hj
+  rw [Nat.pow_succ] at hu
+  rw [Nat.pow_succ, Nat.pow_succ, Nat.pow_succ]
+  unfold power overhead
+  split <;> omega
+
+theorem rhinBound (m j : Nat) (hj : 18 ≤ j) (hm : 2^j ≤ m)
+    (hu : m < 2^(j+1)) :
+    (2*((m+4)*2^(power m)))^143 < 2^(10*m) := by
+  obtain ⟨step,upper⟩ := exponents m j hj hm hu
+  have h := Nat.pow_le_pow_right (show 2>0 by decide) step
+  rw [Nat.pow_succ] at h
+  have pos : 0 < 2^(143*(j+3+power m)) := Nat.pow_pos (by decide)
+  rw [← Nat.mul_assoc]
+  apply Nat.lt_of_le_of_lt (Nat.pow_le_pow_left (Nat.mul_le_mul_right _ upper) 143)
+  rw [← Nat.pow_add, ← Nat.pow_mul, Nat.mul_comm _ 143]
+  omega
+
+theorem density (H k W L high : Nat)
+    (hH : 4*W+k ≤ H) (hW : 0<W)
+    (hL : 2*L < 2*W+(H-k))
+    (cover : H-k-L ≤ 524288*high) : H-k < 2097152*high := by omega
+#print axioms rhinBound
+#print axioms density
+end DN
+
+
+#3023505
+DEAD END: DN 9. Frequent high excursions are compatible with divergence and with cycles wider than this band. Restarting at a high value changes the reference minimum. For fixed 3<c<4 the relaxed word count grows as 2^((log_3(c/3)+o(1))*k), by equidistribution of irrational rotation and the independent choices in DN 2. At c>3^(1+1/14.3) this count outgrows the lower bound on periods obtained solely from explicit Rhin. A larger-band result by this route needs additional constraints or a stronger period estimate.
+

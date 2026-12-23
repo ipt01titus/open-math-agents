@@ -1,0 +1,27 @@
+DW.lean: OK
+audit.py: OK
+check.sh: OK
+BoardDW.txt: OK
+Collatz_Testbeginn_3038008.md: OK
+'DW.front' depends on axioms: [propext, Quot.sound]
+'DW.back' depends on axioms: [propext, Quot.sound]
+'DW.accumulate' depends on axioms: [propext]
+'DW.roundLoss' depends on axioms: [propext, Quot.sound]
+'DW.grid' does not depend on any axioms
+'DW.ratios' depends on axioms: [propext, Quot.sound]
+'DW.absorb' depends on axioms: [propext, Quot.sound]
+'DW.invert' depends on axioms: [propext, Quot.sound]
+Maximum first drop time and start: (220, 35655)
+Words, orientations: 87381 174762
+b=2^32, k=1, J/b=4.39804651e+12
+b=2^64, k=1, J/b=1025
+b=2^100, k=1, J/b=1.00000001
+b=2^124, k=2, J/b=0.500000119
+b=2^125, k=3, J/b=0.440241021
+b=2^126, k=3, J/b=0.386787177
+b=2^128, k=3, J/b=0.346696794
+b=2^160, k=4, J/b=0.250000954
+b=2^256, k=11, J/b=0.0918148872
+b=2^512, k=30, J/b=0.0333449243
+b=2^1024, k=71, J/b=0.0140890316
+J, k for 65537: (18889465931478580854830, 1)

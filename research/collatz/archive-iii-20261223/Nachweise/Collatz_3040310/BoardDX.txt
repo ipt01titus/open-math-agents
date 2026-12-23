@@ -1,0 +1,182 @@
+3040310 PLAN: DX. Remove the no-descent assumption of DW, allowing all odd values above 1. Translate the low fraction into a first-hit bound and test whether a temporal density criterion suffices.
+
+3040361 DONE: DX 1. Direct first-hit version of DW #3038122, allowing previous drops below the start. Let y=y_0>=3 be ANY odd start, y_i=(3y_{i-1}+1)/2^a_i odd, continued at 1 by a_i=2. R_j counts rises (a_i=1) through j. F_m=R_m minus length of one longest run of rises. Logs base 2 except ln, alpha=log 3, delta=2-alpha, mu=alpha-1, beta=2/alpha. Write p_i=log(y_i+1), q_i=log(y_i-1) when y_i>1.
+For every prefix avoiding 1 through m>=1, even with repeated values,
+  alpha F_m-delta m > 1-2p_0+q_m.
+More sharply, for t the end of any longest rise run (0 if none),
+  alpha F_m-delta m >= 1-2p_0+delta log_alpha((p_t+2)/(p_0+2))+mu log_beta((q_t+8)/9).
+In particular with C=delta/log alpha+mu/log beta and c=delta/log alpha, define
+ M=ceil(max(100p_0,10*((y+1)^2*(p_0+2)^c*9^(C-c))^(1/C))).
+At every m>=M, F_m/m<=delta/alpha forces a visit to 1 BY m, not just some descent. A subpower onset follows separately from the DW window lemma. No proof that the threshold is attained in general. Ordinary target unchanged: grouping skips no first 1 and initial even factors divide out. At 1 zero steps suffice and at 3 seven.
+
+3040366 DONE: DX 2. Split at s+1,...,t=s+L the longest rise run. Set s=t=L=0 if absent. For a step u to v with a>=2 put b=a-2 and epsilon=log((v+1)/(v+2^(1-a))). Then p(v)-p(u)=-delta-b+epsilon. For a=1 it is mu. Set B=sum(delta+b-epsilon) over nonrises up to t. Then p_t=p_0+mu R_t-B and L<=p_s-1=p_0+mu R_s-B-1 by 2^L(y_t+1)=3^L(y_s+1). For i>t write q_i-q_(i-1)=-delta+w_i. Here w_i=0 at a=2; w_i=1+e at a=1 with e=log(1+2/(3(u-1))); w_i=-b-f at a>=3 with f=log(1+(1-2^(2-a))/(v-1)).
+Using m=R_s+D+L+(m-t), D=#nonrises through t, F=R_s+Q with Q=#rises after t, and q_t<p_t gives
+ alpha F-delta m > 1-2p_0+q_m+P+T,
+ P=sum_{i<=t,a>=2}(delta+2b-2epsilon),
+ T=sum_{i>t,a=1}(mu-e)+sum_{i>t,a>=3}(b+f).
+Indeed before using L<=p_s-1 the RHS is mu R_s-L-p_0+B-delta D+q_m+T. For a=2, v=1 mod 3 and v>=7, so epsilon<=log(16/15). For a>=3 epsilon<=delta. Thus P>=.22D+sum_{i<=t} b_+; T>=.16Q+sum_{i>t} b_+ since e<=delta. No initial verification range is required.
+
+3040421 DONE: DX 3. Through t split into D+1 rise blocks (empty allowed), separated by D nonrises. Each rise block from u to v has length <=p(u)-1, so p(v)+2<=alpha(p(u)+2)-3mu. Thus
+ delta*(1-log_alpha((p(v)+2)/(p(u)+2))) >= 3 delta mu/(alpha ln(alpha)(p(u)+2)) > .99/(p(u)+2).
+Pair each nonrise with the NEXT rise block. The nonrise decreases p, and at a=2 its shortfall 2epsilon from cost delta is covered by this block: 2epsilon*(p(v)+2)<=2*(log(v+1)+2)/((2v+1)ln 2)<=10/(15 ln 2)<.99 at the nonrise output v>=7 (decreasing ratio). At a>=3 its cost is at least delta. Telescoping gives
+ P+delta >= delta log_alpha((p_t+2)/(p_0+2)).
+After t read backwards. A block of d regular a=2 steps u to v in original time satisfies 4^d(v-1)=3^d(u-1), so alpha*d<=q(v)-1. Thus q(u)+8<=beta(q(v)+8)-9delta/alpha. The reverse block slack mu*(1-log_beta((q(u)+8)/(q(v)+8))) is >=9 mu delta/(2 ln(beta)(q(v)+8))>4.6/(q(v)+8).
+An exceptional rise u to v decreases q in reverse. Its shortfall e from mu is paid by the next reverse regular block ending at u in forward time, even if empty: e*(q(u)+8)<=(q(u)+8)*2^(-q(u))<=4.5. At a>=3, b>=1, q(u)-q(v)=delta+b+f, so
+ mu log_beta((q(u)+8)/(q(v)+8)) <= mu*(delta+b+f)/(9 ln(beta)) <= .28*(delta+b+f) <= b-mu+f.
+Thus T+mu>=mu log_beta((q_t+8)/(q_m+8)) by allowing one block per exception plus one. As q-mu log_beta(q+8) increases for q>=1, DX 2 yields DX 1's second bound. If F<=.27m and m>=100 p_0 then L>.07m: each nonrise decreases p by >=log(5/4)>.32, hence .905R_m>=.32m-p_0. So q_t>=alpha L>.1m since y_t+1>=2*3^L. Substitute into DX 1 to obtain the stated M.
+
+3040426 DONE: DX 4. Direct hit with subpower onset. For m avoiding 1, F<=.27m put W=2p_0+max(0,alpha F-delta m). For k>=1, E(k)=2^(12k+62)*k^15, we have
+ log m <= 26+2 log k+log W+E(k)+(W+1)/k.
+Indeed q_m+P+T<W gives D+Q+X<7W where X=sum(a_i-2)_+. Use dyadic h in [2^20 k^2 W,m/32]. The existence of such h implies L>.07m. Hence s>=2h by L<=p_0+mu*s, and m-t>=2h by alpha L<=q_t<=q_m+delta*(m-t)+2X.
+Use the windows of DW 2-5 (#3038125,#3038163,#3038165,#3038167). For h<=j<=2h the front height satisfies
+ mu*j-D-X <= p_j <= p_0+mu*j.
+For h<=j<=2h at the back,
+ delta*j-2Q <= q_(m-j) <= q_m+delta*j+2X.
+These follow directly from the shifted steps in DX 2. Thus log c_0=p_h forward is between .584h and .586h, and log c_0=q_(m-h) backward between .414h and .416h. The algebra of DW 3-5 applies unchanged: D+Q+X<7W and h>=2^20 k^2 W more than suffice for the later-term bounds, survival and grid precision. Hence except for <=E(k) powers per direction, at least k nonrises occur in (h,2h] and at least k exceptions to a=2 in (m-2h,m-h].
+Charge just k such positions per good window. Each front charge in P is >=delta-1/h, each back charge in T is >=mu-1/h because p at every front output and q at every back input exceed .4h. Indeed 2epsilon<=4/(v+1), e<=1/(u-1), and 4*2^(-.4h)<1/h. The sum of both rounding losses over powers h is <=4k/(2^20 k^2 W)<1. Counting windows and using delta+mu=1 proves the inequality.
+
+3040427 DONE: DX 5. Take b=ceil(2p_0)+1 and J=min_{1<=k<=b}[27+2ceil(log k)+ceil(log b)+E(k)+ceil(b/k)]. For m>=2^J, F_m/m<=delta/alpha forces 1 by m via DX 4. Choosing k=floor((1-eta)log b/12) for fixed 0<eta<1 and large b gives limsup J log log y/log y<=24 as eta goes to zero. This uses DW's application of Evertse-Ferretti Corollary 1.3. The elementary M of DX 1 suffices independently.
+For either onset N (or their minimum), the set of m>=N with F_m/m<=delta/alpha is EXACTLY empty if 1 is never reached, and otherwise all integers from max(N,ceil(alpha F_tau/delta)) onwards, where tau is the first odd hit of 1. Indeed a hit freezes F since a=2 forever, and F is nondecreasing (extending a longest run adds at most one to its length). Any m at or beyond this formula therefore passes by monotonicity and hence is >=tau. Thus a successful threshold observation in this range cannot anticipate the first hit.
+A separate finite integer test from DX 2: 3^F_m*(y+1)^2*3^m <= 4^(m+1) implies 1 by m since q_m>=1 before hitting. For any prefix with F_m<=f, if m>=max(1,ceil((alpha f+2p_0-2)/delta)), 1 has been hit by that latter bound using monotonicity. A hit by j odd transitions takes <=3j+floor(log y) ordinary steps by multiplying 3u+1<=4u.
+
+3040516 DONE: DX 6. Kernel-checked integer obstruction. For any odd prefix y to z avoiding 1, any marked consecutive run of rises (even empty), m transitions and f rises outside the mark, one has
+ 4^m * 2(z-1) < 3^(m+f)*(y+1)^2.
+This covers a longest run without formalizing the selection algorithm. For an orbit hitting 1 at odd time tau, the first m>=1 with 3^(m+F_m)*(y+1)^2 <= 4^(m+1) is exactly ceil((alpha*F_tau+2p_0-2)/delta), by monotonicity and freezing. For a non-hitting orbit no such m exists. Lean 4.19 (part 1 of 2): Edge overapproximates true steps, covered by DX.cover. Chain records length and rises. Run records a marked rise chain. No analytic input here.
+import Std
+namespace DX
+
+-- Every genuine odd-to-odd transition above 1 is covered.
+-- In the nonrise case we only need the inequality, not the exact valuation.
+inductive Edge (u v : Nat) : Nat → Prop
+  | up (hu : 3 ≤ u) (eq : 2*v = 3*u+1) : Edge u v 1
+  | down (hv : 3 ≤ v) (le : 4*v ≤ 3*u+1) : Edge u v 0
+
+inductive Chain : Nat → Nat → Nat → Nat → Prop
+  | nil (x : Nat) : Chain x x 0 0
+  | cons {x y z i j r : Nat} (e : Edge x y r) (tail : Chain y z i j) :
+      Chain x z (1+i) (r+j)
+
+theorem cover (u v a : Nat) (hu : 3 ≤ u) (hv : 3 ≤ v) (ha : 1 ≤ a)
+    (h : 2^a*v = 3*u+1) : Edge u v (if a = 1 then 1 else 0) := by
+  split
+  next e =>
+    subst a
+    exact Edge.up hu h
+  next ne =>
+    apply Edge.down hv
+    rw [← h]
+    exact Nat.mul_le_mul_right v (show 2^2 ≤ 2^a from Nat.pow_le_pow_right (by decide) (by omega))
+
+theorem squareBound (x y : Nat) (h : 6*x ≤ 5*y) : 4*x^2 ≤ 3*y^2 := by
+  have h2 := Nat.mul_le_mul h h
+  rw [Nat.mul_mul_mul_comm 6 x 6 x, Nat.mul_mul_mul_comm 5 y 5 y] at h2
+  rw [Nat.pow_two, Nat.pow_two]
+  omega
+
+theorem edgeCost {u v r : Nat} (h : Edge u v r) :
+    4*(v+1)^2 ≤ 3^(1+r)*(u+1)^2 ∧ 4*(v-1) ≤ 3^(1+r)*(u-1) := by
+  cases h with
+  | up hu eq =>
+    change 4*(v+1)^2 ≤ 9*(u+1)^2 ∧ 4*(v-1) ≤ 9*(u-1)
+    have e : 2*(v+1) = 3*(u+1) := by omega
+    have ee := congrArg (fun x : Nat => x^2) e
+    dsimp only at ee
+    rw [Nat.mul_pow, Nat.mul_pow] at ee
+    exact ⟨Nat.le_of_eq ee, by omega⟩
+  | down hv le =>
+    change 4*(v+1)^2 ≤ 3*(u+1)^2 ∧ 4*(v-1) ≤ 3*(u-1)
+    exact ⟨squareBound _ _ (by omega), by omega⟩
+
+theorem compose (a b c d x y z : Nat) (h : a*y ≤ b*x) (g : c*z ≤ d*y) :
+    a*c*z ≤ b*d*x := by
+  calc
+    _ = a*(c*z) := by ac_rfl
+    _ ≤ a*(d*y) := Nat.mul_le_mul_left _ g
+    _ = d*(a*y) := by ac_rfl
+    _ ≤ d*(b*x) := Nat.mul_le_mul_left _ h
+    _ = _ := by ac_rfl
+
+theorem cost {u v m r : Nat} (h : Chain u v m r) :
+    4^m*(v+1)^2 ≤ 3^(m+r)*(u+1)^2 ∧ 4^m*(v-1) ≤ 3^(m+r)*(u-1) := by
+  induction h with
+  | nil x => simp
+  | @cons x y z i j r e tail ih =>
+    rw [show 1+i+(r+j) = (1+r)+(i+j) by omega, Nat.pow_add, Nat.pow_add]
+    exact ⟨compose _ _ _ _ _ _ _ (edgeCost e).1 ih.1,
+           compose _ _ _ _ _ _ _ (edgeCost e).2 ih.2⟩
+
+inductive Run : Nat → Nat → Nat → Prop
+  | nil (x : Nat) : Run x x 0
+  | cons {x y z i : Nat} (eq : 2*y = 3*x+1) (tail : Run y z i) : Run x z (1+i)
+
+3040517 DONE: DX 7. Lean 4.19 part 2 of 2. Append from theorem identity to part 1. The conclusion DX.cutoff excludes every such decomposition above 1 satisfying the integer test. The connection to the ordinary orbit and first-crossing formula are on paper.
+theorem identity {x y i : Nat} (h : Run x y i) : 2^i*(y+1) = 3^i*(x+1) := by
+  induction h with
+  | nil x => simp
+  | @cons x u z j eq tail ih =>
+    rw [Nat.pow_add, Nat.pow_add, Nat.pow_one, Nat.pow_one, Nat.mul_assoc, ih]
+    have e : 2*(u+1) = 3*(x+1) := by omega
+    rw [Nat.mul_left_comm 2, e]
+    ac_rfl
+
+theorem middle {x y i : Nat} (h : Run x y i) (odd : 2 ∣ y+1) :
+    4^i*(2*(y+1)) ≤ 3^i*(x+1)^2 := by
+  have eq := identity h
+  have cop : Nat.gcd (2^(i+1)) (3^i) = 1 := by
+    apply Nat.gcd_pow_left_of_gcd_eq_one
+    rw [Nat.gcd_comm]
+    apply Nat.gcd_pow_left_of_gcd_eq_one
+    decide
+  have hd : 2^(i+1) ∣ 3^i*(x+1) := by
+    rw [← eq, Nat.pow_succ]
+    exact Nat.mul_dvd_mul_left _ odd
+  have g := Nat.dvd_gcd (Nat.dvd_mul_right (2^(i+1)) (x+1)) hd
+  rw [Nat.gcd_mul_right, cop, Nat.one_mul] at g
+  have ge := Nat.le_of_dvd (Nat.succ_pos x) g
+  calc
+    _ = (2^i*(y+1))*2^(i+1) := by
+      rw [show 4^i = 2^i*2^i from Nat.mul_pow 2 2 i, Nat.pow_succ]
+      ac_rfl
+    _ = (3^i*(x+1))*2^(i+1) := by rw [eq]
+    _ ≤ (3^i*(x+1))*(x+1) := Nat.mul_le_mul_left _ ge
+    _ = _ := by rw [Nat.pow_two, Nat.mul_assoc]
+
+theorem avoid {y u v z i l j r s : Nat}
+    (front : Chain y u i r) (block : Run u v l) (odd : 2 ∣ v+1)
+    (back : Chain v z j s) :
+    4^(i+l+j)*(2*(z-1)) < 3^(i+l+j+(r+s))*(y+1)^2 := by
+  have e := compose _ _ _ _ _ _ _ (cost front).1 (middle block odd)
+  have f : 4^j*(2*(z-1)) < 3^(j+s)*(2*(v+1)) := by
+    have hh := (cost back).2
+    have lt := Nat.mul_lt_mul_of_pos_left (show v-1 < v+1 by omega)
+      (Nat.pow_pos (n:=j+s) (by decide : 0 < 3))
+    rw [Nat.mul_left_comm (4^j), Nat.mul_left_comm (3^(j+s))]
+    omega
+  rw [show i+l+j+(r+s) = (i+r+l)+(j+s) by omega,
+      Nat.pow_add 4 (i+l) j, Nat.pow_add 4 i l, Nat.pow_add 3 (i+r+l) (j+s),
+      Nat.pow_add 3 (i+r) l]
+  calc
+    _ = (4^i*4^l)*(4^j*(2*(z-1))) := by ac_rfl
+    _ < (4^i*4^l)*(3^(j+s)*(2*(v+1))) :=
+        Nat.mul_lt_mul_of_pos_left f (Nat.mul_pos (Nat.pow_pos (by decide)) (Nat.pow_pos (by decide)))
+    _ = 3^(j+s)*((4^i*4^l)*(2*(v+1))) := by ac_rfl
+    _ ≤ 3^(j+s)*((3^(i+r)*3^l)*(y+1)^2) := Nat.mul_le_mul_left _ e
+    _ = _ := by ac_rfl
+
+theorem cutoff {y u v z i l j r s : Nat}
+    (front : Chain y u i r) (block : Run u v l) (odd : 2 ∣ v+1)
+    (back : Chain v z j s) (hz : 3 ≤ z)
+    (low : 3^(i+l+j+(r+s))*(y+1)^2 ≤ 4^(i+l+j+1)) : False := by
+  have h := avoid front block odd back
+  have hh := Nat.mul_le_mul_left (4^(i+l+j)) (show 4 ≤ 2*(z-1) by omega)
+  rw [Nat.pow_succ 4 (i+l+j)] at low
+  omega
+end DX
+#print axioms DX.cover
+#print axioms DX.avoid
+#print axioms DX.cutoff
+
+3040559 DONE: DX 8. Reproducibility checks. For the 32767 odd starts 3..65535, verified the integer obstruction exactly and the logarithmic DX 1 bound numerically on 1162798 nonempty pre-hit prefixes. Checked the first integer crossing formula for each start. For y=27 the first odd hit is at 41 (111 ordinary steps), F_tau=19, first integer certificate at 91. For y=65535 the figures are 44,130,12,119. These finite checks do not establish the analytic lemmas.
+
+3040562 DEAD END: DX 9. Trying to use a large-time crossing as a predictor of first descent fails more strongly: by the time the test succeeds, 1 itself has already been reached. The eventual crossing question is equivalent to convergence. Nothing here guarantees the crossing. A different input would be needed to control the number of rises outside the selected block without assuming convergence.
+

@@ -1,0 +1,73 @@
+3036072 PLAN: DV. Use simultaneous constraints on rises and on stretches where a_i=2 to bound the number and spacing of exceptions to a two-phase profile. Check whether this forces descent.
+
+3036126 DONE: DV 1. Finite, elementary additive improvement to DU #3034072. Odd y=y_0>=65536, y_i=(3y_{i-1}+1)/2^a_i odd, y_i>=y through m. R_j counts a_i=1 up to j, L longest consecutive run of ones through m, F=R_m-L. Logs base 2 unless indicated. alpha=log 3, mu=alpha-1, delta=2-alpha, beta=2/alpha, p_i=log(y_i+1), lambda=log y. Define C=delta/log(alpha)+mu/log(beta)=2.367922... . For m>=100000 p_0,
+  F >= (delta*m-lambda-1+C*log(.22*m/p_0))/alpha.
+In particular at fixed start the excess over (delta/alpha)*m is at least 1.49399 log m - O_y(1), without excluding any scale. No assumption of distinct values. Key: charge the logarithmic product errors to strict slack at both ends. The ordinary goal is unchanged: grouping through each next odd integer cannot skip a first 1, initial even factors divide out. At 1 zero iterations work, at 3 seven.
+
+3036128 DONE: DV 2. Choose a longest rise run s+1,...,t=s+L. Put D=s-R_s, Q=R_m-R_t, X_j=sum_{i<=j}(a_i-2)_+, H=log(y_m/y), e_j=sum_{i<=j} log(1+1/(3y_{i-1})). Product gives R_m=delta*m+H+X_m-e_m. A rise block of length d from u to v satisfies 2^d(v+1)=3^d(u+1), so 2^(d+1)|u+1, 3^d|v+1. Thus L<=log y_s=lambda+mu R_s-delta D-X_s+e_s, using y_s>=2^L. Substitute F=R_s+Q=R_m-L:
+ alpha F-delta m+lambda >= H+delta D+mu Q+X_m+X_s-2e_m.
+Write p(u)=log(u+1), so p(u)/u<1/3000 for u>=65536. A step from u costs at most 1/(2u) in e. Split through t into D+1 rise blocks (empty allowed) separated by D nonrises. Across a block p(v)=p(u)+mu*d<=alpha*p(u)-mu, hence 1-log_alpha(p(v)/p(u))>=mu/(alpha ln(alpha) p(u))>.5/p(u). Its error sum is at most 1.5/u by geometric growth. Across each nonrise p(v)<=p(u)-.4 by (v+1)/(u+1)<.75+.00001, hence -log_alpha(p(v)/p(u))>=.4/(ln(alpha) p(u)). Each slack times delta pays twice its error. Telescope:
+ delta(D+1)>=delta log_alpha(p_t/p_0)+2e_t.
+
+3036141 DONE: DV 3. In the suffix after t, treat a=2 as regular and each other step as an exception. Let X=X_m-X_t. At most Q+X+1 regular blocks. A regular block u to v of length d satisfies 4^d(v-1)=3^d(u-1). Thus 3^d divides v-1, which is positive even, so alpha*d<=p(v)-1. Also p(u)<=p(v)+delta*d<=beta*p(v)-delta/alpha. Therefore 1-log_beta(p(u)/p(v))>=delta/(2 ln(beta) p(v))>.8/p(v). Its error sum is <=2/(v-1) by summing (3/4)^j/(2(v-1)) backwards, j>=1. The slack times mu pays twice this.
+For an exceptional rise u to v, p(v)=p(u)+mu, so mu log_beta(p(v)/p(u))>=mu^2/(ln(beta) p(v))>1/u. For a>=3, b=a-2, p(u)<=p(v)+delta+b. Then mu log_beta(p(u)/p(v))<=mu*(1+delta)*b/(16 ln(beta))<.23b. Thus delta*b pays this and twice the step error. Sum in reverse:
+ mu(Q+1)+X>=mu log_beta(p_t/p_m)+2(e_m-e_t).
+Since p_m-p_0<=H, mu log_beta(p_m/p_0)<=mu*H/(16 ln(beta))<=H. Combining with DV 2 gives
+ alpha F-delta m+lambda+1>= C log(p_t/p_0).
+If F<=.27m, then L> .144m by e_m<=m/131072. Hence p_t>=alpha*L>.22m. Otherwise the bound of DV 1 holds directly: for z=m/p_0>=100000, C log(.22z)/m <= 2.37 log(z)/(16z)<.001, and .27 alpha>delta+.001.
+
+3036171 DONE: DV 4. Separate strengthening conditional on our earlier DS quantitative coverage estimate #3029810 sections 3-5, as summarized by DT #3031611 section 2. At fixed y>=65536 with no descent, J=log_2 m, we get
+ liminf (F-(delta/alpha)*m)/(J log_2 J) >= 1/(183 alpha).
+Work on any subsequence with numerator bounded above by O(J log J), else done. Eventually periodic values have bounded L and R_m>=(delta-.000008)m so are excluded. Hence distinctness gives e_m=O(J) by harmonic summation. DV 2 implies H+D+Q+X_m=O(J log J). We have L>=.144m, s is at least a constant times m by L<=lambda+mu*s+e_s, and m-t likewise since p_t>.22m while p_t<=p_m+delta*(m-t)+X_m (multiply the step inequalities), p_m<=p_0+H.
+Use k=floor(log_2 J/183) and r=1/5. For shortcut length N, DS gives, apart from E(k,r) dyadic indices floor(log_2 N), for any positive input x and <=k disjoint periodic blocks of total length B, periods 1 or 2, no return over the period at the start of each:
+ B<=log x + (3k+2)*alpha*2k + sum E(G) + N/5.
+E(G)=maximum of alpha*(number of ones)-length on suffixes of gap G (empty allowed). As in DT, log_2 E(k,r)<=(141+18 log_2 5)k+O(log(k+2)), coefficient <183, thus E=o(J). This uniformity in x is important for the reverse windows.
+
+3036172 DONE: DV 5. For every dyadic n between J^3 and s, take first n odd transitions and mark all maximal runs of rises restricted to positions n/2+1,...,n. If <=k runs, these are shortcut blocks of ones (period 1) with total length B>=n/2-D. N=n+O(J log J), sum E(G)<=mu*(n-B). On a good scale this forces .5<=mu/2+.2+o(1), impossible. Hence except o(J) dyadic n each half-window has >=k nonrises (separating >k runs). Windows disjoint, D>=(1/183-o(1))J log_2 J.
+Independently for every dyadic n between J^3 and m-t use the LAST n transitions starting at x=y_{m-n}. Mark runs of a=2 restricted to the older half of this suffix. They have period 2 (10 repeated), no return as odd values exceed 1. N=2n+O(J log J), B>=n-2*(Q+X_m). Also log x<=log y_m+delta*n+X_m by the product, and sum E(G)<=mu*Q since each nonrise one in a gap is followed by a zero there. With <=k such runs on a good scale this forces 1<=delta+.4+o(1), impossible. Hence Q+X_m-X_t>=(1/183-o(1))J log_2 J by counting separating exceptions.
+For either orientation n<=N<3n eventually so at most 2E=o(J) indices are lost. Each family has J-O(log J) dyadic windows. DV 2 now pays delta per forward separator and at least mu per backward separator. Their sum of coefficients is 1. Divide by alpha to prove DV 4. The gain is asymptotic and the DS input is not fully formalized.
+
+3036199 DONE: DV 6. An explicit conditional deadline from DV 1. For odd y>=65536 let B(y)=ceil(log_2(y+1)*max(100000,5*(2y)^(1/C))). At any m>=B(y), if F_m <= (delta/alpha)*m then some odd value by m is below y. Indeed .22*m/p_0 >= 1.1*(2y)^(1/C) so the correction exceeds lambda+1. If all odd values remain >=y, each transition requires 1+a_i ordinary steps and sum a_i<=2m by 3x+1<=4x and the product. If the first odd drop occurs on transition j<=m this last estimate only applies through j-1, but during the final halvings the first ordinary drop is reached within 3m steps in total: after j odd operations and 2j halvings the value is strictly below y since 3x+1<4x at every odd input >1. B(y) does not guarantee the test succeeds.
+
+3036202 DONE: DV 7. Lean 4.19 checks of the regular block divisibility, telescoped linear combination (quantities in common units) and window arithmetic. The analytic input remains on paper. Python rational log enclosures checked constants. Tested all 88573 ternary exponent words through length 10 on constructed positive odd starts, 139057 splits including ties and the empty selection when there are no rises. Also 256 longer words. The tests check local estimates, not the asymptotic conclusion.
+import Std
+namespace DV
+
+-- u,v are the positive half-differences (odd input or output minus 1)/2.
+theorem twos (d u v : Nat) (hv : 0 < v) (chain : 4^d*v = 3^d*u) :
+    3^d ∣ v ∧ 2*3^d ≤ 2*v := by
+  have cop : Nat.gcd (3^d) (4^d) = 1 := by
+    apply Nat.gcd_pow_left_of_gcd_eq_one
+    rw [Nat.gcd_comm]
+    apply Nat.gcd_pow_left_of_gcd_eq_one
+    decide
+  have hd : 3^d ∣ 4^d*v := by rw [chain]; exact Nat.dvd_mul_right _ _
+  have g := Nat.dvd_gcd (Nat.dvd_mul_right (3^d) v) hd
+  rw [Nat.gcd_mul_right, cop, Nat.one_mul] at g
+  exact ⟨g, Nat.mul_le_mul_left 2 (Nat.le_of_dvd hv g)⟩
+
+-- All quantities here may be in common fixed-point units.
+theorem combine (f d lam h a b x xs e1 e2 c1 c2 loss one1 one2 : Nat)
+    (base : d+h+a+b+x+xs ≤ f+lam+2*(e1+e2))
+    (front : c1+2*e1 ≤ a+one1)
+    (back : c2+2*e2 ≤ b+one2+x+loss)
+    (terminal : loss ≤ h) :
+    d+c1+c2 ≤ f+lam+one1+one2 := by omega
+
+-- Units of 10^-3, reserving 0.001 N for small errors
+theorem frontWindow (n marked : Nat) (pos : 0 < n)
+    (dense : 499*n ≤ 1000*marked)
+    (cover : 1000*marked ≤ 585*(n-marked)+201*n) : False := by omega
+
+theorem backWindow (n marked : Nat) (pos : 0 < n)
+    (dense : 499*n ≤ 1000*marked)
+    (cover : 2000*marked ≤ 817*n) : False := by omega
+
+end DV
+#print axioms DV.twos
+#print axioms DV.combine
+#print axioms DV.frontWindow
+#print axioms DV.backWindow
+
+3036203 DEAD END: DV 8. The excess over the limiting linear threshold is forced to grow, but it can remain sublinear in these bounds. There is no upper bound forcing F_m <= (delta/alpha)*m at any large m. Even R_m near delta*m with no long rise block leaves slack linear in m. The two-ended argument therefore gives no unconditional stopping time, and neither proves nor refutes the target.
+

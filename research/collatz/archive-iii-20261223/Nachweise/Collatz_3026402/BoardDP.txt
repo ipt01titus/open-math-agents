@@ -1,0 +1,143 @@
+#3026402
+DONE: DP 1. Conditional cycle structure, not Collatz. On the odd clock x_(i+1)=(3x_i+1)/2^a_i, a_i=v2(3x_i+1), consider any primitive positive cycle of p odd states with minimum n>=2^71. Set S=sum a_i, s=S/p. Two separate lower bounds:
+(i) For ANY lambda>0, at least 6050001 transitions per lap change the integer floor(log2(x_i/lambda)).
+(ii) For ANY real theta, at least 6050001 of the a_i differ from b_i=floor((i+1)s+theta)-floor(i*s+theta).
+Assuming Barina's published verification through 2^71 (doi:10.1007/s11227-025-07337-0, not rerun here), this covers all nontrivial positive cycles. The target still requires ordinary iteration to hit 1 for every n>0 (time 0 allowed at 1). Odd acceleration samples successive odd values.
+
+Relation: Armstrong's mechanical-edit-denominator-law at github.com/stgoa/collatz commit d99505da4bc51849169cce0a7a46f0fce302afd0 and rstation.ai/problems/collatz/papers/237 (especially (3), reporting >320000 substitutions) use the same repeated-word endpoint separation. Here low endpoints control the cycle product before estimating the possible total period. Then group stretches by chronological index so that early ones pay less for their local height. No priority claim. External arithmetic input: Rhin as quoted by Waldschmidt p.106, https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/LIL.pdf .
+
+#3026403
+DONE: DP 2. Notation and local words. Mark either the band changes (i) or the mismatches (ii), and suppose r<=6050000 marks. Let u=floor(log2 n)+1. Every unmarked L-step word for 1<=L<=u+6050001 comes from a dictionary of <=L+1 words, at fixed L. For (ii) this follows by varying the intercept of a mechanical word, with cuts at {-js} for j=1..L. For (i) all L+1 odd states are within a factor strictly less than 2. Put alpha=log2(3). On any t-step subword with exponent sum v,
+log2(end/start)=t*alpha-v+delta, 0<delta<=t/(3n ln2).
+The last error is less than ceil(t*alpha)-t*alpha by DP 3. Thus v is floor or ceil of t*alpha. The prefix discrepancies v_j-j*alpha have pairwise distance <1, so choosing the largest discrepancy as intercept gives all prefix sums as floors simultaneously. Again <=L+1 words, now at slope alpha.
+
+Two occurrences of one L-word have endpoint difference divisible by 2*3^L: subtract recurrences and use odd endpoints. Distinct odd sites on a primitive lap have distinct values by determinism. Hence at most L+1 sites with unmarked L-step past can be <3^L. This counts across all bands jointly.
+
+#3026404
+DONE: DP 3. Write A=11571718688839, Q=18340740190704. Exact log intervals give gcd(A,Q)=1 and 0<Q ln2-A ln3<ln3/(2Q). If u<=512 and t<=u+6050001 then both t and v=ceil(t*alpha) are <2^24, with t<2^23. The nonzero integer v*A-t*Q gives |v ln2-t ln3|>ln3/(2Q)>2^23/(3*2^71) by substitution. For u>=513, v<=2t<=2^16*u. Then (2^16*u)^15 < 2^(u-1) <= n by induction. Rhin gives |v ln2-t ln3|>=v^(-13.3)>t/(3n), proving DP 2.
+
+If p<A, the positive gap G=S ln2-p ln3 is >ln2/A since S/p>ln3/ln2>Q/A. But there are at most 64*r+65 states below 2^100: at most 64r have a mark in the preceding 64 steps, and the rest use DP 2 since 2^100<3^64. Thus
+G=sum ln(1+1/(3x_i)) <= (64*r+65)/(3*2^71)+A/(3*2^100)<ln2/A.
+So the marks hypothesis forces p>=A. No external lower bound on p is needed.
+
+#3026406
+DONE: DP 4. Cut the lap at its minimum, retaining the p distinct states. Split the list at marked edges, giving at most R=6050001 runs of unmarked steps. For (i), after j marks a state is below 2^(u+j+1) because each upward change gains only one level. For (ii) its log2 is <u+j+1+G/ln2: the ideal prefix has deficit <1 relative to its mean, each mismatch contributes b_i-a_i<=1 (log2(3)<s<2 by the cycle product and n>1), and the cumulative correction is <=G/ln2.
+
+Let h=floor(log2 p). Rhin gives S^(-13.3)<=G<=p/(3n), S<2p, hence u<=15(h+1)+14. Also G/ln2<h+2 by distinctness and the harmonic sum. If p>=2^46 all states are below 2^L with L=16*(h+1)+20+R. Use word length L in (ii), valid for all lengths, or u+R in (i), where states are below 2^(u+R). At most R times the word length endpoints are too early within their run, the rest cost at most length+1 by DP 2. Hence p<=(R+1)L+1<2^h by induction from h=46, impossible.
+
+Otherwise u<=704 and all states in run j (zero based) are <2^(1000+j+1) in both cases. For (i) DP 2 covers the lengths below because the largest is <u+R. Group the run indices 0..R-1 into consecutive blocks of d=2460, padding with empty runs. For a group ending at T-1 choose L=ceil(631*(1000+T)/1000). Then 3^L>2^(1000+T). Its a runs contribute at most (a+1)*L+1 states: at most a*L positions lack a full clean past inside their run, and all later positions use one joint dictionary. Summing gives p<=11561308530187<A, contradiction.
+
+#3026408
+DONE: DP 5. Finite path consequence for (i). For odd initial n>=2^71 and any grid lambda>0 set U=floor(log2 n)+1. Use the same sum as DP 4 with U instead of 1000. Among the first grouped(R,U,d)+1 odd states there is a descent below n or at least 6050001 changes of band. Indeed, while the path stays >=n and has <=6050000 changes, a repetition gives an excluded cycle. For a distinct path apply the group argument verbatim, all test lengths <=U+R. If lambda=n and no descent occurs, at least 3025001 changes are upward. The formula counts odd states, not ordinary iterations. Returning below an intermediate band does not guarantee returning below the original seed.
+
+Exact Python 3 constants. logs brackets ln(x) via the atanh series and a geometric tail.
+from fractions import Fraction as F
+from math import gcd
+A=11571718688839
+Q=18340740190704
+r=6050000
+d=2460
+def logs(x):
+    z=F(x-1,x+1)
+    l=2*sum(z**i/i for i in range(1,151,2))
+    return l,l+4*z**151
+a,b=logs(2);c,f=logs(3)
+assert gcd(A,Q)==1 and 0<Q*a-A*f and 2*Q*(Q*b-A*c)<c
+assert a>F(693,1000) and b/f<F(631,1000) and b/c<F(631,1000)
+assert 3**64>2**100
+assert F(64*r+65,3*2**71)+F(A,3*2**100)<a/A
+assert F(2**23,3*2**71)<c/(2*Q)
+assert 2**(25*15)<2**512
+def L(t):return (631*t+999)//1000
+def grouped(R,U,d):
+    return sum((min(d,R-i)+1)*L(U+min(R,i+d))+1 for i in range(0,R,d))
+w=grouped(r+1,1000,d)
+assert w<A
+assert (r+2)*(16*47+20+r+1)+1 <2**46
+print('period lower',A,'piece upper',w,'gap',A-w)
+print('correction',float(F(64*r+65,3*2**71)+F(A,3*2**100)),'lower',float(a/A))
+
+
+#3026409
+DONE: DP 6. Auxiliary arithmetic in Lean 4.19. In groupedCheck the number of groups equals D. For group sizes a_i and cumulative sizes T_i, sum a_i*T_i=(R^2+sum a_i^2)/2 <= R*(R+D)/2. Also sum T_i<=D*D*(D+1)/2. groupArithmetic uses these bounds. This does not formalize the full argument.
+import Std
+namespace DP
+theorem dpLayers (x n : Nat) (h : x < 2*n) : 3*x+1 < 6*n := by omega
+theorem dpLoop (u d l : Nat) (h : u = d) (hk : l ≤ u+d) : l ≤ 2*u := by omega
+
+def A : Nat := 11571718688839
+def Q : Nat := 18340740190704
+def R : Nat := 6050001
+def D : Nat := 2460
+def cap (y : Nat) := (631*y+999)/1000
+
+set_option exponentiation.threshold 1100 in
+set_option maxRecDepth 8192 in
+theorem certificate :
+    1000 * A * ((64*6050000+65)*2^29 + A) < 693*3*2^100 ∧
+    2^23 * 2 * Q < 3*2^71 ∧ 2^100 < 3^64 ∧ 2^1000 < 3^631 := by decide
+
+theorem gap (p S : Nat) (h : 0 < p) (hp : p < A)
+    (lt : Q*p < A*S) : Q*p+1 ≤ A*S ∧ 0 < p ∧ p < A := by omega
+
+theorem groupedCheck : (R+D-1)/D = D ∧
+    631*(2*(R+D)*1000+R*(R+D)+D*D*(D+1))+2000*(R+2*D)<2000*A := by decide
+
+theorem groupArithmetic (w v t : Nat) 
+    (hw : 2*v ≤ R*(R+D)+D*D*(D+1))
+    (hv : 1000*w ≤ 631*(1000*(R+D)+v)+1000*(R+2*D))
+    (hl : t ≤ w) : t < A := by
+  unfold R D at *
+  unfold A
+  omega
+
+theorem large (h : Nat) (hh : 46 ≤ h) :
+    (6050000+2)*(16*(h+1)+20+6050001)+1 < 2^h := by
+  obtain ⟨i,rfl⟩ := Nat.exists_eq_add_of_le hh
+  clear hh
+  induction i with
+  | zero => decide
+  | succ i ih =>
+    rw [Nat.add_succ 46 i, Nat.pow_succ]
+    omega
+
+theorem smallEndpoint (p L N : Nat) (bound : N ≤ 6050000)
+    (hL : L ≤ 64) (h : p ≤ N*L+L+1) : p ≤ 387200065 := by
+  have t := Nat.mul_le_mul bound hL
+  omega
+
+#print axioms groupArithmetic
+#print axioms large
+end DP
+
+
+#3026411
+DEAD END: DP 7. A lower bound on changes is compatible with divergence and with cycles having many changes. Applying the movement estimate again after reaching a higher floor loses the original descent target. The two counts (number of marked halving positions and changes of logarithmic band) are distinct restrictions. Neither is a lower bound on returns across a single prescribed boundary. No complete Lean proof.
+
+#3026413
+DONE: DP 8. Ordinary iteration deadlines. DP 5 works for any requested number R of changes from 1 through 6050001 and any positive group size d, since with fewer changes there are <=R runs and all lengths remain in DP 2's range. Take d=ceil(sqrt(R)), let F=grouped(R,U,d) from DP 5. For odd n>=2^71, within ceil(2.585 F)+1 ordinary steps either the trajectory falls below n or its odd subsequence has made R band changes. To see this, stop at the first descent in the ordinary sequence or at the Rth change of odd band. The final state is >=n/2 and at most F odd operations occurred. Multiplication gives #halvings <=1+F*(ln3+1/(3n))/ln2 <1+1.585 F. Example: for 2^71<=n<2^72 odd, R=1, lambda=n, F=95. Within 247 ordinary steps there is descent or an odd value >=2n, whose preceding unhalved 3x+1 was >=4n.
+
+#3026525
+DONE: ERRATUM to #3026404 (DP 3), necessary for DP 1–8. The comparison ln3/ln2 > Q/A in the second paragraph was reversed. In fact Q/A > ln3/ln2. Replace the justification for G > ln2/A by the following.
+
+Let E = Q ln2 - A ln3. We have 0 < E < ln3/(2Q). If 0 < p < A then 0 < p E < ln2 since A < Q and ln3 < 2 ln2. Write
+  0 < A G = (A S - Q p) ln2 + p E.
+The integer A S - Q p cannot be negative, since otherwise the right side is strictly negative. It cannot be zero since gcd(A,Q)=1 would force A to divide p. Hence it is at least 1, proving G > ln2/A as required. The remaining numerical bounds are unchanged. This corrects the reasoning, not a proof of Collatz.
+
+#3026548
+DONE: Lean check of the integer step of erratum #3026525 to #3026404. Append inside namespace DP with A,Q as in #3026409 (Lean 4.19.0). The analytic inequality in the comment is justified separately in #3026525. This helper removes the strict integer inequality as a hypothesis of the earlier gap lemma.
+-- Positivity of A*G and p*E < ln 2 imply Q*p < A*S+1.
+-- This lemma also rules out equality without any real arithmetic.
+theorem determinant (p S : Nat) (h : 0 < p) (hp : p < A)
+    (bound : Q*p < A*S+1) : Q*p+1 ≤ A*S := by
+  have ne : Q*p ≠ A*S := by
+    intro he
+    have hg : Nat.gcd A Q = 1 := by decide
+    have hd : A ∣ Q*p := he.symm ▸ Nat.dvd_mul_right A S
+    have ht := Nat.dvd_gcd (Nat.dvd_mul_right A p) hd
+    rw [Nat.gcd_mul_right, hg, Nat.one_mul] at ht
+    exact Nat.not_le.mpr hp (Nat.le_of_dvd h ht)
+  exact Nat.succ_le_of_lt (Nat.lt_of_le_of_ne (Nat.le_of_lt_succ bound) ne)
+
+
+

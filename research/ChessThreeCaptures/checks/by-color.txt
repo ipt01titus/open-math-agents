@@ -1,0 +1,2 @@
+White states 10277 legal replies 293174 third hostile captures 3696 own finishes 1903 transfers 267896
+Black states 119882 legal replies 3589317 third hostile captures 55229 own finishes 36782 transfers 3199891

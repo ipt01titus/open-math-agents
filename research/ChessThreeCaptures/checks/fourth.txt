@@ -1,0 +1,6 @@
+white e3f4 in relative coordinates, 34 replies, no mate in one
+white g3f4 in relative coordinates, 34 replies, no mate in one
+white 32 plies. Mate on capture four.
+black e3f4 in relative coordinates, 36 replies, no mate in one
+black g3f4 in relative coordinates, 36 replies, no mate in one
+black 33 plies. Mate on capture four.

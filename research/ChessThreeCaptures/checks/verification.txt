@@ -1,0 +1,8 @@
+python-chess package chess 1.11.2
+White root verified up to transfers {'states with 3 left': 3237, 'legal opponent moves': 181273, 'transfers': 167145, 'states with 2 left': 2852, 'states with 1 left': 606, 'finishing captures': 931, 'Kxf2 calls': 9, 'third hostile captures': 88}
+Both roots up to transfers {'states with 3 left': 31399, 'legal opponent moves': 2179040, 'transfers': 1966558, 'states with 2 left': 35254, 'states with 1 left': 9094, 'finishing captures': 20545, 'Kxf2 calls': 255, 'third hostile captures': 3091, 'e3 before Qd2': 8}
+Distinct Kxf2 calls 156 distinct policy entries 85
+After Kxf2 {'starts': 156, 'positions': 44910, 'opponent_moves': 1428441, 'transfers': 1248569, 'own_third': 16248, 'enemy_third': 52145, 'g3_interpositions': 686}
+Verified handoffs to 65 layouts with budgets
+{'additional_piece_tests': 4956084, 'capturing_replies': 12443, 'harmless': 6410, 'incoming': 83748, 'king_evasions': 258, 'quiet': 278, 'states': 278, 'unique_incoming': 19111}
+Both colors passed through and including capture 3.

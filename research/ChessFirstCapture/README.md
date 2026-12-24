@@ -32,7 +32,7 @@ Lean prüft für beide langen Partien alle Züge, die Einhaltung der Strategie b
 
 `stages d n g` verlangt, dass die Farbe d in der Partie g eine Niederlage bis einschließlich des n-ten Schlagzugs verhindern kann. Am Endpunkt wird ein Matt noch gezählt. Zwischen Schlagzügen bleiben alle legalen Züge und die vollständige Vorgeschichte erhalten. Bei Umwandlung bleibt die Anzahl der Figuren erhalten, sofern kein Stein geschlagen wird. Auch en passant verringert sie um eins.
 
-Aus 32 Figuren werden nach höchstens 30 Schlagzügen zwei Könige. Das Materialargument und die Erhaltung beider Könige stammen aus früheren Lean-Beweisen. Daher ist das Projektziel genau dann erfüllt, wenn beide Farben den Test für 30 bestehen. Der vorliegende Beweis zeigt den Test für **einen** Schlagzug. Schon der zweite ist für die Grundstellung offen. Die Anzahl der Abschnitte misst keinen prozentualen Lösungsfortschritt.
+Aus 32 Figuren werden nach höchstens 30 Schlagzügen zwei Könige. Das Materialargument und die Erhaltung beider Könige stammen aus früheren Lean-Beweisen. Daher ist das Projektziel genau dann erfüllt, wenn beide Farben den Test für 30 bestehen. Der vorliegende Beweis zeigt den Test für **einen** Schlagzug. In der [Fortsetzung](../ChessTwoCaptures) ist inzwischen auch der zweite Schlagzug für beide Farben bewiesen. Die Anzahl der Abschnitte misst keinen prozentualen Lösungsfortschritt.
 
 Beim [vorherigen Test](../ChessReset118) beginnt nach jedem Bauern- oder Schlagzug ein neuer Abschnitt. Hier zieht ein Bauer ohne Schlag innerhalb desselben Abschnitts weiter. Die geringere Abschnittszahl belegt keine kürzere Rechenzeit.
 

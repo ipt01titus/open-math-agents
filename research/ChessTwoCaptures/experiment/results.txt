@@ -1,0 +1,6 @@
+chess 1.11.2 coordinates relative to defender as White
+Previous forced ending white 20 plies, divergence (3, 'Na3', 'Nc3')
+Previous forced ending black 19 plies, divergence (4, 'Na6', 'Nc6')
+White defender {'hostile_first_then_recapture': 2, 'next_moves': 445, 'quiet_e3': 443, 'setup_clear': 20}
+Black defender {'d_file_checked': 250, 'hostile_first_then_recapture': 133, 'intercept_b3': 7, 'intercept_d3': 8, 'intercept_e3': 11, 'intercept_f3': 9, 'intercept_followups': 1037, 'intercept_g3': 12, 'next_moves': 10981, 'quiet_e3': 10801, 'setup_clear': 443, 'setup_gxh3': 2}
+Synthetic geometry {'additional_attack_tests': 561372, 'excluded_d1_entries': 20, 'excluded_knight_sources': 28, 'first_hit_recaptures': 192, 'incoming': 10384, 'interceptions': 116, 'layouts': 30, 'other_capturing_replies': 1216, 'quiet': 30, 'safe_second_hits': 728, 'unique_incoming': 2252}

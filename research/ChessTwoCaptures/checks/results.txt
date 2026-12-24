@@ -1,0 +1,32 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+TwoCapture.stage_two (d : Color) : stages d 2 initial
+TwoCapture.both_sides :
+  Through Color.white (Through Color.white (Unmated Color.white)) initial ∧
+    Through Color.black (Through Color.black (Unmated Color.black)) initial
+'TwoCapture.arrived' depends on axioms: [propext, Quot.sound]
+'TwoCapture.benign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCapture.blocked_congr' depends on axioms: [propext]
+'TwoCapture.blocked_except' depends on axioms: [propext]
+'TwoCapture.both_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCapture.empty' depends on axioms: [propext, Quot.sound]
+'TwoCapture.forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCapture.harmless_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCapture.hits' depends on axioms: [propext, Quot.sound]
+'TwoCapture.inbound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCapture.noD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCapture.noKnight' depends on axioms: [propext, Quot.sound]
+'TwoCapture.notReach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCapture.oldFriend' depends on axioms: [propext, Quot.sound]
+'TwoCapture.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCapture.persist' depends on axioms: [propext, Quot.sound]
+'TwoCapture.quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCapture.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCapture.safeExcept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCapture.shut_congr' depends on axioms: [propext]
+'TwoCapture.stage_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCapture.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCapture.stranded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCapture.strategy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCapture.strong_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCapture.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCapture.take' depends on axioms: [propext, Classical.choice, Quot.sound]

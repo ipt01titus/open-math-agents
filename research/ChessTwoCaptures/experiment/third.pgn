@@ -1,0 +1,20 @@
+[Event "Test of the third capture"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Two-capture policy"]
+[Black "Counterplay"]
+[Result "0-1"]
+
+1. Nh3 h5 2. Nc3 Rh6 3. e3 Rd6 4. Rb1 Rd5 5. Ra1 e6 6. Rb1 Bb4 7. Ra1 Qf6 8. Rb1 Qd4 9. Ra1 Nh6 10. Rb1 Ng4 11. Ra1 Nxe3 { First capture. } 12. dxe3 { Second capture. The d-pawn recapture follows the table. The f-pawn could also take. } 12... Qxd1# { Third capture. The knight on the c-file is pinned. } 0-1
+
+[Event "Test of the third capture"]
+[Site "?"]
+[Date "2026.12.24"]
+[Round "?"]
+[White "Counterplay"]
+[Black "Two-capture policy"]
+[Result "1-0"]
+
+1. h4 Nh6 2. Rh3 Nc6 3. Rd3 e6 4. Rd4 Rb8 5. e3 Ra8 6. Bb5 Rb8 7. Qf3 Ra8 8. Qd5 Rb8 9. Nh3 Ra8 10. Ng5 Rb8 11. Nxe6 { First capture. } 11... dxe6 { Second capture. The d-pawn recapture follows the table. The f-pawn could also take. } 12. Qxd8# { Third capture. The knight on the c-file is pinned. } 1-0
+

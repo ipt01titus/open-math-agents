@@ -1,0 +1,28 @@
+python-chess 1.11.2 squares normalized to White
+white {'shuttle_single_attackers': 556, 'capturing_moves': 590, 'quiet_moves': 4603, 'distinct_local_endings': 659, 'secondary_attack_tests': 180305, 'reply_safety_tests': 6664, 'extra_reply_safety_tests': 12731, 'negative_controls': 2}
+   quiet n d3 8 reply c2d3
+   quiet n f3 10 reply g2f3
+   capture n c2 7 reply d1c2
+   capture b d2 14 reply d1d2
+   capture p d2 4 reply d1d2
+   capture q d2 26 reply d1d2
+   capture q e2 26 reply d1e2
+   capture r e2 12 reply d1e2
+   capture b f2 14 reply h3f2
+   capture p f2 4 reply h3f2
+   capture q f2 26 reply h3f2
+   capture n g2 6 reply f1g2
+black {'shuttle_single_attackers': 556, 'quiet_moves': 4603, 'capturing_moves': 590, 'distinct_local_endings': 659, 'secondary_attack_tests': 180305, 'extra_reply_safety_tests': 12731, 'reply_safety_tests': 6664, 'negative_controls': 2}
+   quiet n d3 8 reply c2d3
+   quiet n f3 10 reply g2f3
+   capture n c2 7 reply d1c2
+   capture b d2 14 reply d1d2
+   capture p d2 4 reply d1d2
+   capture q d2 26 reply d1d2
+   capture q e2 26 reply d1e2
+   capture r e2 12 reply d1e2
+   capture b f2 14 reply h3f2
+   capture p f2 4 reply h3f2
+   capture q f2 26 reply h3f2
+   capture n g2 6 reply f1g2
+Both colours passed

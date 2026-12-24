@@ -1,0 +1,77 @@
+Upstream blob and Lean definitions match. Only imports and trailing whitespace differ.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+OMAStatements/S_wp_first_move_advantage_in_chess.lean:355:8: warning: declaration uses `sorry`
+ChessHistorySearch
+'ChessReachableHistory.Agrees.guarantees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessReachableHistory.erase_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessPawnHistory.pawn_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessPawnHistory.vacancy_persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessIrreversible.pawn_weight_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessIrreversible.forget_pawn_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessCaptureHistory.material_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessCaptureHistory.forget_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessFiniteHorizon.horizon_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessFiniteHorizon.initial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessBoundedSearch.dead_held' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessBoundedSearch.root_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessExecutable.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessExecutable.exact_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessCompactSearch.search_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessCompactSearch.exact_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessOpeningTranspositions.first_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessOpeningTranspositions.last_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessOpeningTranspositions.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessHistoryWindow.next_length' depends on axioms: [propext]
+'ChessHistoryWindow.live_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessHistoryWindow.no_claim_after_reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessHistoryWindow.forget_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessPrunedSearch.solve_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessPrunedSearch.exact_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessHorizonParity.skip_last' depends on axioms: [propext, Quot.sound]
+'ChessBareKing.full_nonloss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessBareKing.checked_successor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessBareKing.move_to_bare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessBareKing.both_bare_dead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessSearchControls.rejects_black' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessSearchControls.accepts_white' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessSearchControls.white_forces_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessEndgameSearch.certificate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessEndgameSearch.exact_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessOpeningBounds.white_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessOpeningBounds.black_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChessBlockBudget
+Geometry
+'FirstCapture.protectedKing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstCapture.noLanding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Model
+Arrival
+Counter
+'FirstCapture.counter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Shuttle
+'FirstCapture.shuttle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frontier
+'FirstCapture.exact_root' depends on axioms: [propext, Quot.sound]
+'FirstCapture.escape_safe' depends on axioms: [propext]
+'FirstCapture.shield_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstCapture.capture_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+Thirty
+'FirstCapture.stage_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstCapture.exact_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstCapture.exact_thirty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharpness
+'ChessShuttle.prefix_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessShuttle.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessShuttle.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+LineLive
+'ChessShuttle.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessShuttle.lost_at_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolicyLine
+'ChessShuttle.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separation
+'FirstCapture.weaker' depends on axioms: [propext]
+'FirstCapture.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit
+'FirstCapture.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstCapture.necessary_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 21 research theorem checks passed.
+Local geometry and both shorter lines reproduced.

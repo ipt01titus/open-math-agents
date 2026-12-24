@@ -1,0 +1,6 @@
+'FourCapture.Seven.afterFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCapture.Seven.afterSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCapture.Seven.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCapture.Seven.reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCapture.Seven.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCapture.Seven.conditional_both' depends on axioms: [propext, Classical.choice, Quot.sound]

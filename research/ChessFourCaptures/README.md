@@ -67,6 +67,10 @@ Ein früherer [Aufbau über acht Züge](lean/Prologue.lean) scheitert. [Refutati
 
 Das [Prüfprotokoll](checks/lean.log) enthält 40 erfolgreiche Axiomprüfungen. Als Abhängigkeiten kommen nur `propext`, `Classical.choice` und `Quot.sound` vor. Die Warnung zum offenen Hauptsatz in der ursprünglichen Aufgabenstellung betrifft keine dieser Abhängigkeiten.
 
+### Ergänzung zum Sieben-Züge-Aufbau
+
+[Seven.lean](lean/Seven.lean) untersucht die alternative Zugfolge **e3, Ld3, De2, Sf3, Tg1, Sc3 und Df1** sowie ihre Spiegelung. Lean bestätigt den ungestörten Aufbau. Für diese Variante bleiben zwei Voraussetzungen offen. `Seven.Contacts` verlangt die Abwehr früher Eintritte, `Seven.Closure` die dauerhafte Sicherheit ab der Zielformation. Der oben beschriebene Fünf-Züge-Beweis ist davon unabhängig. Die [sechs zusätzlichen Axiomprüfungen](checks/seven.log) werden am Ende von `verify.sh` separat ausgeführt.
+
 ## Nachprüfen
 
 Die fünf Forschungsordner müssen nebeneinander liegen. Die externe Prüfung braucht Bash, g++ mit C++17 und Python mit `chess==1.11.2`. Die Lean-Prüfung benötigt Lean 4.33.1 mit dem Mathlib-Cache des Projekts. Der Standardlauf prüft die Definitionen gegen die Originalaufgabe und verwendet gezielte Importe. Die optionale Variante `bash verify.sh --full` verwendet den vollständigen ursprünglichen Mathlib-Import. Hier wurde der Standardlauf geprüft.

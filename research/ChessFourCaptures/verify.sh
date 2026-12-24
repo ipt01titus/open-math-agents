@@ -27,7 +27,8 @@ cp "$base"/lean/{ChessHistorySearch,ChessBlockBudget}.lean "$out/"
 cp "$one"/lean/{Geometry,Model,Arrival,Counter,Shuttle,Frontier,Thirty}.lean "$out/"
 cp "$two"/lean/{MoveEffect,Base,Early,Forbidden,Geometry2,NoHit,Layout,Inbound,Crown,Quiet,Response,Take,Check,Start,Transit,Strategy}.lean "$out/"
 cp "$three"/lean/{Certificate,FortressBase,FortressInbound,FortressReply,Approach,EarlyContact}.lean "$out/"
-cp lean/{Prologue,Refutation,Five,Masked}.lean CheckResults.lean audit.py "$out/"
+cp lean/{Prologue,Refutation,Five,Masked,Seven}.lean CheckResults.lean audit.py "$out/"
+cp checks/seven.log "$out/seven.expected"
 cd "$out"
 export LEAN_PATH="$PWD:${LEAN_PATH:-}"
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
@@ -56,3 +57,6 @@ if [[ -n "${start_pid:-}" ]]; then wait "$start_pid"; fi
 build_lean_modules Transit Strategy Certificate Approach EarlyContact Prologue Refutation Five Masked
 lean CheckResults.lean 2>&1 | tee results.log
 python3 -E audit.py results.log
+# Separate conditional route, independent of the primary proof.
+build_lean_modules Seven
+diff -u seven.expected Seven.log

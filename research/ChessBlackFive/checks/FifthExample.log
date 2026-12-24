@@ -1,0 +1,4 @@
+'BlackFive.Example.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackFive.Example.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackFive.Example.final_mate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackFive.Example.live' depends on axioms: [propext, Classical.choice, Quot.sound]

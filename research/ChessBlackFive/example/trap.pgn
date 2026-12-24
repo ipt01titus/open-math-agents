@@ -1,0 +1,13 @@
+[Event "Fifth landing example"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+
+1. h4 Nc6 2. Rh3 d6 3. e4 Be6 4. Bb5 {Landing 1.} Qd7 5. Ba4 Nf6
+6. c4 Rc8 7. Qb3 Ra8 8. Qb6 {Landing 2.} Rc8
+(8... cxb6 {Black can survive the three remaining landings.})
+9. Rb3 Ra8 10. Qxb7 {Landing 3.} Rb8 11. Qxb8+ {Landing 4.} Nxb8
+12. Rxb8# {Landing 5.} 1-0

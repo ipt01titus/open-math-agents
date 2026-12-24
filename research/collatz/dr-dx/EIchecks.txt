@@ -1,0 +1,51 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+lean -s 65536 -o EI.olean EI.lean and lean EILimit.lean
+'EI.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EI.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EI.unlimited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EI.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EI.negligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Left to Solve 3066279 through 3066348, lean remote.lean
+'EI.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EI.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EI.unlimited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EI.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EI.negligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Python 3.12.16
+python3 eicount.py
+3 28 37680 19406 55780
+A 1283038/14348907 0.08941712424507316 89417125
+B 363043/14348907 0.025301090877514226 25301091
+intersection 1343/4782969 0.00028078793736693674 280788
+union 1642052/14348907 0.11443742718522044 114437428
+tailA bound 0.062973144396915 62973145
+tailB bound 0.025672021807179594 25672022
+total upper bound 0.20308259338931503 203082594
+4 28 11882 6950 18434
+A 296141/4782969 0.061915726403411774 61915727
+B 7223/531441 0.013591348804476884 13591349
+intersection 647/4782969 0.00013527162730931353 135272
+union 120167/1594323 0.07537180358057935 75371804
+tailA bound 0.05686214213564086 56862143
+tailB bound 0.01999457963113417 19994580
+total upper bound 0.15222852534735437 152228526
+5 28 5064 616 5648
+A 18074/531441 0.034009419672174336 34009420
+B 1940/1594323 0.0012168174203094355 1216818
+intersection 32/1594323 2.0071215180361822e-05 20072
+union 18710/531441 0.03520616587730341 35206166
+tailA bound 0.05732538141445725 57325382
+tailB bound 0.006419350709446017 6419351
+total upper bound 0.09895089800120667 98950899
+python3 eiverify.py
+Counter({19: 30, 46: 25, 73: 8, 100: 1})
+H 331094 222560 535308 267529/4782969 353272/7971615 21468896/215233605 0.09974695169000213
+with EF 353685108108
+with EF 353685108108
+cumulative with EH 536796 224572253943591464/2251419529454986815 353685114136 353685114137
+3 0 1283038/14348907
+3 1 363043/14348907
+4 0 296141/4782969
+4 1 7223/531441
+5 0 18074/531441
+5 1 1940/1594323

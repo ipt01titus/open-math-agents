@@ -1,0 +1,28 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+lean -s 65536 EF.lean
+'EF.meeting' depends on axioms: [propext, Quot.sound]
+'EF.shortcut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EF.control' depends on axioms: [propext, Quot.sound]
+'EF.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+Left to Solve (3057470 through 3057509), headers removed, lean -s 65536 remote.lean
+'EF.meeting' depends on axioms: [propext, Quot.sound]
+'EF.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+Python 3.12.16
+python3 efcheck.py
+Counter({19: 30, 46: 25, 73: 8, 100: 1})
+initial combined 253667/1049760 0.24164285169943606
+meeting checks 31249
+10 Counter({'open': 50, 'hit': 14, 'win': 0})
+10 binary 0.21875 1.0 combined 0.25651259970532947 1.0
+16 Counter({'open': 1614, 'win': 1398, 'hit': 1084})
+16 binary 0.2646484375 0.65869140625 combined 0.30019248447264135 0.6751889419962658
+20 Counter({'win': 27034, 'open': 20660, 'hit': 17842})
+20 binary 0.272247314453125 0.587493896484375 combined 0.30742406113957 0.6074328441490991
+32 binary 0.2787007838487625 0.39602822810411453 combined 0.31356559481489 0.4252218847510558
+64 binary 0.28157009626173735 0.3000439008350779 combined 0.31629621577688155 0.33387706817468604
+128 binary 0.2820515725239784 0.2829868090429902 combined 0.3167544193410635 0.3176444501483348
+256 binary 0.2820740878675441 0.28207864824089385 combined 0.3167758463801092 0.3167801863226707
+512 binary 0.28207419779220855 0.282074198085407 combined 0.31677595099144107 0.3167759512704674
+1024 binary 0.2820741977994878 0.2820741977994878 combined 0.3167759509983684 0.3167759509983684
+outward bounds with denominator 1000000000000 316775950998 316775950999
+EE example (False, 10)

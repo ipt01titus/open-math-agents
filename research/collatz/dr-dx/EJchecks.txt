@@ -1,0 +1,57 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+lean -s 65536 EJ.lean
+'EJ.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EJ.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EJ.negligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EJ.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EJ.sample' depends on axioms: [propext, Quot.sound]
+'EJ.one' depends on axioms: [propext, Quot.sound]
+Left to Solve 3069214 and 3069218 on public EI
+'EI.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EI.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EI.unlimited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EI.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EI.negligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EJ.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EJ.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EJ.negligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Left to Solve 3069222 and 3069229 on EH
+'EJ.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EJ.sample' depends on axioms: [propext, Quot.sound]
+'EJ.one' depends on axioms: [propext, Quot.sound]
+All four parts on EILimit
+'EJ.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EJ.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EJ.negligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EJ.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EJ.sample' depends on axioms: [propext, Quot.sound]
+'EJ.one' depends on axioms: [propext, Quot.sound]
+Python 3.12.16
+python3 ejcount.py
+Counter({19: 30, 46: 25, 73: 8, 100: 1})
+baseline 536796 41 12161083653068372106 13508517176729920890
+extra by residual weight Counter({174692961301050252: 174, 12161083653068372106: 82})
+before 353685114136 353685114137
+added 69649615821 69649615822
+combined 423334729958 423334729959
+exclusive complete 18
+python3 ejverify.py
+Counter({19: 30, 46: 25, 73: 8, 100: 1})
+reverse check 3072 paired prefix sets
+through 200000 1750 actual hits 0 additional finite hits 0 unrealized predictions
+python3 ejfilter.py
+Counter({19: 30, 46: 25, 73: 8, 100: 1})
+initial hits, new 82 18
+16 binary 359375000000 733154296875 all 431559997559 763222209350
+64 binary 440517368983 457499753928 all 503559323877 518628150320
+128 binary 443830445936 444678486797 all 506499086564 507251571012
+256 binary 443981876242 443986050710 all 506633453852 506637157945
+384 binary 443982708496 443982739584 all 506634192328 506634219913
+python3 ejaudit.py
+Counter({19: 30, 46: 25, 73: 8, 100: 1})
+history 16 OK
+history 64 OK
+history 128 OK
+history 256 OK
+history 384 OK
+i=1 212 classes, extra 2783414/215233605 remaining 1997731781961220309/2251419529454986815

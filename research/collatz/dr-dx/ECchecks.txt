@@ -1,0 +1,10 @@
+'Leaf.family' depends on axioms: [propext, Quot.sound]
+'EC.meaning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EC.ternary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EC.weight' depends on axioms: [propext, Quot.sound]
+'EC.rate' does not depend on any axioms
+'EC.blocks' depends on axioms: [propext, Quot.sound]
+'EC.indicator' does not depend on any axioms
+'EC.uniform' depends on axioms: [propext, Quot.sound]
+'EC.classes' does not depend on any axioms
+'EC.distribution' does not depend on any axioms

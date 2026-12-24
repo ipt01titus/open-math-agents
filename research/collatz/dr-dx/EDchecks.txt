@@ -1,0 +1,4 @@
+'ED.meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ED.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ED.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ED.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]

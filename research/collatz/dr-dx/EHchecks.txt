@@ -1,0 +1,35 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+lean -s 65536 EH.lean
+'EH.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EH.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EH.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EH.horizonRate' depends on axioms: [propext, Quot.sound]
+'EH.example1135' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EH.target1135' depends on axioms: [propext, Quot.sound]
+Left to Solve 3063526, 3063529, 3063542 with local EG base, lean -s 65536 remote.lean
+'EH.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EH.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EH.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EH.horizonRate' depends on axioms: [propext, Quot.sound]
+'EH.example1135' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EH.target1135' depends on axioms: [propext, Quot.sound]
+Python 3.12.16
+python3 ehfixed.py
+1135 None
+4591 None
+37423 None
+109567 None
+551935 None
+1215487 None
+23665663 (22161535, '11111110100', 29)
+14707711 (13772927, '11111110100', 29)
+python3 ehcheck.py
+Counter({19: 30, 46: 25, 73: 8, 100: 1})
+h, disjoint, total interval, additional interval (1e-12) 3 284 (12402882145, 12402882146) (56575811, 56575812)
+general upper in millionths 197030
+h, disjoint, total interval, additional interval (1e-12) 4 480 (4285583147, 4285583148) (4285513448, 4285513449)
+general upper in millionths 112343
+h, disjoint, total interval, additional interval (1e-12) 5 736 (510187589, 510187591) (510187588, 510187590)
+general upper in millionths 20794
+combined 2200 332914198404763856/6754258588364960445 (317460419666, 317460419667)
+independent forward/reverse check 20000 1507

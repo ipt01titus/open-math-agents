@@ -1,0 +1,3 @@
+'EE.delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EE.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EE.extra' depends on axioms: [propext, Classical.choice, Quot.sound]

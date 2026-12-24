@@ -1,0 +1,39 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+EL ELWord ELRest ELExample
+'EL.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.unique' depends on axioms: [propext, Quot.sound]
+'EL.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+Left to Solve 3076447 through 3076503 on EKMix
+'EL.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.unique' depends on axioms: [propext, Quot.sound]
+'EL.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EL.tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+Python 3.12.16
+elcount.dp(7,192) and elcheck.audit(7,192) agree, both bounds
+depth upper_proxy binary_lower binary_upper combined_lower combined_upper hits wins open (shares scaled by 10^12)
+12 0 320312500000 945312500000 396899021800 951474633938 82 14 160
+16 0 360839843750 733642578125 432859784150 763655471547 1478 1091 1527
+64 0 459599833879 475744731713 520491595319 534817301877 529882531993688843 604425172712608925 18613799900549208
+128 0 463616172921 464411602472 524055377212 524761178540 9860025541544883987656446230234370814 11390705475390754687967795764321057639 16916915623015290836670969930084763
+192 0 463797394903 463848974422 524216179278 524261946867 181956464526139524599088525059776065056323775067238355535 210342158317912415090336529154286721129525228709346572236 20235617615608050311784736416364820548211502417229285
+12 1 320312500000 945312500000 396899021800 951474633938 82 14 160
+16 1 363525390625 733642578125 435242726233 763655471547 1489 1091 1516
+64 1 470464221791 483542086845 530131794641 541736058670 542408318451039176 595435434301525474 15077751854282326
+128 1 474094191004 474584731055 533352742479 533788008957 10082868341150241572177203412217480067 11174346958326507043772215385917701858 10432633081905350511494166350331291
+192 1 474220398455 474244601481 533464728998 533486204850 186045605381467750336591070580727556012204616953175041123 206263757777420505901791243933830949967064772008025671900 9495302779291501354524435920645027127826317801444033
+python3 elverify.py
+example 4399 31 7148 13
+Counter({'times': 100148, 'meet': 4987, 'strict': 4938, 'starts': 4606, 'hit_starts': 1602, 'strict_starts': 1591, 'tie_only_without_pure_here': 49})
+python3 eltwo.py
+Counter({'times': 43193, 0: 42179, 1: 1010, 'separated': 878, 'residual_pairs': 730, 'long_residual_pairs': 635, 'adjacent': 140, 2: 4})
+Local addendum ELTwo.lean
+'EL.shortTwo' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,31 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+EG.lean, EGTransfer.lean, Slope.lean, Progression.lean
+'EG.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EG.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EG.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EG.join01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EG.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EG.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EG.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EG.choice' depends on axioms: [propext, Quot.sound]
+Left to Solve 3060401 through 3060495 with local EF base, lean -s 65536 remote.lean
+'EG.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EG.join01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EG.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EG.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Python 3.12.16
+python3 egcheck.py
+Counter({19: 30, 46: 25, 73: 8, 100: 1})
+sieve old, overlap, new 4757/98415 0 4838/98415
+outward bounds in trillionths 316775950998 316775950999
+outward bounds in trillionths 317366836432 317366836433
+example 23665663 22161535 1023511079 93 95 {1023511079}
+example 14707711 13772927 636090590 93 95 {636090590}
+CRT checks 198
+all meetings, sharp hypotheses, divergent tail 35102 664 27
+h, modulus exponent, prefix length, even inputs 3 14 17 3
+h, modulus exponent, prefix length, even inputs 10 43 57 14
+h, modulus exponent, prefix length, even inputs 23 92 124 32
+h, modulus exponent, prefix length, even inputs 100 361 489 128
+h, modulus exponent, prefix length, even inputs 300 1127 1538 411
+903 progression checks

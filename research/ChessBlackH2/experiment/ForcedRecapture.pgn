@@ -1,0 +1,20 @@
+[Event "Cooperative example. Black is forced to make its fourteenth capture"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Constructed line"]
+[Black "Constructed line"]
+[Result "1-0"]
+
+1. e4 c5 2. a4 Qa5 3. b3 Qxa4 4. Qh5 Qxb3 5. Qe2 Qxc2 6. Ra4 Qxe4 7. Rb4 Qxg2 8. h3 Qxh1 9. Nf3 Qxh3 10. Bg2 Qxg2 11. Rg4 Qxg4 12. d3 Qg1+ 13. Kd2 Qxf2 14. Kc2 Qg3 15. Bd2 Qd6 16. Bb4 cxb4 17. Nc3 bxc3 18. Qe3 e5 19. Nxe5 Be7 20. Ng4 f5 21. Qe1 Nf6 22. Qb1 O-O 23. Nh2 Ng4 24. Nxg4 Qxd3+ 25. Kxd3 Kh8 26. Nh6 d6 27. Qb3 a6 28. Qg8+ { Black has made thirteen captures. The fourteenth capture is the only legal move. } 28... Rxg8 { The opponent has only king and knight and can give smothered mate. } 29. Nf7# 1-0
+
+[Event "Cooperative example. White is forced to make its fourteenth capture"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Constructed line"]
+[Black "Constructed line"]
+[Result "0-1"]
+
+1. c3 e5 2. c4 a5 3. Qa4 b6 4. Qxa5 Qh4 5. Qxb6 Qe7 6. Qxc7 Ra5 7. Qxe5 Rb5 8. Qxg7 h6 9. Qxh8 Nf6 10. Qxh6 Bg7 11. Qxg7 Rg5 12. Qxg5 d6 13. Qg8+ Kd7 14. Qxf7 Kc7 15. Qg6 Bd7 16. Qd3 Bb5 17. cxb5 Nc6 18. bxc6 Qe6 19. e4 Nxe4 20. Be2 Ng5 21. f4 Qe8 22. Nf3 Qb8 23. O-O Nh7 24. Ng5 Nxg5 25. Qxd6+ Kxd6 26. Kh1 Nh3 27. d3 Qb6 28. a3 Qg1+ { White has made thirteen captures. The fourteenth capture is the only legal move. } 29. Rxg1 { The opponent has only king and knight and can give smothered mate. } 29... Nf2# 0-1
+

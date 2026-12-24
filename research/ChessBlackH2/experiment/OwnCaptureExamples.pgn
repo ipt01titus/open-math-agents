@@ -1,0 +1,20 @@
+[Event "Cooperative example. Black captures fourteen times and loses"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Constructed line"]
+[Black "Constructed line"]
+[Result "1-0"]
+
+1. e4 c5 2. a4 Qa5 3. b3 Qxa4 4. Qh5 Qxb3 5. Qe2 Qxc2 6. Ra4 Qxe4 7. Rb4 Qxg2 8. h3 Qxh1 9. Re4 Qxg1 10. Bb2 Qxf2+ 11. Kd1 f6 12. Bd4 Qxd4 13. Nc3 Qxe4 14. Nb1 g5 15. h4 Qxh4 16. Bh3 Qxh3 17. Na3 Qxa3 18. d3 Qa5 19. d4 Qd8 20. Kd2 cxd4 { Black has made fourteen captures. The opponent has only king and queen and can give mate immediately. } 21. Qh5# 1-0
+
+[Event "Cooperative example. White captures fourteen times and loses"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Constructed line"]
+[Black "Constructed line"]
+[Result "0-1"]
+
+1. c3 e5 2. c4 a5 3. Qa4 b6 4. Qxa5 Qh4 5. Qxb6 Qe7 6. Qxc7 Ra5 7. Qxe5 Rb5 8. Qxg7 h6 9. Qxh8 Re5 10. Qxg8 Bb7 11. Qxf7+ Kd8 12. f3 Bd5 13. Qxd5 Nc6 14. Qxe5 Nb8 15. g4 h5 16. Qxh5 Bh6 17. Qxh6 Na6 18. Qxa6 d6 19. Qa4 d5 20. Qd1 Kd7 21. cxd5 { White has made fourteen captures. The opponent has only king and queen and can give mate immediately. } 21... Qh4# 0-1
+

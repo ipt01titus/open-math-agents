@@ -2,10 +2,11 @@
 
 **Forschungszweig von @ipt01titus · 24. Dezember 2026**
 
-Kann jede Seite aus der Grundstellung mindestens ein Remis erzwingen? Die [Hauptfrage bei Left to Solve](https://lefttosolve.com/p/wp-first-move-advantage-in-chess) ist offen. Dieser Zweig enthält fünf Teilresultate und die Prüfungen ihrer Grenzen.
+Kann jede Seite aus der Grundstellung mindestens ein Remis erzwingen? Die [Hauptfrage bei Left to Solve](https://lefttosolve.com/p/wp-first-move-advantage-in-chess) ist offen. Dieser Zweig enthält sechs Untersuchungen und die Prüfungen ihrer Grenzen.
 
 | Untersuchung | Was bewiesen oder getestet wurde |
 | --- | --- |
+| [Schwarz und R2.H2](ChessBlackH2) | Lean beweist die Äquivalenz zur schwarzen Verteidigung, die Grenze von 15 eigenen Schlägen und die Gegenbeispiele nach 14. Eine separate Schachsuche prüft alle Eröffnungen bis zum zehnten weißen Zug. |
 | [Bis zum vierten Schlagzug](ChessFourCaptures) | Ein computergestützter Beweis sichert beide Farben bis einschließlich des vierten Schlags ab. Lean beweist die Reduktion. C++ prüft die Eröffnung und 2.550 Tabelleneinträge. |
 | [Bis zum dritten Schlagzug](ChessThreeCaptures) | Ein computergestützter Beweis sichert beide Farben ab. Lean prüft die dauerhafte Verteidigung für 278 Aufstellungen. Python und C++ prüfen die frühen Angriffe. |
 | [Bis zum zweiten Schlagzug](ChessTwoCaptures) | Lean beweist die zweite Stufe für Weiß und Schwarz. Die damalige Verteidigung beginnt mit Sh3 und Sc3 oder den gespiegelten Zügen. |

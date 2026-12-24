@@ -1,0 +1,21 @@
+Checked 2550 states and 153445 landing types.
+20362 capturing responses, 94 region reductions, 823 retained-attacker checks, 22066 final-capture guards.
+Checked 788 states and 46312 landing types.
+5614 capturing responses, 32 region reductions, 191 retained-attacker checks, 7237 final-capture guards.
+Old budget 1: 6117 / 36449
+Old budget 2: 1448 / 6236
+Old budget 3: 133 / 628
+Old budget 4: 3 / 32
+Through capture 5: 5362
+Through capture 6: 2172
+Through capture 7: 163
+Through capture 8: 4
+Through capture 9: 0
+Arrival types 22799, changed or specialized responses 1830
+7701
+4 7effff R.Q.KB.RPPP.PPPP..NPBN.. g1 h1g1 4 7effff R.Q.KBR.PPP.PPPP..NPBN..
+4 7effff R.Q.KB.RPPP.PPPP..NPBN.. h2 h1h2 3 7effff R.Q.KB..PPP.PPPR..NPBN..
+4 7effff R.Q.KBR.PPP.PPPP..NPBN.. g2 g1g2 3 7effff R.Q.KB..PPP.PPRP..NPBN..
+1 7effff R...KBN.PPPQPPPP..NPB... g3 h2g3 2 7eff7f R...KBN.PPPQPPP...NPB.P.
+white 38 [32, 33, 35, 37, 38] 2b1kb1r/1ppp1p1p/5r2/p3p3/8/2NPB1P1/PPPQP1PP/R3KqN1 w Qk - 0 20
+black 39 [33, 34, 36, 38, 39] r3kQn1/pppqp1pp/2npb1p1/8/P3P3/5R2/1PPP1P1P/2B1KB1R b Kq - 0 20

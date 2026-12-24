@@ -1,0 +1,13 @@
+chess 1.11.2
+black defense, b-knight first
+  early repair: 35 replies, king step needed in this policy for {Move.from_uci('d5c7'): 31, Move.from_uci('b5c7'): 33}
+  210 attack orders end in forced mate after entry
+black defense, d-knight first
+  early repair: 35 replies, king step needed in this policy for {Move.from_uci('d5c7'): 31, Move.from_uci('b5c7'): 33}
+  210 attack orders end in forced mate after entry
+white defense, b-knight first
+  early repair: 35 replies, king step needed in this policy for {Move.from_uci('d4c2'): 31, Move.from_uci('b4c2'): 33}
+  210 attack orders end in forced mate after entry
+white defense, d-knight first
+  early repair: 35 replies, king step needed in this policy for {Move.from_uci('d4c2'): 31, Move.from_uci('b4c2'): 33}
+  210 attack orders end in forced mate after entry

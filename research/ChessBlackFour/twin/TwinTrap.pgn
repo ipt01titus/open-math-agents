@@ -1,0 +1,43 @@
+[Event "black defense, b-knight first"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Attack"]
+[Black "Shuttle"]
+[Result "1-0"]
+
+1. d3 Nh6 2. Bg5 Nc6 3. Nc3 e6 4. Nd5 Rb8 5. Nf3 Ra8 6. Nd4 Rb8
+7. Nb5 Ra8 8. Nbxc7+ Qxc7 9. Nxc7# 1-0
+
+[Event "black defense, d-knight first"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Attack"]
+[Black "Shuttle"]
+[Result "1-0"]
+
+1. d3 Nh6 2. Bg5 Nc6 3. Nc3 e6 4. Nd5 Rb8 5. Nf3 Ra8 6. Nd4 Rb8
+7. Nb5 Ra8 8. Ndxc7+ Qxc7 9. Nxc7# 1-0
+
+[Event "white defense, b-knight first"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Shuttle"]
+[Black "Attack"]
+[Result "0-1"]
+
+1. Nh3 d6 2. Nc3 Bg4 3. e3 Nc6 4. Rb1 Nd4 5. Ra1 Nf6 6. Rb1 Nd5
+7. Ra1 Nb4 8. Rb1 Nbxc2+ 9. Qxc2 Nxc2# 0-1
+
+[Event "white defense, d-knight first"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Shuttle"]
+[Black "Attack"]
+[Result "0-1"]
+
+1. Nh3 d6 2. Nc3 Bg4 3. e3 Nc6 4. Rb1 Nd4 5. Ra1 Nf6 6. Rb1 Nd5
+7. Ra1 Nb4 8. Rb1 Ndxc2+ 9. Qxc2 Nxc2# 0-1

@@ -1,0 +1,4 @@
+4 7effff R.Q.KBR.PPP.PPPP..NPBN..
+3 7effff R.Q.KB..PPP.PPPR..NPBN..
+3 7effff R.Q.KB..PPP.PPRP..NPBN..
+2 7effff R...KBN.PPPQPPPP..NPB...

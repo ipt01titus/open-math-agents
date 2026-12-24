@@ -1,0 +1,22 @@
+Plan 16, table16.txt
+f4 restriction before own move 3.
+f4 restriction before own move 4.
+f4 restriction before own move 5.
+Checked 16 setup moves to [.N..NK.RP..RQPPP.PPPPBB.].
+Checked 188 states and 10442 landing types.
+3128 capturing responses, 122 region reductions.
+Plan 16b, table16.txt
+f4 restriction before own move 3.
+f4 restriction before own move 4.
+Checked 16 setup moves to [.N..NK.RP..RQPPP.PPPPBB.].
+Checked 188 states and 10442 landing types.
+3128 capturing responses, 122 region reductions.
+Plan 18, table20.txt
+Checked 18 setup moves to [R.....NKNPP.R.QPP.BPPPPB].
+Checked 213 states and 12692 landing types.
+3732 capturing responses, 125 region reductions.
+Plan 20, table20.txt
+Checked 20 setup moves to [R.....NKNPP.R.QPP.BPPPPB].
+Checked 213 states and 12692 landing types.
+3732 capturing responses, 125 region reductions.
+Reproduced both tables and all sixteen PGN examples.

@@ -1,0 +1,24 @@
+Upstream blob and Lean definitions match. Only imports and trailing whitespace differ.
+R2 matches the official blob.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'BlackFour.four_white_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackFour.region_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackFour.original' depends on axioms: [propext]
+'BlackFour.eleven_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackFour.exact_landings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackFour.four_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackFour.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackFour.keeps_time' depends on axioms: [propext, Quot.sound]
+'BlackFour.first_landing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnCaptures.Twin.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnCaptures.Twin.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnCaptures.Twin.pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnCaptures.Twin.defeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnCaptures.Twin.thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnCaptures.Twin.no_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnCaptures.Twin.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OwnCaptures.Twin.turning_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCapture.Fifth.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCapture.Fifth.final_mate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourCapture.Fifth.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK. 20 axiom reports checked.

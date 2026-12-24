@@ -1,0 +1,11 @@
+4 d2
+5 d2
+6 d2
+7 a3 b3 c3 d2 e2 f3 h2 h3
+10 c2 d2 f3
+11 a2 a3 b3 c2 c3 d2 e2 h2
+12 a2 a3 b3 c2 c3 d2 d3 f2 g2 h2 h3
+13 a2 b3 c2 d3 e3 f2 h2
+14 b3 c2 d2 d3 f2 g2 h2
+15 a2 b2 b3 c2 d3 e3 f2 g3 h2
+56 early (step, square) pairs, 447 continuation states.

@@ -1,0 +1,49 @@
+after 0 Black moves
+8 --------
+7 22222012
+6 22212122
+5 22222222
+after 1 Black moves
+8 --------
+7 22222022
+6 22212122
+5 22222222
+after 2 Black moves
+8 --2-----
+7 22-22022
+6 22122122
+5 22222222
+after 3 Black moves
+8 --------
+7 33--3123
+6 43232433
+5 44343433
+after 4 Black moves
+8 --------
+7 33--3234
+6 43333433
+5 44443433
+after 5 Black moves
+8 --------
+7 44----44
+6 44344444
+5 44443434
+after 6 Black moves
+8 --------
+7 44----44
+6 44444444
+5 44444444
+safe through 4 landings
+after 7 Black moves
+8 --------
+7 44----44
+6 44444444
+5 44444444
+safe through 4 landings
+after 8 Black moves
+8 --------
+7 44----44
+6 44444444
+5 44444444
+safe through 4 landings
+shuttle h8-h6-h8 OK

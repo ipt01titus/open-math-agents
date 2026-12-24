@@ -1,0 +1,8 @@
+White turn | total | pawn | batches 1–7 | other captures
+3 1006 319 411 124 16 9 35 69 0 23
+  Other targets c6=6 a7=3 b7=2 f7=5 g7=4 c8=3
+4 32221 10036 13044 3948 286 552 987 1918 0 1450
+  Other targets c6=334 e6=471 a7=175 b7=111 e7=3 f7=123 g7=233
+5 950672 294353 380806 115270 0 22983 26435 50813 9 60003
+  Other targets c6=13035 e6=19135 f6=11350 a7=6998 b7=4279 g7=5206
+All batches match. 617715 first entries.

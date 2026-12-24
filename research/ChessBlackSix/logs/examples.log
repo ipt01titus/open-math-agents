@@ -1,0 +1,6 @@
+a8R Re6 Ne6 Qe6 Qe6 26 replies, 936 reply pairs, no immediate mate
+c8R Re6 Ne6 Qe6 Bf6 21 replies, 697 reply pairs, no immediate mate
+c8N Ne6 Ne6 Qe6 Bf6 21 replies, 798 reply pairs, no immediate mate
+a8R c6e7 search allowance 0 PASS
+c8R g7f6 search allowance 1 PASS
+c8N g7f6 search allowance 1 PASS

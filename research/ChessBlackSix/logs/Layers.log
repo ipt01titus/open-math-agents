@@ -1,0 +1,3 @@
+'BlackCrossings.closed_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackCrossings.before_next' depends on axioms: [propext, Quot.sound]
+'BlackCrossings.first' depends on axioms: [propext, Classical.choice, Quot.sound]

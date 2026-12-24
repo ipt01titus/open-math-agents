@@ -1,0 +1,63 @@
+rook a8  Qxb7 Rd8  d8-c8-d8  OK
+rook a8  Rxb7 Rd8  d8-c8-d8  OK
+rook a8  Qxa7  OK
+rook a8  Bxa7  OK
+rook a8  Rxa7  OK
+rook a8  Qxg7  OK
+rook a8  Rxg7  OK
+rook a8  Qxh7  OK
+rook a8  Bxh7  OK
+rook a8  Rxh7  OK
+rook a8  Nxc6  OK
+rook a8  Qxc6  OK
+rook a8  Bxc6  OK
+rook a8  Rxc6  OK
+rook a8  Nxd6  OK
+rook a8  Qxd6  OK
+rook a8  Bxd6  OK
+rook a8  Rxd6  OK
+rook a8  Nxe6  OK
+rook a8  Qxe6  OK
+rook a8  Bxe6  OK
+rook a8  Rxe6  <=3/4  OK
+rook a8  Nxf6  OK
+rook a8  Qxf6  OK
+rook a8  Bxf6  OK
+rook a8  Rxf6  OK
+rook a8  Qh5  OK
+rook a8  Bh5  OK
+rook a8  Ng5 Rb8  OK
+rook a8  Ne5 Nc6xe5  OK
+rook a8  Nh6 g7xh6  OK
+rook c8  Qxb7 Rd8  d8-c8-d8  OK
+rook c8  Rxb7 Rd8  d8-c8-d8  OK
+rook c8  Qxa7  OK
+rook c8  Bxa7  OK
+rook c8  Rxa7  OK
+rook c8  Qxg7  OK
+rook c8  Rxg7  OK
+rook c8  Qxh7  OK
+rook c8  Bxh7  OK
+rook c8  Rxh7  OK
+rook c8  Nxc6  OK
+rook c8  Qxc6  OK
+rook c8  Bxc6  OK
+rook c8  Rxc6  OK
+rook c8  Nxd6  OK
+rook c8  Qxd6  OK
+rook c8  Bxd6  OK
+rook c8  Rxd6  OK
+rook c8  Nxe6  <=3/4  OK
+rook c8  Qxe6  OK
+rook c8  Bxe6  OK
+rook c8  Rxe6  <=3/4  OK
+rook c8  Nxf6  OK
+rook c8  Qxf6  OK
+rook c8  Bxf6  OK
+rook c8  Rxf6  OK
+rook c8  Qh5  OK
+rook c8  Bh5  OK
+rook c8  Ng5 Ra8  OK
+rook c8  Ne5 Nc6xe5  OK
+rook c8  Nh6 g7xh6  OK
+Verified both phases, all 26 capture pairs and 5 quiet pairs per phase. Three marked cases require at most 3 captures in the first 4 landings.

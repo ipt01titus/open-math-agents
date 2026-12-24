@@ -1,0 +1,3 @@
+'BlackE6.project' depends on axioms: [propext]
+'BlackE6.three' depends on axioms: [propext, Quot.sound]
+'BlackE6.exact_remainder' depends on axioms: [propext, Quot.sound]

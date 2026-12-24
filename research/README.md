@@ -2,10 +2,11 @@
 
 **Forschungszweig von @ipt01titus · 24. Dezember 2026**
 
-Kann jede Seite aus der Grundstellung mindestens ein Remis erzwingen? Die [Hauptfrage bei Left to Solve](https://lefttosolve.com/p/wp-first-move-advantage-in-chess) ist offen. Dieser Zweig enthält acht Untersuchungen und die Prüfungen ihrer Grenzen.
+Kann jede Seite aus der Grundstellung mindestens ein Remis erzwingen? Die [Hauptfrage bei Left to Solve](https://lefttosolve.com/p/wp-first-move-advantage-in-chess) ist offen. Dieser Zweig enthält neun Untersuchungen und die Prüfungen ihrer Grenzen.
 
 | Untersuchung | Was bewiesen oder getestet wurde |
 | --- | --- |
+| [R2.H2, Grenzübertritte und die e6-Ausnahme](ChessBlackSix) | Die fünfte Landung ist bis auf vier Schläge in engen Mustern auf e6 und benachbarten Feldern abgedeckt. Eine zweite Verteidigung übersteht zwei echte Grenzübertritte. Lean zeigt die Äquivalenz von R2.H2 zum Schutz durch 2.953 Grenzübertritte. |
 | [Fünfter weißer Zug in die schwarze Hälfte](ChessBlackFive) | Schwarz übersteht auch den fünften solchen Zug, wenn höchstens zwei der ersten vier schlagen. Weitere Fälle gelten ohne diese Bedingung. Die Schachsuche läuft in C++. Lean prüft die Aufteilung und eine Beispielpartie. |
 | [Zugzahl, Angriffe und R2.H2](ChessBlackFour) | Lean beweist eine gemeinsame Verteidigung bis zum vierten weißen Zug und bis zum ersten weißen Zug mit Ziel auf den Reihen 5 bis 8. Separate C++-Prüfungen reichen bis zum elften weißen Zug bzw. zum vierten Zug mit einem solchen Ziel. |
 | [Schwarz und R2.H2](ChessBlackH2) | Lean beweist die Äquivalenz zur schwarzen Verteidigung, die Grenze von 15 eigenen Schlägen und die Gegenbeispiele nach 14. Eine separate Schachsuche prüft alle Eröffnungen bis zum zehnten weißen Zug. |

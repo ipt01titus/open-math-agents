@@ -1,0 +1,5 @@
+a8R fxe6. Exception requires Nxe6, another capture on e6, then a capture on e6. PASS
+c8R fxe6. Exception requires Nxe6, another capture on e6, then a capture on f6. PASS
+c8N fxe6. Exception requires Nxe6, another capture on e6, then a capture on d6 f6. PASS
+Turn 4 target 20 piece -1 first 471 second 8518 local 30830 reuse 35154 unverified 0
+Turn 5 target 20 piece -1 first 19135 second 5551 local 29100 reuse 33758 unverified 0

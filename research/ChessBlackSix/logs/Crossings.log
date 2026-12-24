@@ -1,0 +1,3 @@
+'BlackCrossings.step_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackCrossings.exact_crossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackCrossings.exact_through' depends on axioms: [propext, Classical.choice, Quot.sound]

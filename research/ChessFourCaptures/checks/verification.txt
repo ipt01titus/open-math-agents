@@ -1,0 +1,17 @@
+f2 histories 10, checking 7, distinct after Kxf2 6, rare bishop lines 2
+states 210983, opponent moves 6311224, defended final captures 2268, own final captures 352144, handoffs 5287369, roots 21
+10 histories, 6 positions, 144 replies, 2 g3 blocks.
+Bishop lines covered 92 final enemy captures, 1255 final defensive captures and 258 handoffs.
+White states 39334 edges 1160944 own 30965 last 60 hand 1031390
+Black states 388311 edges 12026921 own 423038 last 1870 hand 10354163
+f2 replays required 9, b2 branches 115, pinned e3 branches 2.
+b2 states 76637, opponent moves 2546851, roots 99
+Opening rules used 152, primary roots 108, tactical roots 47, missing replies 0
+white remaining 3 certified R.B.KBR.PPPQ.PP...NPPNP.
+black remaining 3 certified R.B.KBR.PPPQ.PP...NPPNP.
+white remaining 4 certified R.Q.KB.RPPP.PPPP..NPBN..
+black remaining 4 certified R.Q.KB.RPPP.PPPP..NPBN..
+Replayed 6 examples, including both pinned pawn escapes.
+Checked 2550 states and 153445 landing types.
+20362 capturing responses, 94 region reductions, 823 retained-attacker checks, 22066 final-capture guards.
+Regenerated the full certificate byte for byte.

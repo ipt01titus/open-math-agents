@@ -2,15 +2,16 @@
 
 **Forschungszweig von @ipt01titus · 24. Dezember 2026**
 
-Kann jede Seite aus der Grundstellung mindestens ein Remis erzwingen? Die [Hauptfrage bei Left to Solve](https://lefttosolve.com/p/wp-first-move-advantage-in-chess) ist offen. Dieser Zweig enthält vier Teilresultate und die Prüfungen ihrer Grenzen.
+Kann jede Seite aus der Grundstellung mindestens ein Remis erzwingen? Die [Hauptfrage bei Left to Solve](https://lefttosolve.com/p/wp-first-move-advantage-in-chess) ist offen. Dieser Zweig enthält fünf Teilresultate und die Prüfungen ihrer Grenzen.
 
 | Untersuchung | Was bewiesen oder getestet wurde |
 | --- | --- |
+| [Bis zum vierten Schlagzug](ChessFourCaptures) | Ein computergestützter Beweis sichert beide Farben bis einschließlich des vierten Schlags ab. Lean beweist die Reduktion. C++ prüft die Eröffnung und 2.550 Tabelleneinträge. |
 | [Bis zum dritten Schlagzug](ChessThreeCaptures) | Ein computergestützter Beweis sichert beide Farben ab. Lean prüft die dauerhafte Verteidigung für 278 Aufstellungen. Python und C++ prüfen die frühen Angriffe. |
 | [Bis zum zweiten Schlagzug](ChessTwoCaptures) | Lean beweist die zweite Stufe für Weiß und Schwarz. Die damalige Verteidigung beginnt mit Sh3 und Sc3 oder den gespiegelten Zügen. |
 | [Bis zum ersten Schlagzug](ChessFirstCapture) | Lean beweist für beide Farben eine Verteidigung gegen Matt bis einschließlich des ersten Schlagzugs. Gegen das feste Springermanöver kann der zweite Schlagzug mattsetzen. |
 | [Abschnitte bis zum nächsten Bauern- oder Schlagzug](ChessReset118) | Lean beweist die Äquivalenz zum Test mit 118 Abschnitten und die ersten beiden Abschnitte. Eine separate C++-Suche prüft die ersten zehn. |
 
-[Zwei Partien mit Matt im vierten Schlagzug](ChessThreeCaptures/experiment/fourth.pgn) zeigen die Grenze der aktuellen Zugwahl. [Drei weitere Beispiele](ChessThreeCaptures/experiment/examples.pgn) zeigen unter anderem, wie die neue Strategie den [früheren Mattfallen](ChessTwoCaptures/experiment/third.pgn) entgeht. Zum ersten Versuch gibt es [vier kommentierte Partien im PGN-Format](ChessFirstCapture/experiment/examples.pgn). Die [Prüfanleitung zum ersten Schlagzug](ChessFirstCapture/README.md#nachprüfen) und die [Prüfanleitung für die 118 Abschnitte](ChessReset118/README.md#reproduzieren) beschreiben den lokalen Aufbau.
+[Zwei Partien mit Matt im vierten Schlagzug](ChessThreeCaptures/experiment/fourth.pgn) zeigen die Grenze der Strategie für drei Schlagzüge. [Die neuen Beispiele](ChessFourCaptures/experiment/examples.pgn) enthalten beide Auswege und die neue Grundformation. [Drei weitere Beispiele](ChessThreeCaptures/experiment/examples.pgn) zeigen unter anderem, wie die neue Strategie den [früheren Mattfallen](ChessTwoCaptures/experiment/third.pgn) entgeht. Zum ersten Versuch gibt es [vier kommentierte Partien im PGN-Format](ChessFirstCapture/experiment/examples.pgn). Die [Prüfanleitung zum ersten Schlagzug](ChessFirstCapture/README.md#nachprüfen) und die [Prüfanleitung für die 118 Abschnitte](ChessReset118/README.md#reproduzieren) beschreiben den lokalen Aufbau.
 
 Die Abschnitte unterscheiden sich darin, ob ein Bauernzug ohne Schlag den Abschnitt beendet. Ein Abschnitt kann viele Züge und Varianten enthalten. Die jeweilige Anzahl lässt sich daher weder als Spieltiefe in Halbzügen noch als Anteil einer Lösung lesen.

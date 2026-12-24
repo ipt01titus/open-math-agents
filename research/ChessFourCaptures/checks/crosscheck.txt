@@ -1,0 +1,6 @@
+f2 histories 10, checking 7, distinct after Kxf2 6, rare bishop lines 2
+states 210983, opponent moves 6311224, defended final captures 2268, own final captures 352144, handoffs 5287369, roots 21
+early_f2
+211449 opponent move lists, 6322732 legal moves, zero mismatches.
+opening
+542052 opponent move lists, 17025306 legal moves, zero mismatches.

@@ -1,0 +1,4 @@
+'BlackSixth.one_capture' depends on axioms: [propext, Quot.sound]
+'BlackSixth.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackSixth.exact_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackSixth.region15' depends on axioms: [propext, Classical.choice, Quot.sound]

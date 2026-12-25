@@ -1,0 +1,9 @@
+[Event "R2.H2 - the sixth landing"]
+[Site "?"]
+[Date "2026.12.25"]
+[Round "?"]
+[White "Example"]
+[Black "Example"]
+[Result "1-0"]
+
+1. h4 Nc6 2. Rh3 d6 3. e4 Be6 4. Bc4 Nf6 5. Bb3 Qd7 6. Ba4 Rc8 7. Qf3 Ra8 8. Qh5 { Landing 1. } 8... Rc8 { Black continues the rook shuttle and will miss further opportunities to take the queen. } ( 8... Nxh5 { This capture starts a verified defense through all five further landings. } ) 9. Qb5 { Landing 2. } 9... Ra8 10. Qb6 { Landing 3. } 10... Rc8 11. Rb3 Ra8 12. Qxb7 { Landing 4. } 12... Rb8 13. Qxb8+ { Landing 5. } 13... Nxb8 14. Rxb8# { Landing 6. } 1-0

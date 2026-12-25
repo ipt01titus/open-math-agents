@@ -1,0 +1,14 @@
+Turn 1 quiet, free, charged 0 0 0
+Turn 2 quiet, free, charged 24 0 0
+Turn 3 quiet, free, charged 974 27 5
+Turn 4 quiet, free, charged 30219 1408 594
+First landing on turn two, 22 nonqueen and 2 queen moves, PASS
+No immediate Qxf7 in either turn-four branch, PASS
+After Black turn 3 geometric pairs 90 captures 27
+After Black turn 4 geometric pairs 84 captures 26
+After Black turn 5 geometric pairs 84 captures 26
+After Black turn 6 geometric pairs 84 captures 26
+a8 remaining queen targets ['b5', 'b7', 'c6', 'g5']
+c8 remaining queen targets ['b5', 'b7', 'g5']
+Distinct queen entries with recapture, PASS 33
+Mate in the example on landing six, PASS Qh5 Qb5 Qb6 Qxb7 Qxb8+ Rxb8#

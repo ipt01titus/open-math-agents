@@ -1,0 +1,4 @@
+'BlackSixth.Sample.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackSixth.Sample.sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackSixth.Sample.final_mate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackSixth.Sample.live' depends on axioms: [propext, Classical.choice, Quot.sound]

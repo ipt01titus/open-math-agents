@@ -2,10 +2,11 @@
 
 **Forschungszweig von @ipt01titus · 25. Dezember 2026**
 
-Kann jede Seite aus der Grundstellung mindestens ein Remis erzwingen? Die [Hauptfrage bei Left to Solve](https://lefttosolve.com/p/wp-first-move-advantage-in-chess) ist offen. Dieser Zweig enthält zwölf Untersuchungen und die Prüfungen ihrer Grenzen.
+Kann jede Seite aus der Grundstellung mindestens ein Remis erzwingen? Die [Hauptfrage bei Left to Solve](https://lefttosolve.com/p/wp-first-move-advantage-in-chess) ist offen. Dieser Zweig enthält dreizehn Untersuchungen und die Prüfungen ihrer Grenzen.
 
 | Untersuchung | Was bewiesen oder getestet wurde |
 | --- | --- |
+| [R2.H2, drei Schläge unter sechs Landungen](ChessBlackTen) | Drei beliebige Schläge sind abgesichert, wenn die erste Landung frühestens im vierten weißen Zug erfolgt oder im dritten Zug mindestens Reihe 6 erreicht. 815 frühe Zugfolgen bleiben offen. Lean prüft den Übergang zum dritten Schlag. |
 | [R2.H2, sechs Landungen mit zwei beliebigen Schlaglandungen](ChessBlackNine) | Schwarz übersteht sechs Landungen, wenn höchstens zwei schlagen. Die externe Schachprüfung erfasst alle frühen und späten Erstlandungen. Lean charakterisiert die offene Fortsetzung beim dritten Schlag. |
 | [R2.H2, die sechste Landung mit Schlagbedingung](ChessBlackEight) | Schwarz übersteht sechs Landungen, wenn höchstens eine schlägt. Für 33 späte Damenangriffe gilt das ohne Schlaggrenze. Lean prüft die Zerlegung am zweiten angerechneten Schlag, die Umwandlungsgrenze und eine Beispielpartie. |
 | [R2.H2, die fünfte Landung ohne Schlagbedingung](ChessBlackSeven) | Schwarz übersteht auch die fünfte weiße Landung in der schwarzen Hälfte. Lean prüft die Wahl zwischen d7 und f7, die Materialgrenze und die Verknüpfung der Fälle. Externe Schachtests schließen alle e6-Ausnahmen. |

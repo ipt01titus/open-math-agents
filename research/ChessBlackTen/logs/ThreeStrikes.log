@@ -1,0 +1,8 @@
+'ThreeStrikes.first_free_of_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeStrikes.first_free_two' depends on axioms: [propext]
+'ThreeStrikes.selected_of_free' depends on axioms: [propext, Quot.sound]
+'ThreeStrikes.maximal' depends on axioms: [propext]
+'ThreeStrikes.spend_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeStrikes.one_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeStrikes.entrance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeStrikes.exact_three' depends on axioms: [propext, Classical.choice, Quot.sound]

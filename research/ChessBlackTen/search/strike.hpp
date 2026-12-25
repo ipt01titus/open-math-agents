@@ -1,0 +1,232 @@
+#pragma once
+#include "x.hpp"
+
+// Local proof for a non-pawn first landing and at most five further
+// White landings. Internal square 0 is a8. All Black pieces are in core.
+// Core only shrinks. Every missing square is treated as exterior.
+namespace Reserves {
+// A search-order flag, constant throughout one run.
+// This does not change the required postcondition.
+bool preferMaterial=false;
+constexpr U half=0xffffffff;
+int color(int t){return ((t>>3)^t)&1;}
+// Two knights, two rooks, one bishop of each color, one queen.
+// Pawns and kings are deliberately unlimited.
+constexpr int supply=2+2*4+16+32+64;
+int unit(Foe f){
+ switch(f.k){
+   case P:case K:return 0;
+   case N:return 1;
+   case R:return 4;
+   case B:return 16<<color(f.t);
+   case Q:return 64;
+   default:abort();
+ }
+}
+// d counts remaining landings. Charge every capture, including at the last landing.
+struct White {
+ Foe a[6];             // all White occupants of core
+ int quota=3;
+ int n=0,s=supply;     // n recorded, s material available outside core
+ U o=0;                // recorded occupancy
+
+ White drop(int i,bool exterior=false)const{
+   White z=*this;
+   z.a[i]=a[--z.n];
+   z.o^=a[i].where();
+   if(exterior)z.s+=unit(a[i]);
+   return z;
+ }
+ White add(Foe x,bool exterior)const{
+   assert(n<6 && x.t>=0 && x.t<32 && !(o&x.where()));
+   White z=*this;
+   z.a[z.n++]=x;
+   z.o|=x.where();
+   if(exterior)z.s-=unit(x);
+   return z;
+ }
+
+ // The first exterior square on any unblocked ray could contain a
+ // matching slider. The adjacency test includes all possible pawn checks.
+ bool safe(const Home&b)const{
+   int k=fst(b.pc[K]);U occ=b.o|o;
+   for(int i=0;i<n;++i)if(a[i].reach(occ)&bit(k))return false;
+   if(king[k]&~core)return false;
+   if((ext(k,occ)&~core&255)!=0)return false;
+   if((s&3)&&(jump[k]&~core))return false;
+   if((s&(12|64))&&(rook(k,occ)&~core))return false;
+   if((s&(64|(16<<color(k))))&&(bishop(k,occ)&~core))return false;
+   return true;
+ }
+
+ // Existence of a Black capture passing the supplied postcondition.
+ template<class F>bool captures(const Home&b,F f)const{
+   for(int i=0;i<n;i++)if(a[i].k!=K){
+     U u=b.from(a[i].t,o);
+     while(u)if(f(b.go(pop(u),a[i].t),drop(i)))return true;
+   }
+   return false;
+ }
+ // Theorem BlackBishop.dual_exit. Only d7 and f7 are tested.
+ // No outside queen. Each file has a blocker below the king.
+ // At most one outside light-squared bishop can exist before
+ // or on landing six since a previous promotion triggers a separate proof.
+ bool bishopEscape(const Home&b)const{
+   if(core!=half || (s&64))return false;
+   int i=fst(b.pc[K]);
+   for(int k:{11,13}){
+    if(!(king[i]&bit(k))||(b.o&bit(k)))return false;
+    int j=0;while(j<n&&a[j].t!=k)j++;
+    if(j<n&&a[j].k==K)return false;
+    auto z=j==n?*this:drop(j);
+    Home c=b.go(i,k);
+    U occ=c.o|z.o;
+    if(!(occ&(bit(k+8)|bit(k+16))))return false;
+    for(int r=0;r<z.n;r++)if(z.a[r].reach(occ)&bit(k))return false;
+   }
+   return true;
+ }
+ bool lives(const Home&b)const{
+   if(safe(b))return true;
+   if(captures(b,[&](const Home&v,const White&r){return r.safe(v);}))return true;
+   return waits(b,o,[&](const Home&v){return safe(v);})||bishopEscape(b);
+ }
+
+ // Universal checks on a White arrival from outside core.
+ // Promotions on landing five need a further full-material proof.
+ template<class F>bool inbound(const Home&b,int t,F test)const{
+   U occ=b.o|o;
+   auto ordinary=[&](int k){return test(add(Foe(t,k),true),t,false);};
+   if((s&3)&&(jump[t]&~core)&&!ordinary(N))return false;
+   bool r=rook(t,occ)&~core,l=bishop(t,occ)&~core;
+   if((r||l)&&(s&64)&&!ordinary(Q))return false;
+   if(l&&(s&(16<<color(t)))&&!ordinary(B))return false;
+   if(r&&(s&12)&&!ordinary(R))return false;
+   if((b.o&bit(t)?pawn[0][t]:bit(t+8))&~core){
+      if(t>=8){if(!ordinary(P))return false;}
+      else for(int k=N;k<=Q;k++)if(!test(add(Foe(t,k),false),t,true))return false;
+   }
+   if((king[t]&~core)&&!b.from(t,o)&&!ordinary(K))return false;
+   return true;
+ }
+
+ // White moves within core. The source may have shielded the king.
+ template<class F>bool internal(const Home&b,int i,F test)const{
+   White z=drop(i);
+   Foe w=a[i];U opts=w.reach(b.o|o)&core&~o;
+   if(w.k==P)opts=(opts&b.o)|(bit(w.t-8)&~b.o&~o&core);
+   while(opts){
+     int t=pop(opts);
+     if(w.k==K&&b.from(t,z.o))continue;
+     if(w.k==P&&t<8){
+       for(int k=N;k<=Q;k++)if(!test(z.add(Foe(t,k),false),t,true))return false;
+     }else if(!test(z.add(Foe(t,w.k),false),t,false))return false;
+   }
+   return true;
+ }
+
+ // Exact equality of Home, core and this code is required on a hit.
+ // Slot 0 denotes an absent piece. A real piece uses 1 through 192.
+ int key(int d,bool phase)const{
+   assert(quota>=0&&quota<=3&&n<=2&&s>=0&&s<=supply&&d>=1&&d<=6);
+   int u=s;
+   for(int i=0;i<2;i++)u=u*193+(i<n?1+6*a[i].t+a[i].k:0);
+   return 100000000+56*u+14*quota+2*d+phase;
+ }
+
+ // Black may conservatively exclude one square and return its occupant
+ // to the exterior budget. This proof step leaves the chess position unchanged.
+ template<class F>bool forget(int i,F act)const{
+   // An unobserved promotion cannot occur on a forgotten square.
+   if(a[i].t<8)return false;
+   U old=core;
+   core&=~a[i].where();
+   bool ok=act(drop(i,true));
+   core=old;
+   return ok;
+ }
+ bool keep(const Home&b,int d)const{
+   if(!safe(b))return false;
+   if(n==1&&d<=(preferMaterial?4:3)&&forget(0,[&](const White&z){return z.hold(b,d);}))return true;
+   return hold(b,d);
+ }
+
+ // A genuine Black move is required. The exact flag permits additional
+ // search choices, and never turns a failed condition into success.
+ bool answer(const Home&b,int d,bool exact=false)const{
+   if(captures(b,[&](const Home&v,const White&r){return r.keep(v,d);}))return true;
+   if(n==2){
+     for(int i:{1,0})if(forget(i,[&](const White&z){
+       return waits(b,z.o,[&](const Home&v){return z.keep(v,d);});
+     }))return true;
+     if(!exact&&d!=1&&!(d==3&&core==half))return false;
+   }
+   if(waits(b,o,[&](const Home&v){return keep(v,d);}))return true;
+   // One additional defense, ...b7-b5. A pawn on its home square
+   // cannot have moved. Both intervening and destination squares are
+   // empty. No White man is on rank five, so en passant is impossible.
+   return core==half && !(o&0xff000000ULL) && (b.pc[P]&bit(9))
+       && !((b.o|o)&(bit(17)|bit(25))) && keep(b.go(9,25),d);
+ }
+
+ // All enemy moves which change the local placement, including the
+ // departure of a recorded invader. A departure consumes no budget.
+ bool phase(const Home&b,int d)const{
+   if(!safe(b))return false;
+   auto work=[&](){
+     auto land=[&](const White&v,int t,bool promotion){
+       Home h=b.remove(t);
+       White r=v;
+       if((b.o&bit(t))&&--r.quota<0)return true;
+       if(d==1)return v.lives(h);
+       if(promotion){
+         // After a promotion never use the pre-promotion material ledger.
+         // Make a genuine capture and hand off to a proof allowing all
+         // enemy material outside the smaller core.
+         return v.captures(h,[&](const Home&c,const White&k){
+           U old=core;
+           core&=~k.o;
+           bool ok=Extend::hold(c,d-1,r.quota);
+           core=old;
+           return ok;
+         });
+       }
+       return r.answer(h,d-1,n>=2);
+     };
+     for(int i=0;i<n;i++)if(!internal(b,i,land))return false;
+     for(int i=0;i<n;i++){
+       if(a[i].k==P&&!(bit(a[i].t-8)&~core))continue;
+       if(!drop(i,true).answer(b,d,n>=2))return false;
+     }
+     U targets=core&~b.pc[K]&~o,preferred=Known::priority(b);
+     // A new occupant cannot unblock a line. Its exterior source was
+     // already treated as empty for every potential line of attack.
+     if(d==1)targets&=ext(fst(b.pc[K]),b.o|o);
+     while(targets){
+       int t=Known::hot(targets,preferred);
+       if(!(ext(t,b.o|o)&~core))continue;
+       if(!n && (!preferMaterial||d<=3||(s&64)) && Extend::block(b,d,quota,t))continue;
+       if(!inbound(b,t,land))return false;
+     }
+     return true;
+   };
+   if((!preferMaterial&&d==1)||n>1)return work();
+   return Known::remember(b,key(d,true),work);
+ }
+
+ // For unchanged enemy placement either take an invader or shuttle
+ // reversibly between two phases. This handles arbitrarily many waits.
+ bool hold(const Home&b,int d)const{
+   if(!safe(b))return false;
+   auto work=[&](){
+     if(n==0 && (!preferMaterial||d<=3||(s&64)) && Extend::hold(b,d,quota))return true;
+     if(preferMaterial&&d>=3&&!phase(b,1))return false;
+     if(!phase(b,d))return false;
+     if(captures(b,[&](const Home&v,const White&r){return r.keep(v,d);}))return true;
+     return Coverage::shuttle(b,o,[&](const Home&v){return phase(v,d);});
+   };
+   if(n>2)return work();
+   return Known::remember(b,key(d,false),work);
+ }
+};
+} // namespace Reserves

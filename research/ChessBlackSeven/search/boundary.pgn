@@ -1,0 +1,12 @@
+[Event "R2.H2 - two exterior light-squared bishops before landing six"]
+[Site "?"]
+[Date "2026.12.25"]
+[Round "-"]
+[White "Example"]
+[Black "Example"]
+[Result "0-1"]
+
+1. h4 Nc6 2. Rh3 d6 3. Re3 Be6 4. Rxe6 {First landing.} fxe6
+5. h5 g6 6. hxg6 Qd7 7. g7 Nf6 8. g8=B {Fifth landing.} e5
+9. Bc4 {A retreat. Both c4 and f1 hold a White light-squared bishop.} Qg4
+10. f3 Qg3# {One possible continuation to show that play was live.} 0-1

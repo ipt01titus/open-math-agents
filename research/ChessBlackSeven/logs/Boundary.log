@@ -1,0 +1,5 @@
+'BlackBishop.Examples.a4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackBishop.Examples.c4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackBishop.Examples.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackBishop.Examples.example_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackBishop.Examples.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]

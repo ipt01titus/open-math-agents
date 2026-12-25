@@ -1,0 +1,2 @@
+'BlackBishop.dual_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackBishop.no_mate' depends on axioms: [propext, Classical.choice, Quot.sound]

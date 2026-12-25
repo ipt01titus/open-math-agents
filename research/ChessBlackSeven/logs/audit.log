@@ -1,0 +1,8 @@
+early 4 3277 calls returning true
+early 5 3375 calls returning true
+late a8R 2532 calls returning true
+late c8R 1411 calls returning true
+late c8N 1383 calls returning true
+1289 distinct interior diagrams, both exits checked, PASS
+Sample interior (outside unknown) 4kb1r/1ppQp2p/p2p1p2/4p3/8/8/8/8
+Possible outside bishop origins for d7 h3 a4 g4 and for f7 a2 b3 c4

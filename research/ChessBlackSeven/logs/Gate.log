@@ -1,0 +1,2 @@
+'BlackGate.first_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackGate.combine' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+4 2 84 690
+5 119 223 2194
+All three counts on each turn agree with the C++ log.
+Synthetic diagrams with Ba4, Bc4 and both bishops passed.
+Two light-squared bishops after 9.Bc4 r3kb1r/pppqp2p/2np1n2/4p3/2B5/8/PPPPPPP1/RNBQKBN1 b Qkq - 1 9
+Legal continuation to 10...Qg3# passed.

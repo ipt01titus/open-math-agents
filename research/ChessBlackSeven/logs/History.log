@@ -1,0 +1,7 @@
+'BlackBishop.promotion_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackBishop.one_king' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackBishop.one_queen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackBishop.one_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackBishop.exterior_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackBishop.exterior_queen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlackBishop.through_five' depends on axioms: [propext, Classical.choice, Quot.sound]

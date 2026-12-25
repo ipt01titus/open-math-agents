@@ -1,0 +1,14 @@
+Turn 2 distinct legal first landings 9 of 24 captures 0 Nd5 1 PASS
+Other prefixes 15 [('Ba6', 2), ('Bb5', 2), ('Ng5', 2), ('Qh5', 2)]
+Turn 3 distinct legal first landings 659 of 1006 captures 27 Nd5 35 PASS
+Other prefixes 347 [('Qh5', 71), ('Ba6', 63), ('Bb5', 63), ('e5', 37)]
+Cumulative distinct prefixes on turns 2 and 3, direct 9 659
+After groups 12 914
+After take 12 925
+After h5 13 1001
+After early bishops 17 1001
+After recapture 17 1006
+After transfer 24 1006
+Turn 2 covered 24 of 24 remaining 0
+Turn 3 covered 1006 of 1006 remaining 0
+All 1030 early first-landing histories covered, PASS

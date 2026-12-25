@@ -1,0 +1,7 @@
+Black turn 3 possible arrivals 90 cost 0/1/2 or quiet [3, 12, 12, 63]
+Black turn 4 possible arrivals 84 cost 0/1/2 or quiet [3, 16, 7, 58]
+Black turn 5 possible arrivals 84 cost 0/1/2 or quiet [3, 16, 7, 58]
+Black turn 6 possible arrivals 84 cost 0/1/2 or quiet [3, 16, 7, 58]
+Stationary handoff at turn five verified for 27 piece-target pairs
+Rook return cases 20 PASS
+Three captures, 13 stage-target combinations, PASS

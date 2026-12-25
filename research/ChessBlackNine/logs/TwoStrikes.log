@@ -1,0 +1,6 @@
+'TwoStrikes.exact_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoStrikes.restrict_weight' depends on axioms: [propext, Quot.sound]
+'TwoStrikes.bookkeeping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoStrikes.lift_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoStrikes.combines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoStrikes.exact_two' depends on axioms: [propext, Classical.choice, Quot.sound]

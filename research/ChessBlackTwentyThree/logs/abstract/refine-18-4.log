@@ -1,0 +1,17 @@
+certified-subpair d 3 q 1 n 1 extra 0 answer 4 3 shuttle 1 0 phasecalls 2
+event 2 -1 18 4 source 34 PASS refinements 1 leaves 1 cuts 0 @ 1.27198
+certified-subpair d 3 q 1 n 1 extra 0 answer 4 3 shuttle 1 0 phasecalls 0
+event 2 -1 18 4 source 36 PASS refinements 1 leaves 1 cuts 0 @ 1.27207
+certified-subpair d 3 q 1 n 1 extra 0 answer 4 3 shuttle 1 0 phasecalls 0
+event 2 -1 18 4 source 42 PASS refinements 1 leaves 1 cuts 0 @ 1.27209
+certified-subpair d 3 q 1 n 1 extra 0 answer 4 3 shuttle 1 0 phasecalls 0
+event 2 -1 18 4 source 45 PASS refinements 1 leaves 1 cuts 0 @ 1.27211
+certified-subpair d 3 q 1 n 1 extra 0 answer 4 3 shuttle 1 0 phasecalls 0
+event 2 -1 18 4 source 50 PASS refinements 1 leaves 1 cuts 0 @ 1.27213
+certified-subpair d 3 q 1 n 1 extra 0 answer 4 3 shuttle 1 0 phasecalls 0
+event 2 -1 18 4 source 54 PASS refinements 1 leaves 1 cuts 0 @ 1.27215
+certified-subpair d 3 q 1 n 1 extra 0 answer 4 3 shuttle 1 0 phasecalls 0
+event 2 -1 18 4 source 58 PASS refinements 1 leaves 1 cuts 0 @ 1.27217
+certified-subpair d 3 q 1 n 1 extra 0 answer 4 3 shuttle 1 0 phasecalls 0
+event 2 -1 18 4 source 63 PASS refinements 1 leaves 1 cuts 0 @ 1.27218
+result 0 41 -1 18 4 PASS events 1 bad 0 sources 8

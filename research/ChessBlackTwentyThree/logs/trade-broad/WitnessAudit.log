@@ -1,0 +1,12 @@
+PASS 3296 282 {'nodes': 10, 'leaves': 2, 'max_landings': 6, 'max_captures': 4}
+PASS 3298 282 {'nodes': 10, 'leaves': 2, 'max_landings': 6, 'max_captures': 4}
+PASS 3299 282 {'nodes': 10, 'leaves': 2, 'max_landings': 6, 'max_captures': 4}
+PASS 3300 282 {'nodes': 10, 'leaves': 2, 'max_landings': 6, 'max_captures': 4}
+PASS 3309 282 {'nodes': 10, 'leaves': 2, 'max_landings': 6, 'max_captures': 4}
+PASS 3310 282 {'nodes': 10, 'leaves': 2, 'max_landings': 6, 'max_captures': 4}
+PASS 4197 363 {'nodes': 10, 'leaves': 2, 'max_landings': 6, 'max_captures': 4}
+PASS 4793 407 {'nodes': 10, 'leaves': 2, 'max_landings': 6, 'max_captures': 4}
+PASS 5639 472 {'nodes': 12, 'leaves': 2, 'max_landings': 6, 'max_captures': 4}
+PASS 5939 494 {'nodes': 10, 'leaves': 2, 'max_landings': 6, 'max_captures': 4}
+PASS 7022 583 {'nodes': 10, 'leaves': 2, 'max_landings': 6, 'max_captures': 4}
+TOTAL 11 first Counter({'b3b8': 10, 'b4b8': 1}) waits Counter({'f2d3': 2, 'b1a1': 1, 'b1c1': 1, 'b1c2': 1, 'b3b4': 1, 'g4h3': 1, 'h2g1': 1, 'g1f3': 1, 'c1d3': 1, 'e1f3': 1})

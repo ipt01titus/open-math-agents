@@ -1,0 +1,24 @@
+root 2 d 4 q 2 n 1 stock 118
+candidate 3 1 OPEN cuts 0 @ 0.301977
+candidate 18 1 UNSAFE cuts 0 @ 0.30205
+candidate 3 2 OPEN cuts 0 @ 0.656344
+candidate 3 11 UNSAFE cuts 0 @ 0.656385
+candidate 4 11 OPEN cuts 0 @ 0.656388
+candidate 7 6 OPEN cuts 1 @ 4.18576
+candidate 8 16 OPEN cuts 2 @ 7.73055
+candidate 14 22 OPEN cuts 2 @ 9.2572
+candidate 15 23 OPEN cuts 2 @ 9.6782
+candidate 18 24 UNSAFE cuts 2 @ 9.67827
+candidate 18 28 UNSAFE cuts 2 @ 9.67827
+candidate 19 27 OPEN cuts 2 @ 9.93518
+candidate 20 2 OPEN cuts 3 @ 13.7574
+candidate 20 11 OPEN cuts 3 @ 13.7574
+candidate 20 27 OPEN cuts 3 @ 13.7869
+candidate 20 29 OPEN cuts 3 @ 18.2654
+candidate 21 6 OPEN cuts 3 @ 18.3054
+candidate 21 11 OPEN cuts 3 @ 22.1531
+candidate 21 27 OPEN cuts 3 @ 22.2421
+candidate 21 31 OPEN cuts 3 @ 22.3091
+candidate 8 24 OPEN cuts 4 @ 26.1479
+candidate 14 30 OPEN cuts 4 @ 28.2849
+candidate 15 31 OPEN cuts 4 @ 29.7423

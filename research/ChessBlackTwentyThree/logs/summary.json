@@ -1,0 +1,87 @@
+{
+  "common1": {
+    "counts": {
+      "SAFE": 98
+    },
+    "cuts": 0,
+    "visits": 44031726
+  },
+  "common2": {
+    "counts": {
+      "SAFE": 56,
+      "UNKNOWN": 16
+    },
+    "cuts": 144,
+    "visits": 948649133
+  },
+  "repair2": {
+    "counts": {
+      "SAFE": 78
+    },
+    "cuts": 0,
+    "visits": 687041701
+  },
+  "repairs": {
+    "counts": {
+      "SAFE": 861,
+      "WIN": 78
+    },
+    "cuts": 0,
+    "visits": 6421912
+  },
+  "repairs-trade-broad": {
+    "counts": {
+      "SAFE": 161,
+      "WIN": 93
+    },
+    "cuts": 0,
+    "visits": 1799355
+  },
+  "repairs-trade-varied": {
+    "counts": {
+      "SAFE": 1032,
+      "WIN": 97
+    },
+    "cuts": 0,
+    "visits": 8237514
+  },
+  "trade": {
+    "counts": {
+      "SAFE": 1170,
+      "WIN": 39
+    },
+    "cuts": 0,
+    "visits": 5212193
+  },
+  "trade-broad": {
+    "counts": {
+      "SAFE": 7453,
+      "WIN": 11
+    },
+    "cuts": 0,
+    "visits": 26958207
+  },
+  "trade-varied": {
+    "counts": {
+      "SAFE": 8415,
+      "WIN": 48
+    },
+    "cuts": 0,
+    "visits": 23330811
+  },
+  "trade1": {
+    "counts": {
+      "SAFE": 1170
+    },
+    "cuts": 0,
+    "visits": 275643506
+  },
+  "w3": {
+    "counts": {
+      "SAFE": 32,
+      "UNKNOWN": 22
+    },
+    "cuts": 242,
+    "visits": 5032575379
+  }
+}

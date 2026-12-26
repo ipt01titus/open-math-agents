@@ -1,0 +1,16 @@
+research/ChessBlackTwentyThree/lean/ClockCertificates.lean:71:15: warning: This simp argument is unused:
+  ClockRow.p
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ClockRow.c, turn, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+research/ChessBlackTwentyThree/lean/ClockCertificates.lean:71:26: warning: This simp argument is unused:
+  ClockRow.c
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ClockRow.p, turn, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'ChessStaticThreshold.clockIndexedGraph_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.clockIndexed_H2' depends on axioms: [propext, Classical.choice, Quot.sound]

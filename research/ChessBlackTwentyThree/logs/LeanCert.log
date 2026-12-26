@@ -1,0 +1,4 @@
+'ChessStaticThreshold.finCoverAt_sound' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.finEdge_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.finGraph_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.finCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]

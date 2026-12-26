@@ -1,0 +1,2 @@
+'ChessStaticThreshold.whiteAttack_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.whiteAttack_false' depends on axioms: [propext, Classical.choice, Quot.sound]

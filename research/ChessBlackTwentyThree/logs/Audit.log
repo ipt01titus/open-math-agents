@@ -1,0 +1,18 @@
+66 roots; 1209 live unchanged-core waits; 1209 legal Qxb8; 0 illegal; 0 ended or claimable
+39 parents; 939 fixed alternatives
+353 roots; 7464 live unchanged-core waits; 7464 legal Qxb8; 0 illegal; 0 ended or claimable
+11 parents; 254 fixed alternatives
+405 roots; 8463 live unchanged-core waits; 8463 legal Qxb8; 0 illegal; 0 ended or claimable
+48 parents; 1129 fixed alternatives
+common1 98 of 98 {'SAFE': 98} verified
+common2 72 of 98 {'SAFE': 56, 'UNKNOWN': 16} verified
+repair2 78 of 78 {'SAFE': 78} verified
+repairs 939 of 939 {'SAFE': 861, 'WIN': 78} verified
+repairs-trade-broad 254 of 254 {'SAFE': 161, 'WIN': 93} verified
+repairs-trade-varied 1129 of 1129 {'SAFE': 1032, 'WIN': 97} verified
+trade 1209 of 1209 {'SAFE': 1170, 'WIN': 39} verified
+trade-broad 7464 of 7464 {'SAFE': 7453, 'WIN': 11} verified
+trade-varied 8463 of 8463 {'SAFE': 8415, 'WIN': 48} verified
+trade1 1170 of 1170 {'SAFE': 1170} verified
+w3 54 of 66 {'SAFE': 32, 'UNKNOWN': 22} verified
+complete reply sets and 98 common Bc8 repairs verified; trace cases: 327

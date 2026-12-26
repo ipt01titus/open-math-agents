@@ -1,0 +1,36 @@
+certified-subpair d 1 q 1 n 1 extra 0 answer 10 17 shuttle 6 7 phasecalls 5
+certified-subpair d 1 q 1 n 1 extra 0 answer 10 17 shuttle 5 14 phasecalls 36
+certified-subpair d 1 q 1 n 1 extra 0 answer 10 17 shuttle 7 6 phasecalls 54
+certified-subpair d 1 q 1 n 1 extra 0 answer 10 17 shuttle 5 14 phasecalls 166
+certified-subpair d 1 q 1 n 1 extra 0 answer 10 17 shuttle 7 6 phasecalls 180
+certified-subpair d 3 q 1 n 1 extra 0 answer 20 2 shuttle 4 3 phasecalls 191
+result 35 PASS calls 191 cap 0 cuts 0 @ 1.35646
+result 38 OPEN calls 119 cap 0 cuts 0 @ 1.36227
+certified-subpair d 3 q 1 n 1 extra 0 answer 20 2 shuttle 4 3 phasecalls 61
+result 42 PASS calls 61 cap 0 cuts 0 @ 1.43927
+certified-subpair d 3 q 1 n 1 extra 0 answer 20 2 shuttle 4 3 phasecalls 61
+result 45 PASS calls 61 cap 0 cuts 0 @ 1.46162
+certified-subpair d 1 q 1 n 1 extra 0 answer 10 17 shuttle 6 7 phasecalls 5
+certified-subpair d 1 q 1 n 1 extra 0 answer 10 17 shuttle 5 14 phasecalls 35
+certified-subpair d 1 q 1 n 1 extra 0 answer 10 17 shuttle 7 6 phasecalls 52
+certified-subpair d 1 q 1 n 1 extra 0 answer 10 17 shuttle 6 21 phasecalls 101
+certified-subpair d 1 q 1 n 1 extra 0 answer 10 17 shuttle 7 6 phasecalls 126
+certified-subpair d 1 q 1 n 1 extra 0 answer 10 17 shuttle 5 14 phasecalls 142
+certified-subpair d 1 q 1 n 1 extra 0 answer 10 17 shuttle 7 6 phasecalls 152
+certified-subpair d 3 q 1 n 1 extra 0 answer 20 2 shuttle 4 3 phasecalls 160
+result 48 PASS calls 160 cap 0 cuts 0 @ 1.59677
+certified-subpair d 3 q 1 n 1 extra 0 answer 20 2 shuttle 4 3 phasecalls 150
+result 52 PASS calls 150 cap 0 cuts 0 @ 1.79332
+certified-subpair d 1 q 1 n 1 extra 0 answer 10 17 shuttle 6 7 phasecalls 5
+certified-subpair d 1 q 1 n 1 extra 0 answer 10 17 shuttle 5 14 phasecalls 35
+certified-subpair d 1 q 1 n 1 extra 0 answer 10 17 shuttle 7 6 phasecalls 52
+certified-subpair d 1 q 1 n 1 extra 0 answer 10 17 shuttle 6 21 phasecalls 101
+certified-subpair d 1 q 1 n 1 extra 0 answer 10 17 shuttle 7 6 phasecalls 126
+certified-subpair d 1 q 1 n 1 extra 0 answer 10 17 shuttle 5 14 phasecalls 142
+certified-subpair d 1 q 1 n 1 extra 0 answer 10 17 shuttle 7 6 phasecalls 152
+certified-subpair d 3 q 1 n 1 extra 0 answer 20 2 shuttle 4 3 phasecalls 160
+result 55 PASS calls 160 cap 0 cuts 0 @ 1.87389
+certified-subpair d 3 q 1 n 1 extra 0 answer 20 2 shuttle 4 3 phasecalls 61
+result 58 PASS calls 61 cap 0 cuts 0 @ 1.92105
+certified-subpair d 3 q 1 n 1 extra 0 answer 20 2 shuttle 4 3 phasecalls 57
+result 61 PASS calls 57 cap 0 cuts 0 @ 1.9378

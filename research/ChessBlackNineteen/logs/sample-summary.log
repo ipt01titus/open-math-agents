@@ -1,0 +1,4 @@
+seed 1906; 2000 legal lower-walk repetitions; 3897 distinct diagnostic boards
+rest landings 2: 93 NOT_SHOWN
+rest landings 3: 3797 NOT_SHOWN, 7 FORCED_MATE
+NOT_SHOWN is not SAFE; see the eight independent mate tree certificates.

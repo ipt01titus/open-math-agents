@@ -1,0 +1,9 @@
+PASS 1086 history 55 black nodes 36 white nodes 35 mates 18 max landings/captures 6 4
+PASS 1161 history 57 black nodes 38 white nodes 37 mates 19 max landings/captures 6 4
+PASS 1289 history 75 black nodes 38 white nodes 37 mates 19 max landings/captures 6 4
+PASS 1357 history 69 black nodes 19 white nodes 18 mates 16 max landings/captures 6 4
+PASS 1915 history 113 black nodes 21 white nodes 20 mates 17 max landings/captures 6 4
+PASS 2703 history 51 black nodes 21 white nodes 20 mates 17 max landings/captures 6 4
+PASS 3210 history 109 black nodes 19 white nodes 18 mates 16 max landings/captures 6 4
+PASS 9999 history 47 black nodes 19 white nodes 18 mates 16 max landings/captures 6 4
+all eight exact legal histories and complete forced-mate trees verified

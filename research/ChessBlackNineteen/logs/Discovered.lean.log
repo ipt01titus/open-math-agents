@@ -1,0 +1,6 @@
+'ChessLastArrival.not_initial_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessLastArrival.move_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessLastArrival.landing_only' depends on axioms: [propext]
+'ChessLastArrival.destination_not_attacking' depends on axioms: [propext]
+'ChessLastArrival.uncovered_rook' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessLastArrival.last_landing_mates' depends on axioms: [propext, Classical.choice, Quot.sound]

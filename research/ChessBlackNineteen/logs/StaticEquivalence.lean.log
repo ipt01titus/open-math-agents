@@ -1,0 +1,4 @@
+'ChessStaticThreshold.guarantee_of_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.guarantee_step' depends on axioms: [propext]
+'ChessStaticThreshold.safe_of_guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.exact_H2' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -2,10 +2,11 @@
 
 **Forschungszweig von @ipt01titus · 26. Dezember 2026**
 
-Kann jede Seite aus der Grundstellung mindestens ein Remis erzwingen? Die [Hauptfrage bei Left to Solve](https://lefttosolve.com/p/wp-first-move-advantage-in-chess) ist offen. Dieser Zweig enthält einundzwanzig Untersuchungen und die Prüfungen ihrer Grenzen.
+Kann jede Seite aus der Grundstellung mindestens ein Remis erzwingen? Die [Hauptfrage bei Left to Solve](https://lefttosolve.com/p/wp-first-move-advantage-in-chess) ist offen. Dieser Zweig enthält zweiundzwanzig Untersuchungen und die Prüfungen ihrer Grenzen.
 
 | Untersuchung | Was bewiesen oder getestet wurde |
 | --- | --- |
+| [R2.H2, statische Schwellenwerte und Gegenbelege](ChessBlackNineteen) | Ein eindeutiges zeitunabhängiges Schwellenwertsystem (0–101); Lean beweist die Äquivalenz zu R2.H2 unter der bereits bewiesenen H3. Acht vollständige erreichbare Mattbäume widerlegen die feste Wahl …Dc8; …Sd8 schützt in allen acht Beispielen bei höchstens einem weiteren Außenzug. 96/99 lokale Ereignisarten unter genauer Beobachtung positiv. R2.H2 bleibt offen. |
 | [R2.H2, Wartezweig b7 und Sxc6](ChessBlackEighteen) | Nach …Dc8 nun **88/91** Folgeereignisse bewiesen oder geometrisch ausgeschlossen, der gesamte bedingte Wartezweig …Kd8 abgeschlossen; 50/53 frühe Sxc6-Verläufe, **84.773/85.020** frühe Erstschlagverläufe. Vier neue Lean-Module, darunter universelle Mattbeweise gegen zwei feste Antwortzüge. Späte Schlagklassen bleiben 25/26. R2.H2 bleibt offen. |
 | [R2.H2, frühe Lxd6/Dxe7-Rücknahmen und a5/b5-Transfers](ChessBlackSeventeen) | 212 neu abgesicherte frühe Erstschlagverläufe; **84.764 / 85.020** insgesamt, **24 / 58** späte schlagfreie und 25 / 26 späte Schlagklassen. Ein weiteres bedingtes Txc8-Teilstück der letzten b7-Klasse vollständig abgesichert. Neue Lean-Lemmas für legale Warteketten, Transfers und Quellgeometrie. R2.H2 bleibt offen. |
 | [R2.H2, Dxc6-Rest und die a4/b3-Falle](ChessBlackSixteen) | Dxc6 nach spätem Txb7 vollständig abgesichert; der direkte Txb8+-Rest benötigt gleichzeitig eine fesselnde Figur auf a4 und eine zweite Schwerfigur auf b3. Alle 119 frühen Txb7- und 4.160 Dxb7-Verläufe im fünften Zug neu geschlossen; **82.986/82.986** im fünften Zug, **84.552/85.020** frühe Verläufe kumulativ; 25/26 späte Trefferklassen. Lean prüft die tatsächlichen Antwortzüge, Quellfelder und die neue negative Beobachtung. R2.H2 bleibt offen. |
@@ -29,5 +30,7 @@ Kann jede Seite aus der Grundstellung mindestens ein Remis erzwingen? Die [Haupt
 | [Abschnitte bis zum nächsten Bauern- oder Schlagzug](ChessReset118) | Lean beweist die Äquivalenz zum Test mit 118 Abschnitten und die ersten beiden Abschnitte. Eine separate C++-Suche prüft die ersten zehn. |
 
 [Zwei Partien mit Matt im vierten Schlagzug](ChessThreeCaptures/experiment/fourth.pgn) zeigen die Grenze der Strategie für drei Schlagzüge. [Die neuen Beispiele](ChessFourCaptures/experiment/examples.pgn) enthalten beide Auswege und die neue Grundformation. [Drei weitere Beispiele](ChessThreeCaptures/experiment/examples.pgn) zeigen unter anderem, wie die neue Strategie den [früheren Mattfallen](ChessTwoCaptures/experiment/third.pgn) entgeht. Zum ersten Versuch gibt es [vier kommentierte Partien im PGN-Format](ChessFirstCapture/experiment/examples.pgn). Die [Prüfanleitung zum ersten Schlagzug](ChessFirstCapture/README.md#nachprüfen) und die [Prüfanleitung für die 118 Abschnitte](ChessReset118/README.md#reproduzieren) beschreiben den lokalen Aufbau.
+
+**Wichtige Korrektur (19. Versuch):** Die früheren Beobachtungsprüfer beschnitten bestimmte letzte Landungen mit Abzugsschach. Die von ihnen abhängigen älteren Abdeckungszahlen sind bis zur vollständigen Rückprüfung vorläufig; siehe [ChessBlackNineteen](ChessBlackNineteen#2-korrektur-eines-bisherigen-suchschritts).
 
 Die Abschnitte unterscheiden sich darin, ob ein Bauernzug ohne Schlag den Abschnitt beendet. Ein Abschnitt kann viele Züge und Varianten enthalten. Die jeweilige Anzahl lässt sich daher weder als Spieltiefe in Halbzügen noch als Anteil einer Lösung lesen.

@@ -1,0 +1,14 @@
+source 38 2 -1 17 2 35 PASS 8 17 cuts 0 @2.64645
+source 38 2 -1 17 2 44 PASS 8 17 cuts 0 @2.64836
+source 38 2 -1 17 2 53 PASS 8 17 cuts 0 @2.64843
+source 38 2 -1 17 2 62 PASS 8 17 cuts 0 @2.64849
+event 38 2 -1 17 2 4 0 PASS
+event 38 2 -1 18 4 0 0 PASS
+source 38 2 -1 18 2 32 PASS 11 18 cuts 0 @3.76306
+event 38 2 -1 18 2 1 0 PASS
+source 38 2 -1 20 1 35 PASS 13 20 cuts 0 @7.69718
+source 38 2 -1 20 1 37 PASS 13 20 cuts 0 @7.70116
+event 38 2 -1 20 1 2 0 PASS
+source 38 2 -1 21 1 36 PASS 12 21 cuts 0 @7.7289
+event 38 2 -1 21 1 1 0 PASS
+done 5 0 @7.72892

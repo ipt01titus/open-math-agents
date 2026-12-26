@@ -1,0 +1,31 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Rules
+Checking Decisions
+Checking StaticThreshold
+'ChessStaticThreshold.safe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.exact_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.all_depths_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Irreversible
+'ChessStaticThreshold.board_descent' depends on axioms: [propext, Quot.sound]
+Checking ForgetHistory
+'ChessStaticThreshold.forget_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StaticEquivalence
+'ChessStaticThreshold.guarantee_of_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.guarantee_step' depends on axioms: [propext]
+'ChessStaticThreshold.safe_of_guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.exact_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bellman
+'ChessStaticThreshold.ranked_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.exact_spec_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.exact_bellman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.bellman_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.unique_bellman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.bellman_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Discovered
+'ChessLastArrival.not_initial_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessLastArrival.move_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessLastArrival.landing_only' depends on axioms: [propext]
+'ChessLastArrival.destination_not_attacking' depends on axioms: [propext]
+'ChessLastArrival.uncovered_rook' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessLastArrival.last_landing_mates' depends on axioms: [propext, Classical.choice, Quot.sound]

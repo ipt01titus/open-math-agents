@@ -1,0 +1,5 @@
+generic 83 / 99 required 99 PASS event coverage
+queen g4 extra types proved or geometrically excluded 13 / 16 open [(0, -1, -1, -1), (2, -1, 24, 2), (2, -1, 27, 1)]
+queen h3 extra types proved or geometrically excluded 13 / 16 open [(0, -1, -1, -1), (2, -1, 24, 2), (2, -1, 27, 1)]
+combined types 96 / 99 conditional on either observed queen square
+independent first-response checks 2094

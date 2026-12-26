@@ -1,0 +1,5 @@
+transfer 24 1 1 budget 5 4
+next 2 -1 18 2 4 3 OPEN 0
+next 2 -1 18 3 4 3 OPEN 1
+wait REF g7g6
+phase 2 2 cuts 1 @22.9105

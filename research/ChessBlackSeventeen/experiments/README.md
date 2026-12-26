@@ -1,0 +1,14 @@
+# Offene und verworfene Versuche
+
+None of the OPEN/cutoff entries constitutes a chess counterexample or a proof of H2.
+
+- `QuietSwap24.log`: from c8 to b8 after quiet a5; Bxc6 and Rxc6 open. The reordered retries in `QuietSwap24-retry.log` did not close them. Instead the new c8–a8 route in the main logs and exact retained a5 occupant close the a5 family together with the old Q-a5 proof.
+- `QuietSwap31.log`: a similar transfer for quiet h5 has 8 OPEN events. No h5 classes are added by this attempt.
+- `Early3-Qc8.log`, `Early3-Qb7.log`, `Early4-Qf7*.log`: the proposed recapture and development sequences did not reach fully closed final phases. Their initial family enumerations and end-phase tests are recorded, not silently counted as success.
+- `Qc8-stack-*.log`: after late Rxb7 Rb8 Rxb8+, the Qc8 blocking alternative still has open conditional events even knowing the original a4/b3/b2 stack. Unknown/observed entry sources are enumerated conservatively in `search/stack_events.cpp`. The specific direct Rxc8 case was not completely closed by these experiments. Direct aggregate observed tests with a 240-second wall-time cap provided no result.
+- `Qc8-wait-Qxb8.log`, `Qd8-wait-Qxb8.log`: after a wait, ...Qxb8 has four generic gaps. The different ...Kd8 response in the main results has three generic gaps, one completely resolved using source observations. The `Qc8-Kd8-Ba5-*` and `Qc8-Kd8-Qxc6-Qxb8` tests are incomplete. This does not close the overall Rxb7 class.
+- `KingDouble-*.log`: knowing only white N on b4/d4 and Q on g4/h3 is insufficient for the shallow observation solver. Knowing the blocked bishop a4 and b2 pawn resolves all four actual double-threat configurations. The `KingKnown-35-*-2.log` weaker condition (rook b3 rather than bishop a4) was also unsuccessful, but is unnecessary by the geometry argument.
+- `early-left-before.json`: previous exact list of 468 remaining early root histories. Some transpositions from W4 b7 to the earlier W5 proof were explored by finishing ...Nf6; raw concrete matching alone did not cover all histories. This is diagnostic only.
+- Lean initial compilation failures: `lean17-geometry-failure.log` needed an explicit BishopLine unfolding and elimination of a conjunct with False. `lean17-quiet-failure1.log` used reserved identifier matches; `lean17-quiet-failure2.log` attempted an equality proof for an if-proposition (fixed with simp [response,hlast]). All corrected modules are rechecked in the main Lean log.
+
+The present local-game solvers restrict/overapproximate board regions, external stock and legal moves and may report OPEN for a real winning defensive continuation. Larger searches that time out may not entail any chess-theoretic result. Neither these experiments nor the successful finite subcertificates settle the actual 11,800-ply H2 strategy.

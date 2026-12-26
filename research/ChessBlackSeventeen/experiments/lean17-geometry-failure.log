@@ -1,0 +1,30 @@
+B7WaitGeometry.lean:50:35: error: failed to synthesize
+  Decidable (∀ (s : Square), ¬upper s → BishopLine a4 s → s = b3 ∨ Between a4 b3 s)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+B7WaitGeometry.lean:73:4: error: Tactic `contradiction` failed
+
+case inr
+g : Position
+m : Move
+piece : Piece
+ht : g.turn = Color.white
+hb : g.board a4 = white Kind.bishop
+h3 : g.board b3 = some piece
+hc : piece.color = Color.white
+hs : m.src = a4
+hd : ¬upper m.dst
+hopp : ∀ (q : Piece), g.board m.dst = some q → q.color ≠ g.turn
+hp : white Kind.bishop = some { color := Color.white, kind := Kind.bishop }
+left✝ : { color := Color.white, kind := Kind.bishop }.color = g.turn
+hr :
+  m.promotion = none ∧
+    (Reaches g.board { color := Color.white, kind := Kind.bishop } m.src m.dst ∨
+      False ∧ (CastleShort g m ∨ CastleLong g m))
+bad : False ∧ (CastleShort g m ∨ CastleLong g m)
+⊢ False
+'ChessB7WaitSeventeen.knight_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7WaitSeventeen.queen_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7WaitSeventeen.bishop_cannot_depart' depends on axioms: [propext, sorryAx]
+'ChessB7WaitSeventeen.queen_relocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7WaitSeventeen.rook_lower_destinations' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,36 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Rules
+Checking Decisions
+Checking B7Retreat
+'ChessB7Retreat.exterior_never_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7Retreat.king_protected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7Retreat.rook_reply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7Retreat.white_lower_preserves' depends on axioms: [propext, Quot.sound]
+'ChessB7Retreat.wait_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7Retreat.retreat_board' depends on axioms: [propext, Quot.sound]
+'ChessB7Retreat.retreat_reply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7Retreat.only_stacked_rooks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7Retreat.cycle' depends on axioms: [propext]
+'ChessB7Retreat.queen_only_b_file' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7Retreat.retreat_above_pawn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7Retreat.retreat_destinations' depends on axioms: [propext]
+Checking B7Sources
+'ChessB7Sixteen.d7_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7Sixteen.b8_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7Sixteen.legal_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7Sixteen.pawnrecapture_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7Sixteen.only_b3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking B7King
+'ChessB7King.king_reply' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EarlyPlan
+'ChessEarlySeventeen.legal_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessEarlySeventeen.chain' depends on axioms: [propext]
+'ChessEarlySeventeen.wait_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking B7WaitGeometry
+'ChessB7WaitSeventeen.knight_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7WaitSeventeen.queen_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7WaitSeventeen.bishop_cannot_depart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7WaitSeventeen.queen_relocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7WaitSeventeen.rook_lower_destinations' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QuietTransfer
+'ChessQuietSeventeen.legal_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]

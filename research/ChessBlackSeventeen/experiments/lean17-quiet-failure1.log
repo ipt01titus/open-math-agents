@@ -1,0 +1,5 @@
+QuietTransfer.lean:37:3: error: unexpected token 'matches'; expected identifier
+QuietTransfer.lean:55:54: error: unexpected token 'matches'; expected term
+QuietTransfer.lean:68:46: error: unexpected token 'matches'; expected term
+QuietTransfer.lean:97:9: error: unexpected token 'matches'; expected term
+'ChessQuietSeventeen.legal_transfer' does not depend on any axioms

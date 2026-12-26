@@ -1,0 +1,11 @@
+QuietTransfer.lean:138:10: error: Type mismatch
+  if_neg hlast
+has type
+  (if (dst r).snd = lastRank Color.black then ?m.205 else ?m.206) = ?m.206
+but is expected to have type
+  if (response r).dst.snd = lastRank Color.black then
+    (response r).promotion = some Kind.queen ∨
+      (response r).promotion = some Kind.rook ∨
+        (response r).promotion = some Kind.bishop ∨ (response r).promotion = some Kind.knight
+  else (response r).promotion = none
+'ChessQuietSeventeen.legal_transfer' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

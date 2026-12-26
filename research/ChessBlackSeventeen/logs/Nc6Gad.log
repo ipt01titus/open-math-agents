@@ -1,0 +1,6 @@
+retry 24 6 24 1 4 3 OPEN cuts 1 @18.3701
+retry 25 6 26 0 4 3 PASS cuts 0 @26.1155
+retry 26 6 27 0 4 3 OPEN cuts 1 @39.7386
+retry 27 6 29 0 4 3 PASS cuts 0 @47.1566
+retry 28 6 31 0 4 3 PASS cuts 0 @56.421
+retry 29 6 31 2 4 3 PASS cuts 0 @64.7498

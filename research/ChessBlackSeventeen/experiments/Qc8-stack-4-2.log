@@ -1,0 +1,22 @@
+source 1 1 0 2 3 -2 PASS 20 2 cuts 0 @0.560604
+event 1 1 0 2 3 PASS
+source 9 2 -1 9 4 41 OPEN -1 -1 cuts 0 @50.5559
+event 9 2 -1 9 4 OPEN
+event 16 2 -1 16 1 IMPOSSIBLE
+event 17 2 -1 16 4 IMPOSSIBLE
+event 25 2 -1 18 4 IMPOSSIBLE
+source 26 2 -1 18 2 32 OPEN -1 -1 cuts 0 @59.3447
+event 26 2 -1 18 2 OPEN
+source 32 2 -1 20 1 -1 OPEN -1 -1 cuts 2 @81.4045
+event 32 2 -1 20 1 OPEN
+source 48 2 -1 24 1 -1 PASS 21 11 cuts 2 @123.111
+event 48 2 -1 24 1 PASS
+source 50 2 -1 24 2 -1 PASS 21 11 cuts 2 @140.951
+event 50 2 -1 24 2 PASS
+source 59 2 -1 26 1 -1 PASS 21 11 cuts 2 @160.725
+event 59 2 -1 26 1 PASS
+source 64 2 -1 27 1 -1 PASS 4 3 cuts 2 @163.73
+event 64 2 -1 27 1 PASS
+source 69 2 -1 28 1 -1 PASS 4 3 cuts 2 @177.035
+event 69 2 -1 28 1 PASS
+done 9 3 @177.036

@@ -1,0 +1,403 @@
+{
+  "late": [
+    {
+      "alt": 2,
+      "t": 14,
+      "i": 5,
+      "n": 3,
+      "log": "hit14.log",
+      "type": "direct"
+    },
+    {
+      "alt": 1,
+      "t": 14,
+      "i": 5,
+      "n": 3,
+      "log": "B14.log",
+      "type": "direct",
+      "typed": true
+    },
+    {
+      "alt": 2,
+      "t": 15,
+      "i": 7,
+      "n": 3,
+      "log": "hit15.log",
+      "type": "direct"
+    },
+    {
+      "alt": 1,
+      "t": 15,
+      "i": 7,
+      "n": 3,
+      "log": "B15.log",
+      "type": "direct",
+      "typed": true
+    },
+    {
+      "alt": 2,
+      "t": 21,
+      "i": 12,
+      "n": 3,
+      "log": "fast21.log",
+      "type": "direct"
+    },
+    {
+      "alt": 1,
+      "t": 21,
+      "i": 12,
+      "n": 3,
+      "log": "B21.log",
+      "type": "direct",
+      "typed": true
+    },
+    {
+      "alt": 2,
+      "t": 18,
+      "i": 9,
+      "n": 3,
+      "log": "lay18.log",
+      "type": "layer"
+    },
+    {
+      "alt": 2,
+      "t": 19,
+      "i": 11,
+      "n": 3,
+      "log": "lay19.log",
+      "type": "layer"
+    },
+    {
+      "alt": 2,
+      "t": 8,
+      "i": 18,
+      "n": 3,
+      "log": "lay8.log",
+      "type": "layer"
+    },
+    {
+      "alt": 2,
+      "t": 19,
+      "i": 10,
+      "n": 3,
+      "log": "alt-19-10-3-2.log",
+      "type": "direct",
+      "typed": true,
+      "k": 2
+    },
+    {
+      "alt": 2,
+      "t": 20,
+      "i": 13,
+      "n": 3,
+      "log": [
+        "seg20.log",
+        "seg20b.log"
+      ],
+      "type": "e6",
+      "detail": {
+        "1": [
+          "D1.log",
+          "E6-1.log"
+        ],
+        "2": [
+          "D2.log",
+          "E6-2.log"
+        ],
+        "4": [
+          "D4.log",
+          "E6-4.log"
+        ]
+      }
+    },
+    {
+      "alt": 2,
+      "t": 16,
+      "i": 9,
+      "n": 4,
+      "log": "quietQ16.log",
+      "type": "direct",
+      "typed": true,
+      "k": 4
+    },
+    {
+      "alt": 2,
+      "t": 17,
+      "i": 10,
+      "n": 4,
+      "log": "quietQ17.log",
+      "type": "direct",
+      "typed": true,
+      "k": 4
+    },
+    {
+      "alt": 2,
+      "t": 22,
+      "i": 15,
+      "n": 4,
+      "log": "quietQ22.log",
+      "type": "direct",
+      "typed": true,
+      "k": 4
+    },
+    {
+      "alt": 2,
+      "t": 23,
+      "i": 14,
+      "n": 4,
+      "log": "quietQ23.log",
+      "type": "direct",
+      "typed": true,
+      "k": 4
+    },
+    {
+      "alt": 1,
+      "t": 24,
+      "i": -2,
+      "n": 4,
+      "log": "B24.log",
+      "type": "direct",
+      "typed": true
+    },
+    {
+      "alt": 2,
+      "t": 31,
+      "i": -2,
+      "n": 4,
+      "log": "F31--2-0.log",
+      "type": "fixed",
+      "phases": [
+        0
+      ],
+      "kind": 1
+    },
+    {
+      "alt": 1,
+      "t": 31,
+      "i": -2,
+      "n": 4,
+      "log": "B31.log",
+      "type": "direct",
+      "typed": true
+    },
+    {
+      "alt": 2,
+      "t": 24,
+      "i": -2,
+      "n": 4,
+      "log": "B24.log",
+      "type": "direct",
+      "typed": true,
+      "phases": [
+        0
+      ],
+      "postAlt": 1
+    },
+    {
+      "alt": 2,
+      "t": 8,
+      "i": 0,
+      "n": 3,
+      "log": "alt-8-0-3-2.log",
+      "type": "fixed",
+      "k": 2,
+      "phases": [
+        0
+      ],
+      "kind": 0
+    },
+    {
+      "alt": 1,
+      "t": 29,
+      "i": -2,
+      "n": 4,
+      "log": "B29.log",
+      "type": "direct",
+      "typed": true
+    },
+    {
+      "alt": 2,
+      "t": 29,
+      "i": -2,
+      "n": 4,
+      "log": "B29.log",
+      "type": "direct",
+      "typed": true,
+      "phases": [
+        0
+      ],
+      "postAlt": 1
+    },
+    {
+      "alt": 2,
+      "t": 24,
+      "i": 18,
+      "n": 4,
+      "log": "quietQ24.log",
+      "type": "direct",
+      "k": 4,
+      "typed": true
+    },
+    {
+      "alt": 2,
+      "t": 31,
+      "i": 21,
+      "n": 4,
+      "log": "quietQ31.log",
+      "type": "direct",
+      "k": 4,
+      "typed": true
+    },
+    {
+      "alt": 1,
+      "t": 25,
+      "i": -2,
+      "n": 4,
+      "log": "B25.log",
+      "type": "direct",
+      "typed": true
+    },
+    {
+      "alt": 2,
+      "t": 25,
+      "i": -2,
+      "n": 4,
+      "log": "B25.log",
+      "type": "direct",
+      "typed": true,
+      "phases": [
+        0
+      ],
+      "postAlt": 1
+    },
+    {
+      "alt": 2,
+      "t": 26,
+      "i": 19,
+      "n": 4,
+      "log": "quietQ26.log",
+      "type": "direct",
+      "k": 4,
+      "typed": true
+    },
+    {
+      "alt": 2,
+      "t": 27,
+      "i": 20,
+      "n": 4,
+      "log": "quietQ27.log",
+      "type": "direct",
+      "k": 4,
+      "typed": true
+    },
+    {
+      "alt": 2,
+      "t": 28,
+      "i": 18,
+      "n": 4,
+      "log": "quietQ28.log",
+      "type": "direct",
+      "k": 4,
+      "typed": true
+    },
+    {
+      "alt": 2,
+      "t": 29,
+      "i": -4,
+      "n": 4,
+      "log": "swap29.log",
+      "type": "switch",
+      "handoff": "B29.log",
+      "phases": [
+        1
+      ]
+    }
+  ],
+  "earlyhit": [
+    {
+      "args": [
+        3,
+        14,
+        5,
+        -1,
+        1
+      ],
+      "log": "E314.log"
+    },
+    {
+      "args": [
+        3,
+        15,
+        7,
+        -1,
+        1
+      ],
+      "log": "E315.log"
+    },
+    {
+      "args": [
+        3,
+        19,
+        3,
+        1,
+        1
+      ],
+      "log": "ED319N.log",
+      "program": "earlyd6",
+      "finish": 5
+    },
+    {
+      "args": [
+        4,
+        14,
+        5,
+        -1,
+        1
+      ],
+      "log": "E414.log"
+    },
+    {
+      "args": [
+        4,
+        15,
+        7,
+        -1,
+        1
+      ],
+      "log": "E415.log"
+    },
+    {
+      "args": [
+        5,
+        14,
+        5,
+        -1,
+        1
+      ],
+      "log": "E514.log"
+    }
+  ],
+  "early5": {
+    "d6": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "h7": [
+      2,
+      3,
+      4
+    ],
+    "extra": [
+      {
+        "t": 18,
+        "i": 9,
+        "k": 4,
+        "log": "gate5-18-prefix.log",
+        "full": "gate5-18.log"
+      }
+    ]
+  },
+  "earlyQd6Fourth": true
+}

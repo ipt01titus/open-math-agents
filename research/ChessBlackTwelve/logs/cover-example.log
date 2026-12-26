@@ -1,0 +1,6 @@
+Shell 3r1b1r/ppp1Rkpp/2np1p2/8/8/8/8/8 b - - 0 1
+Candidates c6e7 f7e7 f7g6 f7g8 f8e7
+rook None masks [0, 2, 4] maximum 1
+bishop 0 masks [0] maximum 0
+bishop 1 masks [0, 4, 25] maximum 3
+Sum 4 < 5 and no simultaneous cover: PASS

@@ -1,0 +1,46 @@
+Late common plan a8-c8
+ phase 0 captures 21 of 26 quiet 28 of 58
+ phase 1 captures 20 of 26 quiet 14 of 58
+ both captures 20 quiet 14
+  a7 Q
+  g7 RQ
+  h7 BRQ
+  a6 Q
+  b6 Q
+  c6 BRQ
+  d6 NBRQ
+  e6 NBQ
+  f6 NBRQ
+  g6 Q
+  h6 Q
+  a5 Q
+  c5 Q
+  d5 Q
+  e5 Q
+  f5 PNBRQ
+  h5 Q
+Late common plan a8-b8
+ phase 0 captures 9 of 26 quiet 21 of 58
+ phase 1 captures 9 of 26 quiet 21 of 58
+ both captures 9 quiet 21
+  g7 RQ
+  h7 BRQ
+  f6 NBRQ
+  a5 PNBRQ
+  b5 PNBRQK
+  f5 PNBRQ
+  h5 PNBRQ
+Late frontier PASS
+5th move, first f6 capture 11350 prefixes; 30985 second landings; 255317 waits; 34 exactly closed exceptions PASS
+5th move, first d6 capture [(1, 3843), (2, 6546), (3, 119), (4, 2525)] verified 13033 of 13033 PASS
+5th move, first h7 capture [(2, 2641), (3, 42), (4, 7267)] verified 9950 of 9950 PASS
+5th move, first c6 capture piece 4 verified 7289 of 13035 PASS
+5th move, first capture all selected families 46828 of 82986 PASS
+4th move, first d6 capture [(1, 104), (2, 168), (3, 2), (4, 34)] Q verified 34 of 308 PASS
+early capture 3 g7 4 firsts 6328 local 1 exact PASS
+early capture 3 h7 4 firsts 5886 local 0 exact PASS
+early capture 3 d6 2 firsts 42 local 0 exact PASS
+early capture 4 g7 233 firsts 16203 local 0 exact PASS
+early capture 4 h7 244 firsts 15609 local 0 exact PASS
+early capture 5 g7 5206 firsts 17831 local 0 exact PASS
+3rd and 4th move, first captures [10, 511] [32, 2002] PASS

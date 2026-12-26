@@ -270,12 +270,16 @@ def check_c6_complete():
 
 def early_extensions():
     total=Counter()
-    for prefix,t,i in (('earlyc6',18,9),('earlya7',8,18),('earlye6',20,13)):
+    for prefix,t,standard_origin in (('earlyc6',18,9),('earlya7',8,18),('earlye6',20,13)):
         for path in sorted(logs.glob(prefix+'-*.log')):
             data=rows(path.name)
             if not data or data[-1][-1]!='PASS' or data[-1][0]!='result':continue
             turn,target,origin,k,n=map(int,data[0][1:])
-            assert (target,origin)==(t,i)
+            assert target==t
+            i=origin
+            assert i==standard_origin or (prefix=='earlya7' and i==0 and k==B)
+            if prefix=='earlya7' and i==0:
+                assert (root.parent/'ChessBlackTwelve/logs/alt-8-0-3-2.log').read_text().split()==['8','0','3','0','2','0','PASS']
             plan=old.opening[:turn-1]+[old.square(i)+old.square(t)]+old.opening[turn-1:5]
             first=Counter();second=Counter();wait=Counter();last=Counter()
             # Exact reference after the last preparation move.

@@ -19,16 +19,20 @@ late first Rxe6 ...fxe6, all second events and unlimited waits in both rook phas
 third Rxb8: 32 of 32 queen squares; root attack checks 3720 PASS
 late first Nxc6 ...bxc6, all second events and unlimited waits both phases PASS
 late a8-c8 common first-capture frontier: 24 of 26 (previous 20)
+early 5 c6 kind 1 prefixes 1939 immediate-second histories 4371 waits 41719 PASS
 early 5 c6 kind 2 prefixes 3693 immediate-second histories 8292 waits 79326 PASS
 early 5 c6 kind 3 prefixes 114 immediate-second histories 247 waits 2180 PASS
 early 3 a7 kind 4 prefixes 2 immediate-second histories 1804 waits 15927 PASS
+early 3 a7 kind 2 prefixes 1 immediate-second histories 992 waits 13854 PASS
 early 4 a7 kind 4 prefixes 115 immediate-second histories 5587 waits 49178 PASS
+early 4 a7 kind 2 prefixes 59 immediate-second histories 2309 waits 33659 PASS
 early 5 a7 kind 3 prefixes 42 immediate-second histories 96 waits 813 PASS
 early 5 a7 kind 4 prefixes 4620 immediate-second histories 10891 waits 95347 PASS
+early 5 a7 kind 2 prefixes 2336 immediate-second histories 3647 waits 54264 PASS
 early 5 e6 kind 1 prefixes 3877 immediate-second histories 9184 waits 84613 PASS
 early 5 e6 kind 2 prefixes 6963 immediate-second histories 19431 waits 169183 PASS
 early 5 e6 kind 3 prefixes 119 immediate-second histories 223 waits 2194 PASS
 early 5 e6 kind 4 prefixes 8176 immediate-second histories 24499 waits 187764 PASS
-new early first-capture histories by turn [(3, 2), (4, 115), (5, 27604)]
-new fifth first-capture total 74432 of 82986
-new early first-capture total 75070 of 85020
+new early first-capture histories by turn [(3, 3), (4, 174), (5, 31879)]
+new fifth first-capture total 78707 of 82986
+new early first-capture total 79405 of 85020

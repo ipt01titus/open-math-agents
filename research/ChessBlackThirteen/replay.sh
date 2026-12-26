@@ -55,7 +55,8 @@ for f in "$P/logs"/early*.log;do
  [[ "$(tail -1 "$f")" == result*PASS ]] || continue
  read -r tag turn t i k n <"$f"
  b="$(basename "$f")"
- run "$b" "${b%%-*}" "$turn" "$t" "$i" "$k" 1
+ d=1; if [[ "$t" == 18 && "$k" == 1 ]]; then d=2; fi
+ run "$b" "${b%%-*}" "$turn" "$t" "$i" "$k" "$d"
 done
 CHESS_LOGS="$run_dir" python3 "$P/audit.py" | tee "$run_dir/audit.log"
 echo "Reproduced logs: $run_dir"

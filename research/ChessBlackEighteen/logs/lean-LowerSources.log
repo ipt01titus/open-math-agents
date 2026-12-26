@@ -1,0 +1,16 @@
+LowerSources.lean:92:30: warning: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+LowerSources.lean:113:5: warning: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ChessLowerEighteen.Na6_excluded' depends on axioms: [propext]
+'ChessLowerEighteen.empty_path_after_arrival' depends on axioms: [propext]
+'ChessLowerEighteen.b4_empty_after_Ba5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessLowerEighteen.Rxb8_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]

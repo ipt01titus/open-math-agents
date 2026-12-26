@@ -1,0 +1,32 @@
+BlockMate.lean:152:125: warning: Try `simp at hh` instead of `simpa using hh`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+BlockMate.lean:119:26: warning: This simp argument is unused:
+  boardUpdate
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [play, hs, eq, ht, h1, h2, h3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+BlockMate.lean:119:38: warning: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [play, hs, eq, ht, boardUpdate, h2, h3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+BlockMate.lean:119:41: warning: This simp argument is unused:
+  h2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [play, hs, eq, ht, boardUpdate, h1, h3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+BlockMate.lean:119:44: warning: This simp argument is unused:
+  h3
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [play, hs, eq, ht, boardUpdate, h1, h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'ChessBlockMate.knight_block_mate' depends on axioms: [propext, Classical.choice, Quot.sound]

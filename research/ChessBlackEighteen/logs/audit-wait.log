@@ -1,0 +1,12 @@
+Qc8-wait-Kd8.log events 91 gaps 3
+Qc8-wait-Kd8.log events 91 gaps 3
+Qc8-Kd8-Rxc8-Kxc8.log events 87 gaps 1
+Qc8-Kd8-Rxc8-Bxc8.log events 95 gaps 1
+Rxc8 after the Qc8 wait: both single-threat exclusions and all four simultaneous source cases certified
+Other Qxc6/Ba5 observations 8 / 13 positive
+Qc8-Kd8-Ba5-Qxb8.log events 74 gaps 1
+ALL 164 source partitions certified: Counter({'reference': 67, 'new': 55, 'impossible Rxb8': 42})
+Qxc6: 74 / 74
+Ba5: 90 / 90
+All 91 generic event classes after Kd8 now covered, including the three gaps.
+Conditional only: direct events after Qc8 (before this wait) not asserted.

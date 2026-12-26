@@ -1,0 +1,3 @@
+'ChessNc6Order.legal_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessNc6Order.same_final' depends on axioms: [propext]
+'ChessNc6Order.white_wait' depends on axioms: [propext, Quot.sound]

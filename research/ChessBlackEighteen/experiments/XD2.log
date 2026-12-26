@@ -1,0 +1,6 @@
+direct 12 2 -1 18 2 2 0 PASS 11 2 cuts 0 @0.636158
+direct 13 2 -1 18 2 2 0 PASS 11 2 cuts 0 @0.636477
+direct 14 2 -1 20 4 2 0 OPEN -1 -1 cuts 0 @0.639135
+direct 15 2 -1 24 2 2 1 PASS 11 2 cuts 0 @0.650741
+direct 16 2 -1 24 2 2 1 PASS 11 2 cuts 0 @0.65093
+direct 17 2 -1 26 1 2 1 PASS 11 2 cuts 0 @0.653474

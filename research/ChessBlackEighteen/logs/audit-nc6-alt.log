@@ -1,0 +1,11 @@
+supplement 12 generic positive, 27 observed positive
+  prior final invariant verified structurally
+Early3-Nc6.log first histories 1 second histories 867 quiet histories 8218 open fixtures 300 certified observation states 27 closed first histories 0 / 1
+  prior final invariant verified structurally
+Early4-Nc6.log first histories 52 second histories 2439 quiet histories 22629 open fixtures 801 certified observation states 21 closed first histories 49 / 52
+Alternative W5 classes: 8 / 8 from 11 legal moves
+Exact selected-prefix transpositions: 92 W5 quiet; 329 W6 landings; 2208 W6 exterior
+Adaptive W3 strategy: {'W4': 19, 'quiet W5': 383, 'quiet W6': 8218, 'W6': 846, 'W5 old': 10, 'W5 alt': 11} unresolved continuations 0
+Adaptive W3 root: 1 / 1
+Total W3+W4 Nxc6 roots: 50 / 53; improvement over Research XVII: 9
+Cumulative early capture histories: 84773 / 85020

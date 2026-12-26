@@ -1,0 +1,14 @@
+direct 0 2 -1 24 1 2 1 OPEN -1 -1 cuts 0 @19.5216
+direct 1 2 -1 24 1 2 1 OPEN -1 -1 cuts 0 @19.6608
+direct 2 2 -1 24 1 2 1 OPEN -1 -1 cuts 0 @19.7057
+direct 3 2 -1 24 1 2 1 OPEN -1 -1 cuts 0 @19.7516
+direct 4 2 -1 24 1 2 1 OPEN -1 -1 cuts 0 @19.823
+direct 5 2 -1 24 1 2 1 OPEN -1 -1 cuts 0 @19.8721
+direct 6 2 -1 26 1 2 1 PASS 19 26 cuts 0 @24.4172
+direct 7 2 -1 26 1 2 1 PASS 19 26 cuts 0 @24.6498
+direct 8 2 -1 26 1 2 1 PASS 19 26 cuts 0 @25.0077
+direct 9 2 -1 26 1 2 1 PASS 19 26 cuts 0 @25.1946
+direct 10 2 -1 26 1 2 1 OPEN -1 -1 cuts 0 @38.6583
+direct 11 2 -1 26 1 2 1 OPEN -1 -1 cuts 0 @38.8631
+direct 12 2 -1 26 1 2 1 OPEN -1 -1 cuts 0 @38.9449
+direct 13 2 -1 26 1 2 1 OPEN -1 -1 cuts 0 @38.9911

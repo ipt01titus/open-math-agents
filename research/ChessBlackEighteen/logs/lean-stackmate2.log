@@ -1,0 +1,32 @@
+StackMate.lean:239:119: warning: Try `simp at hh` instead of `simpa using hh`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+StackMate.lean:203:26: warning: This simp argument is unused:
+  boardUpdate
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [play, hs, he, ht, h1, h2, h3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+StackMate.lean:203:38: warning: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [play, hs, he, ht, boardUpdate, h2, h3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+StackMate.lean:203:41: warning: This simp argument is unused:
+  h2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [play, hs, he, ht, boardUpdate, h1, h3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+StackMate.lean:203:44: warning: This simp argument is unused:
+  h3
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [play, hs, he, ht, boardUpdate, h1, h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'ChessStackMate.stacked_mate' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -2,10 +2,11 @@
 
 **Forschungszweig von @ipt01titus · 26. Dezember 2026**
 
-Kann jede Seite aus der Grundstellung mindestens ein Remis erzwingen? Die [Hauptfrage bei Left to Solve](https://lefttosolve.com/p/wp-first-move-advantage-in-chess) ist offen. Dieser Zweig enthält zwanzig Untersuchungen und die Prüfungen ihrer Grenzen.
+Kann jede Seite aus der Grundstellung mindestens ein Remis erzwingen? Die [Hauptfrage bei Left to Solve](https://lefttosolve.com/p/wp-first-move-advantage-in-chess) ist offen. Dieser Zweig enthält einundzwanzig Untersuchungen und die Prüfungen ihrer Grenzen.
 
 | Untersuchung | Was bewiesen oder getestet wurde |
 | --- | --- |
+| [R2.H2, Wartezweig b7 und Sxc6](ChessBlackEighteen) | Nach …Dc8 nun **88/91** Folgeereignisse bewiesen oder geometrisch ausgeschlossen, der gesamte bedingte Wartezweig …Kd8 abgeschlossen; 50/53 frühe Sxc6-Verläufe, **84.773/85.020** frühe Erstschlagverläufe. Vier neue Lean-Module, darunter universelle Mattbeweise gegen zwei feste Antwortzüge. Späte Schlagklassen bleiben 25/26. R2.H2 bleibt offen. |
 | [R2.H2, frühe Lxd6/Dxe7-Rücknahmen und a5/b5-Transfers](ChessBlackSeventeen) | 212 neu abgesicherte frühe Erstschlagverläufe; **84.764 / 85.020** insgesamt, **24 / 58** späte schlagfreie und 25 / 26 späte Schlagklassen. Ein weiteres bedingtes Txc8-Teilstück der letzten b7-Klasse vollständig abgesichert. Neue Lean-Lemmas für legale Warteketten, Transfers und Quellgeometrie. R2.H2 bleibt offen. |
 | [R2.H2, Dxc6-Rest und die a4/b3-Falle](ChessBlackSixteen) | Dxc6 nach spätem Txb7 vollständig abgesichert; der direkte Txb8+-Rest benötigt gleichzeitig eine fesselnde Figur auf a4 und eine zweite Schwerfigur auf b3. Alle 119 frühen Txb7- und 4.160 Dxb7-Verläufe im fünften Zug neu geschlossen; **82.986/82.986** im fünften Zug, **84.552/85.020** frühe Verläufe kumulativ; 25/26 späte Trefferklassen. Lean prüft die tatsächlichen Antwortzüge, Quellfelder und die neue negative Beobachtung. R2.H2 bleibt offen. |
 | [R2.H2, vollständiger Damenrückzug von b7](ChessBlackFifteen) | Neue Tb6–Tb7-Pendelinvariante für beide Rückzüge von b7. 163 von 163 möglichen Landungsereignissen geschlossen; Lean prüft die tatsächliche, beliebig oft wiederholbare Warteabwehr. **25 von 26** späten Erstschlagklassen für sechs Landungen bei höchstens vier Schlägen. Nur Txb7 bleibt offen; R2.H2 ist nicht abgeschlossen. |

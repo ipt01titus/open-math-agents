@@ -1,0 +1,25 @@
+first 5 3 1 119
+group 0 -1 -1 3 2266 OPEN cuts 1 @10.23
+group 1 1 3 2 119 OPEN cuts 2 @20.5444
+group 1 8 3 2 119 PASS cuts 2 @21.0442
+group 1 10 3 2 119 PASS cuts 2 @21.4324
+group 1 17 3 3 119 PASS cuts 2 @22.2188
+group 1 25 3 3 119 PASS cuts 2 @23.7078
+group 2 16 2 3 13 PASS cuts 2 @32.4434
+group 2 23 2 3 13 PASS cuts 2 @35.6501
+group 2 24 0 3 74 PASS cuts 2 @39.2431
+group 2 25 1 3 10 PASS cuts 2 @41.7182
+group 2 25 2 3 13 PASS cuts 2 @42.0651
+group 2 26 0 3 8 PASS cuts 2 @47.3646
+group 2 27 0 3 8 PASS cuts 2 @54.7066
+group 2 27 1 3 5 PASS cuts 2 @62.5139
+group 2 28 0 3 8 PASS cuts 2 @68.0622
+group 2 28 1 3 5 PASS cuts 2 @72.9038
+group 2 29 0 3 8 PASS cuts 2 @76.1536
+group 2 30 0 3 8 PASS cuts 2 @80.4273
+group 2 30 1 3 10 PASS cuts 2 @80.4276
+group 2 30 2 3 13 PASS cuts 2 @80.4276
+group 2 31 0 3 53 PASS cuts 2 @85.1471
+group 2 31 4 3 13 PASS cuts 2 @93.8718
+group 3 9 3 3 238 OPEN cuts 3 @103.555
+result 119 23 20 3361 738

@@ -1,0 +1,9 @@
+Early5-Q-handoff-0.log required 63 listed 63 open 0 PASS coverage
+Early5-handoff-1.log required 80 listed 80 open 0 PASS coverage
+Early5-Q-handoff-2.log required 65 listed 65 open 1 PASS coverage
+Early5-Qxc6-Qd7.log required 74 listed 74 open 4 PASS coverage
+Early5-Qxd7-Bxd7.log required 72 listed 72 open 1 PASS coverage
+Early queen: 4160 first histories, 141247 immediate second histories; {'direct': 95504, 'Qc6': 150530, 'Qd7': 4160} third histories; 45 exceptional histories with 10 full positions / 4 observation states
+Certified observation states: 4 / 4; remaining distinct first histories: 0
+New early Qxb7 first histories: 4160 / 4160
+W5 total: 82986 / 82986; cumulative W3--W5: 84552 / 85020

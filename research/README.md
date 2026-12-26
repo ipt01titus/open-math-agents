@@ -2,10 +2,11 @@
 
 **Forschungszweig von @ipt01titus · 26. Dezember 2026**
 
-Kann jede Seite aus der Grundstellung mindestens ein Remis erzwingen? Die [Hauptfrage bei Left to Solve](https://lefttosolve.com/p/wp-first-move-advantage-in-chess) ist offen. Dieser Zweig enthält achtzehn Untersuchungen und die Prüfungen ihrer Grenzen.
+Kann jede Seite aus der Grundstellung mindestens ein Remis erzwingen? Die [Hauptfrage bei Left to Solve](https://lefttosolve.com/p/wp-first-move-advantage-in-chess) ist offen. Dieser Zweig enthält neunzehn Untersuchungen und die Prüfungen ihrer Grenzen.
 
 | Untersuchung | Was bewiesen oder getestet wurde |
 | --- | --- |
+| [R2.H2, Dxc6-Rest und die a4/b3-Falle](ChessBlackSixteen) | Dxc6 nach spätem Txb7 vollständig abgesichert; der direkte Txb8+-Rest benötigt gleichzeitig eine fesselnde Figur auf a4 und eine zweite Schwerfigur auf b3. Alle 119 frühen Txb7- und 4.160 Dxb7-Verläufe im fünften Zug neu geschlossen; **82.986/82.986** im fünften Zug, **84.552/85.020** frühe Verläufe kumulativ; 25/26 späte Trefferklassen. Lean prüft die tatsächlichen Antwortzüge, Quellfelder und die neue negative Beobachtung. R2.H2 bleibt offen. |
 | [R2.H2, vollständiger Damenrückzug von b7](ChessBlackFifteen) | Neue Tb6–Tb7-Pendelinvariante für beide Rückzüge von b7. 163 von 163 möglichen Landungsereignissen geschlossen; Lean prüft die tatsächliche, beliebig oft wiederholbare Warteabwehr. **25 von 26** späten Erstschlagklassen für sechs Landungen bei höchstens vier Schlägen. Nur Txb7 bleibt offen; R2.H2 ist nicht abgeschlossen. |
 | [R2.H2, b7 und die doppelte Turm-Mattfalle](ChessBlackFourteen) | Beide Wartefälle nach Txb7/Dxb7 und die gesamte unmittelbare Folge Dxb8+ sind abgesichert. Lean prüft eine echte Mattpartie gegen eine falsche feste Rücknahme. 80.273 von 85.020 frühen Erstschlagverläufen sind abgesichert. Die vollständige Sechs-Landungen-/Vier-Schlag-Garantie und R2.H2 bleiben offen. |
 | [R2.H2, adaptive Antworten bei vier Schlägen](ChessBlackThirteen) | 24 von 26 späten Erstschlagklassen für sechs Landungen bei höchstens vier Schlägen in beiden Turmphasen. Neue vollständige Abwehr der e6-Kette und der a7-/c6-Fälle, neue frühe Eröffnungsfamilien, 20 geprüfte Lean-Sätze zur adaptiven Zerlegung. R2.H2 bleibt offen. |

@@ -1,0 +1,10 @@
+case 0 4 2 exact 6 PASS 3 11 cuts 0 @10.0427
+case 1 4 2 exact 6 PASS 3 11 cuts 0 @10.0438
+case 2 4 2 exact 6 PASS 3 11 cuts 0 @10.0439
+case 3 4 2 exact 6 PASS 3 11 cuts 0 @10.044
+case 4 4 2 exact 6 PASS 3 11 cuts 0 @10.0441
+case 5 4 2 exact 6 PASS 3 11 cuts 0 @10.0442
+case 6 4 2 exact 6 PASS 3 11 cuts 0 @10.0443
+case 7 4 2 exact 6 PASS 3 11 cuts 0 @10.0443
+case 8 4 2 exact 6 PASS 3 11 cuts 0 @10.0444
+case 9 4 2 exact 6 PASS 3 11 cuts 0 @10.0445

@@ -1,0 +1,17 @@
+rQc6afterRb7.log required 72 listed 72 open 1 PASS coverage
+rQc6Rxb7Qxc6.log required 51 listed 51 open 1 PASS coverage
+Qxc6-king-d8-All.log required 59 listed 59 open 2 PASS coverage
+Qxc6: all earlier cases, both residual light bishops and both retreats covered
+Direct-Nxb8-All.log required 94 listed 94 open 6 PASS coverage
+Direct-Nxd6-exd6-All.log required 94 listed 94 open 2 PASS coverage
+Direct-Nxf6-gxf6-All.log required 96 listed 96 open 2 PASS coverage
+Direct: missing events imply simultaneous B/Q a4 and R/Q b3, with original b2-b3-b4 stack
+First-Kd8-Rb8-Rxb8-P0-All.log required 86 listed 86 open 0 PASS coverage
+First-Kd8-Rb8-Rxb8-P1-All.log required 86 listed 86 open 0 PASS coverage
+Earlier Kd8, Rb8, Rxb8: both old phases pass, not an all-events initial strategy
+Early5-handoff-0.log required 83 listed 83 open 1 PASS coverage
+Early5-handoff-1.log required 80 listed 80 open 0 PASS coverage
+Early5-handoff-2.log required 86 listed 86 open 4 PASS coverage
+Early fifth Rxb7: 119 first histories; 3361 immediate second histories; {2: 2528, 1: 6631, 0: 53853} third histories; all 10 exceptional Qxc6 histories PASS
+New totals W5: 78826/82986; W3--W5: 80392/85020
+Independent conditional attack checks: 2674

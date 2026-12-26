@@ -13,9 +13,9 @@ Vor der ersten Landung spielt Schwarz die gemeinsame Anfangsfolge …Sc6, …d6,
 | Späte Erstschlagklassen, beide Turmphasen | 25 / 26 | 25 / 26 |
 | Späte schlagfreie Erstlandeklassen, beide Phasen | 14 / 58 | **24 / 58** |
 | Frühe Erstschläge W5 | 82.986 / 82.986 | 82.986 / 82.986 |
-| Frühe Erstschläge W3–W5 | 84.552 / 85.020 | **84.725 / 85.020** |
+| Frühe Erstschläge W3–W5 | 84.552 / 85.020 | **84.764 / 85.020** |
 
-Der Zuwachs beträgt 168 W4-Lxd6-Verläufe, drei W4-Dxe7-Verläufe und zwei W4-Sxc6-Verläufe, also **173**. Die neue Quote von 99,653 % bezieht sich ausschließlich auf frühe Erstschlagverläufe unter dem gemeinsamen Aufbau. Sie ist **kein Anteil an einem Beweis von R2.H2**.
+Der Zuwachs beträgt 168 W4-Lxd6-Verläufe, drei W4-Dxe7-Verläufe und 41 W4-Sxc6-Verläufe, also **212**. Die neue Quote von 99,699 % bezieht sich ausschließlich auf frühe Erstschlagverläufe unter dem gemeinsamen Aufbau. Sie ist **kein Anteil an einem Beweis von R2.H2**.
 
 ## 1. Frühe Erstschläge Dxe7 und Lxd6
 
@@ -59,7 +59,7 @@ Bei den zwei weiteren Restereignissen Dxc6 und La5 gelangen **8 von 13** beobach
 
 ## 4. Weitere frühe Sxc6-Verläufe
 
-Für W3 und W4 antwortet Schwarz …bxc6; wenn keine weitere obere Landung erfolgt, wird der ursprüngliche Aufbau vervollständigt. Die Endaufstellung ist dieselbe wie bei der abgeschlossenen späten Sxc6-Klasse aus [ChessBlackThirteen](../ChessBlackThirteen). Die frühen 53 Erstschlagverläufe sind unabhängig vollständig enumeriert; die neue Suchreihenfolge (zuerst einen bekannten Eindringling behalten, dann ggf. vergessen; abgeschnittene negative Resultate nicht als negative Cacheeinträge verwenden) schließt zwölf von 30 verschiedenen vorher offenen generischen Zuständen. Die genaue beobachtete Suche und der Audit schließen zwei der 52 W4-Verläufe vollständig. Der einzige W3-Verlauf und die übrigen 50 W4-Verläufe sind noch offen. [Nc6-Audit](logs/audit-Nc6.log); [exakte Eingaben und Belege](logs); `prepare_nc6.py` und `audit_nc6.py` prüfen die Identität des Kerns, des Außenmaterials (einschl. Läuferfeldfarbe), des Restbudgets und der beobachteten Außenfiguren. Die teilweise ausgeführten Langläufer erlauben keine Schlussfolgerung aus fehlenden Zeilen.
+Für W3 und W4 antwortet Schwarz …bxc6; wenn keine weitere obere Landung erfolgt, wird der ursprüngliche Aufbau vervollständigt. Die Endaufstellung ist dieselbe wie bei der abgeschlossenen späten Sxc6-Klasse aus [ChessBlackThirteen](../ChessBlackThirteen). Die frühen 53 Erstschlagverläufe sind unabhängig vollständig enumeriert; die neue Suchreihenfolge (zuerst einen bekannten Eindringling behalten, dann ggf. vergessen; abgeschnittene negative Resultate nicht als negative Cacheeinträge verwenden) schließt zwölf von 30 verschiedenen vorher offenen generischen Zuständen. Die genaue beobachtete Suche hat 27 von 30 verbleibenden unterschiedlichen Beobachtungszuständen positiv zertifiziert. Der Audit schließt damit 41 der 52 W4-Verläufe und 0 des einen W3-Verlaufs vollständig. 12 der 53 frühen Sxc6-Verläufe bleiben offen. [Nc6-Audit](logs/audit-Nc6.log); [exakte Eingaben und Belege](logs); `prepare_nc6.py` und `audit_nc6.py` prüfen die Identität des Kerns, des Außenmaterials (einschl. Läuferfeldfarbe), des Restbudgets und der beobachteten Außenfiguren. Die teilweise ausgeführten Langläufer erlauben keine Schlussfolgerung aus fehlenden Zeilen. Der Nachtrag enthält auch einzelne Versuche mit fest vorgegebener erster schwarzer Antwort (fixed_residual17.cpp); ein PASS verlangt dort unverändert das gesamte rekursive Phasenzertifikat. OPEN und fehlende Zeilen werden nicht als Beweis benutzt.
 
 ## 5. Formaler Status und Grenzen
 
@@ -88,4 +88,4 @@ Die einzelnen C++-Tests und die unabhängigen Audits wurden in dieser Forschung 
 
 ## 7. Nächster Angriff
 
-Für den letzten späten Schlagfall nicht blind die Suchtiefe erhöhen. Der Konflikt geht auf **gleichzeitige beobachtbare Außenstellungen** zurück. Prüfen, ob ein vor der ersten Landung adaptiv nach b8 wechselnder Turm die b4/b3/b2-Stapelung neutralisiert. Diese Alternative darf erst dann als gemeinsame Strategie gelten, wenn **alle** anderen ersten Landungen und der beliebig wiederholbare Wartezustand nach dem Wechsel abgesichert sind. Die unmittelbaren Folgeereignisse nach …Dc8 sowie die zwei verbleibenden Ereignisse nach …Kd8 müssen separat behandelt werden. Auch danach bleiben 34 späte schlagfreie Klassen, 295 frühe Erstschlagverläufe, weitere frühe schlagfreie erste Landungen und die massive Erweiterung des Landungs- und Schlagbudgets offen.
+Für den letzten späten Schlagfall nicht blind die Suchtiefe erhöhen. Der Konflikt geht auf **gleichzeitige beobachtbare Außenstellungen** zurück. Prüfen, ob ein vor der ersten Landung adaptiv nach b8 wechselnder Turm die b4/b3/b2-Stapelung neutralisiert. Diese Alternative darf erst dann als gemeinsame Strategie gelten, wenn **alle** anderen ersten Landungen und der beliebig wiederholbare Wartezustand nach dem Wechsel abgesichert sind. Die unmittelbaren Folgeereignisse nach …Dc8 sowie die zwei verbleibenden Ereignisse nach …Kd8 müssen separat behandelt werden. Auch danach bleiben 34 späte schlagfreie Klassen, 256 frühe Erstschlagverläufe, weitere frühe schlagfreie erste Landungen und die massive Erweiterung des Landungs- und Schlagbudgets offen.

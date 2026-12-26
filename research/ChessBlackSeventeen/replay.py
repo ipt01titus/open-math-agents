@@ -61,7 +61,13 @@ def main():
   for p in sorted(logs.glob('Nc6Obs*.log')):
    ids={int(l.split()[1]) for l in p.read_text().splitlines() if 'PASS' in l.split()}
    data='\n'.join(l for l in p.with_suffix('.txt').read_text().splitlines() if int(l.split()[0]) in ids)+'\n'
-   if ids:add(p.name,'residual17',[2,3000000,0],data)
+   if ids:
+    if 'Fixed' in p.stem or 'ExtraQd7' in p.stem:
+     positive=[l.split() for l in p.read_text().splitlines() if 'PASS' in l.split()]
+     assert len(positive)==1
+     f,t=positive[0][10:12]
+     add(p.name,'fixed_residual17',[2,1500000 if 'ExtraQd7' in p.stem else 500000,f,t],data)
+    else:add(p.name,'residual17',[2,3000000,0],data)
  with tempfile.TemporaryDirectory(prefix='chess17-') as name:
   tmp=Path(name)
   inc=[f'-I{repo/f"ChessBlack{x}"/"search"}' for x in ('Sixteen','Fifteen','Fourteen','Thirteen','Twelve','Eleven','Ten','Nine','Five')]

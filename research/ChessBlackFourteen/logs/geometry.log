@@ -1,0 +1,6 @@
+'ChessB7Geometry.a6_source' depends on axioms: [propext]
+'ChessB7Geometry.g5_sources' depends on axioms: [propext]
+'ChessB7Geometry.c8_possible' depends on axioms: [propext]
+'ChessB7Geometry.d8_excludes_chain' depends on axioms: [propext]
+'ChessB7Geometry.b4_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7Geometry.observation_split' depends on axioms: [propext, Classical.choice, Quot.sound]

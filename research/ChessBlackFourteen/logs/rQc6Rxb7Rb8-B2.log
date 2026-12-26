@@ -1,0 +1,18 @@
+leaf 3 2 18 4 2 32 64 2 8000000 0 0 1,9 2,-1,9,3 11,18 1,0,1,3 budget 2 1 reserve 50
+row 2 32 2 PASS 20 2
+row 2 34 2 PASS 20 2
+row 2 36 2 PASS 20 2
+row 2 38 2 OPEN -1 -1
+row 2 41 2 PASS 20 2
+row 2 43 2 PASS 20 2
+row 2 45 2 PASS 20 2
+row 2 47 2 OPEN -1 -1
+row 2 48 2 PASS 20 2
+row 2 50 2 PASS 20 2
+row 2 52 2 PASS 20 2
+row 2 54 2 PASS 20 2
+row 2 57 2 PASS 20 2
+row 2 59 2 PASS 20 2
+row 2 61 2 PASS 20 2
+row 2 63 2 PASS 20 2
+cover 16 2 @0.3311

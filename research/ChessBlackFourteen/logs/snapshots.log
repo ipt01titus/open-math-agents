@@ -1,0 +1,3 @@
+'ChessB7Counterexample.initial_eq' depends on axioms: [propext, Quot.sound]
+'ChessB7Counterexample.legal38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7Counterexample.distinct' depends on axioms: [propext]

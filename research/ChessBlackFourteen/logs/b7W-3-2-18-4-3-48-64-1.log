@@ -1,0 +1,17 @@
+event 3 2 18 4 3 48 1 PASS 1 9
+event 3 2 18 4 3 49 1 OPEN -1 -1
+event 3 2 18 4 3 50 1 PASS 1 9
+event 3 2 18 4 3 51 1 PASS 1 9
+event 3 2 18 4 3 52 1 PASS 1 9
+event 3 2 18 4 3 53 1 PASS 1 9
+event 3 2 18 4 3 54 1 PASS 1 9
+event 3 2 18 4 3 55 1 PASS 1 9
+event 3 2 18 4 3 56 1 PASS 1 9
+event 3 2 18 4 3 57 1 OPEN -1 -1
+event 3 2 18 4 3 58 1 PASS 1 9
+event 3 2 18 4 3 59 1 PASS 1 9
+event 3 2 18 4 3 60 1 PASS 1 9
+event 3 2 18 4 3 61 1 PASS 1 9
+event 3 2 18 4 3 62 1 PASS 1 9
+event 3 2 18 4 3 63 1 PASS 1 9
+mask 3 2 18 4 3 48 64 1 16 2 fdfd000000000000

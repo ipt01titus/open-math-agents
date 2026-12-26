@@ -1,0 +1,4 @@
+'ChessB7Counterexample.all_moves_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7Counterexample.all_charges' depends on axioms: [propext, Quot.sound]
+'ChessB7Counterexample.distinct_all' depends on axioms: [propext]
+'ChessB7Counterexample.live_example' depends on axioms: [propext, Classical.choice, Quot.sound]

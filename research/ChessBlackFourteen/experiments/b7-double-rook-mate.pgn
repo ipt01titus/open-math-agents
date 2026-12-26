@@ -1,0 +1,9 @@
+[Event "Counterexample to Rb8 then Nxb8 in a six-landing budget"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "1-0"]
+
+1. e3 Nc6 2. Bc4 d6 3. Bb3 Be6 4. Ba4 Nf6 5. Na3 Qd7 6. d3 Rc8 7. Bd2 Ra8 8. c4 Rc8 9. Rc1 Ra8 10. Rc3 Rc8 11. Rb3 Ra8 12. Rb4 Rc8 13. e4 Ra8 14. d4 Rc8 15. h4 Ra8 16. Rh3 Rc8 17. Rhb3 Ra8 18. Rxb7 Rb8 19. Rxb8+ Nxb8 20. Rxb8# 1-0

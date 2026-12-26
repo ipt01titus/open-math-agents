@@ -1,0 +1,34 @@
+family-root 38 10 18 shuttle 7 6
+family-phase 0 38
+family-phase 1 38
+independent-wait 1 33
+independent-wait 1 34
+independent-wait 1 35
+independent-wait 1 36
+independent-wait 1 37
+independent-wait 1 39
+independent-wait 1 45
+independent-wait 1 46
+independent-wait 1 47
+independent-wait 1 52
+independent-wait 1 54
+independent-wait 1 59
+independent-wait 1 62
+family-local 1 38 PASS events 91 other 8 queen 13 phases 2 calls 0 @ 199.842
+independent-wait 0 33
+independent-wait 0 34
+independent-wait 0 35
+independent-wait 0 36
+independent-wait 0 37
+independent-wait 0 39
+independent-wait 0 45
+independent-wait 0 46
+independent-wait 0 47
+independent-wait 0 52
+independent-wait 0 54
+independent-wait 0 59
+independent-wait 0 62
+family-local 0 38 PASS events 91 other 8 queen 13 phases 2 calls 0 @ 257.051
+result PASS family 2 calls 0 cap 0 cuts 121 @ 257.051
+member 0 38
+member 1 38

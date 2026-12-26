@@ -2,10 +2,11 @@
 
 **Forschungszweig von @ipt01titus · 26. Dezember 2026**
 
-Kann jede Seite aus der Grundstellung mindestens ein Remis erzwingen? Die [Hauptfrage bei Left to Solve](https://lefttosolve.com/p/wp-first-move-advantage-in-chess) ist offen. Dieser Zweig enthält dreiundzwanzig Untersuchungen und die Prüfungen ihrer Grenzen.
+Kann jede Seite aus der Grundstellung mindestens ein Remis erzwingen? Die [Hauptfrage bei Left to Solve](https://lefttosolve.com/p/wp-first-move-advantage-in-chess) ist offen. Dieser Zweig enthält vierundzwanzig Untersuchungen und die Prüfungen ihrer Grenzen.
 
 | Untersuchung | Was bewiesen oder getestet wurde |
 | --- | --- |
+| [R2.H2, stationäre Strategien, Wartekette und adaptive Antworten](ChessBlackTwentyOne) | Vier neue Lean-Module: zeitunabhängige Strategie, erreichbarer Prüfgraph, exakte Budgets, Phasenübergabe. **99/99** bedingte b7-Ereignistypen für beobachtete Dg4/Dh3; die letzte Wartefamilie ist vollständig geschlossen. 66 unabhängig geprüfte Mattbäume widerlegen allgemeines …Sd8; für alle 66 Stichproben existiert eine alternative Antwort (50 …Dc8, 16 …Dd8) bei endlichem Wartebudget. Keine vollständige Rxb7-Klasse, kein H2-Beweis. |
 | [R2.H2, boolesche Rückwärtsrechnung und verschachtelte Pendel](ChessBlackTwenty) | Lean: eindeutiger boolescher Fixpunkt, 129 Materialstufen (118 unter den Rangprämissen des akzeptierten H3); König-allein-Startmenge und allgemeiner Pendelschluss. Für den bedingten b7-Rest beide La5-/Sd5-Typen vollständig abgesichert, **98/99** Folgeereignistypen. 619 konkrete Stellungen mit einem zusätzlichen Außenzug SAFE; offener Rest ist der unmittelbare Wartefall. R2.H2 bleibt offen. |
 | [R2.H2, statische Schwellenwerte und Gegenbelege](ChessBlackNineteen) | Ein eindeutiges zeitunabhängiges Schwellenwertsystem (0–101); Lean beweist die Äquivalenz zu R2.H2 unter der bereits bewiesenen H3. Acht vollständige erreichbare Mattbäume widerlegen die feste Wahl …Dc8; …Sd8 schützt in allen acht Beispielen bei höchstens einem weiteren Außenzug. 96/99 lokale Ereignisarten unter genauer Beobachtung positiv. R2.H2 bleibt offen. |
 | [R2.H2, Wartezweig b7 und Sxc6](ChessBlackEighteen) | Nach …Dc8 nun **88/91** Folgeereignisse bewiesen oder geometrisch ausgeschlossen, der gesamte bedingte Wartezweig …Kd8 abgeschlossen; 50/53 frühe Sxc6-Verläufe, **84.773/85.020** frühe Erstschlagverläufe. Vier neue Lean-Module, darunter universelle Mattbeweise gegen zwei feste Antwortzüge. Späte Schlagklassen bleiben 25/26. R2.H2 bleibt offen. |

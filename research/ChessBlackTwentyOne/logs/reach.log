@@ -1,0 +1,4 @@
+'ChessStaticThreshold.policy_reachability' depends on axioms: [propext]
+'ChessStaticThreshold.graph_certificate' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.graph_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.pure_clock_mono' depends on axioms: [propext, Quot.sound]

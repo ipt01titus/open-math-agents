@@ -1,0 +1,146 @@
+trade PASS
+root 36
+certified-subpair d 3 q 1 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 65
+nonwait 91 open 0 cuts 2
+nonwait 90 open 0 cuts 2
+stage1 PASS observed 49:0 41:3 32:2 36:4 @ 57.28
+stage0-wait 41 33 PASS @ 87.4453
+stage0-wait 41 40 PASS @ 133.733
+stage0-wait 41 42 PASS @ 147.835
+stage0-wait 41 43 PASS @ 152.821
+stage0-wait 41 44 PASS @ 152.821
+stage0-wait 41 45 PASS @ 152.821
+stage0-wait 41 46 PASS @ 152.821
+stage0-wait 41 47 PASS @ 152.821
+nonwait 90 open 0 cuts 56
+stage1 PASS observed 49:0 41:3 32:2 33:4 @ 152.827
+stage0-wait 36 33 PASS @ 152.827
+nonwait 90 open 0 cuts 56
+stage1 PASS observed 49:0 41:3 32:2 34:4 @ 152.827
+stage0-wait 36 34 PASS @ 152.827
+nonwait 90 open 0 cuts 56
+stage1 PASS observed 49:0 41:3 32:2 35:4 @ 152.827
+stage0-wait 36 35 PASS @ 152.827
+nonwait 90 open 0 cuts 56
+stage1 PASS observed 49:0 41:3 32:2 37:4 @ 152.827
+stage0-wait 36 37 PASS @ 152.827
+nonwait 90 open 0 cuts 56
+stage1 PASS observed 49:0 41:3 32:2 38:4 @ 153.997
+stage0-wait 36 38 PASS @ 153.997
+nonwait 90 open 0 cuts 56
+stage1 PASS observed 49:0 41:3 32:2 39:4 @ 153.997
+stage0-wait 36 39 PASS @ 153.997
+nonwait 90 open 0 cuts 56
+stage1 PASS observed 49:0 41:3 32:2 43:4 @ 153.997
+stage0-wait 36 43 PASS @ 153.997
+nonwait 90 open 0 cuts 56
+stage1 PASS observed 49:0 41:3 32:2 44:4 @ 154.002
+stage0-wait 36 44 PASS @ 154.002
+nonwait 90 open 0 cuts 56
+stage1 PASS observed 49:0 41:3 32:2 45:4 @ 154.002
+stage0-wait 36 45 PASS @ 154.002
+nonwait 90 open 0 cuts 56
+stage1 PASS observed 49:0 41:3 32:2 50:4 @ 154.002
+stage0-wait 36 50 PASS @ 154.002
+nonwait 90 open 0 cuts 56
+stage1 PASS observed 49:0 41:3 32:2 52:4 @ 154.014
+stage0-wait 36 52 PASS @ 154.014
+nonwait 90 open 0 cuts 56
+stage1 PASS observed 49:0 41:3 32:2 54:4 @ 154.014
+stage0-wait 36 54 PASS @ 154.014
+nonwait 90 open 0 cuts 56
+stage1 PASS observed 49:0 41:3 32:2 57:4 @ 154.014
+stage0-wait 36 57 PASS @ 154.014
+nonwait 90 open 0 cuts 56
+stage1 PASS observed 49:0 41:3 32:2 60:4 @ 154.017
+stage0-wait 36 60 PASS @ 154.017
+nonwait 90 open 0 cuts 56
+stage1 PASS observed 49:0 41:3 32:2 63:4 @ 154.017
+stage0-wait 36 63 PASS @ 154.017
+result 36 PASS calls 65 phase1 16 hits 0 cap 0 cuts 56 @ 154.017
+root 43
+nonwait 91 open 0 cuts 56
+stage0-wait 41 33 PASS @ 157.431
+stage0-wait 41 40 PASS @ 166.165
+stage0-wait 41 42 PASS @ 166.74
+stage0-wait 43 34 PASS @ 166.74
+stage0-wait 43 35 PASS @ 166.74
+stage0-wait 43 36 PASS @ 166.74
+nonwait 90 open 0 cuts 58
+stage1 PASS observed 49:0 41:3 32:2 42:4 @ 166.742
+stage0-wait 43 42 PASS @ 166.742
+stage0-wait 43 44 PASS @ 166.742
+stage0-wait 43 45 PASS @ 166.742
+nonwait 90 open 0 cuts 58
+stage1 PASS observed 49:0 41:3 32:2 46:4 @ 166.743
+stage0-wait 43 46 PASS @ 166.743
+nonwait 90 open 0 cuts 58
+stage1 PASS observed 49:0 41:3 32:2 47:4 @ 166.805
+stage0-wait 43 47 PASS @ 166.805
+stage0-wait 43 50 PASS @ 166.805
+nonwait 90 open 0 cuts 58
+stage1 PASS observed 49:0 41:3 32:2 51:4 @ 166.805
+stage0-wait 43 51 PASS @ 166.805
+stage0-wait 43 52 PASS @ 166.805
+stage0-wait 43 57 PASS @ 166.805
+nonwait 90 open 0 cuts 58
+stage1 PASS observed 49:0 41:3 32:2 59:4 @ 166.805
+stage0-wait 43 59 PASS @ 166.805
+nonwait 90 open 0 cuts 58
+stage1 PASS observed 49:0 41:3 32:2 61:4 @ 166.805
+stage0-wait 43 61 PASS @ 166.805
+result 43 PASS calls 0 phase1 22 hits 9 cap 0 cuts 58 @ 166.805
+root 47
+nonwait 91 open 0 cuts 58
+stage0-wait 41 33 PASS @ 170.085
+stage0-wait 41 40 PASS @ 170.086
+stage0-wait 41 42 PASS @ 170.086
+stage0-wait 41 43 PASS @ 170.193
+stage0-wait 41 44 PASS @ 174.019
+stage0-wait 41 45 PASS @ 177.215
+stage0-wait 41 46 PASS @ 179.637
+stage0-wait 47 38 PASS @ 179.637
+stage0-wait 47 39 PASS @ 179.637
+stage0-wait 47 42 PASS @ 179.637
+stage0-wait 47 43 PASS @ 179.637
+stage0-wait 47 44 PASS @ 179.637
+stage0-wait 47 45 PASS @ 179.637
+stage0-wait 47 46 PASS @ 179.637
+stage0-wait 47 54 PASS @ 179.637
+nonwait 90 open 0 cuts 65
+stage1 PASS observed 49:0 41:3 32:2 55:4 @ 179.639
+stage0-wait 47 55 PASS @ 179.639
+stage0-wait 47 61 PASS @ 179.639
+stage0-wait 47 63 PASS @ 179.639
+result 47 PASS calls 0 phase1 23 hits 20 cap 0 cuts 65 @ 179.639
+root 59
+nonwait 91 open 0 cuts 65
+stage0-wait 41 33 PASS @ 179.639
+stage0-wait 41 40 PASS @ 179.639
+stage0-wait 41 42 PASS @ 179.639
+stage0-wait 41 43 PASS @ 179.639
+stage0-wait 41 44 PASS @ 179.874
+stage0-wait 41 45 PASS @ 180.278
+stage0-wait 41 46 PASS @ 180.549
+stage0-wait 41 47 PASS @ 182.98
+stage0-wait 59 35 PASS @ 182.981
+stage0-wait 59 38 PASS @ 182.981
+stage0-wait 59 43 PASS @ 182.981
+stage0-wait 59 45 PASS @ 182.981
+stage0-wait 59 50 PASS @ 182.981
+stage0-wait 59 51 PASS @ 182.981
+stage0-wait 59 52 PASS @ 182.981
+nonwait 90 open 0 cuts 66
+stage1 PASS observed 49:0 41:3 32:2 56:4 @ 182.981
+stage0-wait 59 56 PASS @ 182.981
+stage0-wait 59 57 PASS @ 182.981
+nonwait 90 open 0 cuts 66
+stage1 PASS observed 49:0 41:3 32:2 58:4 @ 182.981
+stage0-wait 59 58 PASS @ 182.981
+stage0-wait 59 60 PASS @ 182.981
+stage0-wait 59 61 PASS @ 182.981
+nonwait 90 open 0 cuts 66
+stage1 PASS observed 49:0 41:3 32:2 62:4 @ 182.981
+stage0-wait 59 62 PASS @ 182.981
+stage0-wait 59 63 PASS @ 182.981
+result 59 PASS calls 0 phase1 26 hits 32 cap 0 cuts 66 @ 182.981

@@ -1,0 +1,16 @@
+case 0 1 4 2 2 SAFE - visits 8068884 cuts 0 hits 1330361 @ 10.4054
+case 1 1 4 2 2 SAFE - visits 8997921 cuts 0 hits 1080921 @ 22.6635
+case 3 1 4 2 2 SAFE - visits 2604267 cuts 0 hits 419415 @ 25.7684
+case 5 1 4 2 2 SAFE - visits 11227185 cuts 0 hits 1553983 @ 40.5572
+case 8 1 4 2 2 SAFE - visits 10681703 cuts 0 hits 1644516 @ 53.1697
+case 10 1 4 2 2 UNKNOWN - visits 15000000 cuts 10 hits 2684395 @ 70.7434
+case 13 1 4 2 2 SAFE - visits 10816521 cuts 0 hits 1737142 @ 83.6815
+case 14 1 4 2 2 SAFE - visits 13115981 cuts 0 hits 1773589 @ 98.8903
+case 16 1 4 2 2 SAFE - visits 8527744 cuts 0 hits 1367285 @ 108.971
+case 18 1 4 2 2 SAFE - visits 4529207 cuts 0 hits 556147 @ 114.542
+case 19 1 4 2 2 UNKNOWN - visits 15000000 cuts 9 hits 2177162 @ 132.222
+case 21 1 4 2 2 SAFE - visits 13635193 cuts 0 hits 1867200 @ 150.203
+case 23 1 4 2 2 SAFE - visits 2666639 cuts 0 hits 406389 @ 153.668
+case 24 1 4 2 2 SAFE - visits 6834607 cuts 0 hits 1036789 @ 162.668
+case 26 1 4 2 2 SAFE - visits 5348785 cuts 0 hits 708205 @ 169.693
+case 29 1 4 2 2 SAFE - visits 2658360 cuts 0 hits 349804 @ 173.404

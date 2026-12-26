@@ -1,0 +1,21 @@
+trade PASS
+rook 33
+nonwait 90 open 0 cuts 0
+result 33 PASS calls 0 cap 0 cuts 0 @ 20.6359
+rook 40
+certified-subpair d 1 q 0 n 2 extra 0 answer 4 13 shuttle 3 18 phasecalls 701
+certified-subpair d 1 q 0 n 2 extra 0 answer 4 13 shuttle 3 18 phasecalls 704
+certified-subpair d 1 q 0 n 3 extra 1 answer 13 21 shuttle 4 13 phasecalls 706
+certified-subpair d 1 q 0 n 3 extra 1 answer 13 21 shuttle 4 13 phasecalls 706
+certified-subpair d 1 q 0 n 2 extra 0 answer 4 13 shuttle 3 18 phasecalls 801
+certified-subpair d 1 q 0 n 2 extra 0 answer 4 13 shuttle 3 18 phasecalls 804
+certified-subpair d 1 q 0 n 3 extra 1 answer 13 21 shuttle 4 13 phasecalls 806
+certified-subpair d 1 q 0 n 3 extra 1 answer 13 21 shuttle 4 13 phasecalls 806
+certified-subpair d 3 q 1 n 1 extra 1 answer 21 11 shuttle 7 6 phasecalls 809
+nonwait 90 open 0 cuts 0
+result 40 PASS calls 809 cap 0 cuts 0 @ 30.8898
+rook 41
+certified-subpair d 1 q 0 n 2 extra 0 answer 4 11 shuttle 3 9 phasecalls 424
+certified-subpair d 3 q 1 n 1 extra 1 answer 21 11 shuttle 7 6 phasecalls 445
+nonwait 90 open 0 cuts 0
+result 41 PASS calls 445 cap 0 cuts 0 @ 32.5992

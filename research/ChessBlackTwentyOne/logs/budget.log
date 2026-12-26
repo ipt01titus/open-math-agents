@@ -1,0 +1,6 @@
+'ChessStaticThreshold.finite_cap_min' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.black_root_mono' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.black_root_cap_min' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.finite_mono' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.finite_all_iff' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.finite_step' depends on axioms: [propext, Quot.sound]

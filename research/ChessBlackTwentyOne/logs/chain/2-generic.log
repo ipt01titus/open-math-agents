@@ -1,0 +1,2 @@
+chain 2 -1 budget 4 2
+result PASS cuts 0 @ 1.81154

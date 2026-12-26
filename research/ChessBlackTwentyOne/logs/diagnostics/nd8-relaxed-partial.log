@@ -1,0 +1,13 @@
+chain -1 -2 budget 4 2
+open-event 2 -1 0 4 36
+open-event 2 -1 10 4 34
+certified-subpair d 3 q 1 n 1 extra 1 answer 20 11 shuttle 7 6 phasecalls 903
+certified-subpair d 3 q 2 n 2 extra 1 answer 10 18 shuttle 7 6 phasecalls 908
+certified-subpair d 3 q 2 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 1072
+certified-subpair d 3 q 2 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 1072
+certified-subpair d 3 q 2 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 1072
+certified-subpair d 3 q 2 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 1072
+certified-subpair d 3 q 2 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 1072
+certified-subpair d 3 q 2 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 1072
+certified-subpair d 3 q 2 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 1072
+certified-subpair d 3 q 2 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 1072

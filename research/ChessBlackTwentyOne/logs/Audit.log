@@ -1,0 +1,17 @@
+Exact immediate root waits: 41 all PASS with 0 further lower moves;
+23 PASS with 1 further lower move, plus 18 previous independent unbounded certificates.
+Unlimited pair: 38 7 6 two phases PASS, all queen and nonqueen moves counted.
+Unlimited pair: 38 11 2 two phases PASS, all queen and nonqueen moves counted.
+Unlimited pair: 47 7 6 two phases PASS, all queen and nonqueen moves counted.
+Unlimited pair: 47 11 2 two phases PASS, all queen and nonqueen moves counted.
+Three-step chain geometry and independent trade hold PASS.
+Acyclic completed roots: [-1, 34, 35, 36, 37, 39, 42, 43, 44, 45, 46, 47, 52, 54, 55, 59, 61, 62, 63]
+Unbounded root wait coverage: 41 / 41 remaining []
+Queen-unobserved chain: all 9 possible remaining-rook locations independently classified PASS.
+Independent single-attacker geometry tests: 7665
+Former 48/48 UNKNOWN -> SAFE with both exact-key variants. All 266 d=3 samples now SAFE for w=2.
+Visits: dominance 26803769 vs exact-budget cache 26759341
+All 619 exact terminal verdicts independently matched by python-chess.
+d=4 samples at w=2: 55 / 353 reported {'SAFE': 51, 'UNKNOWN': 4}
+All 160 new target histories legal and draw-free. Exact verdicts W=0,1: {'SAFE': 108, 'WIN': 52} {'SAFE': 94, 'WIN': 66}
+Adaptive reply before Nd8, W=1, d=4,q=2: 66 / 66 SAFE {'d7d8': 16, 'd7c8': 50}

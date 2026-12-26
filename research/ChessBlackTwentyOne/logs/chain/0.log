@@ -1,0 +1,11 @@
+chain 0 -2 budget 4 2
+certified-subpair d 3 q 1 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 65
+certified-subpair d 3 q 1 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 65
+certified-subpair d 3 q 1 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 65
+certified-subpair d 3 q 1 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 65
+certified-subpair d 3 q 1 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 65
+certified-subpair d 3 q 1 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 65
+certified-subpair d 3 q 1 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 65
+certified-subpair d 3 q 1 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 65
+nonwait 91 open 0 cuts 7
+result PASS cuts 7 @ 65.1781

@@ -1,0 +1,24 @@
+trade PASS
+root -1
+certified-subpair d 3 q 1 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 65
+certified-subpair d 3 q 1 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 65
+certified-subpair d 3 q 1 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 65
+certified-subpair d 3 q 1 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 65
+certified-subpair d 3 q 1 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 65
+certified-subpair d 3 q 1 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 65
+certified-subpair d 3 q 1 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 65
+certified-subpair d 3 q 1 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 65
+nonwait 91 open 0 cuts 7
+certified-subpair d 1 q 0 n 2 extra 0 answer 4 11 shuttle 3 9 phasecalls 614
+certified-subpair d 3 q 1 n 1 extra 1 answer 21 11 shuttle 7 6 phasecalls 635
+nonwait 90 open 0 cuts 7
+stage1 PASS observed 49:0 41:3 32:2 @ 89.7906
+stage0-wait 41 33 PASS @ 106.038
+stage0-wait 41 40 PASS @ 146.286
+stage0-wait 41 42 PASS @ 146.436
+stage0-wait 41 43 PASS @ 146.52
+stage0-wait 41 44 PASS @ 146.885
+stage0-wait 41 45 PASS @ 147.064
+stage0-wait 41 46 PASS @ 147.673
+stage0-wait 41 47 PASS @ 147.984
+result -1 PASS calls 635 phase1 1 hits 0 cap 0 cuts 24 @ 147.984

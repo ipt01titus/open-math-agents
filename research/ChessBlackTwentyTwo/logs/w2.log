@@ -1,0 +1,72 @@
+# in0.log
+case 1 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 410726 @ 4.89897
+case 20 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 445133 @ 8.95044
+case 39 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 448718 @ 13.2777
+case 54 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 562682 @ 17.931
+case 65 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 452929 @ 22.276
+case 87 0 4 2 2 UNKNOWN - visits 4000000 cuts 11 hits 409691 @ 26.8312
+case 102 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 288831 @ 31.0232
+case 116 0 4 2 2 UNKNOWN - visits 4000000 cuts 11 hits 437391 @ 35.2884
+case 124 0 4 2 2 UNKNOWN - visits 4000000 cuts 11 hits 406537 @ 39.3144
+case 139 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 360242 @ 43.4131
+case 147 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 378640 @ 47.9005
+# in1.log
+case 3 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 512610 @ 4.85853
+case 22 0 4 2 2 UNKNOWN - visits 4000000 cuts 11 hits 603002 @ 8.84639
+case 41 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 536771 @ 13.2327
+case 56 0 4 2 2 UNKNOWN - visits 4000000 cuts 11 hits 427046 @ 17.5954
+case 72 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 640296 @ 21.8893
+case 88 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 361249 @ 26.1062
+case 103 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 404338 @ 30.4693
+case 117 0 4 2 2 UNKNOWN - visits 4000000 cuts 11 hits 428184 @ 34.6646
+case 125 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 434676 @ 38.4562
+case 140 0 4 2 2 UNKNOWN - visits 4000000 cuts 11 hits 404946 @ 42.7727
+case 148 0 4 2 2 UNKNOWN - visits 4000000 cuts 7 hits 578816 @ 47.4138
+# in2.log
+case 5 0 4 2 2 UNKNOWN - visits 4000000 cuts 11 hits 473733 @ 4.52732
+case 25 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 673029 @ 9.0513
+case 43 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 418845 @ 13.1789
+case 57 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 546536 @ 17.5695
+case 79 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 511965 @ 22.2923
+case 90 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 497982 @ 26.7029
+case 107 0 4 2 2 UNKNOWN - visits 4000000 cuts 11 hits 326597 @ 30.9358
+case 118 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 490307 @ 34.6735
+case 127 0 4 2 2 SAFE d7c8 visits 1443788 cuts 0 hits 152913 @ 36.1565
+case 141 0 4 2 2 UNKNOWN - visits 4000000 cuts 8 hits 264026 @ 40.1312
+case 150 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 321965 @ 44.0608
+# in3.log
+case 12 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 460290 @ 4.67464
+case 26 0 4 2 2 UNKNOWN - visits 4000000 cuts 11 hits 437692 @ 8.85002
+case 50 0 4 2 2 UNKNOWN - visits 4000000 cuts 8 hits 414837 @ 13.4209
+case 58 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 489993 @ 17.973
+case 84 0 4 2 2 UNKNOWN - visits 4000000 cuts 11 hits 415031 @ 22.0162
+case 91 0 4 2 2 SAFE d7c8 visits 3176165 cuts 0 hits 344143 @ 25.6153
+case 108 0 4 2 2 UNKNOWN - visits 4000000 cuts 8 hits 409172 @ 29.8691
+case 120 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 384987 @ 34.0637
+case 131 0 4 2 2 UNKNOWN - visits 4000000 cuts 9 hits 431564 @ 38.3236
+case 142 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 413518 @ 42.2632
+case 151 0 4 2 2 UNKNOWN - visits 4000000 cuts 9 hits 358306 @ 46.6309
+# in4.log
+case 15 0 4 2 2 UNKNOWN - visits 4000000 cuts 11 hits 560014 @ 4.9434
+case 28 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 582452 @ 9.30909
+case 52 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 404448 @ 13.7517
+case 60 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 593508 @ 18.2095
+case 85 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 376118 @ 22.3295
+case 93 0 4 2 2 UNKNOWN - visits 4000000 cuts 11 hits 322098 @ 26.7865
+case 111 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 423328 @ 31.1911
+case 121 0 4 2 2 UNKNOWN - visits 4000000 cuts 9 hits 369182 @ 35.3656
+case 134 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 375695 @ 39.3461
+case 143 0 4 2 2 UNKNOWN - visits 4000000 cuts 11 hits 421464 @ 43.4724
+case 153 0 4 2 2 UNKNOWN - visits 4000000 cuts 8 hits 472639 @ 47.8695
+# in5.log
+case 18 0 4 2 2 UNKNOWN - visits 4000000 cuts 11 hits 500671 @ 5.12619
+case 29 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 570435 @ 9.79407
+case 53 0 4 2 2 UNKNOWN - visits 4000000 cuts 10 hits 569705 @ 14.0879
+case 61 0 4 2 2 UNKNOWN - visits 4000000 cuts 9 hits 451687 @ 18.2851
+case 86 0 4 2 2 UNKNOWN - visits 4000000 cuts 8 hits 297521 @ 22.6521
+case 94 0 4 2 2 UNKNOWN - visits 4000000 cuts 9 hits 360762 @ 27.4033
+case 114 0 4 2 2 UNKNOWN - visits 4000000 cuts 11 hits 368482 @ 31.7939
+case 122 0 4 2 2 UNKNOWN - visits 4000000 cuts 9 hits 386710 @ 36.083
+case 136 0 4 2 2 UNKNOWN - visits 4000000 cuts 11 hits 656854 @ 40.3415
+case 144 0 4 2 2 UNKNOWN - visits 4000000 cuts 9 hits 395389 @ 44.6702
+case 154 0 4 2 2 UNKNOWN - visits 4000000 cuts 9 hits 407020 @ 49.2928

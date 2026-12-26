@@ -1,0 +1,30 @@
+# ExactMoves
+'ChessStaticThreshold.legal_candidate' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.mem_legalMoves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.notLostB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+# FiniteChecker
+'ChessStaticThreshold.whiteB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.blackRootB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.blackB_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.blackB_up_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+# MateChecker
+'ChessStaticThreshold.mateCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.mateCheck_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+# WhiteAttack
+'ChessStaticThreshold.whiteAttack_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.whiteAttack_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+# ClosedGraphs
+'ChessStaticThreshold.posEqB_iff' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.clockGraph_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.concrete_graph_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.landingGraph_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+# ConcreteEquivalence
+'ChessStaticThreshold.positions22_all' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.exactRows_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.concrete_graph_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+# StackRefute
+'ChessStaticThreshold.immediate_stack_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+# GraphExamples
+clock graph rows=6 checked=true
+landing graph rows=64 checked=true
+'ChessStaticThreshold.clock_demo_safe' depends on axioms: [propext, Classical.choice, Quot.sound]

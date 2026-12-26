@@ -1,0 +1,332 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Rules
+Checking Decisions
+Checking StaticThreshold
+'ChessStaticThreshold.safe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.exact_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.all_depths_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Irreversible
+'ChessStaticThreshold.board_descent' depends on axioms: [propext, Quot.sound]
+Checking ForgetHistory
+'ChessStaticThreshold.forget_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StaticEquivalence
+'ChessStaticThreshold.guarantee_of_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.guarantee_step' depends on axioms: [propext]
+'ChessStaticThreshold.safe_of_guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.exact_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bellman
+'ChessStaticThreshold.ranked_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.exact_spec_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.exact_bellman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.bellman_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.unique_bellman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.bellman_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Segments
+'ChessStaticThreshold.segment_spec' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.reset_rank' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.segment_local' depends on axioms: [propext]
+'ChessStaticThreshold.fixed_unique' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.segment_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.segment_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.segment_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PairClosure
+'ChessStaticThreshold.pair_closed' depends on axioms: [propext]
+'ChessStaticThreshold.hub_closed' depends on axioms: [propext]
+Checking Stationary
+'ChessStaticThreshold.universal_black_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.stationary_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.universal_white_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.stationary_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Reachability
+'ChessStaticThreshold.policy_reachability' depends on axioms: [propext]
+'ChessStaticThreshold.graph_certificate' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.graph_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.pure_clock_mono' depends on axioms: [propext, Quot.sound]
+Checking LandingBudget
+'ChessStaticThreshold.finite_cap_min' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.black_root_mono' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.black_root_cap_min' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.finite_mono' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.finite_all_iff' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.finite_step' depends on axioms: [propext, Quot.sound]
+Checking Handoffs
+'ChessStaticThreshold.handoff_closed' depends on axioms: [propext]
+'ChessStaticThreshold.two_handoffs' depends on axioms: [propext]
+'ChessStaticThreshold.budget_hub_closed' depends on axioms: [propext]
+Checking B7Retreat
+'ChessB7Retreat.exterior_never_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7Retreat.king_protected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7Retreat.rook_reply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7Retreat.white_lower_preserves' depends on axioms: [propext, Quot.sound]
+'ChessB7Retreat.wait_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7Retreat.retreat_board' depends on axioms: [propext, Quot.sound]
+'ChessB7Retreat.retreat_reply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7Retreat.only_stacked_rooks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7Retreat.cycle' depends on axioms: [propext]
+'ChessB7Retreat.queen_only_b_file' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7Retreat.retreat_above_pawn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7Retreat.retreat_destinations' depends on axioms: [propext]
+Checking B7Sources
+'ChessB7Sixteen.d7_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7Sixteen.b8_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7Sixteen.legal_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7Sixteen.pawnrecapture_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7Sixteen.only_b3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Observations
+'ChessObservation.lower_after_upper' depends on axioms: [propext]
+'ChessObservation.negative_observation_survives' depends on axioms: [propext]
+Checking B7King
+'ChessB7King.king_reply' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EarlyPlan
+'ChessEarlySeventeen.legal_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessEarlySeventeen.chain' depends on axioms: [propext]
+'ChessEarlySeventeen.wait_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking B7WaitGeometry
+'ChessB7WaitSeventeen.knight_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7WaitSeventeen.queen_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7WaitSeventeen.bishop_cannot_depart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7WaitSeventeen.queen_relocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessB7WaitSeventeen.rook_lower_destinations' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LowerSources
+LowerSources.lean:92:30: warning: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+LowerSources.lean:113:5: warning: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ChessLowerEighteen.Na6_excluded' depends on axioms: [propext]
+'ChessLowerEighteen.empty_path_after_arrival' depends on axioms: [propext]
+'ChessLowerEighteen.b4_empty_after_Ba5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessLowerEighteen.Rxb8_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StackMate
+StackMate.lean:239:119: warning: Try `simp at hh` instead of `simpa using hh`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+StackMate.lean:203:26: warning: This simp argument is unused:
+  boardUpdate
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [play, hs, he, ht, h1, h2, h3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+StackMate.lean:203:38: warning: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [play, hs, he, ht, boardUpdate, h2, h3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+StackMate.lean:203:41: warning: This simp argument is unused:
+  h2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [play, hs, he, ht, boardUpdate, h1, h3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+StackMate.lean:203:44: warning: This simp argument is unused:
+  h3
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [play, hs, he, ht, boardUpdate, h1, h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'ChessStackMate.stacked_mate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExactMoves
+'ChessStaticThreshold.legal_candidate' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.mem_legalMoves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.notLostB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteChecker
+'ChessStaticThreshold.whiteB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.blackRootB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.blackB_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.blackB_up_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MateChecker
+'ChessStaticThreshold.mateCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.mateCheck_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WhiteAttack
+'ChessStaticThreshold.whiteAttack_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.whiteAttack_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ClosedGraphs
+'ChessStaticThreshold.posEqB_iff' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.clockGraph_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.concrete_graph_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.landingGraph_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ConcreteEquivalence
+'ChessStaticThreshold.positions22_all' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.exactRows_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.concrete_graph_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StackRefute
+'ChessStaticThreshold.immediate_stack_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GraphExamples
+clock graph rows=6 checked=true
+landing graph rows=64 checked=true
+'ChessStaticThreshold.clock_demo_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MateSamples0
+Checking MateSamples1
+Checking MateSamples2
+case 1 true
+case 20 true
+case 39 true
+case 54 true
+case 65 true
+case 87 true
+case 102 true
+case 116 true
+case 124 true
+case 139 true
+case 147 true
+Checking MateSamples3
+case 3 true
+case 22 true
+case 41 true
+case 56 true
+case 72 true
+case 88 true
+case 103 true
+case 117 true
+case 125 true
+case 140 true
+case 148 true
+Checking MateSamples4
+case 5 true
+case 25 true
+case 43 true
+case 57 true
+case 79 true
+case 90 true
+case 107 true
+case 118 true
+case 127 true
+case 141 true
+case 150 true
+Checking MateSamples5
+case 12 true
+case 26 true
+case 50 true
+case 58 true
+case 84 true
+case 91 true
+case 108 true
+case 120 true
+case 131 true
+case 142 true
+case 151 true
+Checking StackSamples0
+case 15 true
+case 28 true
+case 52 true
+case 60 true
+case 85 true
+case 93 true
+case 111 true
+case 121 true
+case 134 true
+case 143 true
+case 153 true
+Checking StackSamples1
+case 18 true
+case 29 true
+case 53 true
+case 61 true
+case 86 true
+case 94 true
+case 114 true
+case 122 true
+case 136 true
+case 144 true
+case 154 true
+Checking StackSamples2
+'nxb_fail1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail39' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail87' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail102' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail116' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail124' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail139' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail147' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StackSamples3
+'nxb_fail3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail56' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail72' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail103' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail117' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail140' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail148' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StackSamples4
+'nxb_fail5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail79' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail90' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail107' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail118' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail127' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail141' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail150' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StackSamples5
+'nxb_fail12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail58' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail84' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail91' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail108' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail120' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail131' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail142' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail151' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Qc8Samples0
+'nxb_fail15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail85' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail93' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail111' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail121' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail134' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail143' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail153' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Qc8Samples1
+'nxb_fail18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail86' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail94' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail114' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail122' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail136' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail144' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nxb_fail154' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qc8 case 32 true
+Qc8 case 122 true
+Qc8 case 182 true
+Qc8 case 222 true
+Qc8 case 392 true
+Qc8 case 502 true
+Qc8 case 652 true
+Qc8 case 1312 true
+Qc8 case 52 true
+Qc8 case 152 true
+Qc8 case 202 true
+Qc8 case 292 true
+Qc8 case 432 true
+Qc8 case 562 true
+Qc8 case 722 true
+Qc8 case 1532 true

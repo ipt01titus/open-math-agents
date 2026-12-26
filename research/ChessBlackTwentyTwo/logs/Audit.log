@@ -1,0 +1,9 @@
+66 legal predecessor reply sets; 66 immediate Nxb8 refutations
+66/66 W2 adaptive repairs; Counter({'d7c8': 50, 'd7d8': 16}) visits 461952947
+Fixed reply counts: {'c6b8': Counter({'WIN': 66}), 'd7c8': Counter({'SAFE': 50, 'WIN': 16}), 'd7d8': Counter({'SAFE': 66})}
+Fixed reply counts: {'c6b8': Counter({'WIN': 66}), 'd7c8': Counter({'SAFE': 50, 'WIN': 16}), 'd7d8': Counter({'SAFE': 66})}
+broad 353 SAFE with W=0 and W=1
+varied 405 SAFE with W=0 and W=1
+82 exact-rule Lean mate tree replays; 66 kernel Nxb8 refutations; sixteen Qc8 trees independently complete
+All 956 histories replayed legally with draw checks; two landings and two captures before the root.
+PASS: finite/conditional computations only, not universal H2.

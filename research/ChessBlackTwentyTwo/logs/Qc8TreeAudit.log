@@ -1,0 +1,16 @@
+PASS 32 3 {'nodes': 10, 'leaves': 3, 'max_landings': 5, 'max_captures': 4}
+PASS 52 5 {'nodes': 10, 'leaves': 3, 'max_landings': 5, 'max_captures': 4}
+PASS 122 12 {'nodes': 10, 'leaves': 3, 'max_landings': 5, 'max_captures': 4}
+PASS 152 15 {'nodes': 10, 'leaves': 3, 'max_landings': 5, 'max_captures': 4}
+PASS 182 18 {'nodes': 10, 'leaves': 3, 'max_landings': 5, 'max_captures': 4}
+PASS 202 20 {'nodes': 10, 'leaves': 3, 'max_landings': 5, 'max_captures': 4}
+PASS 222 22 {'nodes': 10, 'leaves': 3, 'max_landings': 5, 'max_captures': 4}
+PASS 292 29 {'nodes': 10, 'leaves': 3, 'max_landings': 5, 'max_captures': 4}
+PASS 392 39 {'nodes': 10, 'leaves': 3, 'max_landings': 5, 'max_captures': 4}
+PASS 432 43 {'nodes': 10, 'leaves': 3, 'max_landings': 5, 'max_captures': 4}
+PASS 502 50 {'nodes': 10, 'leaves': 3, 'max_landings': 5, 'max_captures': 4}
+PASS 562 56 {'nodes': 10, 'leaves': 3, 'max_landings': 5, 'max_captures': 4}
+PASS 652 65 {'nodes': 10, 'leaves': 3, 'max_landings': 5, 'max_captures': 4}
+PASS 722 72 {'nodes': 10, 'leaves': 3, 'max_landings': 5, 'max_captures': 4}
+PASS 1312 131 {'nodes': 10, 'leaves': 3, 'max_landings': 5, 'max_captures': 4}
+PASS 1532 153 {'nodes': 10, 'leaves': 3, 'max_landings': 5, 'max_captures': 4}

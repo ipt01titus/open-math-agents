@@ -1,0 +1,204 @@
+# in0.log
+warm 1 0 SAFE visits 22306 cuts 0 hits 4189
+warm 1 1 SAFE visits 339369 cuts 0 hits 60323
+case 1 0 4 2 2 SAFE d7c8 visits 6904629 cuts 0 hits 1149440 @ 11.1467
+warm 20 0 SAFE visits 15540 cuts 0 hits 2721
+warm 20 1 SAFE visits 351886 cuts 0 hits 50689
+case 20 0 4 2 2 SAFE d7d8 visits 9317503 cuts 0 hits 1237934 @ 25.1666
+warm 39 0 SAFE visits 15272 cuts 0 hits 2548
+warm 39 1 SAFE visits 384141 cuts 0 hits 51844
+case 39 0 4 2 2 SAFE d7d8 visits 10478298 cuts 0 hits 1297854 @ 41.1766
+warm 54 0 SAFE visits 9702 cuts 0 hits 1729
+warm 54 1 SAFE visits 182431 cuts 0 hits 28984
+case 54 0 4 2 2 SAFE d7c8 visits 3974430 cuts 0 hits 591941 @ 47.5818
+warm 65 0 SAFE visits 20552 cuts 0 hits 3838
+warm 65 1 SAFE visits 373827 cuts 0 hits 51276
+case 65 0 4 2 2 SAFE d7d8 visits 8505722 cuts 0 hits 1065620 @ 60.8463
+warm 87 0 SAFE visits 12912 cuts 0 hits 1810
+warm 87 1 SAFE visits 459588 cuts 0 hits 66980
+case 87 0 4 2 2 SAFE d7c8 visits 11993228 cuts 0 hits 1512051 @ 78.5567
+warm 102 0 SAFE visits 17381 cuts 0 hits 2325
+warm 102 1 SAFE visits 537297 cuts 0 hits 56669
+case 102 0 4 2 2 SAFE d7c8 visits 13285264 cuts 0 hits 1362201 @ 97.6341
+warm 116 0 SAFE visits 4850 cuts 0 hits 680
+warm 116 1 SAFE visits 207294 cuts 0 hits 22047
+case 116 0 4 2 2 SAFE d7c8 visits 2797536 cuts 0 hits 354982 @ 101.825
+warm 124 0 SAFE visits 13184 cuts 0 hits 1823
+warm 124 1 SAFE visits 340160 cuts 0 hits 50570
+case 124 0 4 2 2 SAFE d7c8 visits 6635587 cuts 0 hits 845028 @ 111.537
+warm 139 0 SAFE visits 19192 cuts 0 hits 2597
+warm 139 1 SAFE visits 454151 cuts 0 hits 56783
+case 139 0 4 2 2 SAFE d7c8 visits 8421695 cuts 0 hits 1049426 @ 124.237
+warm 147 0 SAFE visits 15409 cuts 0 hits 2094
+warm 147 1 SAFE visits 452992 cuts 0 hits 67341
+case 147 0 4 2 2 SAFE d7c8 visits 10577543 cuts 0 hits 1395750 @ 139.603
+# in1.log
+warm 3 0 SAFE visits 18191 cuts 0 hits 3385
+warm 3 1 SAFE visits 304676 cuts 0 hits 54189
+case 3 0 4 2 2 SAFE d7d8 visits 5529774 cuts 0 hits 985340 @ 8.60253
+warm 22 0 SAFE visits 17908 cuts 0 hits 3261
+warm 22 1 SAFE visits 252588 cuts 0 hits 43516
+case 22 0 4 2 2 SAFE d7d8 visits 4383916 cuts 0 hits 711239 @ 15.2529
+warm 41 0 SAFE visits 15722 cuts 0 hits 2888
+warm 41 1 SAFE visits 246913 cuts 0 hits 36656
+case 41 0 4 2 2 SAFE d7c8 visits 4731583 cuts 0 hits 657613 @ 22.6326
+warm 56 0 SAFE visits 19813 cuts 0 hits 3551
+warm 56 1 SAFE visits 431812 cuts 0 hits 59635
+case 56 0 4 2 2 SAFE d7d8 visits 11229973 cuts 0 hits 1429158 @ 40.0872
+warm 72 0 SAFE visits 15468 cuts 0 hits 2718
+warm 72 1 SAFE visits 282008 cuts 0 hits 44604
+case 72 0 4 2 2 SAFE d7d8 visits 6343259 cuts 0 hits 1008077 @ 49.8622
+warm 88 0 SAFE visits 11502 cuts 0 hits 1554
+warm 88 1 SAFE visits 339220 cuts 0 hits 44826
+case 88 0 4 2 2 SAFE d7c8 visits 8385293 cuts 0 hits 1025061 @ 62.6276
+warm 103 0 SAFE visits 14313 cuts 0 hits 2048
+warm 103 1 SAFE visits 453348 cuts 0 hits 71668
+case 103 0 4 2 2 SAFE d7c8 visits 11326816 cuts 0 hits 1556860 @ 79.5678
+warm 117 0 SAFE visits 18079 cuts 0 hits 2622
+warm 117 1 SAFE visits 624440 cuts 0 hits 86836
+case 117 0 4 2 2 SAFE d7c8 visits 16902248 cuts 0 hits 2122739 @ 103.107
+warm 125 0 SAFE visits 17797 cuts 0 hits 2287
+warm 125 1 SAFE visits 569660 cuts 0 hits 85910
+case 125 0 4 2 2 SAFE d7c8 visits 13599119 cuts 0 hits 1903236 @ 123.151
+warm 140 0 SAFE visits 11582 cuts 0 hits 1524
+warm 140 1 SAFE visits 297143 cuts 0 hits 42768
+case 140 0 4 2 2 SAFE d7c8 visits 6045404 cuts 0 hits 786201 @ 131.682
+warm 148 0 SAFE visits 3470 cuts 0 hits 493
+warm 148 1 SAFE visits 175011 cuts 0 hits 21318
+case 148 0 4 2 2 SAFE d7c8 visits 2406221 cuts 0 hits 373500 @ 135.161
+# in2.log
+warm 5 0 SAFE visits 23209 cuts 0 hits 4070
+warm 5 1 SAFE visits 334531 cuts 0 hits 65258
+case 5 0 4 2 2 SAFE d7d8 visits 6104637 cuts 0 hits 1165889 @ 9.75729
+warm 25 0 SAFE visits 11609 cuts 0 hits 2116
+warm 25 1 SAFE visits 196617 cuts 0 hits 34333
+case 25 0 4 2 2 SAFE d7c8 visits 3943232 cuts 0 hits 692811 @ 15.8054
+warm 43 0 SAFE visits 18199 cuts 0 hits 3388
+warm 43 1 SAFE visits 321041 cuts 0 hits 37838
+case 43 0 4 2 2 SAFE d7d8 visits 7140054 cuts 0 hits 805628 @ 27.0627
+warm 57 0 SAFE visits 20907 cuts 0 hits 3965
+warm 57 1 SAFE visits 312145 cuts 0 hits 50430
+case 57 0 4 2 2 SAFE d7c8 visits 6187559 cuts 0 hits 936909 @ 37.8107
+warm 79 0 SAFE visits 13294 cuts 0 hits 2510
+warm 79 1 SAFE visits 225359 cuts 0 hits 31542
+case 79 0 4 2 2 SAFE d7c8 visits 4300964 cuts 0 hits 550830 @ 44.7029
+warm 90 0 SAFE visits 7799 cuts 0 hits 1689
+warm 90 1 SAFE visits 267710 cuts 0 hits 45783
+case 90 0 4 2 2 SAFE d7c8 visits 3270650 cuts 0 hits 514812 @ 50.048
+warm 107 0 SAFE visits 11500 cuts 0 hits 1559
+warm 107 1 SAFE visits 314621 cuts 0 hits 37776
+case 107 0 4 2 2 SAFE d7c8 visits 7098284 cuts 0 hits 808305 @ 61.2458
+warm 118 0 SAFE visits 11764 cuts 0 hits 1568
+warm 118 1 SAFE visits 330790 cuts 0 hits 54221
+case 118 0 4 2 2 SAFE d7c8 visits 7676911 cuts 0 hits 1206117 @ 72.5435
+warm 127 0 SAFE visits 2541 cuts 0 hits 344
+warm 127 1 SAFE visits 80945 cuts 0 hits 9662
+case 127 0 4 2 2 SAFE d7c8 visits 791243 cuts 0 hits 102404 @ 73.8718
+warm 141 0 SAFE visits 11952 cuts 0 hits 1574
+warm 141 1 SAFE visits 347136 cuts 0 hits 31917
+case 141 0 4 2 2 SAFE d7c8 visits 7863058 cuts 0 hits 722596 @ 85.1515
+warm 150 0 SAFE visits 11568 cuts 0 hits 1547
+warm 150 1 SAFE visits 317503 cuts 0 hits 31519
+case 150 0 4 2 2 SAFE d7c8 visits 6689410 cuts 0 hits 722178 @ 94.4554
+# in3.log
+warm 12 0 SAFE visits 25005 cuts 0 hits 4042
+warm 12 1 SAFE visits 495952 cuts 0 hits 76634
+case 12 0 4 2 2 SAFE d7d8 visits 12631338 cuts 0 hits 1905942 @ 19.7481
+warm 26 0 SAFE visits 19223 cuts 0 hits 3482
+warm 26 1 SAFE visits 368097 cuts 0 hits 55078
+case 26 0 4 2 2 SAFE d7c8 visits 8636253 cuts 0 hits 1156301 @ 33.6174
+warm 50 0 SAFE visits 17954 cuts 0 hits 3259
+warm 50 1 SAFE visits 417259 cuts 0 hits 53541
+case 50 0 4 2 2 SAFE d7d8 visits 10808878 cuts 0 hits 1262001 @ 49.4532
+warm 58 0 SAFE visits 17677 cuts 0 hits 3456
+warm 58 1 SAFE visits 322640 cuts 0 hits 45717
+case 58 0 4 2 2 SAFE d7c8 visits 6790253 cuts 0 hits 903055 @ 60.4742
+warm 84 0 SAFE visits 13428 cuts 0 hits 1838
+warm 84 1 SAFE visits 319140 cuts 0 hits 49612
+case 84 0 4 2 2 SAFE d7c8 visits 6467633 cuts 0 hits 908208 @ 70.3021
+warm 91 0 SAFE visits 3944 cuts 0 hits 584
+warm 91 1 SAFE visits 149559 cuts 0 hits 18678
+case 91 0 4 2 2 SAFE d7c8 visits 1775356 cuts 0 hits 217717 @ 73.1293
+warm 108 0 SAFE visits 13339 cuts 0 hits 1833
+warm 108 1 SAFE visits 314289 cuts 0 hits 43814
+case 108 0 4 2 2 SAFE d7c8 visits 5841523 cuts 0 hits 783439 @ 81.7918
+warm 120 0 SAFE visits 6872 cuts 0 hits 1413
+warm 120 1 SAFE visits 281831 cuts 0 hits 33394
+case 120 0 4 2 2 SAFE d7c8 visits 4083251 cuts 0 hits 513287 @ 87.8222
+warm 131 0 SAFE visits 14662 cuts 0 hits 2110
+warm 131 1 SAFE visits 455610 cuts 0 hits 67423
+case 131 0 4 2 2 SAFE d7d8 visits 13193539 cuts 0 hits 1727687 @ 105.913
+warm 142 0 SAFE visits 15041 cuts 0 hits 2090
+warm 142 1 SAFE visits 341519 cuts 0 hits 48488
+case 142 0 4 2 2 SAFE d7c8 visits 6428847 cuts 0 hits 929712 @ 115.215
+warm 151 0 SAFE visits 13626 cuts 0 hits 1866
+warm 151 1 SAFE visits 386377 cuts 0 hits 54019
+case 151 0 4 2 2 SAFE d7c8 visits 9537743 cuts 0 hits 1198741 @ 129.086
+# in4.log
+warm 15 0 SAFE visits 15892 cuts 0 hits 2838
+warm 15 1 SAFE visits 303625 cuts 0 hits 54426
+case 15 0 4 2 2 SAFE d7d8 visits 7120181 cuts 0 hits 1282325 @ 10.8276
+warm 28 0 SAFE visits 18010 cuts 0 hits 3768
+warm 28 1 SAFE visits 302400 cuts 0 hits 56401
+case 28 0 4 2 2 SAFE d7c8 visits 5967913 cuts 0 hits 986128 @ 20.0337
+warm 52 0 SAFE visits 22872 cuts 0 hits 4565
+warm 52 1 SAFE visits 331867 cuts 0 hits 46539
+case 52 0 4 2 2 SAFE d7c8 visits 6094805 cuts 0 hits 768635 @ 29.7466
+warm 60 0 SAFE visits 17052 cuts 0 hits 3233
+warm 60 1 SAFE visits 285186 cuts 0 hits 47822
+case 60 0 4 2 2 SAFE d7c8 visits 5436704 cuts 0 hits 872823 @ 38.4487
+warm 85 0 SAFE visits 13314 cuts 0 hits 1827
+warm 85 1 SAFE visits 324623 cuts 0 hits 40486
+case 85 0 4 2 2 SAFE d7c8 visits 6331020 cuts 0 hits 772131 @ 48.633
+warm 93 0 SAFE visits 9473 cuts 0 hits 2056
+warm 93 1 SAFE visits 350158 cuts 0 hits 38127
+case 93 0 4 2 2 SAFE d7c8 visits 4747206 cuts 0 hits 527822 @ 56.6462
+warm 111 0 SAFE visits 7163 cuts 0 hits 1455
+warm 111 1 SAFE visits 283217 cuts 0 hits 36639
+case 111 0 4 2 2 SAFE d7c8 visits 4174612 cuts 0 hits 567119 @ 63.5278
+warm 121 0 SAFE visits 7251 cuts 0 hits 1464
+warm 121 1 SAFE visits 266350 cuts 0 hits 31719
+case 121 0 4 2 2 SAFE d7c8 visits 3577072 cuts 0 hits 444300 @ 69.0526
+warm 134 0 SAFE visits 10762 cuts 0 hits 2212
+warm 134 1 SAFE visits 393578 cuts 0 hits 54563
+case 134 0 4 2 2 SAFE d7c8 visits 6240806 cuts 0 hits 828630 @ 78.923
+warm 143 0 SAFE visits 19375 cuts 0 hits 2561
+warm 143 1 SAFE visits 453617 cuts 0 hits 64200
+case 143 0 4 2 2 SAFE d7c8 visits 9404505 cuts 0 hits 1250867 @ 93.0959
+warm 153 0 SAFE visits 15305 cuts 0 hits 1994
+warm 153 1 SAFE visits 339934 cuts 0 hits 47741
+case 153 0 4 2 2 SAFE d7d8 visits 7727330 cuts 0 hits 1062911 @ 103.947
+# in5.log
+warm 18 0 SAFE visits 22923 cuts 0 hits 4299
+warm 18 1 SAFE visits 436821 cuts 0 hits 75925
+case 18 0 4 2 2 SAFE d7d8 visits 10112943 cuts 0 hits 1678858 @ 15.6375
+warm 29 0 SAFE visits 15357 cuts 0 hits 2584
+warm 29 1 SAFE visits 283252 cuts 0 hits 41844
+case 29 0 4 2 2 SAFE d7d8 visits 5764346 cuts 0 hits 821991 @ 24.5317
+warm 53 0 SAFE visits 15611 cuts 0 hits 3223
+warm 53 1 SAFE visits 239698 cuts 0 hits 38339
+case 53 0 4 2 2 SAFE d7c8 visits 4726041 cuts 0 hits 672860 @ 32.0861
+warm 61 0 SAFE visits 13252 cuts 0 hits 2657
+warm 61 1 SAFE visits 165675 cuts 0 hits 24698
+case 61 0 4 2 2 SAFE d7c8 visits 2590533 cuts 0 hits 329511 @ 36.2471
+warm 86 0 SAFE visits 5395 cuts 0 hits 779
+warm 86 1 SAFE visits 262348 cuts 0 hits 26680
+case 86 0 4 2 2 SAFE d7c8 visits 4416501 cuts 0 hits 469712 @ 43.2794
+warm 94 0 SAFE visits 3611 cuts 0 hits 525
+warm 94 1 SAFE visits 192928 cuts 0 hits 18918
+case 94 0 4 2 2 SAFE d7c8 visits 3227857 cuts 0 hits 357875 @ 48.4734
+warm 114 0 SAFE visits 7728 cuts 0 hits 1310
+warm 114 1 SAFE visits 406329 cuts 0 hits 44363
+case 114 0 4 2 2 SAFE d7c8 visits 6373024 cuts 0 hits 786135 @ 59.0291
+warm 122 0 SAFE visits 11177 cuts 0 hits 1517
+warm 122 1 SAFE visits 340980 cuts 0 hits 48284
+case 122 0 4 2 2 SAFE d7c8 visits 8461661 cuts 0 hits 1118206 @ 71.7977
+warm 136 0 SAFE visits 8013 cuts 0 hits 1635
+warm 136 1 SAFE visits 287343 cuts 0 hits 57773
+case 136 0 4 2 2 SAFE d7c8 visits 3392530 cuts 0 hits 682656 @ 77.4012
+warm 144 0 SAFE visits 14698 cuts 0 hits 2132
+warm 144 1 SAFE visits 465230 cuts 0 hits 67338
+case 144 0 4 2 2 SAFE d7c8 visits 11990027 cuts 0 hits 1610187 @ 94.451
+warm 154 0 SAFE visits 10037 cuts 0 hits 1239
+warm 154 1 SAFE visits 269922 cuts 0 hits 36237
+case 154 0 4 2 2 SAFE d7c8 visits 6504021 cuts 0 hits 883414 @ 103.607

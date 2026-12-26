@@ -1,0 +1,162 @@
+# trade.log
+trade 2 OPEN stock 118 d 4 q 2 cuts 0
+trade 3 OPEN stock 118 d 4 q 2 cuts 0
+last: trade 3 OPEN stock 118 d 4 q 2 cuts 0
+# tradechain.log
+trade-generic keep 0 phase 0 cuts 0
+nonwait 85 open 4 cuts 0
+trade nonwait OPEN calls 271 cuts 0
+last: trade nonwait OPEN calls 271 cuts 0
+# direct/in0.log
+handoff PASS d 4 q 2 stock 118 cuts 0
+root 41 -1
+nonwait 1 passed 0 sources 1 cap 0 cuts 0
+result 41 -1 OPEN calls 143 @ 6.20684
+root 42 -1
+nonwait 1 passed 0 sources 1 cap 0 cuts 1
+result 42 -1 OPEN calls 134 @ 7.04718
+root 45 -1
+nonwait 1 passed 0 sources 1 cap 0 cuts 1
+result 45 -1 OPEN calls 134 @ 7.07927
+# direct/in1.log
+handoff PASS d 4 q 2 stock 118 cuts 0
+root 33 -1
+nonwait 2 passed 1 sources 1 cap 0 cuts 0
+result 33 -1 OPEN calls 120 @ 4.62093
+root 43 -1
+nonwait 1 passed 0 sources 1 cap 0 cuts 1
+result 43 -1 OPEN calls 138 @ 6.83574
+root 46 -1
+nonwait 1 passed 0 sources 1 cap 0 cuts 1
+result 46 -1 OPEN calls 134 @ 6.89178
+# direct/in2.log
+handoff PASS d 4 q 2 stock 118 cuts 0
+root 40 -1
+nonwait 1 passed 0 sources 1 cap 0 cuts 1
+result 40 -1 OPEN calls 134 @ 6.81554
+root 44 -1
+nonwait 1 passed 0 sources 1 cap 0 cuts 1
+result 44 -1 OPEN calls 134 @ 6.84703
+root 47 -1
+nonwait 1 passed 0 sources 1 cap 0 cuts 1
+result 47 -1 OPEN calls 134 @ 6.87919
+# relax2/5-41.log
+handoff PASS cuts 0
+root 5 41
+nonwait 91 open 1 cuts 45
+result 5 41 OPEN calls 165 cap 0 cuts 45 @ 89.0049
+# relax2/7-33.log
+handoff PASS cuts 0
+root 7 33
+nonwait 91 open 0 cuts 5
+nonwait 90 open 0 cuts 5
+nonwait 90 open 0 cuts 5
+nonwait 90 open 0 cuts 6
+nonwait 90 open 0 cuts 6
+nonwait 90 open 0 cuts 6
+nonwait 90 open 0 cuts 6
+nonwait 90 open 0 cuts 6
+nonwait 90 open 0 cuts 6
+nonwait 90 open 0 cuts 6
+nonwait 90 open 0 cuts 6
+nonwait 90 open 0 cuts 6
+nonwait 90 open 0 cuts 6
+result 7 33 PASS calls 4766 cap 0 cuts 6 @ 62.6447
+# relax2/7-40.log
+handoff PASS cuts 0
+root 7 40
+last: certified-subpair d 3 q 1 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 79
+INCOMPLETE: no successful final certificate recorded
+# relax2/7-42.log
+handoff PASS cuts 0
+root 7 42
+last: certified-subpair d 3 q 1 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 93
+INCOMPLETE: no successful final certificate recorded
+# relax2/7-43.log
+handoff PASS cuts 0
+root 7 43
+nonwait 91 open 0 cuts 45
+nonwait 90 open 0 cuts 47
+nonwait 90 open 0 cuts 47
+nonwait 90 open 0 cuts 47
+nonwait 90 open 0 cuts 47
+nonwait 90 open 0 cuts 47
+nonwait 90 open 0 cuts 47
+nonwait 90 open 0 cuts 47
+nonwait 90 open 0 cuts 47
+nonwait 90 open 0 cuts 47
+nonwait 90 open 0 cuts 47
+nonwait 90 open 0 cuts 47
+nonwait 90 open 0 cuts 47
+nonwait 90 open 2 cuts 47
+result 7 43 OPEN calls 8001 cap 1 cuts 47 @ 124.909
+# relax2/7-44.log
+handoff PASS cuts 0
+root 7 44
+nonwait 91 open 0 cuts 47
+nonwait 90 open 0 cuts 49
+nonwait 90 open 0 cuts 49
+nonwait 90 open 0 cuts 49
+nonwait 90 open 0 cuts 51
+last: stage0-wait 44 36 PASS @ 120.898
+INCOMPLETE: no successful final certificate recorded
+# relax2/7-45.log
+handoff PASS cuts 0
+root 7 45
+nonwait 91 open 0 cuts 45
+nonwait 90 open 0 cuts 47
+nonwait 90 open 0 cuts 47
+nonwait 90 open 0 cuts 47
+nonwait 90 open 0 cuts 47
+nonwait 90 open 0 cuts 47
+nonwait 90 open 0 cuts 47
+nonwait 90 open 0 cuts 47
+nonwait 90 open 0 cuts 47
+nonwait 90 open 0 cuts 47
+nonwait 90 open 0 cuts 47
+nonwait 90 open 0 cuts 47
+nonwait 90 open 0 cuts 47
+nonwait 90 open 2 cuts 47
+result 7 45 OPEN calls 8001 cap 1 cuts 47 @ 125.058
+# relax2/7-46.log
+handoff PASS cuts 0
+root 7 46
+nonwait 91 open 0 cuts 48
+nonwait 90 open 0 cuts 50
+nonwait 90 open 0 cuts 50
+nonwait 90 open 0 cuts 50
+nonwait 90 open 0 cuts 52
+nonwait 90 open 0 cuts 52
+nonwait 90 open 0 cuts 52
+nonwait 90 open 0 cuts 52
+nonwait 90 open 0 cuts 52
+nonwait 90 open 0 cuts 52
+nonwait 90 open 0 cuts 52
+nonwait 90 open 0 cuts 52
+nonwait 90 open 0 cuts 52
+nonwait 90 open 2 cuts 52
+result 7 46 OPEN calls 8001 cap 1 cuts 52 @ 152.917
+# relax2/7-47.log
+handoff PASS cuts 0
+root 7 47
+last: certified-subpair d 3 q 1 n 1 extra 1 answer 11 18 shuttle 7 6 phasecalls 79
+INCOMPLETE: no successful final certificate recorded
+# qd8abstract/-1.log
+root 2 -1 0
+last: root 2 -1 0
+INCOMPLETE: no successful final certificate recorded
+# qd8abstract/34.log
+root 2 34 0
+last: certified-subpair d 3 q 1 n 0 extra 0 answer 0 18 shuttle 4 3 phasecalls 5
+INCOMPLETE: no successful final certificate recorded
+# qd8abstract/36.log
+root 2 36 0
+last: certified-subpair d 3 q 1 n 0 extra 0 answer 0 18 shuttle 4 3 phasecalls 5
+INCOMPLETE: no successful final certificate recorded
+# part/nd8.log
+root 0 -1 85899345920
+nonwait 8 passed 7 sources 2 cap 0 cuts 105
+result 0 -1 85899345920 OPEN calls 398 @ 68.7873
+# part/target.log
+root 1 36 0
+last: certified-subpair d 3 q 1 n 1 extra 0 answer 4 3 shuttle 1 0 phasecalls 149

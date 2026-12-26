@@ -1,0 +1,6 @@
+Both original rook phases, both Q/R retreats, Rb8-b6 and reversible Rb6-b7: PASS
+Actual pre-first-capture b-pawn / queen-exit pairs: [('b2', 'b3'), ('b2', 'b4'), ('b3', 'b4')] PASS
+Rb6: 80/80 charged events PASS; all first replies universally legal
+Rb7: 83/83 charged events PASS; all first replies universally legal
+Total: 163 of 163 events certified; independent single-exterior-attack safety tests: 121776 PASS
+Only possible immediate double-rook b-file stack: pawn b2, first rook b4, remaining rook b3 PASS

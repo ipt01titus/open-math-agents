@@ -1,0 +1,22 @@
+actual PGN: 39 legal plies, no preceding game end/claim, 3 landings and 3 captures; Black checkmated PASS
+b7P-4-0-9-4--1.log required 63 listed 63 open 2 PASS coverage
+b7P-4-0-9-4-9.log required 64 listed 64 open 2 PASS coverage
+Q-first unchanged-core branch: closed reversible wait invariant PASS
+b7P-3-0-9-3--1.log required 83 listed 83 open 4 PASS coverage
+extraPhase-3-0-9-25-9.log required 79 listed 79 open 1 PASS coverage
+R-first unchanged-core branch: closed Rb7-b5 reversible wait invariant PASS
+b7Block-4-2.log required 73 listed 73 open 2 PASS coverage
+b7Block-4-3.log required 74 listed 74 open 3 PASS coverage
+qtrail-9-3-4,3.log required 73 listed 73 open 1 PASS coverage
+qd8Rb7-3,2.log required 73 listed 73 open 0 PASS coverage
+qtrail-18-2-4,3.log required 70 listed 70 open 2 PASS coverage
+qSmallTrail-24-2,1.log required 57 listed 57 open 1 PASS coverage
+qSmallTrail-26-2,1.log required 61 listed 61 open 1 PASS coverage
+qd8Trail-18-2-21,11.log required 74 listed 74 open 1 PASS coverage
+qd8Na6f6.log required 70 listed 70 open 1 PASS coverage
+Qxb8: Qc8 for 3 pairs, Qd8 for 493 distinct knight pairs; all 496 covered PASS
+R-first Qxc6 branch: 28 of 32 distinct remaining-rook squares checked PASS; b-file still open
+rQc6afterRb7.log required 72 listed 72 open 1 PASS coverage
+rQc6Rxb7Qxc6.log required 51 listed 51 open 1 PASS coverage
+R-first Qxc6 Rxb7 Rb8 continuation: 14 of 16 light-bishop fields certified; g4/h3 open
+universal single-exterior-attack safety checks 3376

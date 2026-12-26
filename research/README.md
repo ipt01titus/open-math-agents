@@ -2,10 +2,11 @@
 
 **Forschungszweig von @ipt01titus · 26. Dezember 2026**
 
-Kann jede Seite aus der Grundstellung mindestens ein Remis erzwingen? Die [Hauptfrage bei Left to Solve](https://lefttosolve.com/p/wp-first-move-advantage-in-chess) ist offen. Dieser Zweig enthält siebzehn Untersuchungen und die Prüfungen ihrer Grenzen.
+Kann jede Seite aus der Grundstellung mindestens ein Remis erzwingen? Die [Hauptfrage bei Left to Solve](https://lefttosolve.com/p/wp-first-move-advantage-in-chess) ist offen. Dieser Zweig enthält achtzehn Untersuchungen und die Prüfungen ihrer Grenzen.
 
 | Untersuchung | Was bewiesen oder getestet wurde |
 | --- | --- |
+| [R2.H2, vollständiger Damenrückzug von b7](ChessBlackFifteen) | Neue Tb6–Tb7-Pendelinvariante für beide Rückzüge von b7. 163 von 163 möglichen Landungsereignissen geschlossen; Lean prüft die tatsächliche, beliebig oft wiederholbare Warteabwehr. **25 von 26** späten Erstschlagklassen für sechs Landungen bei höchstens vier Schlägen. Nur Txb7 bleibt offen; R2.H2 ist nicht abgeschlossen. |
 | [R2.H2, b7 und die doppelte Turm-Mattfalle](ChessBlackFourteen) | Beide Wartefälle nach Txb7/Dxb7 und die gesamte unmittelbare Folge Dxb8+ sind abgesichert. Lean prüft eine echte Mattpartie gegen eine falsche feste Rücknahme. 80.273 von 85.020 frühen Erstschlagverläufen sind abgesichert. Die vollständige Sechs-Landungen-/Vier-Schlag-Garantie und R2.H2 bleiben offen. |
 | [R2.H2, adaptive Antworten bei vier Schlägen](ChessBlackThirteen) | 24 von 26 späten Erstschlagklassen für sechs Landungen bei höchstens vier Schlägen in beiden Turmphasen. Neue vollständige Abwehr der e6-Kette und der a7-/c6-Fälle, neue frühe Eröffnungsfamilien, 20 geprüfte Lean-Sätze zur adaptiven Zerlegung. R2.H2 bleibt offen. |
 | [R2.H2, vier Schläge unter sechs Landungen](ChessBlackTwelve) | Ein Teilergebnis: 20 von 26 späten Erstschlagklassen in beiden Turmphasen sowie 46.828 von 82.986 frühen Erstschlagverläufen im fünften Zug sind bei vier Schlägen abgesichert. Elf Lean-Sätze beweisen eine neue kombinatorische Fluchtbedingung. Die vollständige Vier-Schlag-Garantie bleibt offen. |

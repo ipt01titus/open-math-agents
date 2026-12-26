@@ -1,0 +1,10 @@
+rootwait 38 mode -5 d 4 stock 118
+root-changed 41 3 33 PASS phasecalls 0 @155.209
+root-changed 41 3 40 PASS phasecalls 0 @170.254
+root-changed 41 3 42 PASS phasecalls 0 @174.875
+root-changed 41 3 43 PASS phasecalls 0 @189.699
+root-changed 41 3 44 PASS phasecalls 0 @196.422
+root-changed 41 3 45 PASS phasecalls 0 @198.994
+root-changed 41 3 46 PASS phasecalls 0 @199.336
+root-changed 41 3 47 PASS phasecalls 0 @199.718
+root-changed 38 4 33 PASS phasecalls 0 @202.533

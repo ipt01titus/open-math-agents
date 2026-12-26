@@ -1,0 +1,3 @@
+start 38 27 1 37 3 2
+try 20 38 OPEN nodes 3 total 3
+graph OPEN nodes 0 visits 3 edges 48 backedges 0 limit 0 cuts 0 first -1 -1 @0.566758

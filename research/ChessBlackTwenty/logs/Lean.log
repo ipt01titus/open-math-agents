@@ -1,0 +1,57 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Rules
+Checking Decisions
+Checking StaticThreshold
+'ChessStaticThreshold.safe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.exact_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.all_depths_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Irreversible
+'ChessStaticThreshold.board_descent' depends on axioms: [propext, Quot.sound]
+Checking ForgetHistory
+'ChessStaticThreshold.forget_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StaticEquivalence
+'ChessStaticThreshold.guarantee_of_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.guarantee_step' depends on axioms: [propext]
+'ChessStaticThreshold.safe_of_guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.exact_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bellman
+'ChessStaticThreshold.ranked_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.exact_spec_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.exact_bellman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.bellman_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.unique_bellman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.bellman_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Segments
+'ChessStaticThreshold.segment_spec' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.reset_rank' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.segment_local' depends on axioms: [propext]
+'ChessStaticThreshold.fixed_unique' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.segment_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.segment_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.segment_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Weight
+'ChessStaticThreshold.weight_ranked' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.weight_initial' depends on axioms: [propext]
+Checking Iteration
+'ChessStaticThreshold.iterate_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.init_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.exact129' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.lower_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.upper_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KingSeed
+'ChessStaticThreshold.whiteKings_play' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.kingSeed_postfixed' depends on axioms: [propext, Quot.sound]
+'ChessStaticThreshold.kingSeed_in_fixed' depends on axioms: [propext, Quot.sound]
+Checking DomainIteration
+'ChessStaticThreshold.domain_segment_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.domain_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.domain_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.seeded_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.combined_closed' depends on axioms: [propext, Quot.sound]
+Checking AcceptedRankAdapter
+'ChessStaticThreshold.exact118_from_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChessStaticThreshold.combined_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PairClosure
+'ChessStaticThreshold.pair_closed' depends on axioms: [propext]
+'ChessStaticThreshold.hub_closed' depends on axioms: [propext]

@@ -1,0 +1,5 @@
+start 47 42 0 -3 0 0 0
+certified-subpair d 2 q 1 n 1 extra 1 answer 4 3 shuttle 3 2 phasecalls 3
+certified-subpair d 2 q 1 n 1 extra 1 answer 4 3 shuttle 3 2 phasecalls 6
+outer-pair PASS shuttle 7 6
+result PASS phasecalls 6 paircalls 2 certified 2 capped 0 cuts 0 @7.89992

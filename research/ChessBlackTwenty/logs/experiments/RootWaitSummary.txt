@@ -1,0 +1,25 @@
+Snapshot of unfinished root-wait trials, 2026-12-26 10:08 UTC
+FILE 38--4.log, 30 rows
+rootwait 38 mode -4 d 4 stock 118
+certified-subpair d 3 q 1 n 1 extra 0 answer 10 18 shuttle 6 7 phasecalls 751
+certified-subpair d 3 q 1 n 1 extra 0 answer 10 18 shuttle 6 7 phasecalls 753
+certified-subpair d 3 q 1 n 1 extra 1 answer 20 11 shuttle 7 6 phasecalls 753
+FILE 47--4.log, 1201 rows
+rootwait 47 mode -4 d 4 stock 118
+certified-subpair d 2 q 1 n 1 extra 0 answer 3 18 shuttle 7 6 phasecalls 7989
+waitpair OPEN shuttle 7 6
+result OPEN phasecalls 8001 paircalls 2549 certified 1198 capped 1 cuts 1 @58.9085
+FILE 38_-7_21_0.log, 1 rows
+rootwait 38 mode -7 d 4 stock 118
+rootwait 38 mode -7 d 4 stock 118
+FILE 38_-8_11_25.log, 1 rows
+rootwait 38 mode -8 d 4 stock 118
+rootwait 38 mode -8 d 4 stock 118
+FILE 47_-7_20_0.log, 2 rows
+rootwait 47 mode -7 d 4 stock 118
+rootwait 47 mode -7 d 4 stock 118
+result OPEN phasecalls 0 paircalls 0 certified 0 capped 0 cuts 0 @0.366393
+FILE 47_-8_11_25.log, 1 rows
+rootwait 47 mode -8 d 4 stock 118
+rootwait 47 mode -8 d 4 stock 118
+Only result PASS on a complete root would constitute a certificate; none here.

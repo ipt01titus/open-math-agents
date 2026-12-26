@@ -1,0 +1,253 @@
+start 38 27 1 37 21 27 d 3 stock 117
+phase 0
+next 1 0 0 3 PASS generic
+next 1 0 2 3 PASS generic
+source 1 0 3 3 -2 PASS 4 3 cuts 0 @0.489372
+next 1 0 3 3 PASS 1 0
+next 1 0 9 3 PASS generic
+next 1 0 17 3 PASS generic
+next 1 0 25 3 PASS generic
+next 3 0 1 3 PASS generic
+next 2 -1 8 4 PASS generic
+next 2 -1 8 2 PASS generic
+next 2 -1 8 3 PASS generic
+next 2 -1 9 4 PASS generic
+next 2 -1 9 3 PASS generic
+next 2 -1 10 4 PASS generic
+next 2 -1 10 3 PASS generic
+next 2 -1 11 4 PASS generic
+source 2 -1 11 2 32 PASS 4 11 cuts 0 @0.558804
+next 2 -1 11 2 PASS 1 0
+next 2 -1 12 4 PASS generic
+next 2 -1 12 2 PASS generic
+next 2 -1 13 4 PASS generic
+next 2 -1 13 3 PASS generic
+next 2 -1 14 4 PASS generic
+next 2 -1 14 2 PASS generic
+next 2 -1 14 3 PASS generic
+next 2 -1 15 4 PASS generic
+next 2 -1 15 2 PASS generic
+next 2 -1 15 3 PASS generic
+next 2 -1 16 1 PASS generic
+next 2 -1 16 4 PASS generic
+next 2 -1 16 2 PASS generic
+next 2 -1 16 3 PASS generic
+next 2 -1 17 1 PASS generic
+next 2 -1 17 4 PASS generic
+next 2 -1 17 2 PASS generic
+next 2 -1 17 3 PASS generic
+next 2 -1 18 1 PASS generic
+next 2 -1 18 4 PASS generic
+next 2 -1 18 2 PASS generic
+next 2 -1 18 3 PASS generic
+next 2 -1 19 1 PASS generic
+next 2 -1 19 4 PASS generic
+next 2 -1 19 2 PASS generic
+next 2 -1 20 1 PASS generic
+next 2 -1 20 4 PASS generic
+next 2 -1 20 2 PASS 0 0
+next 2 -1 20 3 PASS generic
+next 2 -1 21 1 PASS generic
+next 2 -1 21 4 PASS generic
+next 2 -1 21 2 PASS generic
+next 2 -1 21 3 PASS generic
+next 2 -1 22 1 PASS generic
+next 2 -1 22 4 PASS generic
+next 2 -1 22 2 PASS generic
+next 2 -1 22 3 PASS generic
+next 2 -1 23 1 PASS generic
+next 2 -1 23 4 PASS generic
+next 2 -1 23 2 PASS generic
+next 2 -1 23 3 PASS generic
+next 2 -1 24 1 PASS generic
+next 2 -1 24 4 PASS generic
+next 2 -1 24 2 PASS generic
+next 2 -1 24 3 PASS generic
+next 2 -1 24 0 PASS generic
+next 2 -1 24 5 PASS generic
+next 2 -1 25 1 PASS generic
+next 2 -1 25 4 PASS generic
+next 2 -1 25 2 PASS generic
+next 2 -1 25 3 PASS generic
+next 2 -1 25 0 PASS generic
+next 2 -1 26 1 PASS generic
+next 2 -1 26 4 PASS generic
+next 2 -1 26 2 PASS generic
+next 2 -1 26 3 PASS generic
+next 2 -1 26 0 PASS generic
+next 2 -1 27 1 PASS generic
+next 2 -1 27 4 PASS generic
+next 2 -1 27 2 PASS generic
+next 2 -1 27 3 PASS generic
+next 2 -1 27 0 PASS generic
+source 2 -1 28 1 34 PASS 19 28 cuts 0 @0.776325
+source 2 -1 28 1 43 PASS 19 28 cuts 0 @0.776377
+source 2 -1 28 1 45 PASS 19 28 cuts 0 @0.776404
+next 2 -1 28 1 PASS 3 0
+next 2 -1 28 4 PASS generic
+next 2 -1 28 2 PASS generic
+next 2 -1 28 3 PASS generic
+next 2 -1 28 0 PASS generic
+next 2 -1 29 1 PASS generic
+next 2 -1 29 4 PASS generic
+next 2 -1 29 2 PASS generic
+next 2 -1 29 3 PASS generic
+next 2 -1 29 0 PASS generic
+next 2 -1 30 1 PASS generic
+next 2 -1 30 4 PASS generic
+next 2 -1 30 2 PASS generic
+next 2 -1 30 3 PASS generic
+next 2 -1 30 0 PASS generic
+next 2 -1 30 5 PASS generic
+next 2 -1 31 1 PASS generic
+next 2 -1 31 4 PASS generic
+next 2 -1 31 2 PASS generic
+next 2 -1 31 3 PASS generic
+next 2 -1 31 0 PASS generic
+next 2 -1 31 5 PASS generic
+nonwait 100 open 0 @0.819879
+phase 1
+next 1 0 0 3 PASS generic
+next 1 0 2 3 PASS generic
+next 1 0 3 3 PASS generic
+next 1 0 9 3 PASS generic
+next 1 0 17 3 PASS generic
+next 1 0 25 3 PASS generic
+next 3 0 1 3 PASS generic
+next 2 -1 0 4 PASS 0 0
+next 2 -1 0 2 PASS generic
+next 2 -1 8 4 PASS generic
+next 2 -1 8 2 PASS generic
+next 2 -1 8 3 PASS generic
+next 2 -1 9 4 PASS generic
+next 2 -1 9 2 PASS generic
+next 2 -1 9 3 PASS generic
+next 2 -1 10 4 PASS 0 0
+next 2 -1 10 3 PASS generic
+next 2 -1 11 4 PASS generic
+next 2 -1 11 2 PASS generic
+next 2 -1 14 4 PASS generic
+next 2 -1 14 3 PASS generic
+next 2 -1 15 4 PASS generic
+next 2 -1 15 2 PASS generic
+next 2 -1 15 3 PASS generic
+next 2 -1 16 1 PASS generic
+next 2 -1 16 4 PASS generic
+next 2 -1 16 2 PASS generic
+next 2 -1 16 3 PASS generic
+next 2 -1 17 1 PASS generic
+next 2 -1 17 4 PASS generic
+next 2 -1 17 2 PASS generic
+next 2 -1 17 3 PASS generic
+next 2 -1 18 1 PASS generic
+next 2 -1 18 4 PASS generic
+next 2 -1 18 2 PASS generic
+next 2 -1 18 3 PASS generic
+next 2 -1 19 1 PASS generic
+next 2 -1 19 4 PASS generic
+next 2 -1 19 2 PASS generic
+next 2 -1 19 3 PASS generic
+next 2 -1 20 1 PASS generic
+next 2 -1 20 4 PASS generic
+next 2 -1 20 2 PASS generic
+next 2 -1 20 3 PASS generic
+next 2 -1 21 1 PASS generic
+next 2 -1 21 4 PASS generic
+next 2 -1 21 2 PASS generic
+next 2 -1 21 3 PASS generic
+next 2 -1 22 1 PASS generic
+next 2 -1 22 4 PASS generic
+next 2 -1 22 2 PASS generic
+next 2 -1 22 3 PASS generic
+next 2 -1 23 1 PASS generic
+next 2 -1 23 4 PASS generic
+next 2 -1 23 2 PASS generic
+next 2 -1 23 3 PASS generic
+next 2 -1 24 1 PASS generic
+next 2 -1 24 4 PASS 0 0
+next 2 -1 24 2 PASS generic
+next 2 -1 24 3 PASS generic
+next 2 -1 24 0 PASS generic
+next 2 -1 24 5 PASS generic
+next 2 -1 25 1 PASS generic
+next 2 -1 25 4 PASS generic
+next 2 -1 25 2 PASS generic
+next 2 -1 25 3 PASS generic
+next 2 -1 25 0 PASS generic
+next 2 -1 26 1 PASS generic
+next 2 -1 26 4 PASS generic
+next 2 -1 26 2 PASS generic
+next 2 -1 26 3 PASS generic
+next 2 -1 26 0 PASS generic
+next 2 -1 27 1 PASS generic
+next 2 -1 27 4 PASS generic
+next 2 -1 27 2 PASS generic
+next 2 -1 27 3 PASS generic
+next 2 -1 27 0 PASS generic
+next 2 -1 28 1 PASS generic
+next 2 -1 28 4 PASS generic
+next 2 -1 28 2 PASS generic
+next 2 -1 28 3 PASS generic
+next 2 -1 28 0 PASS generic
+next 2 -1 29 1 PASS generic
+next 2 -1 29 4 PASS generic
+next 2 -1 29 2 PASS generic
+next 2 -1 29 3 PASS generic
+next 2 -1 29 0 PASS generic
+next 2 -1 30 1 PASS generic
+next 2 -1 30 4 PASS generic
+next 2 -1 30 2 PASS generic
+next 2 -1 30 3 PASS generic
+next 2 -1 30 0 PASS generic
+next 2 -1 30 5 PASS generic
+next 2 -1 31 1 PASS generic
+next 2 -1 31 4 PASS generic
+next 2 -1 31 2 PASS generic
+next 2 -1 31 3 PASS generic
+next 2 -1 31 0 PASS generic
+nonwait 98 open 0 @0.990409
+changed 0 41 3 33 PASS 19 28 cuts 0 @1.30181
+changed 0 41 3 40 PASS 19 28 cuts 0 @1.30185
+changed 0 41 3 42 PASS 19 28 cuts 0 @1.30185
+changed 0 41 3 43 PASS 19 28 cuts 0 @1.30185
+changed 0 41 3 44 PASS 19 28 cuts 0 @1.30185
+changed 0 41 3 45 PASS 19 28 cuts 0 @1.30185
+changed 0 41 3 46 PASS 19 28 cuts 0 @1.30185
+changed 0 41 3 47 PASS 19 28 cuts 0 @1.30186
+changed 0 38 4 33 PASS 19 28 cuts 0 @1.30186
+changed 0 38 4 34 PASS 19 28 cuts 0 @1.30186
+changed 0 38 4 35 PASS 19 28 cuts 0 @1.30186
+changed 0 38 4 36 PASS 19 28 cuts 0 @1.30186
+changed 0 38 4 37 PASS 19 28 cuts 0 @1.30186
+changed 0 38 4 39 PASS 19 28 cuts 0 @1.30186
+changed 0 38 4 45 PASS 19 28 cuts 0 @1.30186
+changed 0 38 4 46 PASS 19 28 cuts 0 @1.30186
+changed 0 38 4 47 PASS 19 28 cuts 0 @1.30187
+changed 0 38 4 52 PASS 19 28 cuts 0 @1.30187
+changed 0 38 4 54 PASS 19 28 cuts 0 @1.30187
+changed 0 38 4 59 PASS 19 28 cuts 0 @1.30187
+changed 0 38 4 62 PASS 19 28 cuts 0 @1.30187
+changed-total 0 21 open 0
+changed 1 41 3 33 PASS 19 28 cuts 0 @1.56853
+changed 1 41 3 40 PASS 19 28 cuts 0 @1.56857
+changed 1 41 3 42 PASS 19 28 cuts 0 @1.56857
+changed 1 41 3 43 PASS 19 28 cuts 0 @1.56857
+changed 1 41 3 44 PASS 19 28 cuts 0 @1.56857
+changed 1 41 3 45 PASS 19 28 cuts 0 @1.56857
+changed 1 41 3 46 PASS 19 28 cuts 0 @1.56857
+changed 1 41 3 47 PASS 19 28 cuts 0 @1.56858
+changed 1 38 4 33 PASS 19 28 cuts 0 @1.56858
+changed 1 38 4 34 PASS 19 28 cuts 0 @1.56858
+changed 1 38 4 35 PASS 19 28 cuts 0 @1.56858
+changed 1 38 4 36 PASS 19 28 cuts 0 @1.56858
+changed 1 38 4 37 PASS 19 28 cuts 0 @1.56858
+changed 1 38 4 39 PASS 19 28 cuts 0 @1.56858
+changed 1 38 4 45 PASS 19 28 cuts 0 @1.56858
+changed 1 38 4 46 PASS 19 28 cuts 0 @1.56858
+changed 1 38 4 47 PASS 19 28 cuts 0 @1.56858
+changed 1 38 4 52 PASS 19 28 cuts 0 @1.56858
+changed 1 38 4 54 PASS 19 28 cuts 0 @1.56859
+changed 1 38 4 59 PASS 19 28 cuts 0 @1.56859
+changed 1 38 4 62 PASS 19 28 cuts 0 @1.56859
+changed-total 1 21 open 0
+pair PASS nonwait 1 1 changed 1 1 @1.5686

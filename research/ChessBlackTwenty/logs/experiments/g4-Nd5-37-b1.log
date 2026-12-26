@@ -1,0 +1,15 @@
+split 38 27 1 37 3 -1 OPEN -1 -1 cuts 23 tests 922 @27.1176
+split 38 27 1 37 3 35 PASS 10 18 cuts 2 tests 1647 @29.9714
+split 38 27 1 37 3 39 OPEN -1 -1 cuts 11 tests 2470 @37.314
+split 38 27 1 37 3 40 OPEN -1 -1 cuts 0 tests 3240 @37.3146
+split 38 27 1 37 3 42 OPEN -1 -1 cuts 0 tests 3692 @37.3242
+split 38 27 1 37 3 44 OPEN -1 -1 cuts 0 tests 4290 @37.3245
+split 38 27 1 37 3 46 OPEN -1 -1 cuts 0 tests 4999 @37.3303
+split 38 27 1 37 3 51 OPEN -1 -1 cuts 0 tests 5837 @37.3306
+split 38 27 1 37 3 53 OPEN -1 -1 cuts 0 tests 6681 @37.3309
+split 38 27 1 37 3 55 OPEN -1 -1 cuts 0 tests 7515 @37.3312
+split 38 27 1 37 3 56 OPEN -1 -1 cuts 0 tests 8329 @37.3315
+split 38 27 1 37 3 58 OPEN -1 -1 cuts 0 tests 9160 @37.3317
+split 38 27 1 37 3 60 OPEN -1 -1 cuts 0 tests 9981 @37.332
+split 38 27 1 37 3 62 OPEN -1 -1 cuts 0 tests 10825 @37.3323
+total 14 pass 1 @37.3323

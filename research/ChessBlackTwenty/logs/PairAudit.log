@@ -1,0 +1,11 @@
+Queen g4 Nd5 sources [37, 42, 44] Ba5 sources [42, 51, 60]
+  Nd5 exact source 42 phase event/changed counts (100, 21) (98, 21)
+  Nd5 exact source 44 phase event/changed counts (100, 21) (98, 21)
+  Nd5 exact source 37 phase event/changed counts (100, 21) (98, 21)
+  Ba5: outer Nd5/Rh8-g8 and inner Kxd8/Kd8-c8 shuttles verified
+Queen h3 Nd5 sources [37, 42, 44] Ba5 sources [42, 51, 60]
+  Ba5: outer Nd5/Rh8-g8 and inner Kxd8/Kd8-c8 shuttles verified
+Independent potential exterior-attack checks: 1902
+Two event types closed for both observed queens; earlier 96/99 becomes 98/99, conditional on the original stack.
+Root changed observations g4 9 / 21 PASS; unchanged-observation wait still open
+Root changed observations h3 9 / 18 PASS; unchanged-observation wait still open

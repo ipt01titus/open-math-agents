@@ -1,0 +1,23 @@
+first 4 8 18 3 1
+stage 5 1 18
+stage 6 41 346
+hold 3 346 REF
+group 5 3 31 0 1 EXACT
+group 6 3 16 2 2 LOCAL
+group 6 3 23 2 2 LOCAL
+group 6 3 24 0 1 LOCAL
+group 6 3 25 0 1 LOCAL
+group 6 3 25 1 2 LOCAL
+group 6 3 25 2 2 LOCAL
+group 6 3 26 0 1 LOCAL
+group 6 3 27 0 1 LOCAL
+group 6 3 27 1 1 LOCAL
+group 6 3 28 0 1 LOCAL
+group 6 3 28 1 1 LOCAL
+group 6 3 29 0 1 LOCAL
+group 6 3 30 0 1 LOCAL
+group 6 3 30 1 2 LOCAL
+group 6 3 30 2 2 LOCAL
+group 6 3 31 0 18 LOCAL
+group 6 3 31 4 2 LOCAL
+result 1 41 1 PASS

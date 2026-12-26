@@ -1,0 +1,6 @@
+first 4 19 3 3 2
+stage 5 2 36
+hold 3 36 REF
+group 5 3 24 0 1 LOCAL
+group 5 3 31 0 1 LOCAL
+result 2 2 0 PASS

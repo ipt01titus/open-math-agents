@@ -20,6 +20,8 @@ def run():
             out=tmp/name
             sp.run(['g++','-std=c++17','-O3',*inc,*mac,str(root/'search'/(src+'.cpp')),'-o',str(out)],check=True)
             bins[name]=out
+        sp.run(['g++','-std=c++17','-O3',*inc,str(repo/'ChessBlackTwelve/search/earlyd6.cpp'),'-o',str(tmp/'earlyd6')],check=True)
+        bins['earlyd6']=tmp/'earlyd6'
         def compare(p,which,args):
             out=sp.run([str(bins[which]),*map(str,args)],stdout=sp.PIPE,stderr=sp.PIPE,text=True)
             assert out.returncode in (0,1),(p.name,out.returncode,out.stderr[-1000:])
@@ -53,6 +55,6 @@ def run():
                 lo,hi,depth=map(int,p.stem.split('-')[-3:])
                 compare(p,'event',[f,op,u,x,k,lo,hi,depth,6000000,0])
             elif a[0]=='first' and p.name.startswith('early14-'):
-                compare(p,'early',a[1:5]+[2])
+                compare(p,'earlyd6' if a[2]=='19' else 'early',a[1:5]+[2])
     sp.run(['python',str(root/'audit.py')],check=True)
 if __name__=='__main__':run()

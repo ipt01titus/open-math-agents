@@ -71,15 +71,18 @@ Nach dem ursprünglichen Txb7 bleiben daher drei Arten offener zweiter Ereigniss
 
 Die [verallgemeinerte vollständige Eröffnungssuche](search/early_extension.cpp) prüft konkrete legale Präfixe bis zum sechsten weißen Zug einschließlich der Rücknahme beim ersten Schlag. Außerhalb des Kerns wird die bisherige Aufbaufolge vervollständigt. Die entsprechenden späten Erstschlagklassen sind bereits abgesichert; eine früher eintretende zweite Landung wird durch die lokale Überapproximation oder eine konkret auf die tatsächliche Stellung bezogene zusätzliche Antwort abgewehrt.
 
-Die neu vollständig geschlossenen Familien sind in den letzten Zeilen von [audit.log](logs/audit.log) einzeln angegeben. Sie überschneiden sich nicht mit den zuvor abgeschlossenen Eröffnungsfamilien. Es handelt sich um Zugverläufe, nicht unterschiedliche Stellungen. Die Gesamtzahl der frühen Erstschlagverläufe in W3–W5 beträgt unter der festen Aufbaufolge vor dem ersten Schlag 85.020; allein in W5 sind es 82.986. In W5 bleibt die alte Abdeckung 78.707 unverändert (4.279 b7-Verläufe offen). Die neuen W3-/W4-Familien betreffen c6 und e6.
+Die neu vollständig geschlossenen Familien sind in den letzten Zeilen von [audit.log](logs/audit.log) einzeln angegeben. Sie überschneiden sich nicht mit den zuvor abgeschlossenen Eröffnungsfamilien. Es handelt sich um Zugverläufe, nicht unterschiedliche Stellungen. Die Gesamtzahl der frühen Erstschlagverläufe in W3–W5 beträgt unter der festen Aufbaufolge vor dem ersten Schlag 85.020; allein in W5 sind es 82.986. In W5 bleibt die alte Abdeckung 78.707 unverändert (4.279 b7-Verläufe offen). Die neuen W3-/W4-Familien betreffen a7, c6, d6 und e6. Für d6 wurde außerdem das [frühere Eröffnungsprogramm](../ChessBlackTwelve/search/earlyd6.cpp) mit dem erweiterten konkreten Suchbudget erneut ausgeführt. Bei der sofortigen Damenrücknahme auf d6 genügt der Aufbau bis W5; die Warteaufstellung stimmt mit der bereits geschlossenen späten Verteidigung überein.
 
 | Neue vollständig abgesicherte frühe Familien | Zugverläufe |
 | --- | ---: |
 | W3: Lxc6 und Dxc6 | 5 |
 | W4: Lxc6, Txc6, Dxc6 | 282 |
-| W4: Sxe6, Txe6 | 106 |
-| **Zuwachs** | **393** |
-| **Erster Schlag W3–W5, kumulativ** | **79.798 / 85.020 (93,86 %)** |
+| W3: Lxd6 | 3 |
+| W4: Sxd6, Txd6 | 106 |
+| W4: Sxe6, Lxe6, Txe6, Dxe6 | 471 |
+| W4: Txa7 | 1 |
+| **Zuwachs** | **868** |
+| **Erster Schlag W3–W5, kumulativ** | **80.273 / 85.020 (94,42 %)** |
 
 Die W5-Abdeckung bleibt 78.707 / 82.986 (94,84 %).
 

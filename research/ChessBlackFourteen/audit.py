@@ -303,10 +303,11 @@ def early():
         data=rows(path.name)
         if not data or data[-1][0]!='result' or data[-1][-1]!='PASS':continue
         turn,t,i,k,n=map(int,data[0][1:])
-        plan=old.opening[:turn-1]+[name(i)+name(t)]+old.opening[turn-1:5]
+        finish=5 if t==19 and i==3 else 6
+        plan=old.opening[:turn-1]+[name(i)+name(t)]+old.opening[turn-1:finish-1]
         moves=[chess.Move.from_uci(u) for u in plan]
         ref=old.setup(0);ref.remove_piece_at(sq(t))
-        ref.turn=chess.BLACK;ref.push(chess.Move(sq(i),sq(t)))
+        ref.turn=chess.BLACK;ref.push(chess.Move(sq(11 if t==19 and i==3 else i),sq(t)))
         upper=tuple(ref.pieces_mask(pt,chess.BLACK) for pt in chess.PIECE_TYPES)
         first=Counter();second=Counter();waits=Counter();last=Counter()
         def follow(b,j,who):
@@ -316,7 +317,7 @@ def early():
                 else:
                     waits[j]+=1
                     b.push(m);assert b.is_legal(moves[j-1]);b.push(moves[j-1])
-                    if j==6:
+                    if j==finish:
                         assert not (b.occupied_co[chess.WHITE]&old.UP)
                         assert tuple(b.pieces_mask(pt,chess.BLACK) for pt in chess.PIECE_TYPES)==upper
                         last[who]+=1
@@ -327,7 +328,7 @@ def early():
             first[who]+=1;assert b.is_legal(moves[turn-1]);b.push(moves[turn-1]);follow(b,turn+1,who);b.pop()
         old.walk_first(chess.Board(),turn,t,callback)
         assert sum(first.values())==n
-        assert data[1:7-turn]==[list(map(str,['stage',j,sum(v for q,v in second.items() if q[0]==j),waits[j]])) for j in range(turn+1,7)]
+        assert data[1:finish-turn+1]==[list(map(str,['stage',j,sum(v for q,v in second.items() if q[0]==j),waits[j]])) for j in range(turn+1,finish+1)]
         got={};got_last={};local=exact=0
         for x in data:
             if x[0]=='group':

@@ -22,11 +22,17 @@ R-first Qxc6 Rxb7 Rb8 continuation: 14 of 16 light-bishop fields certified; g4/h
 universal single-exterior-attack safety checks 3376
 early 3 c6 kind 2 prefixes 2 immediate-second histories 1942 waits 18001 PASS
 early 3 c6 kind 4 prefixes 3 immediate-second histories 3711 waits 31561 PASS
+early 3 d6 kind 2 prefixes 3 immediate-second histories 3770 waits 37816 PASS
 early 4 c6 kind 2 prefixes 102 immediate-second histories 4965 waits 46907 PASS
 early 4 c6 kind 3 prefixes 2 immediate-second histories 84 waits 726 PASS
 early 4 c6 kind 4 prefixes 178 immediate-second histories 10350 waits 88655 PASS
+early 4 d6 kind 1 prefixes 104 immediate-second histories 119 waits 2098 PASS
+early 4 d6 kind 3 prefixes 2 immediate-second histories 2 waits 36 PASS
 early 4 e6 kind 1 prefixes 104 immediate-second histories 5028 waits 48060 PASS
+early 4 e6 kind 2 prefixes 174 immediate-second histories 12001 waits 104955 PASS
 early 4 e6 kind 3 prefixes 2 immediate-second histories 84 waits 726 PASS
-new early first-capture histories by turn [(3, 5), (4, 388)]
-new early total 79798 of 85020
+early 4 e6 kind 4 prefixes 191 immediate-second histories 13842 waits 104947 PASS
+early 4 a7 kind 3 prefixes 1 immediate-second histories 42 waits 364 PASS
+new early first-capture histories by turn [(3, 8), (4, 860)]
+new early total 80273 of 85020
 fifth total unchanged 78707 of 82986

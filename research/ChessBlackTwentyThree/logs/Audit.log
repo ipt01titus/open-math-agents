@@ -16,3 +16,5 @@ trade-varied 8463 of 8463 {'SAFE': 8415, 'WIN': 48} verified
 trade1 1170 of 1170 {'SAFE': 1170} verified
 w3 54 of 66 {'SAFE': 32, 'UNKNOWN': 22} verified
 complete reply sets and 98 common Bc8 repairs verified; trace cases: 327
+Final upload supplement: common2 98 of 98 {'SAFE': 81, 'UNKNOWN': 17}; all earlier case rows identical, new IDs correspond to the same archived input groups.
+Final upload supplement: w3 60 of 66 {'SAFE': 32, 'UNKNOWN': 28}; all earlier case rows identical, new IDs correspond to the same archived input groups.

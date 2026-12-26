@@ -1,4 +1,4 @@
-35891693c42dd2a6b3b6a3ff41a955b628cd6805e23632b40968059917fbd5da  ./README.md
+3d4f3642bcdac77008766ebcc40802188dd6f0ba3fb1e40b75dc4c5374518729  ./README.md
 65f7cfc11c4831dfbc7c5d72493f20f3987ea10270d4e7f8e584a94a1cf457c1  ./audit.py
 daaf752d197a47d39c6bf3cfcf214f3db800e711356fbbb618dc904af7493f63  ./check-lean.sh
 b64689277328610f8c90ca8f7dabffa2be3d942287aef91fddbc22d553b8dfde  ./experiments/common_repair.py
@@ -12,7 +12,7 @@ c4aa748fbe563d2bf7284ee621794c1abd6035ec597aca3de202b32dac34a70a  ./lean/FiniteC
 72f4a92df0ee2f2c444206252212fa8728e8be92a9f540146c226922e90b79ca  ./lean/ReplayPositive.lean
 6e87537d6007c157cf23f385d9bf717b45ecfd995778d0dc15dcdc822572ffdd  ./lean/TradeMate.lean
 716ef6fef75398a22cbf394fcbaf90e8301680a3910e0fe9e2dea50a8ae90ff5  ./lean/UnlimitedCertificates.lean
-2ae65b03e7190ffd22fd36fc489d00e21958850ef490e091600e3426b55f38d2  ./logs/Audit.log
+2df5f308614a36e4c341d51c26b31d7e594b3888e7ae0b90e4ba37a5f36aa048  ./logs/Audit.log
 0176dfe4fe7437860a5d582d1d074dd721fc25a305b7647cbc4c936c26b028ce  ./logs/ClockCertificates.log
 cb33eff6f9df2e4206b5b9c4622d5dceb8e113786b3080d27061d817cc001697  ./logs/Extraction.log
 ba9bcdbc9811cc7b675231944d10f2dddc3f91244419cba0dcc3ec65d611c274  ./logs/LeanCert.log
@@ -50,7 +50,7 @@ bec5bd8dbc8c3ff2a97ef81c4d63120db103cde2d14e74c3b8690b2dea2f2613  ./logs/abstrac
 51ac9159a001a5b3be4bbc941777a312958a52c479b02b42d9a1356035ea53bb  ./logs/abstract/tradepart2.log
 c386ca97b2ab37590053474e78e61d3906a3cf0da1c0b40349a04320aa2e3ea5  ./logs/common1/cases-00.tsv
 cd45a8311d4a184ece8ac57d36a88c05e997bbe077edaea23245c75df5e2bbb6  ./logs/common1/record-sha256.txt
-c2e8ff12b31e352d39f238346ea71c441c82a783c27698f9e25242345f688ef9  ./logs/common2/cases-00.tsv
+fcb88bbeeb2b0be8d45d2c315ebb309bd535f29fddf95c34e7c597c25f15f7f5  ./logs/common2/cases-00.tsv
 cd45a8311d4a184ece8ac57d36a88c05e997bbe077edaea23245c75df5e2bbb6  ./logs/common2/record-sha256.txt
 3607cdb080e1cf1e888a17745451dcf2a6ea524032bab07e82def449ecb287c5  ./logs/groups/common2.json
 1741a8a4e43f20646ab6b02310d026bdc1d40e91d0a3b41d72be7717b0e8ab27  ./logs/groups/repair2.json
@@ -69,7 +69,7 @@ be1d681254fec1db60f33be25146e864b4d98ca1480be24910c994ae6ec55356  ./logs/repairs
 f22e28196e58fe64226da05d5cfa3dc6b0dcfbe93e44ec065302532372fc49dd  ./logs/repairs/cases-00.tsv
 b29e9633ed67b26e9c026fec7d47ed1ccdf65ebaed33efc1e0e90f27b94fbe27  ./logs/repairs/record-sha256.txt
 816fd6f7d2d10bce715db0615d634c32cb31b2cab840ca684ba8e9f14af30186  ./logs/repairs/witnesses.json
-a0332894662d9231f46cc2e0e79f3547d3e9475e8cc3cef6e5e6273799b81990  ./logs/summary.json
+dd3a87141212112b2fb373b1da3dabc7cb71cc84d78fb309fe2450c9d1717dc6  ./logs/summary.json
 a9c2facb12797ba4e1e356b2165f44edc514ff6234ddda7c5b142add7de2b963  ./logs/trade-broad/WitnessAudit.log
 2ebfe9da7bb6a965092a477369c0a10ace3f708813ae60b2a76ce2d8954615b8  ./logs/trade-broad/cases-00.tsv
 8d7de7878cb206324afeed67f6445407e934e1153767cc8f5126668447c0fff0  ./logs/trade-broad/cases-01.tsv
@@ -92,7 +92,7 @@ be505a0635a091f6a6f861f23e5a52a783d1366bf13ca13279feff03d7695305  ./logs/trade-v
 d0e0e04bf80a8c99c3f9817e22ae750405cfeee7c062925f6f9f3ec46b4d6fc7  ./logs/trade/record-sha256.txt
 64cf0203d383b786f68a3edb454698ec91d23512859d2ab585d546d9a6f80303  ./logs/trade/witnesses.json
 aab38c7eec4c3b12103d093b7d3e22e066f07e95506d117b309465530f45174f  ./logs/trade1/cases-00.tsv
-0573b14dae28a0b10373ff6bf8333bcfd88bdef8f81eafaa1eaf1b57872ff74d  ./logs/w3/cases-00.tsv
+738f5be892ab41b020832fffb62fa9b0ec095d61dafcb4a390aedf5b4a1561af  ./logs/w3/cases-00.tsv
 66bcfcbae996dae3b81f400f1ad0f8f755a2da02923a8d7e801dfe9b70df37eb  ./replay.py
 7961f0e46239894ca22aa1852ddcad8dd014f9049888cb06f2c79dd31d8ec82a  ./search/bishop_c8_23.cpp
 c7257429f8a25556023067d6e88d6db0ac81a5b6e9e729753bfb136ad5db49d9  ./search/exact23.cpp

@@ -8,11 +8,11 @@
   },
   "common2": {
     "counts": {
-      "SAFE": 56,
-      "UNKNOWN": 16
+      "SAFE": 81,
+      "UNKNOWN": 17
     },
-    "cuts": 144,
-    "visits": 948649133
+    "cuts": 153,
+    "visits": 1248686925
   },
   "repair2": {
     "counts": {
@@ -79,9 +79,9 @@
   "w3": {
     "counts": {
       "SAFE": 32,
-      "UNKNOWN": 22
+      "UNKNOWN": 28
     },
-    "cuts": 242,
-    "visits": 5032575379
+    "cuts": 307,
+    "visits": 5752575379
   }
 }

@@ -123,7 +123,7 @@ universally across the enlarged sample: it is WIN in 8 of the other
 Further W=2 Bc8 and W=3 Qd8 runs are deliberately archived as *partial*,
 with completed case values and cuts in [summary.json](logs/summary.json).
 The W=3 tests apply to the original 66 roots before the first lower
-move. No UNKNOWN or unprocessed case is counted as positive. Raw solver
+move. No UNKNOWN or unprocessed case is counted as positive. Final upload supplement: 81/98 Bc8 W=2 SAFE, 17 UNKNOWN; 32/66 Qd8 W=3 SAFE, 28 UNKNOWN, 6 unprocessed. Raw solver
 visit counts omit warm-up searches, and are not time or token estimates.
 
 ## 4. Conditional abstract frontier

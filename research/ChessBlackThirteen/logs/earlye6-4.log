@@ -1,0 +1,44 @@
+first 5 20 13 4 8176
+stage 6 24499 187764
+hold 4 187764 REF
+group 6 4 8 2 11 LOCAL
+group 6 4 15 2 160 LOCAL
+group 6 4 16 2 4532 LOCAL
+group 6 4 17 1 25 LOCAL
+group 6 4 17 2 11 LOCAL
+group 6 4 18 1 18 LOCAL
+group 6 4 18 2 22 LOCAL
+group 6 4 19 1 19 LOCAL
+group 6 4 19 2 56 LOCAL
+group 6 4 20 1 40 LOCAL
+group 6 4 20 2 314 LOCAL
+group 6 4 21 1 7 LOCAL
+group 6 4 21 2 24 LOCAL
+group 6 4 22 1 36 LOCAL
+group 6 4 22 2 160 LOCAL
+group 6 4 23 2 1355 LOCAL
+group 6 4 24 0 719 LOCAL
+group 6 4 24 1 12 LOCAL
+group 6 4 24 2 36 LOCAL
+group 6 4 25 0 679 LOCAL
+group 6 4 25 1 1149 LOCAL
+group 6 4 25 2 4532 LOCAL
+group 6 4 26 0 647 LOCAL
+group 6 4 26 1 20 LOCAL
+group 6 4 26 2 23 LOCAL
+group 6 4 27 0 1238 LOCAL
+group 6 4 27 1 485 LOCAL
+group 6 4 27 2 318 LOCAL
+group 6 4 28 0 2891 LOCAL
+group 6 4 28 1 393 LOCAL
+group 6 4 28 2 68 LOCAL
+group 6 4 29 0 717 LOCAL
+group 6 4 29 1 36 LOCAL
+group 6 4 29 2 178 LOCAL
+group 6 4 30 0 260 LOCAL
+group 6 4 30 1 1028 LOCAL
+group 6 4 30 2 1355 LOCAL
+group 6 4 31 0 722 LOCAL
+group 6 4 31 1 26 LOCAL
+group 6 4 31 2 177 LOCAL
+result 8176 24499 0 PASS

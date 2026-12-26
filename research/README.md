@@ -2,10 +2,11 @@
 
 **Forschungszweig von @ipt01titus · 26. Dezember 2026**
 
-Kann jede Seite aus der Grundstellung mindestens ein Remis erzwingen? Die [Hauptfrage bei Left to Solve](https://lefttosolve.com/p/wp-first-move-advantage-in-chess) ist offen. Dieser Zweig enthält fünfzehn Untersuchungen und die Prüfungen ihrer Grenzen.
+Kann jede Seite aus der Grundstellung mindestens ein Remis erzwingen? Die [Hauptfrage bei Left to Solve](https://lefttosolve.com/p/wp-first-move-advantage-in-chess) ist offen. Dieser Zweig enthält sechzehn Untersuchungen und die Prüfungen ihrer Grenzen.
 
 | Untersuchung | Was bewiesen oder getestet wurde |
 | --- | --- |
+| [R2.H2, adaptive Antworten bei vier Schlägen](ChessBlackThirteen) | 24 von 26 späten Erstschlagklassen für sechs Landungen bei höchstens vier Schlägen in beiden Turmphasen. Neue vollständige Abwehr der e6-Kette und der a7-/c6-Fälle, neue frühe Eröffnungsfamilien, 20 geprüfte Lean-Sätze zur adaptiven Zerlegung. R2.H2 bleibt offen. |
 | [R2.H2, vier Schläge unter sechs Landungen](ChessBlackTwelve) | Ein Teilergebnis: 20 von 26 späten Erstschlagklassen in beiden Turmphasen sowie 46.828 von 82.986 frühen Erstschlagverläufen im fünften Zug sind bei vier Schlägen abgesichert. Elf Lean-Sätze beweisen eine neue kombinatorische Fluchtbedingung. Die vollständige Vier-Schlag-Garantie bleibt offen. |
 | [R2.H2, alle frühen Zugfolgen bei drei Schlägen](ChessBlackEleven) | Die externe Schachprüfung schließt alle 815 verbliebenen Fälle. Schwarz kann bis einschließlich der sechsten weißen Landung ein Matt verhindern, sofern höchstens drei Landungen schlagen. Die Verbindung der Suche mit den Lean-Regeln bleibt offen. |
 | [R2.H2, drei Schläge unter sechs Landungen](ChessBlackTen) | Drei beliebige Schläge sind abgesichert, wenn die erste Landung frühestens im vierten weißen Zug erfolgt oder im dritten Zug mindestens Reihe 6 erreicht. 815 frühe Zugfolgen blieben in diesem Schritt offen. Lean prüft den Übergang zum dritten Schlag. |

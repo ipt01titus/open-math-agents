@@ -1,0 +1,5 @@
+gap 9 inside 1 4
+gap 9 inside 18 4
+gap 9 depart 9 4
+gap 9 enter 18 1
+done 9 72 4 wait 0 cuts 5 @89.6377

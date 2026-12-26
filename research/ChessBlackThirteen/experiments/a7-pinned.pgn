@@ -1,0 +1,5 @@
+[Event "Counterexample to the early fixed ...Nxa7 reply"]
+[Date "2026.12.26"]
+[Result "*"]
+
+1. c3 Nc6 2. Qa4 d6 3. d3 Be6 4. Be3 Nf6 5. Bxa7 {5...Nxa7 is illegal: it opens the a4-e8 diagonal. 5...Rxa7 is legal. This is not a forced mate.} *

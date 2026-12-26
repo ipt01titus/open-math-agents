@@ -1,0 +1,17 @@
+rd8 2 2 32 1 OPEN -1 -1
+rd8 2 2 34 1 OPEN -1 -1
+rd8 2 2 36 1 OPEN -1 -1
+rd8 2 2 38 1 OPEN -1 -1
+rd8 2 2 41 1 OPEN -1 -1
+rd8 2 2 43 1 OPEN -1 -1
+rd8 2 2 45 1 OPEN -1 -1
+rd8 2 2 47 1 OPEN -1 -1
+rd8 2 2 48 1 OPEN -1 -1
+rd8 2 2 50 1 OPEN -1 -1
+rd8 2 2 52 1 OPEN -1 -1
+rd8 2 2 54 1 OPEN -1 -1
+rd8 2 2 57 1 OPEN -1 -1
+rd8 2 2 59 1 OPEN -1 -1
+rd8 2 2 61 1 OPEN -1 -1
+rd8 2 2 63 1 OPEN -1 -1
+rd8_mask 2 2 0 32 64 1 16 16 0

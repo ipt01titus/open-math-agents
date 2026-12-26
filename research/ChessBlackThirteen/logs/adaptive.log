@@ -1,0 +1,20 @@
+'BlackAdaptive.layer_mono' does not depend on any axioms
+'BlackAdaptive.holds_closed' does not depend on any axioms
+'BlackAdaptive.layer_holds' does not depend on any axioms
+'BlackAdaptive.finite_sound' does not depend on any axioms
+'BlackAdaptive.finite_complete' does not depend on any axioms
+'BlackAdaptive.inclusive_last' depends on axioms: [propext, Quot.sound]
+'BlackAdaptive.observation_split' does not depend on any axioms
+'BlackAdaptive.black_layer' does not depend on any axioms
+'BlackAdaptive.white_layer' does not depend on any axioms
+'BlackAdaptive.adaptive_pair' does not depend on any axioms
+'BlackAdaptive.extend_closed' does not depend on any axioms
+'BlackAdaptive.cyclic_pair' does not depend on any axioms
+'BlackAdaptive.prune_subset' depends on axioms: [propext]
+'BlackAdaptive.stable_survives' depends on axioms: [propext, Quot.sound]
+'BlackAdaptive.stable_of_fixed' depends on axioms: [propext, Quot.sound]
+'BlackAdaptive.survives_iterations' depends on axioms: [propext, Quot.sound]
+'BlackAdaptive.greatest_restricted' depends on axioms: [propext, Quot.sound]
+'BlackAdaptive.horizon_of_holds' depends on axioms: [propext, Quot.sound]
+'E6Observation.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E6Observation.combine' depends on axioms: [propext, Classical.choice, Quot.sound]

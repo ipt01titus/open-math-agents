@@ -1,0 +1,11 @@
+trade_gap wait
+trade_gap lost 0
+trade_gap lost 2
+trade_gap lost 3
+trade_gap lost 5
+trade_gap inside 11 4
+trade_gap inside 13 4
+trade_gap depart_capture 4
+trade_gap enter 5 3
+trade_gap enter 31 2
+trade 21 38 1 3 65 10 OPEN

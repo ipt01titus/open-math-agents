@@ -1,0 +1,143 @@
+try 0 0 1 safe 1
+gap 0 0 1 enter 21 1
+gap 0 0 1 enter 21 2
+gap 0 0 1 enter 21 3
+done 0 0 1 72 3 wait 0 cuts 0 @1.88938
+try 0 0 2 safe 1
+gap 0 0 2 inside 2 4
+gap 0 0 2 inside 11 4
+gap 0 0 2 enter 17 1
+gap 0 0 2 enter 21 1
+gap 0 0 2 enter 21 2
+gap 0 0 2 enter 21 3
+gap 0 0 2 enter 23 1
+gap 0 0 2 enter 26 1
+gap 0 0 2 enter 28 1
+gap 0 0 2 enter 30 1
+done 0 0 2 72 10 wait 0 cuts 0 @1.98579
+try 0 0 3 safe 1
+gap 0 0 3 inside 13 4
+gap 0 0 3 depart 20 4
+gap 0 0 3 enter 21 1
+done 0 0 3 72 3 wait 1 cuts 0 @2.27676
+try 0 4 3 safe 1
+gap 0 4 3 enter 21 2
+gap 0 4 3 enter 21 3
+done 0 4 3 72 2 wait 0 cuts 0 @3.24949
+try 0 4 11 safe 0
+try 0 4 13 safe 0
+try 0 7 6 safe 1
+gap 0 7 6 enter 21 1
+gap 0 7 6 enter 21 2
+gap 0 7 6 enter 21 3
+done 0 7 6 72 3 wait 0 cuts 0 @3.73657
+try 0 8 16 safe 1
+gap 0 8 16 enter 21 1
+gap 0 8 16 enter 21 2
+gap 0 8 16 enter 21 3
+done 0 8 16 70 3 wait 0 cuts 0 @4.17405
+try 0 9 17 safe 1
+gap 0 9 17 inside 13 4
+gap 0 9 17 enter 21 1
+gap 0 9 17 enter 21 2
+gap 0 9 17 enter 21 3
+done 0 9 17 70 4 wait 0 cuts 0 @4.43702
+try 0 14 22 safe 1
+gap 0 14 22 enter 21 1
+gap 0 14 22 enter 21 2
+gap 0 14 22 enter 21 3
+done 0 14 22 69 3 wait 0 cuts 0 @5.06053
+try 0 15 23 safe 1
+gap 0 15 23 enter 21 1
+gap 0 15 23 enter 21 2
+gap 0 15 23 enter 21 3
+gap 0 15 23 enter 26 1
+done 0 15 23 70 4 wait 0 cuts 0 @5.86551
+try 0 18 1 safe 0
+try 0 18 3 safe 0
+try 0 18 24 safe 0
+try 0 18 28 safe 0
+try 0 19 27 safe 1
+gap 0 19 27 enter 10 2
+gap 0 19 27 enter 21 1
+done 0 19 27 75 2 wait 0 cuts 0 @6.74377
+try 0 21 6 safe 1
+gap 0 21 6 inside 11 4
+gap 0 21 6 inside 13 4
+gap 0 21 6 depart 20 4
+gap 0 21 6 enter 5 3
+gap 0 21 6 enter 12 2
+gap 0 21 6 enter 17 1
+gap 0 21 6 enter 18 1
+gap 0 21 6 enter 19 1
+gap 0 21 6 enter 19 3
+gap 0 21 6 enter 23 1
+gap 0 21 6 enter 24 1
+gap 0 21 6 enter 26 1
+gap 0 21 6 enter 28 1
+gap 0 21 6 enter 30 1
+gap 0 21 6 enter 31 2
+done 0 21 6 80 15 wait 0 cuts 0 @6.78444
+try 0 21 11 safe 1
+gap 0 21 11 inside 11 4
+gap 0 21 11 depart 20 4
+done 0 21 11 79 2 wait 1 cuts 0 @8.03437
+try 0 21 27 safe 1
+gap 0 21 27 inside 11 4
+gap 0 21 27 inside 13 4
+gap 0 21 27 depart 20 4
+gap 0 21 27 enter 12 2
+gap 0 21 27 enter 17 1
+gap 0 21 27 enter 18 1
+gap 0 21 27 enter 19 1
+gap 0 21 27 enter 23 1
+gap 0 21 27 enter 24 1
+gap 0 21 27 enter 26 1
+gap 0 21 27 enter 27 1
+gap 0 21 27 enter 27 3
+gap 0 21 27 enter 27 0
+gap 0 21 27 enter 27 5
+gap 0 21 27 enter 28 1
+gap 0 21 27 enter 30 1
+gap 0 21 27 enter 31 2
+done 0 21 27 79 17 wait 0 cuts 0 @8.19217
+try 0 21 31 safe 1
+gap 0 21 31 inside 11 4
+gap 0 21 31 inside 13 4
+gap 0 21 31 depart 20 4
+gap 0 21 31 enter 5 3
+gap 0 21 31 enter 12 2
+gap 0 21 31 enter 17 1
+gap 0 21 31 enter 18 1
+gap 0 21 31 enter 19 1
+gap 0 21 31 enter 19 3
+gap 0 21 31 enter 23 1
+gap 0 21 31 enter 24 1
+gap 0 21 31 enter 26 1
+gap 0 21 31 enter 28 1
+gap 0 21 31 enter 30 1
+gap 0 21 31 enter 31 1
+gap 0 21 31 enter 31 2
+gap 0 21 31 enter 31 3
+gap 0 21 31 enter 31 0
+gap 0 21 31 enter 31 5
+done 0 21 31 78 19 wait 0 cuts 0 @8.25502
+try 0 8 24 safe 1
+gap 0 8 24 enter 21 1
+gap 0 8 24 enter 21 2
+gap 0 8 24 enter 21 3
+done 0 8 24 70 3 wait 0 cuts 0 @8.593
+try 0 9 25 safe 1
+gap 0 9 25 inside 13 4
+gap 0 9 25 enter 21 1
+done 0 9 25 69 2 wait 1 cuts 0 @9.27501
+try 0 14 30 safe 1
+gap 0 14 30 enter 21 1
+gap 0 14 30 enter 21 3
+done 0 14 30 69 2 wait 0 cuts 0 @9.55886
+try 0 15 31 safe 1
+gap 0 15 31 enter 21 1
+gap 0 15 31 enter 21 2
+gap 0 15 31 enter 21 3
+gap 0 15 31 enter 26 1
+done 0 15 31 70 4 wait 0 cuts 0 @9.75947

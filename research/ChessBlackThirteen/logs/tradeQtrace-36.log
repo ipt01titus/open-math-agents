@@ -1,0 +1,82 @@
+trade_wait generic PASS
+trade_lost 0 generic PASS
+trade_lost 1 generic PASS
+trade_lost 2 generic PASS
+trade_lost 3 generic PASS
+trade_lost 5 generic PASS
+trade_event inside 3 1 generic PASS
+trade_event inside 5 1 generic PASS
+trade_event inside 10 1 generic PASS
+trade_event inside 14 1 generic PASS
+trade_event inside 26 1 generic PASS
+trade_event inside 30 1 generic PASS
+trade_depart 1 generic PASS
+trade_event enter 5 3 generic PASS
+trade_event enter 8 2 generic PASS
+trade_event enter 8 3 generic PASS
+trade_event enter 9 3 generic PASS
+trade_event enter 12 2 generic PASS
+trade_event enter 13 3 generic PASS
+trade_event enter 14 2 generic PASS
+trade_event enter 14 3 generic PASS
+trade_event enter 15 2 generic PASS
+trade_event enter 15 3 generic PASS
+trade_event enter 16 1 generic PASS
+trade_event enter 16 2 generic PASS
+trade_event enter 16 3 generic PASS
+trade_event enter 17 1 generic PASS
+trade_event enter 17 2 generic PASS
+trade_event enter 17 3 generic PASS
+trade_event enter 18 1 generic PASS
+trade_event enter 18 2 generic PASS
+trade_event enter 18 3 generic PASS
+trade_event enter 19 1 generic PASS
+trade_event enter 19 2 generic PASS
+trade_event enter 19 3 generic PASS
+trade_event enter 21 1 generic PASS
+trade_event enter 21 2 generic PASS
+trade_event enter 21 3 generic PASS
+trade_event enter 22 1 generic PASS
+trade_event enter 22 2 generic PASS
+trade_event enter 22 3 generic PASS
+trade_event enter 23 1 generic PASS
+trade_event enter 23 2 generic PASS
+trade_event enter 23 3 generic PASS
+trade_event enter 24 1 generic PASS
+trade_event enter 24 2 generic PASS
+trade_event enter 24 3 generic PASS
+trade_event enter 24 0 generic PASS
+trade_event enter 25 1 generic PASS
+trade_event enter 25 2 generic PASS
+trade_event enter 25 3 generic PASS
+trade_event enter 25 0 generic PASS
+trade_event enter 25 5 generic PASS
+trade_event enter 26 1 generic PASS
+trade_event enter 26 2 generic PASS
+trade_event enter 26 3 generic PASS
+trade_event enter 26 0 generic PASS
+trade_event enter 27 1 generic PASS
+trade_event enter 27 2 generic PASS
+trade_event enter 27 3 generic PASS
+trade_event enter 27 0 generic PASS
+trade_event enter 27 5 generic PASS
+trade_event enter 28 1 generic PASS
+trade_event enter 28 2 generic PASS
+trade_event enter 28 3 generic PASS
+trade_event enter 28 0 generic PASS
+trade_event enter 29 1 generic PASS
+trade_event enter 29 2 generic PASS
+trade_event enter 29 3 generic PASS
+trade_event enter 29 0 generic PASS
+trade_event enter 29 5 generic PASS
+trade_event enter 30 1 generic PASS
+trade_event enter 30 2 generic PASS
+trade_event enter 30 3 generic PASS
+trade_event enter 30 0 generic PASS
+trade_event enter 30 5 generic PASS
+trade_event enter 31 1 generic PASS
+trade_event enter 31 2 generic PASS
+trade_event enter 31 3 generic PASS
+trade_event enter 31 0 generic PASS
+trade_event enter 31 5 generic PASS
+trade 21 36 4 4 74 0 PASS

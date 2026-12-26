@@ -1,0 +1,10 @@
+rd8 1 4 34 1 PASS 3 11
+rd8 1 4 36 1 PASS 21 36
+rd8 1 4 38 1 PASS 21 38
+rd8 1 4 41 1 OPEN -1 -1
+rd8 1 4 44 1 OPEN -1 -1
+rd8 1 4 47 1 OPEN -1 -1
+rd8 1 4 48 1 OPEN -1 -1
+rd8 1 4 52 1 OPEN -1 -1
+rd8 1 4 60 1 OPEN -1 -1
+rd8_mask 1 4 -1 32 64 1 9 6 5400000000

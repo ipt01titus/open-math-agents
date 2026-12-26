@@ -1,0 +1,359 @@
+try 1 2 0 safe 1
+gap 1 2 0 enter 21 1
+gap 1 2 0 enter 21 2
+gap 1 2 0 enter 21 3
+done 1 2 0 72 3 wait 0 cuts 0 @2.10662
+try 1 2 1 safe 1
+gap 1 2 1 enter 21 1
+gap 1 2 1 enter 21 2
+gap 1 2 1 enter 21 3
+done 1 2 1 72 3 wait 0 cuts 0 @2.29858
+try 1 2 3 safe 1
+gap 1 2 3 inside 13 4
+gap 1 2 3 depart 20 4
+gap 1 2 3 enter 21 1
+done 1 2 3 72 3 wait 1 cuts 0 @2.60963
+try 1 4 3 safe 1
+gap 1 4 3 inside 2 4
+done 1 4 3 72 1 wait 0 cuts 0 @2.65917
+try 1 4 11 safe 0
+try 1 4 13 safe 0
+try 1 7 6 safe 1
+gap 1 7 6 inside 2 4
+gap 1 7 6 inside 11 4
+gap 1 7 6 enter 17 1
+gap 1 7 6 enter 21 1
+gap 1 7 6 enter 21 2
+gap 1 7 6 enter 21 3
+gap 1 7 6 enter 23 1
+gap 1 7 6 enter 26 1
+gap 1 7 6 enter 28 1
+gap 1 7 6 enter 30 1
+done 1 7 6 72 10 wait 0 cuts 0 @2.75684
+try 1 8 16 safe 1
+gap 1 8 16 inside 2 4
+gap 1 8 16 inside 11 4
+gap 1 8 16 enter 17 1
+gap 1 8 16 enter 21 1
+gap 1 8 16 enter 21 2
+gap 1 8 16 enter 21 3
+gap 1 8 16 enter 23 1
+gap 1 8 16 enter 26 1
+gap 1 8 16 enter 28 1
+gap 1 8 16 enter 30 1
+done 1 8 16 70 10 wait 0 cuts 0 @2.8592
+try 1 9 17 safe 1
+gap 1 9 17 inside 2 4
+gap 1 9 17 inside 11 4
+gap 1 9 17 inside 13 4
+gap 1 9 17 enter 16 3
+gap 1 9 17 enter 21 1
+gap 1 9 17 enter 21 2
+gap 1 9 17 enter 21 3
+gap 1 9 17 enter 22 3
+gap 1 9 17 enter 23 1
+gap 1 9 17 enter 23 2
+gap 1 9 17 enter 23 3
+gap 1 9 17 enter 24 1
+gap 1 9 17 enter 24 2
+gap 1 9 17 enter 24 3
+gap 1 9 17 enter 24 0
+gap 1 9 17 enter 26 1
+gap 1 9 17 enter 26 2
+gap 1 9 17 enter 26 3
+gap 1 9 17 enter 26 0
+gap 1 9 17 enter 28 1
+gap 1 9 17 enter 28 2
+gap 1 9 17 enter 28 3
+gap 1 9 17 enter 28 0
+gap 1 9 17 enter 30 1
+gap 1 9 17 enter 30 2
+gap 1 9 17 enter 30 3
+gap 1 9 17 enter 30 0
+gap 1 9 17 enter 30 5
+gap 1 9 17 enter 31 3
+gap 1 9 17 enter 31 0
+done 1 9 17 70 30 wait 0 cuts 0 @3.00019
+try 1 14 22 safe 1
+gap 1 14 22 inside 2 4
+gap 1 14 22 inside 11 4
+gap 1 14 22 enter 16 1
+gap 1 14 22 enter 16 3
+gap 1 14 22 enter 17 1
+gap 1 14 22 enter 17 2
+gap 1 14 22 enter 17 3
+gap 1 14 22 enter 21 1
+gap 1 14 22 enter 21 2
+gap 1 14 22 enter 21 3
+gap 1 14 22 enter 23 1
+gap 1 14 22 enter 23 2
+gap 1 14 22 enter 23 3
+gap 1 14 22 enter 24 1
+gap 1 14 22 enter 24 2
+gap 1 14 22 enter 24 3
+gap 1 14 22 enter 24 0
+gap 1 14 22 enter 25 3
+gap 1 14 22 enter 25 5
+gap 1 14 22 enter 26 1
+gap 1 14 22 enter 26 2
+gap 1 14 22 enter 26 3
+gap 1 14 22 enter 26 0
+gap 1 14 22 enter 27 1
+gap 1 14 22 enter 27 3
+gap 1 14 22 enter 27 0
+gap 1 14 22 enter 28 1
+gap 1 14 22 enter 28 2
+gap 1 14 22 enter 28 3
+gap 1 14 22 enter 28 0
+gap 1 14 22 enter 30 1
+gap 1 14 22 enter 30 2
+gap 1 14 22 enter 30 3
+gap 1 14 22 enter 30 0
+gap 1 14 22 enter 30 5
+gap 1 14 22 enter 31 1
+gap 1 14 22 enter 31 3
+gap 1 14 22 enter 31 0
+done 1 14 22 69 38 wait 0 cuts 0 @3.1869
+try 1 15 23 safe 1
+gap 1 15 23 inside 2 4
+gap 1 15 23 inside 11 4
+gap 1 15 23 enter 17 1
+gap 1 15 23 enter 21 1
+gap 1 15 23 enter 21 2
+gap 1 15 23 enter 21 3
+gap 1 15 23 enter 26 1
+gap 1 15 23 enter 28 1
+gap 1 15 23 enter 30 1
+done 1 15 23 70 9 wait 0 cuts 0 @3.32046
+try 1 18 1 safe 0
+try 1 18 3 safe 0
+try 1 18 24 safe 0
+try 1 18 28 safe 0
+try 1 19 27 safe 1
+gap 1 19 27 inside 2 4
+gap 1 19 27 enter 19 1
+gap 1 19 27 enter 21 1
+gap 1 19 27 enter 28 1
+gap 1 19 27 enter 30 1
+done 1 19 27 75 5 wait 0 cuts 0 @3.69478
+try 1 21 6 safe 1
+gap 1 21 6 inside 2 4
+gap 1 21 6 inside 11 4
+gap 1 21 6 inside 13 4
+gap 1 21 6 inside 29 4
+gap 1 21 6 depart 20 4
+gap 1 21 6 enter 5 3
+gap 1 21 6 enter 12 2
+gap 1 21 6 enter 13 3
+gap 1 21 6 enter 16 1
+gap 1 21 6 enter 16 3
+gap 1 21 6 enter 17 1
+gap 1 21 6 enter 17 2
+gap 1 21 6 enter 17 3
+gap 1 21 6 enter 18 1
+gap 1 21 6 enter 19 1
+gap 1 21 6 enter 19 2
+gap 1 21 6 enter 19 3
+gap 1 21 6 enter 21 1
+gap 1 21 6 enter 21 2
+gap 1 21 6 enter 21 3
+gap 1 21 6 enter 22 1
+gap 1 21 6 enter 22 3
+gap 1 21 6 enter 23 1
+gap 1 21 6 enter 23 2
+gap 1 21 6 enter 23 3
+gap 1 21 6 enter 24 1
+gap 1 21 6 enter 24 2
+gap 1 21 6 enter 24 3
+gap 1 21 6 enter 24 0
+gap 1 21 6 enter 26 1
+gap 1 21 6 enter 26 2
+gap 1 21 6 enter 26 3
+gap 1 21 6 enter 26 0
+gap 1 21 6 enter 27 1
+gap 1 21 6 enter 27 3
+gap 1 21 6 enter 27 0
+gap 1 21 6 enter 27 5
+gap 1 21 6 enter 28 1
+gap 1 21 6 enter 28 2
+gap 1 21 6 enter 28 3
+gap 1 21 6 enter 28 0
+gap 1 21 6 enter 29 1
+gap 1 21 6 enter 29 3
+gap 1 21 6 enter 30 1
+gap 1 21 6 enter 30 2
+gap 1 21 6 enter 30 3
+gap 1 21 6 enter 30 0
+gap 1 21 6 enter 30 5
+gap 1 21 6 enter 31 1
+gap 1 21 6 enter 31 2
+gap 1 21 6 enter 31 3
+gap 1 21 6 enter 31 0
+gap 1 21 6 enter 31 5
+done 1 21 6 80 53 wait 0 cuts 0 @3.77947
+try 1 21 11 safe 1
+gap 1 21 11 inside 11 4
+gap 1 21 11 inside 12 4
+gap 1 21 11 inside 13 4
+gap 1 21 11 inside 22 4
+gap 1 21 11 depart 20 4
+gap 1 21 11 enter 21 1
+gap 1 21 11 enter 22 2
+gap 1 21 11 enter 31 2
+done 1 21 11 79 8 wait 0 cuts 0 @3.9647
+try 1 21 27 safe 1
+gap 1 21 27 inside 2 4
+gap 1 21 27 inside 11 4
+gap 1 21 27 inside 13 4
+gap 1 21 27 inside 29 4
+gap 1 21 27 depart 20 4
+gap 1 21 27 enter 12 2
+gap 1 21 27 enter 16 1
+gap 1 21 27 enter 17 1
+gap 1 21 27 enter 17 2
+gap 1 21 27 enter 18 1
+gap 1 21 27 enter 19 1
+gap 1 21 27 enter 19 2
+gap 1 21 27 enter 21 1
+gap 1 21 27 enter 22 1
+gap 1 21 27 enter 23 1
+gap 1 21 27 enter 23 2
+gap 1 21 27 enter 24 1
+gap 1 21 27 enter 24 2
+gap 1 21 27 enter 24 0
+gap 1 21 27 enter 26 1
+gap 1 21 27 enter 26 2
+gap 1 21 27 enter 26 0
+gap 1 21 27 enter 27 1
+gap 1 21 27 enter 27 3
+gap 1 21 27 enter 27 0
+gap 1 21 27 enter 27 5
+gap 1 21 27 enter 28 1
+gap 1 21 27 enter 28 2
+gap 1 21 27 enter 28 0
+gap 1 21 27 enter 30 1
+gap 1 21 27 enter 30 2
+gap 1 21 27 enter 30 0
+gap 1 21 27 enter 30 5
+gap 1 21 27 enter 31 1
+gap 1 21 27 enter 31 2
+gap 1 21 27 enter 31 0
+gap 1 21 27 enter 31 5
+done 1 21 27 79 37 wait 0 cuts 0 @4.21579
+try 1 21 31 safe 1
+gap 1 21 31 inside 2 4
+gap 1 21 31 inside 11 4
+gap 1 21 31 inside 13 4
+gap 1 21 31 inside 29 4
+gap 1 21 31 depart 20 4
+gap 1 21 31 enter 5 3
+gap 1 21 31 enter 12 2
+gap 1 21 31 enter 13 3
+gap 1 21 31 enter 16 1
+gap 1 21 31 enter 16 3
+gap 1 21 31 enter 17 1
+gap 1 21 31 enter 17 2
+gap 1 21 31 enter 17 3
+gap 1 21 31 enter 18 1
+gap 1 21 31 enter 19 1
+gap 1 21 31 enter 19 2
+gap 1 21 31 enter 19 3
+gap 1 21 31 enter 21 1
+gap 1 21 31 enter 21 2
+gap 1 21 31 enter 21 3
+gap 1 21 31 enter 22 1
+gap 1 21 31 enter 22 3
+gap 1 21 31 enter 23 1
+gap 1 21 31 enter 23 2
+gap 1 21 31 enter 24 1
+gap 1 21 31 enter 24 2
+gap 1 21 31 enter 24 3
+gap 1 21 31 enter 24 0
+gap 1 21 31 enter 26 1
+gap 1 21 31 enter 26 2
+gap 1 21 31 enter 26 3
+gap 1 21 31 enter 26 0
+gap 1 21 31 enter 27 1
+gap 1 21 31 enter 27 3
+gap 1 21 31 enter 27 0
+gap 1 21 31 enter 27 5
+gap 1 21 31 enter 28 1
+gap 1 21 31 enter 28 2
+gap 1 21 31 enter 28 3
+gap 1 21 31 enter 28 0
+gap 1 21 31 enter 29 1
+gap 1 21 31 enter 30 1
+gap 1 21 31 enter 30 2
+gap 1 21 31 enter 30 3
+gap 1 21 31 enter 30 0
+gap 1 21 31 enter 30 5
+gap 1 21 31 enter 31 1
+gap 1 21 31 enter 31 2
+gap 1 21 31 enter 31 3
+gap 1 21 31 enter 31 0
+gap 1 21 31 enter 31 5
+done 1 21 31 78 51 wait 0 cuts 0 @4.29818
+try 1 8 24 safe 1
+gap 1 8 24 inside 2 4
+gap 1 8 24 inside 11 4
+gap 1 8 24 enter 17 1
+gap 1 8 24 enter 21 1
+gap 1 8 24 enter 21 2
+gap 1 8 24 enter 21 3
+gap 1 8 24 enter 23 1
+gap 1 8 24 enter 26 1
+gap 1 8 24 enter 28 1
+gap 1 8 24 enter 30 1
+done 1 8 24 70 10 wait 0 cuts 0 @4.40786
+try 1 9 25 safe 1
+gap 1 9 25 inside 11 4
+gap 1 9 25 inside 13 4
+gap 1 9 25 enter 21 1
+gap 1 9 25 enter 28 1
+done 1 9 25 69 4 wait 0 cuts 0 @4.70028
+try 1 14 30 safe 1
+gap 1 14 30 inside 2 4
+gap 1 14 30 inside 11 4
+gap 1 14 30 enter 16 1
+gap 1 14 30 enter 16 3
+gap 1 14 30 enter 17 1
+gap 1 14 30 enter 17 2
+gap 1 14 30 enter 17 3
+gap 1 14 30 enter 21 1
+gap 1 14 30 enter 21 3
+gap 1 14 30 enter 22 1
+gap 1 14 30 enter 23 1
+gap 1 14 30 enter 23 3
+gap 1 14 30 enter 24 1
+gap 1 14 30 enter 24 2
+gap 1 14 30 enter 24 3
+gap 1 14 30 enter 24 0
+gap 1 14 30 enter 25 3
+gap 1 14 30 enter 25 5
+gap 1 14 30 enter 26 1
+gap 1 14 30 enter 26 2
+gap 1 14 30 enter 26 3
+gap 1 14 30 enter 26 0
+gap 1 14 30 enter 27 1
+gap 1 14 30 enter 27 3
+gap 1 14 30 enter 27 0
+gap 1 14 30 enter 28 1
+gap 1 14 30 enter 28 2
+gap 1 14 30 enter 28 3
+gap 1 14 30 enter 28 0
+gap 1 14 30 enter 31 1
+gap 1 14 30 enter 31 3
+gap 1 14 30 enter 31 0
+done 1 14 30 69 32 wait 0 cuts 0 @4.90795
+try 1 15 31 safe 1
+gap 1 15 31 inside 2 4
+gap 1 15 31 inside 11 4
+gap 1 15 31 enter 17 1
+gap 1 15 31 enter 21 1
+gap 1 15 31 enter 21 2
+gap 1 15 31 enter 21 3
+gap 1 15 31 enter 23 1
+gap 1 15 31 enter 26 1
+gap 1 15 31 enter 28 1
+gap 1 15 31 enter 30 1
+done 1 15 31 70 10 wait 0 cuts 0 @5.05722

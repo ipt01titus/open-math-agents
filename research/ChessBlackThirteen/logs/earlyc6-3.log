@@ -1,0 +1,19 @@
+first 5 18 9 3 114
+stage 6 247 2180
+hold 3 2180 REF
+group 6 3 16 2 13 LOCAL
+group 6 3 23 2 13 LOCAL
+group 6 3 24 0 67 LOCAL
+group 6 3 25 0 8 LOCAL
+group 6 3 25 1 5 LOCAL
+group 6 3 25 2 13 LOCAL
+group 6 3 27 0 8 LOCAL
+group 6 3 28 0 8 LOCAL
+group 6 3 28 1 5 LOCAL
+group 6 3 29 0 8 LOCAL
+group 6 3 30 0 8 LOCAL
+group 6 3 30 1 10 LOCAL
+group 6 3 30 2 13 LOCAL
+group 6 3 31 0 55 LOCAL
+group 6 3 31 4 13 LOCAL
+result 114 247 0 PASS
